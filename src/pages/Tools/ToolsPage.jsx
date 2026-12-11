@@ -8,6 +8,8 @@ import { TOOLS_HUB_FAQS } from '../../constants/toolLandingCopy';
 
 const BOARD = [
   { id: 'tombala', job: 'Torbadan sayı çek, kart yazdır' },
+  { id: 'isim-sehir-hayvan', job: 'Harf çek, süre tut, kâğıt yazdır' },
+  { id: 'sessiz-sinema', job: 'Kart çek, süreyi başlat, puanı yaz' },
   { id: '101-yazboz', job: 'Ceza puanını yaz, toplam kendiliğinden gelsin' },
   { id: 'okey-sayaci', job: 'Elin cezasını kaydet' },
   { id: 'batak-yazboz', job: 'Tur puanını yaz, toplam otomatik' },

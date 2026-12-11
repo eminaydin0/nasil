@@ -12,7 +12,8 @@
     "build:sitemap": "node scripts/generate-sitemap.js",
     "dev:sitemap": "node scripts/generate-sitemap.js",
     "test:seo": "node --test tests/seoMeta.test.js",
-    "test:tombala": "node --test tests/tombala.test.js"
+    "test:tombala": "node --test tests/tombala.test.js",
+    "test:party": "node --test tests/tombala.test.js tests/isimSehirHayvan.test.js tests/sessizSinema.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

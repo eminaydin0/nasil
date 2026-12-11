@@ -39,7 +39,7 @@ export const SITE_SITELINK_SECTIONS = [
     label: 'Araçlar',
     href: '/araclar',
     description:
-      '101 yazboz, okey sayacı, batak yazboz, karar çarkı ve halı saha takım oluşturucu.',
+      'Tombala, isim şehir hayvan, sessiz sinema, 101 yazboz, okey sayacı ve halı saha takım oluşturucu.',
   },
   {
     id: 'iletisim',

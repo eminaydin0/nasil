@@ -138,6 +138,20 @@ export const TOOL_PAGE_SEO = {
     keywords:
       'tombala, online tombala, tombala torbası, tombala kartı, tombala kartı yazdır, tombala kartı pdf, tombala sayı çekme, yılbaşı tombala, dijital tombala, tombala oyna',
   },
+  'isim-sehir-hayvan': {
+    title: 'İsim Şehir Hayvan Online — Harf Çek, Süre Tut, Kâğıt Yazdır',
+    description:
+      'İsim şehir hayvan online: rastgele harf çek, süre tut, puan tablosunu doldur ve boş isim şehir hayvan kâğıdını yazdır. Ücretsiz, kayıtsız oyun aracı.',
+    keywords:
+      'isim şehir hayvan, isim şehir hayvan online, isim şehir hayvan harf çekme, isim şehir hayvan kağıdı, isim şehir hayvan tablosu pdf, isim şehir hayvan yazdır, rastgele harf, isim şehir oyunu',
+  },
+  'sessiz-sinema': {
+    title: 'Sessiz Sinema Kelime Üretici — Film, Dizi, Kitap, Şarkı',
+    description:
+      'Sessiz sinema kelime üretici: film, dizi, kitap, şarkı, çizgi film ve atasözü kartları. Süre tutar, takım puanını yazar. Ücretsiz, kayıtsız, telefonda.',
+    keywords:
+      'sessiz sinema, sessiz sinema kelimeleri, sessiz sinema film isimleri, sessiz sinema kelime üretici, sessiz sinema dizi isimleri, sessiz sinema oyunu, yılbaşı oyunları, sessiz sinema online',
+  },
 }
 
 /** Oyun detay meta şablonları — seoMeta ile aynı çıktı. */

@@ -29,6 +29,8 @@ const TOOL_PAGES = {
   '/araclar/karar-carki': 'Karar çarkı',
   '/araclar/kura-cek': 'Kura çekme',
   '/araclar/tombala': 'Tombala',
+  '/araclar/isim-sehir-hayvan': 'İsim şehir hayvan',
+  '/araclar/sessiz-sinema': 'Sessiz sinema kelime üretici',
   '/araclar/zar-at': 'Zar at',
   '/araclar/skor-tablosu': 'Skor tablosu',
 };
