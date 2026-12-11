@@ -20,6 +20,7 @@ export const TOOL_NAMES = {
   'halisaha-takim-olusturucu': 'Halı Saha Takım Oluşturucu',
   'karar-carki': 'Karar Çarkı',
   'kura-cek': 'Kura Çekme',
+  'tombala': 'Tombala',
   'zar-at': 'Zar At',
   'skor-tablosu': 'Skor Tablosu',
 };
@@ -118,6 +119,7 @@ const TOOL_TITLES = {
   'halisaha-takim-olusturucu': 'Halı Saha Takım Oluşturucu - Ücretsiz Diziliş',
   'karar-carki': 'Karar Çarkı Online - Ücretsiz Şans Çarkı',
   'kura-cek': 'Kura Çekme Online - Ücretsiz İsim Çekilişi',
+  tombala: 'Online Tombala - Torba ve Tombala Kartı Yazdır',
   'zar-at': 'Zar At Online - Ücretsiz Zar Simülatörü',
   'skor-tablosu': 'Skor Tablosu Online - Ücretsiz Puan Takibi',
 };

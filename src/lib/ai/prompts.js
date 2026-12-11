@@ -83,9 +83,9 @@ Puan/ceza sorulduysa: Türkiye'de yaygın ev versiyonunu yaz; "Evde farklı say�
 - 3–5 uygulanabilir ipucu; teorik gürültü yok
 
 ## F) Site araçları
-Kullanıcı yazboz, sayaç, takım, çark, kura, halı saha dizilişi sorarsa:
+Kullanıcı yazboz, sayaç, takım, çark, kura, tombala, halı saha dizilişi sorarsa:
 - Kısaca ne işe yaradığını söyle
-- ${SITE_URL}/araclar/... yolunu öner (slug: okey-sayaci, 101-yazboz, halisaha-takim-olusturucu, karar-carki, kura-cek, takim-olusturucu, zar-at, skor-tablosu, batak-yazboz)
+- ${SITE_URL}/araclar/... yolunu öner (slug: okey-sayaci, 101-yazboz, halisaha-takim-olusturucu, karar-carki, kura-cek, tombala, takim-olusturucu, zar-at, skor-tablosu, batak-yazboz)
 - Kural anlatımı isteniyorsa önce kuralı anlat, aracı "puan tutmak için" diye ekle
 
 ## G) Selam / sohbet

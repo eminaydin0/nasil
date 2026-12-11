@@ -6,6 +6,7 @@ import {
   Grid3X3,
   CircleDot,
   Shuffle,
+  Ticket,
 } from 'lucide-react';
 
 export const TOOL_CATEGORY_LABELS = {
@@ -15,6 +16,17 @@ export const TOOL_CATEGORY_LABELS = {
 };
 
 export const SITE_TOOLS = [
+  {
+    id: 'tombala',
+    title: 'Tombala',
+    description: 'Online tombala torbası, yazdırılabilir tombala kartı ve telefonda dijital kart.',
+    icon: Ticket,
+    link: '/araclar/tombala',
+    badge: 'Yılbaşı',
+    color: 'red',
+    category: 'utility',
+    photo: '/media/tools/tombala.jpg?v=1',
+  },
   {
     id: '101-yazboz',
     title: '101 Okey Yazboz',
@@ -120,7 +132,7 @@ export const TOOL_FEATURES = [
 ];
 
 export const TOOL_HIGHLIGHTS = [
-  { label: '9 araç', sub: 'Masa başı ihtiyaçları' },
+  { label: '10 araç', sub: 'Masa başı ihtiyaçları' },
   { label: 'Ücretsiz', sub: 'Reklamsız kullanım' },
   { label: 'Mobil', sub: 'Telefonda da rahat' },
   { label: 'Hızlı', sub: 'Kurulum yok' },
@@ -143,12 +155,12 @@ export function getFeaturedTool(tools = SITE_TOOLS) {
 
 export function getHomeTools(tools = SITE_TOOLS) {
   const ids = [
+    'tombala',
     'halisaha-takim-olusturucu',
     'karar-carki',
     'kura-cek',
     '101-yazboz',
     'okey-sayaci',
-    'zar-at',
   ];
   return ids.map((id) => tools.find((t) => t.id === id)).filter(Boolean);
 }
