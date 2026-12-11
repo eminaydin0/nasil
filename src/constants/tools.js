@@ -28,7 +28,7 @@ export const SITE_TOOLS = [
     badge: 'Yılbaşı',
     color: 'red',
     category: 'party',
-    photo: '/media/tools/tombala.jpg?v=1',
+    photo: '/media/tools/tombala.jpg?v=2',
   },
   {
     id: 'isim-sehir-hayvan',
@@ -39,7 +39,7 @@ export const SITE_TOOLS = [
     badge: 'Yeni',
     color: 'amber',
     category: 'party',
-    photo: '/media/tools/isim-sehir-hayvan.jpg?v=1',
+    photo: '/media/tools/isim-sehir-hayvan.jpg?v=2',
   },
   {
     id: 'sessiz-sinema',
@@ -50,7 +50,7 @@ export const SITE_TOOLS = [
     badge: 'Yeni',
     color: 'violet',
     category: 'party',
-    photo: '/media/tools/sessiz-sinema.jpg?v=1',
+    photo: '/media/tools/sessiz-sinema.jpg?v=2',
   },
   {
     id: '101-yazboz',
