@@ -5,6 +5,7 @@ export function useGame(slug) {
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [notFound, setNotFound] = useState(false);
   const [viewCount, setViewCount] = useState(0);
 
   const loadGame = async () => {
@@ -12,15 +13,29 @@ export function useGame(slug) {
     
     setLoading(true);
     setError(null);
+    setNotFound(false);
     
     try {
-      const { data: gameData, error: gameError } = await supabase
-        .from('games')
-        .select('*, gallery:game_gallery_images(image_url)')
-        .eq('slug', slug)
-        .single();
-      
+      const fetchGame = () =>
+        supabase
+          .from('games')
+          .select('*, gallery:game_gallery_images(image_url)')
+          .eq('slug', slug)
+          .maybeSingle();
+
+      // Ağ / sunucu hatası "oyun yok" değildir: bir kez daha dene.
+      let { data: gameData, error: gameError } = await fetchGame();
+      if (gameError) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        ({ data: gameData, error: gameError } = await fetchGame());
+      }
+
       if (gameError) throw gameError;
+      if (!gameData) {
+        setNotFound(true);
+        setGame(null);
+        return;
+      }
       
       const foundGame = {
         id: gameData.id,
@@ -94,5 +109,5 @@ export function useGame(slug) {
     loadGame();
   }, [slug]);
 
-  return { game, loading, error, viewCount, refetch: loadGame };
+  return { game, loading, error, notFound, viewCount, refetch: loadGame };
 }

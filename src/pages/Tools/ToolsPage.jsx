@@ -7,6 +7,7 @@ import { SITE_TOOLS } from '../../constants/tools';
 import { TOOLS_HUB_FAQS } from '../../constants/toolLandingCopy';
 
 const BOARD = [
+  { id: 'tombala', job: 'Torbadan sayı çek, kart yazdır' },
   { id: '101-yazboz', job: 'Ceza puanını yaz, toplam kendiliğinden gelsin' },
   { id: 'okey-sayaci', job: 'Elin cezasını kaydet' },
   { id: 'batak-yazboz', job: 'Tur puanını yaz, toplam otomatik' },

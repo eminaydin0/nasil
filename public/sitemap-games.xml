@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://kuraline.xyz/oyun/ea-fc-25</loc>
+    <lastmod>2026-11-24T21:34:36.786Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/ea-fc-25-1795556041028.webp</image:loc>
+      <image:title>EA Sports FC 27 Rehberi: Nasıl Oynanır, İpuçları | Kuralı Ne</image:title>
+      <image:caption>EA Sports FC 26, sanal sahada gerçekçi futbol deneyimi sunan, ister yalnız ister arkadaşlarınla oynayabileceğin heyecan verici bir spor oyunudur.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/grand-theft-auto-vi</loc>
+    <lastmod>2026-11-24T16:49:04.423Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/grand-theft-auto-vi-1795538897464.webp</image:loc>
+      <image:title>Grand Theft Auto VI Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
+      <image:caption>Grand Theft Auto VI, Vice City ve Leonida eyaletinde geçen, Jason ve Lucia&apos;nın suç dünyasındaki maceralarını konu alan devasa bir açık dünya aksiyon oyunudur.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/monster-hunter-outlanders</loc>
+    <lastmod>2026-11-04T10:24:28.927Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/monster-hunter-outlanders-1793787490025.webp</image:loc>
+      <image:title>Monster Hunter Outlanders Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
+      <image:caption>Monster Hunter Outlanders, oyuncuların devasa canavarları avladığı, geniş bir açık dünyayı keşfettiği ve farklı silahlarla mücadele ettiği mobil aksiyon RPG</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kuraline.xyz/oyun/football-manager</loc>
     <lastmod>2026-10-31T21:17:48.829Z</lastmod>
     <image:image>
@@ -222,15 +249,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://kuraline.xyz/oyun/ea-fc-25</loc>
-    <lastmod>2026-09-15T11:55:50.496Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/api/og?name=EA+Sports+FC+26&amp;category=Konsol+Oyunlar%C4%B1&amp;players=1-22+oyuncu+%28Ultimate+Team+online%29&amp;minutes=20</image:loc>
-      <image:title>EA Sports FC 26 Rehberi: Nasıl Oynanır, İpuçları | Kuralı Ne</image:title>
-      <image:caption>EA Sports FC 26, sanal sahada gerçekçi futbol deneyimi sunan, ister yalnız ister arkadaşlarınla oynayabileceğin heyecan verici bir spor oyunudur.</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://kuraline.xyz/oyun/the-last-of-us-part-ii</loc>
     <lastmod>2026-09-15T11:54:48.317Z</lastmod>
     <image:image>
@@ -393,24 +411,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://kuraline.xyz/oyun/yakan-top</loc>
-    <lastmod>2026-07-26T22:01:34.197Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/media/cards/yakan-top.webp</image:loc>
-      <image:title>Yakan Top Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
-      <image:caption>Rakipleri topla vurarak elemeyi ve hayatta kalmayı amaçlayan, aile ve arkadaş grupları için harika bir açık hava oyunu. 6+ kişi ile oynanır.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/mendil-kapmaca</loc>
-    <lastmod>2026-07-26T22:01:34.197Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/media/cards/mendil-kapmaca.webp</image:loc>
-      <image:title>Mendil Kapmaca Nasıl Oynanır? | Kuralı Ne</image:title>
-      <image:caption>İki takımın ortadaki mendili alıp yakalanmadan kendi alanına kaçmaya çalıştığı, hıza dayalı eğlenceli bir oyundur. 6+ kişi ile oynanır. Hazırlayın: Geniş bir</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://kuraline.xyz/oyun/bilye</loc>
     <lastmod>2026-07-26T22:01:34.197Z</lastmod>
     <image:image>
@@ -426,6 +426,24 @@
       <image:loc>https://i.ytimg.com/vi/4tDRlpi6eWk/sddefault.jpg</image:loc>
       <image:title>Alman Kale Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
       <image:caption>Alman Kale, çocukluğumuzda mahallede en çok oynanan ve sevilen geleneksel sokak oyunlarından biridir. 3+ kişi ile oynanır. Oyuncular en az iki takıma ayrılır.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/yakan-top</loc>
+    <lastmod>2026-07-26T22:01:34.197Z</lastmod>
+    <image:image>
+      <image:loc>https://kuraline.xyz/media/cards/yakan-top.webp</image:loc>
+      <image:title>Yakan Top Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
+      <image:caption>Rakipleri topla vurarak elemeyi ve hayatta kalmayı amaçlayan, aile ve arkadaş grupları için harika bir açık hava oyunu. 6+ kişi ile oynanır.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/mendil-kapmaca</loc>
+    <lastmod>2026-07-26T22:01:34.197Z</lastmod>
+    <image:image>
+      <image:loc>https://kuraline.xyz/media/cards/mendil-kapmaca.webp</image:loc>
+      <image:title>Mendil Kapmaca Nasıl Oynanır? | Kuralı Ne</image:title>
+      <image:caption>İki takımın ortadaki mendili alıp yakalanmadan kendi alanına kaçmaya çalıştığı, hıza dayalı eğlenceli bir oyundur. 6+ kişi ile oynanır. Hazırlayın: Geniş bir</image:caption>
     </image:image>
   </url>
   <url>
@@ -537,6 +555,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kuraline.xyz/oyun/%C3%A7anak</loc>
+    <lastmod>2026-01-30T12:56:38.647Z</lastmod>
+    <image:image>
+      <image:loc>https://kuraline.xyz/api/og?name=%C3%87anak&amp;category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&amp;players=2-4+ki%C5%9Fi</image:loc>
+      <image:title>Çanak Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
+      <image:caption>Hızlı refleks gerektiren oyun. 2-4 kişi ile oynanır. Deste oyunculara eşit dağıtılır. Oyuncular sırayla ellerinden birer kağıt ortaya atar. Üst üste aynı</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kuraline.xyz/oyun/tavla</loc>
     <lastmod>2026-01-30T12:56:38.647Z</lastmod>
     <image:image>
@@ -552,15 +579,6 @@
       <image:loc>https://kuraline.xyz/api/og?name=Dost+Kaz%C4%B1%C4%9F%C4%B1&amp;category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&amp;players=3-4+ki%C5%9Fi</image:loc>
       <image:title>Dost Kazığı Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
       <image:caption>Basit ve eğlenceli takma oyunu. 3-4 kişi ile oynanır. 52 kağıtlık deste kullanılır. Her oyuncuya eşit kağıt dağıtılır. İlk oyuncu bir kağıt atar, diğerleri aynı</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/%C3%A7anak</loc>
-    <lastmod>2026-01-30T12:56:38.647Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/api/og?name=%C3%87anak&amp;category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&amp;players=2-4+ki%C5%9Fi</image:loc>
-      <image:title>Çanak Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
-      <image:caption>Hızlı refleks gerektiren oyun. 2-4 kişi ile oynanır. Deste oyunculara eşit dağıtılır. Oyuncular sırayla ellerinden birer kağıt ortaya atar. Üst üste aynı</image:caption>
     </image:image>
   </url>
 </urlset>

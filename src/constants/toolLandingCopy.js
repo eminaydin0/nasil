@@ -364,13 +364,58 @@ export const TOOL_LANDING = {
       },
     ],
   },
+
+  tombala: {
+    h2: 'Online tombala nasıl oynanır?',
+    paragraphs: [
+      'Yılbaşı gecesi tombala torbası kaybolur, kartlar yırtılır, hangi sayının çıktığını kimse hatırlamaz. Bu sayfa üç işi birden görür: torbadan sayı çeker, kâğıda basılacak kartları hazırlar, telefonu karta çevirir. Uygulama ya da hesap gerekmez, tarayıcıda açılır.',
+      'Torba sekmesinde “Sayı çek” düğmesine bas ya da boşluk tuşuna dokun. 1 ile 90 arasındaki her sayı yalnızca bir kez çıkar. Sesli oku açıksa sayı yüksek sesle söylenir. Otomatik çekişte 3 ile 12 saniye arası bir aralık seçilir. Çıkan sayılar 90’lık tahtada işaretlenir, son beş sayı ayrıca görünür. Yanlış basıldıysa “Geri al” son sayıyı torbaya koyar. Sayfa yenilense de çekiliş kaldığı yerden sürer.',
+      'Kart sekmesi istediğin sayıda birbirinden farklı tombala kartı üretir. Her kartta 15 sayı vardır, üç satırın her birinde beşer sayı. Sütunlar 1–9, 10–19 diye ilerler, son sütun 80–90’dır. Yazdır düğmesi A4 sayfaya on iki kart dizer. Yazıcı yoksa PDF olarak kaydedip aile grubuna atarsın.',
+      'Kâğıt yetmezse “Telefonda oyna” sekmesi açılır. Her oyuncu kendi telefonunda bir kart alır, okunan sayıya dokunur. Bir satır dolunca birinci çinko, ikinci satırda ikinci çinko, kart bitince tombala yazar. Ödülleri ve çinko sırasını masa belirler. İtiraz olursa oyuncunun kartı torbadaki tahtayla tek tek karşılaştırılır.',
+    ],
+    steps: [
+      'Torbayı açıp sayı çek.',
+      'Kartları yazdır ya da telefonda kart al.',
+      'Satır dolunca çinko, kart dolunca tombala de.',
+    ],
+    related: [
+      { to: '/oyun/tabu', label: 'Yılbaşında Tabu' },
+      { to: '/oyun/sessiz-sinema', label: 'Sessiz Sinema kuralları' },
+      { to: '/araclar/kura-cek', label: 'Hediye için kura çek' },
+    ],
+    faqs: [
+      {
+        question: 'Tombala kaç sayıyla oynanır?',
+        answer: '1’den 90’a kadar. Her kartta 15 sayı vardır, her satırda beş sayı.',
+      },
+      {
+        question: 'Çinko ne demek?',
+        answer:
+          'Kartın bir satırındaki beş sayının hepsi çıkınca birinci çinko olur. İkinci satır dolunca ikinci çinko, bütün kart dolunca tombala.',
+      },
+      {
+        question: 'Tombala kartını nasıl yazdırırım?',
+        answer:
+          'Kart sekmesinde kart sayısını seç, “Yazdır / PDF kaydet” düğmesine bas. A4 sayfaya 12 kart sığar. Yazdırma penceresinden PDF olarak da kaydedilir.',
+      },
+      {
+        question: 'Sesli okuma neden çalışmıyor?',
+        answer:
+          'Telefon sessizdeyse ses çıkmaz. Cihazda Türkçe ses yoksa sayı başka bir sesle okunabilir; bu tarayıcının ayarıdır.',
+      },
+      {
+        question: 'Ücretsiz mi?',
+        answer: 'Evet. Tarayıcıda çalışır, hesap açılmaz.',
+      },
+    ],
+  },
 };
 
 export const TOOLS_HUB_FAQS = [
   {
     question: 'Kuralı Ne? oyun araçları ücretsiz mi?',
     answer:
-      'Evet. Yazboz, sayaç, takım, çark, kura, zar ve skor tablosu tarayıcıda açılır. Hesap gerekmez.',
+      'Evet. Yazboz, sayaç, tombala, takım, çark, kura, zar ve skor tablosu tarayıcıda açılır. Hesap gerekmez.',
   },
   {
     question: '101 yazboz ile okey sayacı aynı mı?',

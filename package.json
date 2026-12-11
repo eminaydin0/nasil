@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "build:sitemap": "node scripts/generate-sitemap.js",
     "dev:sitemap": "node scripts/generate-sitemap.js",
-    "test:seo": "node --test tests/seoMeta.test.js"
+    "test:seo": "node --test tests/seoMeta.test.js",
+    "test:tombala": "node --test tests/tombala.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

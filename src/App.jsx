@@ -57,6 +57,7 @@ const ScoreBoardPage = lazy(() => import('./pages/Tools/ScoreBoardPage'));
 const HalisahaPage = lazy(() => import('./pages/Tools/HalisahaPage'));
 const DecisionWheelPage = lazy(() => import('./pages/Tools/DecisionWheelPage'));
 const KuraCekPage = lazy(() => import('./pages/Tools/KuraCekPage'));
+const TombalaPage = lazy(() => import('./pages/Tools/TombalaPage'));
 const Okey101ScorePage = lazy(() => import('./pages/GameDetail/Okey101ScorePage'));
 const NewsPage = lazy(() => import('./pages/News'));
 const NewsDetailPage = lazy(() => import('./pages/NewsDetail'));
@@ -166,6 +167,7 @@ function App() {
                           />
                           <Route path="/araclar/karar-carki" element={<DecisionWheelPage />} />
                           <Route path="/araclar/kura-cek" element={<KuraCekPage />} />
+                          <Route path="/araclar/tombala" element={<TombalaPage />} />
                           <Route path="/araclar/zar-at" element={<DicePage />} />
                           <Route path="/araclar/skor-tablosu" element={<ScoreBoardPage />} />
                           <Route path="/kategori/:categoryName" element={<CategoryPage />} />

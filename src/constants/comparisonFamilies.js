@@ -26,3 +26,22 @@ export function isSameFamily(gameA, gameB) {
   const familyB = comparisonFamily(gameB);
   return Boolean(familyA && familyA === familyB);
 }
+
+/**
+ * Karşılaştırma sayfaları şimdilik indexlenmez ve sitemap'e girmez.
+ * Search Console bunları "Tarandı - dizine eklenmemiş" diye işaretledi
+ * (otomatik, ince içerik). Özgün içerikli birkaç çift hazır olunca
+ * INDEXABLE_COMPARISONS'a eklenir; sayfalar erişilebilir kalır (noindex, follow).
+ */
+export const INDEXABLE_COMPARISONS = new Set([
+  // 'batak-vs-eşli-batak',
+]);
+
+export function comparisonKey(gameA, gameB) {
+  const [slugA, slugB] = [gameA?.slug, gameB?.slug].sort();
+  return `${slugA}-vs-${slugB}`;
+}
+
+export function isIndexableComparison(gameA, gameB) {
+  return isSameFamily(gameA, gameB) && INDEXABLE_COMPARISONS.has(comparisonKey(gameA, gameB));
+}

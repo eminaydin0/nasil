@@ -61,6 +61,7 @@ export const TOOL_SITEMAP_SLUGS = [
   'halisaha-takim-olusturucu',
   'karar-carki',
   'kura-cek',
+  'tombala',
   'zar-at',
   'skor-tablosu',
 ];

@@ -15,7 +15,7 @@ import {
 } from '../src/lib/seoMeta.js';
 import { canonicalNewsSlug, storedNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { categoryToSlug } from '../src/utils/categorySlug.js';
-import { isSameFamily } from '../src/constants/comparisonFamilies.js';
+import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { isPublishableGame } from '../src/constants/sitemapRoutes.js';
 
 const SITE_URL = 'https://kuraline.xyz';
@@ -94,6 +94,10 @@ function injectMeta(html, { title, description, canonical, keywords, image, type
   }
 
   if (robots) {
+    out = out.replace(
+      /<meta name="googlebot" content="[^"]*"\s*\/?>/,
+      `<meta name="googlebot" content="${escapeHtml(robots)}" />`
+    );
     if (/<meta name="robots" content="[^"]*"\s*\/?>/.test(out)) {
       out = out.replace(
         /<meta name="robots" content="[^"]*"\s*\/?>/,
@@ -258,7 +262,7 @@ async function resolveCompare(param) {
     canonical: `${SITE_URL}/karsilastir/${a.slug}${COMPARISON_SEPARATOR}${b.slug}`,
     type: 'article',
     robots:
-      isSameFamily(a, b) && isPublishableGame(a) && isPublishableGame(b)
+      isIndexableComparison(a, b) && isPublishableGame(a) && isPublishableGame(b)
         ? undefined
         : 'noindex, follow',
   };

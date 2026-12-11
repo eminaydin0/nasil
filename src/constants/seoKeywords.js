@@ -131,6 +131,13 @@ export const TOOL_PAGE_SEO = {
     keywords:
       'kura çek, kura çek online, kura çekme, isim çekilişi, online kura, rastgele isim seçici, çekiliş aracı',
   },
+  tombala: {
+    title: 'Online Tombala — Torba, Tombala Kartı Yazdır ve Dijital Kart',
+    description:
+      'Online tombala: torbadan 1–90 sayı çek, sesli okut, tombala kartı yazdır ya da telefonda dijital kartla oyna. Yılbaşı için ücretsiz, kayıtsız tombala.',
+    keywords:
+      'tombala, online tombala, tombala torbası, tombala kartı, tombala kartı yazdır, tombala kartı pdf, tombala sayı çekme, yılbaşı tombala, dijital tombala, tombala oyna',
+  },
 }
 
 /** Oyun detay meta şablonları — seoMeta ile aynı çıktı. */

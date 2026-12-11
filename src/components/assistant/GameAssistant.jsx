@@ -28,6 +28,7 @@ const TOOL_PAGES = {
   '/araclar/halisaha-takim-olusturucu': 'Halı saha takım oluşturucu',
   '/araclar/karar-carki': 'Karar çarkı',
   '/araclar/kura-cek': 'Kura çekme',
+  '/araclar/tombala': 'Tombala',
   '/araclar/zar-at': 'Zar at',
   '/araclar/skor-tablosu': 'Skor tablosu',
 };
