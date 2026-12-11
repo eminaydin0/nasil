@@ -13,7 +13,7 @@ Kategori sayfaları hâlâ geliştirme aşamasında olduğundan değişebilir. K
 - [Haberler](https://kuraline.xyz/haberler): Oyun dünyasından haberler, çıkışlar ve indirimler.
 - [Bedava oyunlar](https://kuraline.xyz/ucretsiz-oyunlar): Steam, Epic Games ve GOG ücretsiz kampanyaları.
 - [İndirimler](https://kuraline.xyz/indirimler): Steam, Epic ve GOG oyun indirimleri.
-- [Araçlar](https://kuraline.xyz/araclar): Yazboz, sayaç, tombala, zar, kura ve takım araçları.
+- [Araçlar](https://kuraline.xyz/araclar): Yazboz, sayaç, tombala, isim şehir hayvan, sessiz sinema, zar, kura ve takım araçları.
 - [Hakkımızda](https://kuraline.xyz/hakkimizda): Platformun ne olduğu ve marka adı.
 - [İletişim](https://kuraline.xyz/iletisim): E-posta ve iletişim formu.
 - [Site haritası](https://kuraline.xyz/sitemap.xml): Tüm dizinlenmiş sayfalar.
@@ -28,6 +28,8 @@ Kategori sayfaları hâlâ geliştirme aşamasında olduğundan değişebilir. K
 - [Karar çarkı](https://kuraline.xyz/araclar/karar-carki): Seçenekler arasında çark çevirir.
 - [Kura çekme](https://kuraline.xyz/araclar/kura-cek): İsim listesinden rastgele kazanan seçer.
 - [Tombala](https://kuraline.xyz/araclar/tombala): 1–90 tombala torbası, yazdırılabilir kart ve telefonda dijital kart.
+- [İsim Şehir Hayvan](https://kuraline.xyz/araclar/isim-sehir-hayvan): Rastgele harf, süre, puan tablosu ve yazdırılabilir oyun kâğıdı.
+- [Sessiz Sinema kelime üretici](https://kuraline.xyz/araclar/sessiz-sinema): Film, dizi, kitap, şarkı kartları; süre ve takım puanı.
 - [Zar at](https://kuraline.xyz/araclar/zar-at): Tek veya çift zar.
 - [Skor tablosu](https://kuraline.xyz/araclar/skor-tablosu): Oyundan bağımsız puan tablosu.
 

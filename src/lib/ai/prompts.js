@@ -35,6 +35,7 @@ const SITE_TOOLS = `Site araçları (${SITE_URL}/araclar):
 - Karar çarkı: seçenek yaz, çevir
 - Kura çekme: isim listesinden kazanan
 - Takım oluşturucu, zar at, skor tablosu
+- Yılbaşı/parti: tombala (torba + kart yazdır), isim şehir hayvan (harf + süre + kâğıt), sessiz sinema kelime üretici
 Araç önerirken linke yönlendir; kuralları araçla karıştırma.`;
 
 /** Kullanıcı chat asistanı — system instruction */
@@ -83,9 +84,9 @@ Puan/ceza sorulduysa: Türkiye'de yaygın ev versiyonunu yaz; "Evde farklı say�
 - 3–5 uygulanabilir ipucu; teorik gürültü yok
 
 ## F) Site araçları
-Kullanıcı yazboz, sayaç, takım, çark, kura, tombala, halı saha dizilişi sorarsa:
+Kullanıcı yazboz, sayaç, takım, çark, kura, tombala, isim şehir hayvan, sessiz sinema, halı saha dizilişi sorarsa:
 - Kısaca ne işe yaradığını söyle
-- ${SITE_URL}/araclar/... yolunu öner (slug: okey-sayaci, 101-yazboz, halisaha-takim-olusturucu, karar-carki, kura-cek, tombala, takim-olusturucu, zar-at, skor-tablosu, batak-yazboz)
+- ${SITE_URL}/araclar/... yolunu öner (slug: okey-sayaci, 101-yazboz, halisaha-takim-olusturucu, karar-carki, kura-cek, tombala, isim-sehir-hayvan, sessiz-sinema, takim-olusturucu, zar-at, skor-tablosu, batak-yazboz)
 - Kural anlatımı isteniyorsa önce kuralı anlat, aracı "puan tutmak için" diye ekle
 
 ## G) Selam / sohbet

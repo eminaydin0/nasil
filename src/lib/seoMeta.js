@@ -21,6 +21,8 @@ export const TOOL_NAMES = {
   'karar-carki': 'Karar Çarkı',
   'kura-cek': 'Kura Çekme',
   'tombala': 'Tombala',
+  'isim-sehir-hayvan': 'İsim Şehir Hayvan',
+  'sessiz-sinema': 'Sessiz Sinema Kelime Üretici',
   'zar-at': 'Zar At',
   'skor-tablosu': 'Skor Tablosu',
 };
@@ -120,6 +122,8 @@ const TOOL_TITLES = {
   'karar-carki': 'Karar Çarkı Online - Ücretsiz Şans Çarkı',
   'kura-cek': 'Kura Çekme Online - Ücretsiz İsim Çekilişi',
   tombala: 'Online Tombala - Torba ve Tombala Kartı Yazdır',
+  'isim-sehir-hayvan': 'İsim Şehir Hayvan - Harf Çek, Kâğıt Yazdır',
+  'sessiz-sinema': 'Sessiz Sinema Kelime Üretici - Film, Dizi, Kitap',
   'zar-at': 'Zar At Online - Ücretsiz Zar Simülatörü',
   'skor-tablosu': 'Skor Tablosu Online - Ücretsiz Puan Takibi',
 };

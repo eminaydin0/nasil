@@ -62,6 +62,8 @@ export const TOOL_SITEMAP_SLUGS = [
   'karar-carki',
   'kura-cek',
   'tombala',
+  'isim-sehir-hayvan',
+  'sessiz-sinema',
   'zar-at',
   'skor-tablosu',
 ];

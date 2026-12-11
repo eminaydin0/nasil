@@ -409,13 +409,93 @@ export const TOOL_LANDING = {
       },
     ],
   },
+
+  'isim-sehir-hayvan': {
+    h2: 'İsim şehir hayvan nasıl oynanır?',
+    paragraphs: [
+      'Herkes kâğıdına sütunları çizer: isim, şehir, hayvan, bitki, eşya, ülke. Biri harfi söyler, herkes o harfle başlayan birer kelime yazar. İlk bitiren “stop” der, kalemler bırakılır. Bu sayfa harfi tarafsız çeker, süreyi tutar, puanı yazar ve boş oyun kâğıdını yazdırır.',
+      'Oyun sekmesinde “Harf çek” düğmesine bas. Ğ ve J varsayılan olarak kapalıdır, çünkü bu harflerle kelime bulmak neredeyse imkânsızdır. Harf tablosunda dokunarak istediğin harfi açar ya da kapatırsın. Çıkan harf bir daha çıkmaz; bütün harfler bitince sıfırlarsın. Süre 60 saniyeden 3 dakikaya kadar seçilir. Süre dolunca telefon öter ve ekranda STOP yazar. Erken bitiren olursa “Stop! Bitirdim” düğmesi süreyi keser.',
+      'Kategorileri sen belirlersin. Hazır öneriler arasında meslek, ünlü, yemek, renk, marka, film ve spor var; kendi kategorini de yazarsın. En fazla on sütun olur. Seçtiğin kategoriler hem ekranda hem yazdırılan kâğıtta aynı sırayla durur.',
+      'Puanlama klasik kurala göre yapılır: kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5, boş ya da yanlış cevap 0 puan. Puan tablosu sekmesinde her çekilen harf yeni bir satır açar. Toplamlar kendiliğinden hesaplanır, önde olanın yanında taç çıkar. Kâğıt sekmesi seçtiğin kategorilerle A4 yatay oyun kâğıdı hazırlar; her oyuncu için bir kopya basılır.',
+    ],
+    steps: [
+      'Kategorileri seç, kâğıtları dağıt ya da yazdır.',
+      'Harfi çek, süre başlasın.',
+      'Stop deyince cevapları oku, puanları tabloya yaz.',
+    ],
+    related: [
+      { to: '/oyun/sessiz-sinema', label: 'Sessiz Sinema kuralları' },
+      { to: '/oyun/tabu', label: 'Tabu nasıl oynanır' },
+      { to: '/araclar/tombala', label: 'Yılbaşı tombalası' },
+    ],
+    faqs: [
+      {
+        question: 'İsim şehir hayvanda puanlama nasıl yapılır?',
+        answer:
+          'Kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5, boş ya da yanlış cevap 0 puan alır. Her kategori ayrı puanlanır.',
+      },
+      {
+        question: 'Hangi harfler çıkmaz?',
+        answer:
+          'Ğ ile kelime başlamadığı, J ile de çok az kelime olduğu için ikisi varsayılan olarak kapalıdır. Harf tablosundan istediğin harfi açıp kapatabilirsin.',
+      },
+      {
+        question: 'İsim şehir hayvan kâğıdını nasıl yazdırırım?',
+        answer:
+          'Kâğıt yazdır sekmesinde satır ve kopya sayısını seç, “Yazdır / PDF kaydet” düğmesine bas. Kâğıt, seçtiğin kategorilerle A4 yatay çıkar.',
+      },
+      {
+        question: 'Ücretsiz mi?',
+        answer: 'Evet. Tarayıcıda çalışır, hesap açılmaz. Oyun bu cihazda saklanır.',
+      },
+    ],
+  },
+
+  'sessiz-sinema': {
+    h2: 'Sessiz sinema kelime üretici nasıl kullanılır?',
+    paragraphs: [
+      'Sessiz sinemada en uzun süren iş, karşı takıma ne anlatılacağını bulmaktır. Biri kulağa fısıldar, öteki duyar, oyun bozulur. Bu sayfa kartı anlatıcıya gizlice gösterir, süreyi tutar ve takım puanlarını yazar.',
+      'Sıra hangi takımdaysa o takımın anlatıcısı telefonu alır ve “Kartı gör” düğmesine basar. Ekranda kategori, ad ve kelime sayısı çıkar. Beğenmezse “Başka kart” ile değiştirir. Hazır olunca “Süreyi başlat” der; kart ekrandan saklanır, geri sayım başlar. Takım doğru tahmin ederse “Bildiler” düğmesi bir puan yazar. Süre dolarsa telefon öter, puan verilmez. Her turdan sonra sıra diğer takıma geçer.',
+      'Kartlar altı kategoriden gelir: film, dizi, kitap, şarkı, çizgi film ve atasözü. Babam ve Oğlum, Avrupa Yakası, Suç ve Ceza, Şımarık gibi herkesin bildiği adlar seçildi. Çocuklu masada çizgi film kategorisini açmak yeter. Çıkan kart aynı oyunda tekrar gelmez. Süre 60 saniyeden 3 dakikaya kadar ayarlanır; iki ile dört takım oynar.',
+      'Anlatırken konuşmak, dudakla kelime söylemek ve bir şeye işaret edip harf göstermek yasaktır. Önce kategori işareti yapılır: film için kamera çevirme, kitap için açılan eller, şarkı için mikrofon. Sonra kelime sayısı parmakla gösterilir. Takım tahmini sesli söyler; doğru ad söylenince anlatıcı onaylar ve düğmeye basar. Ayrıntılı kurallar oyun rehberinde.',
+    ],
+    steps: [
+      'Takım adlarını ve kategorileri seç.',
+      'Anlatıcı kartı görsün, süreyi başlatsın.',
+      'Bilen takıma puanı yaz, sırayı geçir.',
+    ],
+    related: [
+      { to: '/oyun/sessiz-sinema', label: 'Sessiz Sinema kuralları' },
+      { to: '/oyun/tabu', label: 'Tabu nasıl oynanır' },
+      { to: '/araclar/takim-olusturucu', label: 'Takımları rastgele kur' },
+    ],
+    faqs: [
+      {
+        question: 'Sessiz sinemada hangi kategoriler var?',
+        answer: 'Film, dizi, kitap, şarkı, çizgi film ve atasözü. İstediğin kategorileri açıp kapatabilirsin.',
+      },
+      {
+        question: 'Aynı kart tekrar çıkar mı?',
+        answer:
+          'Hayır. Çıkan kart o oyunda bir daha gelmez. Seçili kategorilerde kart bitince “Kartları karıştır” ile havuz yenilenir.',
+      },
+      {
+        question: 'Puan nasıl hesaplanır?',
+        answer: 'Süre bitmeden bilinen her kart takıma 1 puan yazar. Süre dolarsa ya da pas geçilirse puan yazılmaz.',
+      },
+      {
+        question: 'Ücretsiz mi?',
+        answer: 'Evet. Tarayıcıda çalışır, hesap açılmaz. Skor bu cihazda saklanır.',
+      },
+    ],
+  },
 };
 
 export const TOOLS_HUB_FAQS = [
   {
     question: 'Kuralı Ne? oyun araçları ücretsiz mi?',
     answer:
-      'Evet. Yazboz, sayaç, tombala, takım, çark, kura, zar ve skor tablosu tarayıcıda açılır. Hesap gerekmez.',
+      'Evet. Yazboz, sayaç, tombala, isim şehir hayvan, sessiz sinema, takım, çark, kura, zar ve skor tablosu tarayıcıda açılır. Hesap gerekmez.',
   },
   {
     question: '101 yazboz ile okey sayacı aynı mı?',

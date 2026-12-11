@@ -7,12 +7,15 @@ import {
   CircleDot,
   Shuffle,
   Ticket,
+  MapPinned,
+  Clapperboard,
 } from 'lucide-react';
 
 export const TOOL_CATEGORY_LABELS = {
   scoreboard: 'Yazboz & Sayaç',
   team: 'Takım Kurma',
   utility: 'Yardımcı Araçlar',
+  party: 'Parti & Yılbaşı',
 };
 
 export const SITE_TOOLS = [
@@ -24,8 +27,30 @@ export const SITE_TOOLS = [
     link: '/araclar/tombala',
     badge: 'Yılbaşı',
     color: 'red',
-    category: 'utility',
+    category: 'party',
     photo: '/media/tools/tombala.jpg?v=1',
+  },
+  {
+    id: 'isim-sehir-hayvan',
+    title: 'İsim Şehir Hayvan',
+    description: 'Rastgele harf, geri sayım, puan tablosu ve yazdırılabilir oyun kâğıdı.',
+    icon: MapPinned,
+    link: '/araclar/isim-sehir-hayvan',
+    badge: 'Yeni',
+    color: 'amber',
+    category: 'party',
+    photo: '/media/tools/isim-sehir-hayvan.jpg?v=1',
+  },
+  {
+    id: 'sessiz-sinema',
+    title: 'Sessiz Sinema Kelime Üretici',
+    description: 'Film, dizi, kitap ve şarkı kartları; süre ve takım puanı tek ekranda.',
+    icon: Clapperboard,
+    link: '/araclar/sessiz-sinema',
+    badge: 'Yeni',
+    color: 'violet',
+    category: 'party',
+    photo: '/media/tools/sessiz-sinema.jpg?v=1',
   },
   {
     id: '101-yazboz',
@@ -132,14 +157,14 @@ export const TOOL_FEATURES = [
 ];
 
 export const TOOL_HIGHLIGHTS = [
-  { label: '10 araç', sub: 'Masa başı ihtiyaçları' },
+  { label: '12 araç', sub: 'Masa başı ihtiyaçları' },
   { label: 'Ücretsiz', sub: 'Reklamsız kullanım' },
   { label: 'Mobil', sub: 'Telefonda da rahat' },
   { label: 'Hızlı', sub: 'Kurulum yok' },
 ];
 
 export function groupToolsByCategory(tools = SITE_TOOLS) {
-  const order = ['scoreboard', 'team', 'utility'];
+  const order = ['party', 'scoreboard', 'team', 'utility'];
   return order
     .map((key) => ({
       key,
@@ -156,9 +181,9 @@ export function getFeaturedTool(tools = SITE_TOOLS) {
 export function getHomeTools(tools = SITE_TOOLS) {
   const ids = [
     'tombala',
+    'isim-sehir-hayvan',
+    'sessiz-sinema',
     'halisaha-takim-olusturucu',
-    'karar-carki',
-    'kura-cek',
     '101-yazboz',
     'okey-sayaci',
   ];
