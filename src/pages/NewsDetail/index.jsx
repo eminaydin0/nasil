@@ -5,6 +5,7 @@ import SEO from '../../components/common/SEO';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import SkeletonLoader from '../../components/common/SkeletonLoader';
 import ErrorPage from '../ErrorPage';
+import LoadErrorState from '../../components/common/LoadErrorState';
 import { coverSrc } from '../../lib/coverImage';
 import { useNewsPost } from '../../hooks/useNewsPost';
 import { useNews } from '../../hooks/useNews';
@@ -23,7 +24,7 @@ import { canonicalNewsSlug } from '../../constants/newsSlugRedirects';
 function NewsDetailPage() {
   const { slug } = useParams();
   const canonicalSlug = canonicalNewsSlug(slug);
-  const { post, loading, error } = useNewsPost(slug);
+  const { post, loading, notFound, refetch } = useNewsPost(slug);
   const { rawPosts: allPosts } = useNews({ sort: 'trending' });
 
   useEffect(() => {
@@ -70,7 +71,16 @@ function NewsDetailPage() {
     );
   }
 
-  if (error || !post) {
+  if (!post && !notFound) {
+    return (
+      <LoadErrorState
+        message="Haber şu anda yüklenemedi."
+        onRetry={refetch}
+      />
+    );
+  }
+
+  if (!post) {
     return (
       <ErrorPage
         status={404}

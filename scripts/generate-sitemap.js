@@ -12,6 +12,7 @@ import {
   SITEMAP_BASE_URL,
 } from '../src/constants/sitemapRoutes.js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
+import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { categoryPath } from '../src/utils/categorySlug.js';
 import { gameDescription, gameTitle } from '../src/lib/seoMeta.js';
 import {
@@ -40,7 +41,6 @@ const DYNAMIC_SITEMAP_FILES = [
   'sitemap-games.xml',
   'sitemap-news.xml',
   'sitemap-categories.xml',
-  'sitemap-comparisons.xml',
 ];
 
 const TOOL_SITEMAP_LASTMOD = '2026-11-01';
@@ -263,8 +263,11 @@ async function generateSitemap() {
 
   console.log(`✅ ${activeCategories.length} kategori`);
 
-  const comparisons = generateComparisonPairs(games);
-  console.log(`✅ ${comparisons.length} karşılaştırma`);
+  // Yalnızca indexlenebilir karşılaştırmalar (noindex sayfa sitemap'e girmez)
+  const comparisons = generateComparisonPairs(games).filter(({ gameA, gameB }) =>
+    isIndexableComparison(gameA, gameB)
+  );
+  console.log(`✅ ${comparisons.length} karşılaştırma (indexlenebilir)`);
 
   const staticEntries = STATIC_SITEMAP_PAGES.map((page) =>
     urlEntry({
@@ -348,7 +351,12 @@ async function generateSitemap() {
       ]),
     })
   );
-  writeSitemap('sitemap-comparisons.xml', wrapUrlset(comparisonEntries));
+  const comparisonSitemap = path.join(publicDir, 'sitemap-comparisons.xml');
+  if (comparisonEntries.length > 0) {
+    writeSitemap('sitemap-comparisons.xml', wrapUrlset(comparisonEntries));
+  } else if (fs.existsSync(comparisonSitemap)) {
+    fs.unlinkSync(comparisonSitemap);
+  }
 
   // ── Index (sitemap-index.xml ayrıca üretilmez; 301 ile sitemap.xml'e gider) ──
   writeSitemapIndex([
@@ -357,7 +365,9 @@ async function generateSitemap() {
     { file: 'sitemap-games.xml', lastmod: latestLastmod(games.map((game) => game.updated_at || game.created_at)) },
     { file: 'sitemap-news.xml', lastmod: latestLastmod(news.map((post) => post.updated_at || post.published_at || post.created_at)) },
     { file: 'sitemap-categories.xml', lastmod: latestLastmod(Object.values(categoryLastmod)) },
-    { file: 'sitemap-comparisons.xml', lastmod: latestLastmod(comparisons.flatMap(({ gameA, gameB }) => [gameA?.updated_at, gameB?.updated_at])) },
+    ...(comparisonEntries.length > 0
+      ? [{ file: 'sitemap-comparisons.xml', lastmod: latestLastmod(comparisons.flatMap(({ gameA, gameB }) => [gameA?.updated_at, gameB?.updated_at])) }]
+      : []),
   ]);
 
   fs.writeFileSync(

@@ -26,7 +26,7 @@ import {
   buildComparisonPath,
   getCanonicalUrl,
 } from '../../constants/seo';
-import { isSameFamily } from '../../constants/comparisonFamilies';
+import { isIndexableComparison } from '../../constants/comparisonFamilies';
 import { isPublishableGame } from '../../constants/sitemapRoutes';
 
 const DIFFICULTY_RANK = { Kolay: 1, Orta: 2, Zor: 3 };
@@ -296,7 +296,7 @@ export default function ComparePage() {
         image={seoMeta.image}
         structuredData={structuredData}
         breadcrumbs={breadcrumbs}
-        noindex={!isSameFamily(gameA, gameB) || !isPublishableGame(gameA) || !isPublishableGame(gameB)}
+        noindex={!isIndexableComparison(gameA, gameB) || !isPublishableGame(gameA) || !isPublishableGame(gameB)}
       />
 
       <div className="container mx-auto max-w-5xl px-4 py-6 sm:py-8">

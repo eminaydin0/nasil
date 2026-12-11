@@ -12,6 +12,7 @@ import VideoSection from '../../components/game/VideoSection';
 import FAQAccordion from '../../components/game/FAQAccordion';
 import SkeletonLoader from '../../components/common/SkeletonLoader';
 import ErrorPage from '../ErrorPage';
+import LoadErrorState from '../../components/common/LoadErrorState';
 import { trackGameView } from '../../utils/analytics';
 import { useGame } from '../../hooks/useGame';
 import { supabase } from '../../lib/supabase';
@@ -24,7 +25,7 @@ import { isPublishableGame } from '../../constants/sitemapRoutes';
 
 function GameDetail() {
   const { slug } = useParams();
-  const { game, loading, viewCount } = useGame(slug);
+  const { game, loading, notFound, viewCount, refetch } = useGame(slug);
   const [games, setGames] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
   const [commentRatingStats, setCommentRatingStats] = useState({ count: 0, average: 0 });
@@ -120,6 +121,15 @@ function GameDetail() {
         />
         <SkeletonLoader type="game-detail" />
       </>
+    );
+  }
+
+  if (!game && !notFound) {
+    return (
+      <LoadErrorState
+        message="Oyun rehberi şu anda yüklenemedi."
+        onRetry={refetch}
+      />
     );
   }
 

@@ -6,14 +6,13 @@ Veritabanındaki adresler değiştirilmedi. `.jfif` / `.avif` dosyalar duruyor; 
 ## Unsplash adresleri (kayıttaki hali)
 
 - Marvel's Spider-Man 2 (spider-man-2) — https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=2070&auto=format&fit=crop
-- EA Sports FC 26 (ea-fc-25) — https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2070&auto=format&fit=crop
 - Clash Royale (clash-royale) — https://images.unsplash.com/photo-1606167668584-78701c57f13d?q=80&w=2070&auto=format&fit=crop
 - The Legend of Zelda: Tears of the Kingdom (zelda-tears-of-the-kingdom) — https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?q=80&w=2070&auto=format&fit=crop
 
 ## Ortak Pexels 1871508
 
-- Dost Kazığı (dost-kazığı) — https://images.pexels.com/photos/1871508/pexels-photo-1871508.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1
 - Çanak (çanak) — https://images.pexels.com/photos/1871508/pexels-photo-1871508.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1
+- Dost Kazığı (dost-kazığı) — https://images.pexels.com/photos/1871508/pexels-photo-1871508.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1
 
 ## public/images/games altında olmayan dosyalar
 
@@ -31,11 +30,10 @@ Veritabanındaki adresler değiştirilmedi. `.jfif` / `.avif` dosyalar duruyor; 
 ## Sitemapte üretilen kapak kullanılanlar
 
 - Marvel's Spider-Man 2 (spider-man-2) — https://kuraline.xyz/api/og?name=Marvel%27s+Spider-Man+2&category=Konsol+Oyunlar%C4%B1&players=Tek+oyunculu&minutes=30
-- EA Sports FC 26 (ea-fc-25) — https://kuraline.xyz/api/og?name=EA+Sports+FC+26&category=Konsol+Oyunlar%C4%B1&players=1-22+oyuncu+%28Ultimate+Team+online%29&minutes=20
 - Clash Royale (clash-royale) — https://kuraline.xyz/api/og?name=Clash+Royale&category=Mobil+Oyunlar&players=1v1+%2F+2v2+%C3%A7evrimi%C3%A7i&minutes=5
 - The Legend of Zelda: Tears of the Kingdom (zelda-tears-of-the-kingdom) — https://kuraline.xyz/api/og?name=The+Legend+of+Zelda%3A+Tears+of+the+Kingdom&category=Konsol+Oyunlar%C4%B1&players=Tek+oyunculu&minutes=60
-- Dost Kazığı (dost-kazığı) — https://kuraline.xyz/api/og?name=Dost+Kaz%C4%B1%C4%9F%C4%B1&category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&players=3-4+ki%C5%9Fi
 - Çanak (çanak) — https://kuraline.xyz/api/og?name=%C3%87anak&category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&players=2-4+ki%C5%9Fi
+- Dost Kazığı (dost-kazığı) — https://kuraline.xyz/api/og?name=Dost+Kaz%C4%B1%C4%9F%C4%B1&category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&players=3-4+ki%C5%9Fi
 
 ## 200 dönmediği için sitemap görselinden çıkarılanlar
 

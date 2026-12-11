@@ -7,12 +7,14 @@ export function useNewsPost(slug) {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [notFound, setNotFound] = useState(false);
 
   const loadPost = useCallback(async () => {
     if (!slug) return;
 
     setLoading(true);
     setError(null);
+    setNotFound(false);
 
     try {
       const select = `
@@ -28,6 +30,11 @@ export function useNewsPost(slug) {
           .maybeSingle();
 
       let { data, error: fetchError } = await fetchBySlug(slug);
+      // Ağ / sunucu hatası "haber yok" değildir: bir kez daha dene.
+      if (fetchError) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        ({ data, error: fetchError } = await fetchBySlug(slug));
+      }
       const stored = storedNewsSlug(slug);
       if (!data && !fetchError && stored !== slug) {
         const fallback = await fetchBySlug(stored);
@@ -36,7 +43,11 @@ export function useNewsPost(slug) {
       }
 
       if (fetchError) throw fetchError;
-      if (!data) throw new Error('Haber bulunamadı');
+      if (!data) {
+        setNotFound(true);
+        setPost(null);
+        return;
+      }
       setPost(formatNewsPost(data));
     } catch (err) {
       console.error('Error loading news post:', err);
@@ -67,5 +78,5 @@ export function useNewsPost(slug) {
     });
   }, [slug, loading, error, post?.id]);
 
-  return { post, loading, error, refetch: loadPost };
+  return { post, loading, error, notFound, refetch: loadPost };
 }

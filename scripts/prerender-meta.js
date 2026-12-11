@@ -26,6 +26,7 @@ import {
   buildGameStructuredData,
   buildNewsStructuredData,
 } from '../src/lib/seoEngine.js';
+import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
 dotenv.config();
@@ -334,16 +335,20 @@ async function fetchDynamicRoutes() {
     });
   });
 
-  generateComparisonPairs(games).forEach(({ gameA, gameB }) => {
-    const meta = buildComparisonSeoMeta(gameA, gameB);
-    routes.push({
-      path: meta.url,
-      title: meta.title,
-      description: meta.description,
-      keywords: meta.keywords,
-      bodyHtml: `<h1>${escapeHtml(meta.title)}</h1><p>${escapeHtml(meta.description || '')}</p>`,
+  // Statik HTML yalnızca indexlenebilir karşılaştırmalar için yazılır; geri kalanı
+  // /api/prerender'a düşer ve orada noindex, follow alır.
+  generateComparisonPairs(games)
+    .filter(({ gameA, gameB }) => isIndexableComparison(gameA, gameB))
+    .forEach(({ gameA, gameB }) => {
+      const meta = buildComparisonSeoMeta(gameA, gameB);
+      routes.push({
+        path: meta.url,
+        title: meta.title,
+        description: meta.description,
+        keywords: meta.keywords,
+        bodyHtml: `<h1>${escapeHtml(meta.title)}</h1><p>${escapeHtml(meta.description || '')}</p>`,
+      });
     });
-  });
 
   const { data: newsPosts } = await supabase
     .from('news_posts')
