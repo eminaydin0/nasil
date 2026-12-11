@@ -1,9 +1,12 @@
 import { Lightbulb, BookOpen, ListOrdered, Sparkles } from 'lucide-react';
+import RuleVoteBar from './RuleVoteBar';
+import { useRuleVotes } from '../../hooks/useRuleVotes';
 
 export default function GameContent({ game }) {
   const rules = Array.isArray(game?.rules) ? game.rules : [];
   const tips = Array.isArray(game?.tips) ? game.tips : [];
   const rulesTitle = `${game?.name || 'Bu oyun'} nasıl oynanır?`;
+  const ruleVotes = useRuleVotes(rules.length > 0 ? game?.id : null);
 
   return (
     <div className="lg:col-span-2 space-y-6">
@@ -41,9 +44,20 @@ export default function GameContent({ game }) {
                 <span className="shrink-0 w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-xl flex items-center justify-center font-extrabold text-sm shadow-warm-glow tabular-nums transition-transform duration-300 ease-spring group-hover:scale-105">
                   {index + 1}
                 </span>
-                <p className="text-warm-700 text-[15px] leading-[1.65] pt-1 tracking-[-0.005em]">
-                  {rule}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-warm-700 text-[15px] leading-[1.65] pt-1 tracking-[-0.005em]">
+                    {rule}
+                  </p>
+                  {ruleVotes.available && (
+                    <RuleVoteBar
+                      ruleIndex={index}
+                      counts={ruleVotes.counts[index]}
+                      myVote={ruleVotes.mine[index] || 0}
+                      pending={ruleVotes.pending}
+                      onVote={ruleVotes.vote}
+                    />
+                  )}
+                </div>
               </li>
             ))}
           </ol>

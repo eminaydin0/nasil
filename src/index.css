@@ -10500,3 +10500,39 @@ body.home-night-body .prose-tool h3 {
   font-size: 0.82rem;
   white-space: nowrap;
 }
+
+/* Kural oylaması ve ev kuralı yorumları — gece paleti */
+body.home-night-body .rule-vote__btn,
+body.home-night-body .comment-filter__btn {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #d6d3d1;
+  background: transparent;
+}
+body.home-night-body .rule-vote__btn:hover,
+body.home-night-body .comment-filter__btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+body.home-night-body .rule-vote__btn--on {
+  border-color: rgba(52, 211, 153, 0.6);
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+}
+body.home-night-body .rule-vote__btn--alt,
+body.home-night-body .comment-filter__btn--on {
+  border-color: rgba(251, 146, 60, 0.6);
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.12);
+}
+body.home-night-body .house-rule-badge {
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.1);
+}
+body.home-night-body .comment-rule-select {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fafaf9;
+}
+body.home-night-body .comment-rule-select option {
+  background: #1c1917;
+  color: #fafaf9;
+}
