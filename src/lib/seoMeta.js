@@ -351,3 +351,15 @@ export function toolDescription(text) {
   }
   return clampDescription(value);
 }
+
+/**
+ * index.html'deki yalnız ana sayfaya ait JSON-LD bloklarını (data-home-only) siler.
+ * Diğer sayfalarda marka SSS'si ve tek elemanlı "Ana Sayfa" breadcrumb'ı
+ * sayfanın kendi FAQPage / BreadcrumbList şemasıyla çakışıyordu.
+ */
+export function stripHomeOnlySchemas(html) {
+  return String(html).replace(
+    /\s*<script type="application\/ld\+json" data-home-only="1">[\s\S]*?<\/script>/g,
+    ''
+  );
+}

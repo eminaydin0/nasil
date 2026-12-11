@@ -27,6 +27,7 @@ import {
   buildNewsStructuredData,
 } from '../src/lib/seoEngine.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
+import { stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
 dotenv.config();
@@ -87,7 +88,7 @@ function injectMeta(
   const ogImage = getOgImageUrl(image);
   const ogImageAlt = imageAlt || fullTitle;
 
-  let out = html;
+  let out = routePath === '/' ? html : stripHomeOnlySchemas(html);
 
   const replacements = [
     [/<title>[^<]*<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`],
@@ -409,6 +410,25 @@ async function fetchDynamicRoutes() {
   return routes;
 }
 
+/**
+ * Vercel, hiçbir dosya ya da rewrite eşleşmeyen adreste dist/404.html'i 404 koduyla sunar.
+ * Sayfa SPA'yı yükler; router da kendi 404 ekranını gösterir. Canonical yok, noindex.
+ */
+function write404Page(baseHtml) {
+  const title = 'Sayfa bulunamadı | Kuralı Ne';
+  const description = 'Aradığınız sayfa bulunamadı. Oyun rehberlerine, haberlere ve araçlara ana menüden ulaşabilirsiniz.';
+  // baseHtml, prerender içeriği eklenmemiş ham index.html'dir (#root boş).
+  const html = stripHomeOnlySchemas(baseHtml)
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/<meta name="title" content="[^"]*" \/>/, `<meta name="title" content="${title}" />`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
+    .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />')
+    .replace(/<meta name="googlebot" content="[^"]*" \/>/, '<meta name="googlebot" content="noindex, follow" />')
+    .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '')
+    .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '');
+  fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8');
+}
+
 async function main() {
   if (!fs.existsSync(indexPath)) {
     console.warn('⚠️  prerender-meta atlandı: dist/index.html bulunamadı.');
@@ -445,6 +465,8 @@ async function main() {
     writeRouteHtml(route.path, html);
     count += 1;
   }
+
+  write404Page(baseHtml);
 
   console.log(
     `✅ ${count} route prerender edildi (${staticRoutes.length} statik + ${dynamicRoutes.length} dinamik) — ${SITE_CONFIG.url}`
