@@ -207,7 +207,12 @@ function GameDetail() {
 
         {/* Comments Section */}
         <div className="mt-6 w-full overflow-hidden">
-          <CommentSection gameId={game.id} gameName={game.name} gameSlug={game.slug} />
+          <CommentSection
+            gameId={game.id}
+            gameName={game.name}
+            gameSlug={game.slug}
+            rules={Array.isArray(game.rules) ? game.rules : []}
+          />
         </div>
       </div>
     </div>

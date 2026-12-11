@@ -1,10 +1,29 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { ThumbsUp, ThumbsDown, ChevronDown, ChevronUp } from 'lucide-react';
+import { ThumbsUp, ThumbsDown, ChevronDown, ChevronUp, Shuffle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import StarRating from '../common/StarRating';
 import { supabase } from '../../lib/supabase';
 import { trackCommentSubmit } from '../../utils/analytics';
 import { useAuth } from '../../context/AuthContext';
+import { HOUSE_RULE_EVENT } from '../../lib/ruleVotes';
+
+// "kind" sütunu yoksa (SQL çalıştırılmadıysa) ev kuralı modu gizlenir.
+let houseRuleSupport = null;
+const checkHouseRuleSupport = () => {
+  if (!houseRuleSupport) {
+    houseRuleSupport = supabase
+      .from('comments')
+      .select('kind, rule_index')
+      .limit(1)
+      .then(({ error }) => !error, () => false);
+  }
+  return houseRuleSupport;
+};
+
+const shortRule = (text, max = 60) => {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+};
 
 const getAvatarColor = (name) => {
   const colors = [
@@ -84,7 +103,7 @@ function Avatar({ name, avatarUrl, size = 'md' }) {
   );
 }
 
-function CommentSection({ gameId, gameName, gameSlug }) {
+function CommentSection({ gameId, gameName, gameSlug, rules = [] }) {
   const { user } = useAuth();
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -102,6 +121,10 @@ function CommentSection({ gameId, gameName, gameSlug }) {
 
   const [newComment, setNewComment] = useState({ rating: 0, comment: '' });
   const [composerOpen, setComposerOpen] = useState(false);
+  const [houseRulesOn, setHouseRulesOn] = useState(false);
+  const [composerKind, setComposerKind] = useState('yorum');
+  const [composerRule, setComposerRule] = useState('');
+  const [kindFilter, setKindFilter] = useState('all');
   const newCommentRef = useRef(null);
   const composerRef = useRef(null);
 
@@ -127,6 +150,8 @@ function CommentSection({ gameId, gameName, gameSlug }) {
         likes: c.likes || 0,
         replies: c.replies || [],
         isTestimonial: c.is_testimonial || false,
+        kind: c.kind || 'yorum',
+        ruleIndex: Number.isInteger(c.rule_index) ? c.rule_index : null,
       }));
 
       setComments(formattedComments);
@@ -144,10 +169,38 @@ function CommentSection({ gameId, gameName, gameSlug }) {
   }, [loadComments]);
 
   useEffect(() => {
+    let cancelled = false;
+    checkHouseRuleSupport().then((ok) => {
+      if (!cancelled) setHouseRulesOn(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!houseRulesOn) return undefined;
+    const onHouseRule = (event) => {
+      const idx = event.detail?.ruleIndex;
+      setComposerKind('ev-kurali');
+      setComposerRule(Number.isInteger(idx) ? String(idx) : '');
+      setComposerOpen(true);
+      setTimeout(() => {
+        composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 50);
+    };
+    window.addEventListener(HOUSE_RULE_EVENT, onHouseRule);
+    return () => window.removeEventListener(HOUSE_RULE_EVENT, onHouseRule);
+  }, [houseRulesOn]);
+
+  useEffect(() => {
     setVisibleCount(INITIAL_COMMENTS_SHOW);
     setReplyingTo(null);
     setReplyText('');
     setComposerOpen(false);
+    setComposerKind('yorum');
+    setComposerRule('');
+    setKindFilter('all');
   }, [gameId]);
 
   useEffect(() => {
@@ -178,8 +231,15 @@ function CommentSection({ gameId, gameName, gameSlug }) {
     syncLikes();
   }, [user]);
 
+  const houseRuleCount = useMemo(
+    () => comments.filter((c) => c.kind === 'ev-kurali').length,
+    [comments]
+  );
+
   const sortedComments = useMemo(() => {
-    const sorted = [...comments];
+    const sorted = kindFilter === 'ev-kurali'
+      ? comments.filter((c) => c.kind === 'ev-kurali')
+      : [...comments];
     switch (sortBy) {
       case 'newest':
         return sorted.sort((a, b) => b.dateObj - a.dateObj);
@@ -193,15 +253,16 @@ function CommentSection({ gameId, gameName, gameSlug }) {
       default:
         return sorted.sort((a, b) => b.likes - a.likes);
     }
-  }, [comments, sortBy]);
+  }, [comments, sortBy, kindFilter]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const trimmed = newComment.comment.trim();
+    const isHouseRule = houseRulesOn && composerKind === 'ev-kurali';
 
-    if (!trimmed || newComment.rating === 0) {
-      toast.error('Lütfen puan verin ve yorumunuzu yazın.');
+    if (!trimmed || (!isHouseRule && newComment.rating === 0)) {
+      toast.error(isHouseRule ? 'Lütfen sizde nasıl oynandığını yazın.' : 'Lütfen puan verin ve yorumunuzu yazın.');
       return;
     }
     if (trimmed.length < COMMENT_MIN_LENGTH) {
@@ -220,11 +281,15 @@ function CommentSection({ gameId, gameName, gameSlug }) {
         author_name: currentUserName,
         avatar_url: currentUserAvatar,
         content: trimmed,
-        rating: newComment.rating,
+        rating: newComment.rating > 0 ? newComment.rating : null,
         likes: 0,
         replies: [],
         is_testimonial: false,
         ...(user?.id && { author_user_id: user.id }),
+        ...(isHouseRule && {
+          kind: 'ev-kurali',
+          rule_index: composerRule === '' ? null : Number(composerRule),
+        }),
       };
 
       const { data, error } = await supabase
@@ -246,15 +311,19 @@ function CommentSection({ gameId, gameName, gameSlug }) {
         likes: 0,
         replies: [],
         isTestimonial: false,
+        kind: data.kind || 'yorum',
+        ruleIndex: Number.isInteger(data.rule_index) ? data.rule_index : null,
       };
 
       setComments([formattedComment, ...comments]);
       setNewComment({ rating: 0, comment: '' });
       setComposerOpen(false);
+      setComposerKind('yorum');
+      setComposerRule('');
       setVisibleCount((c) => c + 1);
 
       trackCommentSubmit(gameName || 'Unknown', gameId, newComment.rating);
-      toast.success('Yorumunuz paylaşıldı!');
+      toast.success(isHouseRule ? 'Ev kuralınız paylaşıldı!' : 'Yorumunuz paylaşıldı!');
 
       setTimeout(() => {
         newCommentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -409,9 +478,33 @@ function CommentSection({ gameId, gameName, gameSlug }) {
     <section id="yorumlar" className="bg-white rounded-2xl border border-warm-200/80 overflow-hidden w-full">
       {/* Başlık — YouTube tarzı */}
       <div className="px-4 sm:px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <h2 className="text-lg sm:text-xl font-bold text-warm-900 tabular-nums">
-          {loading ? '…' : `${comments.length} yorum`}
-        </h2>
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="text-lg sm:text-xl font-bold text-warm-900 tabular-nums">
+            {loading ? '…' : `${comments.length} yorum`}
+          </h2>
+          {houseRulesOn && houseRuleCount > 0 && (
+            <div className="comment-filter flex items-center gap-1 text-xs" role="group" aria-label="Yorum türü">
+              {[
+                { value: 'all', label: 'Tümü' },
+                { value: 'ev-kurali', label: `Ev kuralları (${houseRuleCount})` },
+              ].map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setKindFilter(opt.value)}
+                  aria-pressed={kindFilter === opt.value}
+                  className={`comment-filter__btn px-3 py-1 rounded-full font-semibold border transition-colors ${
+                    kindFilter === opt.value
+                      ? 'comment-filter__btn--on border-orange-500 text-orange-600 bg-orange-50'
+                      : 'border-warm-200 text-warm-600 hover:bg-warm-100'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {comments.length > 0 && (
           <label className="flex items-center gap-2 text-sm text-warm-600 shrink-0">
             <span className="font-medium whitespace-nowrap">Sıralama ölçütü:</span>
@@ -445,8 +538,49 @@ function CommentSection({ gameId, gameName, gameSlug }) {
               </button>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3">
+                {houseRulesOn && (
+                  <div className="comment-kind flex flex-wrap items-center gap-1 text-xs" role="group" aria-label="Ne paylaşmak istiyorsun?">
+                    {[
+                      { value: 'yorum', label: 'Yorum' },
+                      { value: 'ev-kurali', label: 'Bizde böyle oynanır' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setComposerKind(opt.value)}
+                        aria-pressed={composerKind === opt.value}
+                        className={`comment-filter__btn px-3 py-1 rounded-full font-semibold border transition-colors ${
+                          composerKind === opt.value
+                            ? 'comment-filter__btn--on border-orange-500 text-orange-600 bg-orange-50'
+                            : 'border-warm-200 text-warm-600 hover:bg-warm-100'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {houseRulesOn && composerKind === 'ev-kurali' && rules.length > 0 && (
+                  <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-warm-500 font-medium">
+                    Hangi kural?
+                    <select
+                      value={composerRule}
+                      onChange={(e) => setComposerRule(e.target.value)}
+                      className="comment-rule-select min-w-0 flex-1 bg-transparent border border-warm-300 rounded-lg px-2 py-1.5 text-sm text-warm-900 outline-none focus:border-charcoal-900"
+                    >
+                      <option value="">Genel / birden fazla kural</option>
+                      {rules.map((rule, idx) => (
+                        <option key={idx} value={String(idx)}>
+                          {idx + 1}. {shortRule(rule)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <div className="flex items-center gap-2 pb-1">
-                  <span className="text-xs text-warm-500 font-medium">Puanın:</span>
+                  <span className="text-xs text-warm-500 font-medium">
+                    {houseRulesOn && composerKind === 'ev-kurali' ? 'Puanın (isteğe bağlı):' : 'Puanın:'}
+                  </span>
                   <StarRating
                     rating={newComment.rating}
                     onRatingChange={(r) => setNewComment({ ...newComment, rating: r })}
@@ -461,7 +595,11 @@ function CommentSection({ gameId, gameName, gameSlug }) {
                   }
                   rows={3}
                   maxLength={COMMENT_MAX_LENGTH}
-                  placeholder="Oyun hakkında ne düşünüyorsun?"
+                  placeholder={
+                    houseRulesOn && composerKind === 'ev-kurali'
+                      ? `Sizde ${gameName || 'bu oyun'} nasıl oynanıyor? Örn: Bizde bu kural farklı, şöyle oynuyoruz…`
+                      : 'Oyun hakkında ne düşünüyorsun?'
+                  }
                   className="w-full bg-transparent border-b border-warm-300 pb-2 text-sm text-warm-900 placeholder:text-warm-500 focus:border-charcoal-900 outline-none resize-none leading-relaxed"
                 />
                 <div className="flex items-center justify-end gap-2 pt-1">
@@ -470,6 +608,8 @@ function CommentSection({ gameId, gameName, gameSlug }) {
                     onClick={() => {
                       setComposerOpen(false);
                       setNewComment({ rating: 0, comment: '' });
+                      setComposerKind('yorum');
+                      setComposerRule('');
                     }}
                     className="px-4 py-2 text-sm font-semibold text-warm-700 rounded-full hover:bg-warm-100 transition-colors"
                   >
@@ -480,7 +620,7 @@ function CommentSection({ gameId, gameName, gameSlug }) {
                     disabled={submitting}
                     className="px-4 py-2 text-sm font-semibold text-white bg-charcoal-900 rounded-full hover:bg-charcoal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
-                    {submitting ? 'Gönderiliyor…' : 'Yorum yap'}
+                    {submitting ? 'Gönderiliyor…' : houseRulesOn && composerKind === 'ev-kurali' ? 'Paylaş' : 'Yorum yap'}
                   </button>
                 </div>
               </form>
@@ -521,6 +661,7 @@ function CommentSection({ gameId, gameName, gameSlug }) {
                   currentUserAvatar={currentUserAvatar}
                   likedComments={likedComments}
                   replyingSubmitting={replyingSubmitting}
+                  rules={rules}
                 />
               ))}
               {hasMoreComments && (
@@ -633,6 +774,7 @@ function CommentItem({
   currentUserAvatar,
   likedComments,
   replyingSubmitting,
+  rules = [],
 }) {
   const [repliesExpanded, setRepliesExpanded] = useState(false);
   const [visibleReplyCount, setVisibleReplyCount] = useState(INITIAL_REPLIES_SHOW);
@@ -658,6 +800,20 @@ function CommentItem({
             <span className="text-xs text-amber-600 font-medium">★ {comment.rating}/5</span>
           )}
         </div>
+
+        {comment.kind === 'ev-kurali' && (
+          <a
+            href={comment.ruleIndex !== null && rules[comment.ruleIndex] ? `#adim-${comment.ruleIndex + 1}` : '#nasil-oynanir'}
+            className="house-rule-badge mt-1 inline-flex max-w-full items-center gap-1 rounded-full bg-orange-50 border border-orange-200 px-2 py-0.5 text-[11px] font-semibold text-orange-700 hover:bg-orange-100"
+            title={comment.ruleIndex !== null && rules[comment.ruleIndex] ? rules[comment.ruleIndex] : undefined}
+          >
+            <Shuffle size={11} aria-hidden="true" className="shrink-0" />
+            <span className="truncate">
+              Ev kuralı
+              {comment.ruleIndex !== null && rules[comment.ruleIndex] ? ` · ${comment.ruleIndex + 1}. adım` : ''}
+            </span>
+          </a>
+        )}
 
         <p className="text-sm text-warm-900 leading-relaxed mt-1 break-words whitespace-pre-wrap">
           {comment.comment}
