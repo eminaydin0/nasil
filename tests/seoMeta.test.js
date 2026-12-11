@@ -179,3 +179,15 @@ test('yayındaki oyunlarda başlık ve açıklama çakışmaz', async () => {
 
   assert.equal(problems.length, 0, problems.join('\n'));
 });
+
+test('ana sayfaya özel şemalar iç sayfalardan silinir, diğerleri kalır', async () => {
+  const { stripHomeOnlySchemas } = await import('../src/lib/seoMeta.js');
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.equal((html.match(/data-home-only="1"/g) || []).length, 2);
+  const stripped = stripHomeOnlySchemas(html);
+  assert.ok(!stripped.includes('"@type": "FAQPage"'));
+  assert.ok(!stripped.includes('"@type": "BreadcrumbList"'));
+  assert.ok(stripped.includes('"@type": "Organization"'));
+  assert.ok(stripped.includes('"@type": "WebSite"'));
+});

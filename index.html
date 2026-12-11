@@ -175,8 +175,8 @@
     }
     </script>
 
-    <!-- Structured Data - Brand FAQ (marka / yazım sorguları) -->
-    <script type="application/ld+json">
+    <!-- Structured Data - Brand FAQ (marka / yazım sorguları) — yalnız ana sayfa; prerender diğer sayfalardan siler -->
+    <script type="application/ld+json" data-home-only="1">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -217,8 +217,8 @@
     }
     </script>
     
-    <!-- Structured Data - BreadcrumbList (for homepage) -->
-    <script type="application/ld+json">
+    <!-- Structured Data - BreadcrumbList (for homepage) — yalnız ana sayfa -->
+    <script type="application/ld+json" data-home-only="1">
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",

@@ -12,6 +12,7 @@ import {
   comparisonTitle,
   gameDescription,
   withBrand,
+  stripHomeOnlySchemas,
 } from '../src/lib/seoMeta.js';
 import { canonicalNewsSlug, storedNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { categoryToSlug } from '../src/utils/categorySlug.js';
@@ -53,7 +54,8 @@ function injectMeta(html, { title, description, canonical, keywords, image, type
   const ogImage = image || `${SITE_URL}/og-image.jpg`;
   const kw = keywords || 'kuralı ne, oyun kuralları';
 
-  let out = html;
+  // API yalnız iç sayfalara (oyun, haber, kategori, karşılaştırma) hizmet eder.
+  let out = stripHomeOnlySchemas(html);
   const pairs = [
     [/<title>[^<]*<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`],
     [/<meta name="title" content="[^"]*" \/>/, `<meta name="title" content="${escapeHtml(fullTitle)}" />`],
