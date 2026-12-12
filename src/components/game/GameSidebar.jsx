@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, GitCompareArrows } from 'lucide-react';
+import { ChevronRight, GitCompareArrows, ArrowLeftRight } from 'lucide-react';
 import { buildComparisonPath } from '../../constants/seo';
 import { isSameFamily } from '../../constants/comparisonFamilies';
 import { coverSrc } from '../../lib/coverImage';
@@ -9,113 +9,83 @@ function pickComparisonCandidates(currentGame, allGames, max = 3) {
   if (!currentGame || !Array.isArray(allGames)) return [];
   const others = allGames.filter((g) => g && g.id !== currentGame.id && g.slug);
   if (others.length === 0) return [];
+  return others.filter((g) => isSameFamily(currentGame, g)).slice(0, max);
+}
 
-  const ordered = others.filter((g) => isSameFamily(currentGame, g));
-
-  return ordered.slice(0, max);
+function NeighbourRow({ game, eyebrow, direction }) {
+  return (
+    <li>
+      <Link to={`/oyun/${game.slug}`} className="gd-row">
+        <img
+          src={coverSrc(game, 112)}
+          alt=""
+          className="gd-row-thumb"
+          loading="lazy"
+          decoding="async"
+          width="48"
+          height="48"
+        />
+        <span className="gd-row-body">
+          <span className="gd-row-eyebrow">{eyebrow}</span>
+          <span className="gd-row-title">{game.name}</span>
+        </span>
+        <ChevronRight
+          size={16}
+          className={`gd-row-chev${direction === 'prev' ? ' gd-row-chev--prev' : ''}`}
+          aria-hidden="true"
+        />
+      </Link>
+    </li>
+  );
 }
 
 export default function GameSidebar({ game, games }) {
-  if (!Array.isArray(games) || games.length === 0) {
-    return null;
-  }
-  const currentIndex = games.findIndex(g => g.id === game.id);
+  if (!Array.isArray(games) || games.length === 0) return null;
+
+  const currentIndex = games.findIndex((g) => g.id === game.id);
   const safeIndex = currentIndex >= 0 ? currentIndex : 0;
   const nextGame = games[(safeIndex + 1) % games.length];
   const prevGame = games[(safeIndex - 1 + games.length) % games.length];
   const compareCandidates = pickComparisonCandidates(game, games);
 
   return (
-    <div className="space-y-6">
-      {/* Game Recommendations */}
+    <>
       <GameRecommendations currentGame={game} allGames={games} />
 
-      {/* Karsilastirma onerileri */}
       {compareCandidates.length > 0 && (
-        <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl shadow-sm p-5 border border-orange-100">
-          <div className="flex items-center gap-2 mb-3">
-            <GitCompareArrows className="text-orange-500" size={18} />
-            <h3 className="font-semibold text-warm-900 text-sm">Karşılaştır</h3>
+        <section className="gd-card gd-aside-card" aria-labelledby="gd-compare-title">
+          <div className="gd-aside-head">
+            <GitCompareArrows size={16} aria-hidden="true" />
+            <h3 id="gd-compare-title">Karşılaştır</h3>
           </div>
-          <p className="text-xs text-warm-600 mb-3">
-            {game.name} ile başka oyunlar arasındaki farkları yan yana incele.
-          </p>
-          <div className="space-y-2">
+          <p className="gd-aside-sub">{game.name} ile benzer oyunların farklarını yan yana incele.</p>
+          <ul className="gd-aside-list gd-aside-list--compare">
             {compareCandidates.map((other) => (
-              <Link
-                key={other.id}
-                to={buildComparisonPath(game.slug, other.slug)}
-                className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-white/80 hover:bg-white border border-orange-100 hover:border-orange-300 transition-all group"
-              >
-                <span className="text-sm font-medium text-warm-900 truncate">
-                  <span className="text-warm-500">{game.name} vs</span> {other.name}
-                </span>
-                <ChevronRight className="text-orange-400 group-hover:text-orange-600 shrink-0 transition-colors" size={16} />
-              </Link>
+              <li key={other.id}>
+                <Link to={buildComparisonPath(game.slug, other.slug)} className="gd-row gd-row--compare">
+                  <span className="gd-row-title">
+                    <span className="gd-row-muted">{game.name} vs</span> {other.name}
+                  </span>
+                  <ChevronRight size={16} className="gd-row-chev" aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
       )}
 
-      {/* Next/Previous Games */}
-      {prevGame && nextGame && (
-        <div className="bg-white rounded-xl shadow-sm p-5 border border-warm-100">
-          <h3 className="font-semibold text-warm-900 mb-3 text-sm">Diğer Oyunlar</h3>
-          <div className="space-y-2">
-            <Link
-              to={`/oyun/${prevGame.slug}`}
-              className="block group"
-            >
-              <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-cream-50 transition-colors">
-                <div className="w-14 h-14 shrink-0 bg-warm-100 rounded-lg overflow-hidden">
-                  <img
-                    src={coverSrc(prevGame, 112)}
-                    alt={`${prevGame.name} nasıl oynanır`}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    width="56"
-                    height="56"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-warm-500 mb-0.5">Önceki</p>
-                  <p className="font-medium text-warm-900 group-hover:text-warm-700 transition-colors truncate text-sm">
-                    {prevGame.name}
-                  </p>
-                </div>
-                <ChevronRight className="text-warm-400 transform rotate-180 shrink-0" size={18} />
-              </div>
-            </Link>
-
-            <Link
-              to={`/oyun/${nextGame.slug}`}
-              className="block group"
-            >
-              <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-cream-50 transition-colors">
-                <div className="w-14 h-14 shrink-0 bg-warm-100 rounded-lg overflow-hidden">
-                  <img
-                    src={coverSrc(nextGame, 112)}
-                    alt={`${nextGame.name} nasıl oynanır`}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    width="56"
-                    height="56"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-warm-500 mb-0.5">Sonraki</p>
-                  <p className="font-medium text-warm-900 group-hover:text-warm-700 transition-colors truncate text-sm">
-                    {nextGame.name}
-                  </p>
-                </div>
-                <ChevronRight className="text-warm-400 shrink-0" size={18} />
-              </div>
-            </Link>
+      {prevGame && nextGame && prevGame.id !== game.id && (
+        <nav className="gd-card gd-aside-card" aria-label="Diğer oyunlar">
+          <div className="gd-aside-head">
+            <ArrowLeftRight size={16} aria-hidden="true" />
+            <h3>Diğer oyunlar</h3>
           </div>
-        </div>
+          <ul className="gd-aside-list">
+            <NeighbourRow game={prevGame} eyebrow="Önceki" direction="prev" />
+            <NeighbourRow game={nextGame} eyebrow="Sonraki" direction="next" />
+          </ul>
+        </nav>
       )}
-    </div>
+    </>
   );
 }

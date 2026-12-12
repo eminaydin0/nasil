@@ -13,6 +13,7 @@ import {
   hasDigitalInfoContent,
   getActiveDownloads,
 } from '../../constants/digitalGames';
+import SectionHead from './SectionHead';
 
 function SpecRow({ label, value }) {
   if (!value?.trim()) return null;
@@ -57,25 +58,18 @@ function GameDigitalSection({ game }) {
   const downloads = getActiveDownloads(info);
 
   return (
-    <section id="sistem" className="digital-game-section scroll-mt-24" aria-labelledby="digital-game-title">
-      <header className="digital-game-header">
-        <span className="digital-game-icon" aria-hidden>
-          <Monitor size={20} />
-        </span>
-        <div>
-          <h2 id="digital-game-title" className="digital-game-title">
-            İndirme & Sistem Gereksinimleri
-          </h2>
-          <p className="digital-game-subtitle">
-            Dosya boyutu, platform ve donanım ihtiyaçları
-          </p>
-        </div>
-      </header>
+    <section id="sistem" className="digital-game-section gd-section" aria-labelledby="digital-game-title">
+      <SectionHead
+        id="digital-game-title"
+        icon={Monitor}
+        title="İndirme ve sistem gereksinimleri"
+        subtitle="Dosya boyutu, platform ve donanım ihtiyaçları"
+      />
 
       <div className="digital-game-meta-grid">
         {info.platforms.length > 0 && (
           <div className="digital-meta-card">
-            <Smartphone size={18} className="text-cyan-600" aria-hidden />
+            <Smartphone size={18} aria-hidden />
             <div>
               <p className="digital-meta-label">Platform</p>
               <div className="digital-platform-chips">
@@ -91,7 +85,7 @@ function GameDigitalSection({ game }) {
 
         {info.fileSize?.trim() && (
           <div className="digital-meta-card">
-            <HardDrive size={18} className="text-orange-600" aria-hidden />
+            <HardDrive size={18} aria-hidden />
             <div>
               <p className="digital-meta-label">Dosya boyutu</p>
               <p className="digital-meta-value">{info.fileSize}</p>
@@ -101,7 +95,7 @@ function GameDigitalSection({ game }) {
 
         {downloads.length > 0 && (
           <div className="digital-meta-card digital-meta-card-wide">
-            <Download size={18} className="text-emerald-600" aria-hidden />
+            <Download size={18} aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="digital-meta-label">Nereden indirilir?</p>
               <div className="digital-download-list">

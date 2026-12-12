@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import SEO from '../../components/common/SEO';
 import Breadcrumb, { BREADCRUMB_TEMPLATES } from '../../components/common/Breadcrumb';
 import CommentSection from '../../components/game/CommentSection';
@@ -8,6 +8,7 @@ import GameInfo from '../../components/game/GameInfo';
 import GameContent from '../../components/game/GameContent';
 import GameDigitalSection from '../../components/game/GameDigitalSection';
 import GameSidebar from '../../components/game/GameSidebar';
+import GameToc from '../../components/game/GameToc';
 import VideoSection from '../../components/game/VideoSection';
 import FAQAccordion from '../../components/game/FAQAccordion';
 import SkeletonLoader from '../../components/common/SkeletonLoader';
@@ -29,9 +30,55 @@ function GameDetail() {
   const [games, setGames] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
   const [commentRatingStats, setCommentRatingStats] = useState({ count: 0, average: 0 });
+  const asideRef = useRef(null);
+  const [asideStick, setAsideStick] = useState('top');
+
+  // Sağ kolon ekrana sığıyorsa üstten, sığmıyorsa alttan yapışsın (içerik hiç gizlenmesin)
+  useEffect(() => {
+    const el = asideRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const measure = () => {
+      const headerOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-bar-height')) * 16 || 68;
+      const fits = el.offsetHeight + headerOffset + 32 <= window.innerHeight;
+      setAsideStick(fits ? 'top' : 'bottom');
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [game?.id, games.length]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const loadAllGames = async () => {
+      try {
+        // Optimize: sadece sidebar/oneri icin gereken alanlar
+        const { data: allGames } = await supabase
+          .from('games')
+          .select('id, slug, name, category, players, difficulty, image, short_description')
+          .order('id', { ascending: true });
+
+        if (allGames) {
+          const formattedGames = allGames.map(g => ({
+            id: g.id,
+            slug: g.slug,
+            name: g.name,
+            category: g.category,
+            players: g.players,
+            difficulty: g.difficulty,
+            image: g.image,
+            shortDescription: g.short_description,
+          }));
+          setGames(formattedGames);
+        }
+      } catch (error) {
+        console.error('Error loading games:', error);
+      }
+    };
     loadAllGames();
   }, []);
 
@@ -55,32 +102,6 @@ function GameDetail() {
 
     loadCommentRatings();
   }, [game?.id]);
-
-  const loadAllGames = async () => {
-    try {
-      // Optimize: sadece sidebar/oneri icin gereken alanlar
-      const { data: allGames } = await supabase
-        .from('games')
-        .select('id, slug, name, category, players, difficulty, image, short_description')
-        .order('id', { ascending: true });
-
-      if (allGames) {
-        const formattedGames = allGames.map(g => ({
-          id: g.id,
-          slug: g.slug,
-          name: g.name,
-          category: g.category,
-          players: g.players,
-          difficulty: g.difficulty,
-          image: g.image,
-          shortDescription: g.short_description,
-        }));
-        setGames(formattedGames);
-      }
-    } catch (error) {
-      console.error('Error loading games:', error);
-    }
-  };
 
   useEffect(() => {
     if (game) {
@@ -145,7 +166,7 @@ function GameDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-cream-50">
+    <div className="gd-page">
       <SEO
         title={seoMeta.title}
         description={seoMeta.description}
@@ -162,57 +183,40 @@ function GameDetail() {
         noindex={!isPublishableGame(game)}
       />
 
-      <GameHeader
-        game={game}
-        viewCount={viewCount}
-        selectedImage={selectedImage}
-        setSelectedImage={setSelectedImage}
-      />
+      <div className="gd-shell">
+        <Breadcrumb items={breadcrumbs} className="gd-crumb" />
 
-      <div className="container mx-auto px-4 py-6 sm:py-8 md:py-12">
-        {/* Breadcrumb */}
-        <Breadcrumb items={breadcrumbs} className="mb-6" />
-
-        {sections.length > 1 && (
-          <nav aria-label="İçindekiler" className="mb-6 rounded-2xl border border-warm-200/70 bg-white px-4 py-3 shadow-soft">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-warm-500">İçindekiler</p>
-            <ol className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`} className="font-semibold text-orange-700 hover:text-orange-800">
-                    {section.name}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
+        <GameHeader
+          game={game}
+          viewCount={viewCount}
+          selectedImage={selectedImage}
+          setSelectedImage={setSelectedImage}
+        />
 
         <GameInfo game={game} />
 
-        <VideoSection game={game} />
+        <GameToc sections={sections} variant="inline" />
 
-        <div className="mb-6">
-          <GameDigitalSection game={game} />
-        </div>
+        <div className="gd-layout">
+          <main className="gd-main">
+            <GameContent game={game} />
+            <VideoSection game={game} />
+            <GameDigitalSection game={game} />
+            <FAQAccordion game={game} />
+            <CommentSection
+              gameId={game.id}
+              gameName={game.name}
+              gameSlug={game.slug}
+              rules={Array.isArray(game.rules) ? game.rules : []}
+            />
+          </main>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <GameContent game={game} />
-          <GameSidebar game={game} games={games} />
-        </div>
-
-        <div className="mt-6">
-          <FAQAccordion game={game} />
-        </div>
-
-        {/* Comments Section */}
-        <div className="mt-6 w-full overflow-hidden">
-          <CommentSection
-            gameId={game.id}
-            gameName={game.name}
-            gameSlug={game.slug}
-            rules={Array.isArray(game.rules) ? game.rules : []}
-          />
+          <aside ref={asideRef} className={`gd-aside gd-aside--${asideStick}`}>
+            <div className="hidden lg:block">
+              <GameToc sections={sections} variant="rail" />
+            </div>
+            <GameSidebar game={game} games={games} />
+          </aside>
         </div>
       </div>
     </div>

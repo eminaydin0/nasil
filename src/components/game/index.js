@@ -10,3 +10,5 @@ export { default as FAQAccordion } from './FAQAccordion';
 export { default as QuickRating } from './QuickRating';
 export { default as DifficultyBadge } from './DifficultyBadge';
 export { default as PlayTimeBadge } from './PlayTimeBadge';
+export { default as GameToc } from './GameToc';
+export { default as SectionHead } from './SectionHead';

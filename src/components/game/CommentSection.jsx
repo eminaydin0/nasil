@@ -475,7 +475,7 @@ function CommentSection({ gameId, gameName, gameSlug, rules = [] }) {
   ];
 
   return (
-    <section id="yorumlar" className="bg-white rounded-2xl border border-warm-200/80 overflow-hidden w-full">
+    <section id="yorumlar" className="gd-card gd-section gd-comments overflow-hidden w-full">
       {/* Başlık — YouTube tarzı */}
       <div className="px-4 sm:px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">

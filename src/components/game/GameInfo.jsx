@@ -1,7 +1,4 @@
-import { Users, MapPin, Printer, Download, HardDrive, Monitor } from 'lucide-react';
-import DifficultyBadge from './DifficultyBadge';
-import PlayTimeBadge from './PlayTimeBadge';
-import { Button } from '../ui';
+import { Users, Gauge, Clock, CalendarDays, Printer, Download, HardDrive, Monitor } from 'lucide-react';
 import { SITE_CONFIG } from '../../constants/seo';
 import { formatPlayTime } from '../../lib/seoMeta';
 import {
@@ -72,114 +69,90 @@ function formatUpdated(value) {
   return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
+const DIFFICULTY_LEVEL = { Kolay: 1, Orta: 2, Zor: 3 };
+
+function difficultyLevel(difficulty) {
+  if (!difficulty) return null;
+  const lower = String(difficulty).trim().toLowerCase();
+  if (lower.includes('kolay') || lower === 'easy') return DIFFICULTY_LEVEL.Kolay;
+  if (lower.includes('orta') || lower === 'medium') return DIFFICULTY_LEVEL.Orta;
+  if (lower.includes('zor') || lower === 'hard') return DIFFICULTY_LEVEL.Zor;
+  return null;
+}
+
 export default function GameInfo({ game }) {
   const isDigital = isDigitalGameCategory(game?.category);
   const digital = isDigital ? normalizeDigitalInfo(game.digitalInfo) : null;
-  const downloads = digital ? getActiveDownloads(digital) : [];
+  // Şeritte yalnızca ilk mağaza; tam liste dijital bölümde
+  const downloads = digital ? getActiveDownloads(digital).slice(0, 1) : [];
   const duration = formatPlayTime(game.playTimeMinutes);
   const updated = formatUpdated(game.updatedAt);
+
   const facts = [
-    game.players ? ['Oyuncu sayısı', game.players] : null,
-    game.difficulty ? ['Zorluk', game.difficulty] : null,
-    duration ? ['Süre', duration] : null,
-    updated ? ['Son güncelleme', updated] : null,
+    game.players
+      ? { key: 'players', icon: Users, label: isDigital ? 'Oyuncu / mod' : 'Oyuncu sayısı', value: game.players }
+      : null,
+    game.difficulty
+      ? { key: 'difficulty', icon: Gauge, label: 'Zorluk', value: game.difficulty, level: difficultyLevel(game.difficulty) }
+      : null,
+    duration ? { key: 'duration', icon: Clock, label: 'Süre', value: duration } : null,
+    digital?.platforms?.length
+      ? { key: 'platform', icon: Monitor, label: 'Platform', value: digital.platforms.join(', ') }
+      : null,
+    digital?.fileSize?.trim()
+      ? { key: 'size', icon: HardDrive, label: 'Dosya boyutu', value: digital.fileSize }
+      : null,
+    updated ? { key: 'updated', icon: CalendarDays, label: 'Son güncelleme', value: updated } : null,
   ].filter(Boolean);
 
   return (
-    <div id="hizli-bilgi" className="mb-6 scroll-mt-24 rounded-2xl border border-warm-200/70 bg-white p-4 shadow-soft sm:p-5 md:p-6">
+    <section id="hizli-bilgi" className="gd-facts gd-section" aria-label="Hızlı bilgi">
       {facts.length > 0 && (
-        <table className="mb-4 w-full text-sm">
-          <caption className="mb-2 text-left text-xs font-bold uppercase tracking-wider text-warm-500">
-            Hızlı bilgi
-          </caption>
-          <tbody>
-            {facts.map(([label, value]) => (
-              <tr key={label} className="border-b border-warm-100 last:border-0">
-                <th scope="row" className="w-36 py-2 pr-3 text-left font-semibold text-warm-600">
-                  {label}
-                </th>
-                <td className="py-2 text-warm-900">{value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <dl className="gd-facts-grid">
+          {facts.map((fact) => {
+            const Icon = fact.icon;
+            return (
+              <div key={fact.key} className="gd-fact">
+                <span className="gd-fact-icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <div className="min-w-0">
+                  <dt className="gd-fact-label">{fact.label}</dt>
+                  <dd className="gd-fact-value" title={String(fact.value)}>
+                    {fact.value}
+                    {fact.level && (
+                      <span className="gd-meter" aria-hidden="true">
+                        {[1, 2, 3].map((n) => (
+                          <i key={n} className={n <= fact.level ? 'is-on' : ''} />
+                        ))}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              </div>
+            );
+          })}
+        </dl>
       )}
-      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-4">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-warm-200/60 bg-cream-100 shadow-soft">
-            <Users className="text-warm-700" size={20} aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-warm-500">
-              {isDigital ? 'Oyuncu sayısı / mod' : 'Oyuncu'}
-            </p>
-            <p className="text-sm font-bold tracking-tight text-warm-900">{game.players}</p>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-warm-200/60 bg-cream-100 shadow-soft">
-            <MapPin className="text-warm-700" size={20} aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-warm-500">Kategori</p>
-            <p className="text-sm font-bold tracking-tight text-warm-900">{game.category}</p>
-          </div>
-        </div>
-
-        {digital?.fileSize?.trim() && (
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-warm-200/60 bg-cream-100 shadow-soft">
-              <HardDrive className="text-orange-600" size={20} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-warm-500">Dosya boyutu</p>
-              <p className="text-sm font-bold tracking-tight text-warm-900">{digital.fileSize}</p>
-            </div>
-          </div>
-        )}
-
-        {digital?.platforms?.length > 0 && (
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-warm-200/60 bg-cream-100 shadow-soft">
-              <Monitor className="text-cyan-600" size={20} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-warm-500">Platform</p>
-              <p className="text-sm font-bold tracking-tight text-warm-900">{digital.platforms.join(', ')}</p>
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center gap-2">
-          <DifficultyBadge difficulty={game.difficulty} />
-          <PlayTimeBadge minutes={game.playTimeMinutes} />
-        </div>
-
-        <div className="flex w-full flex-col gap-2 sm:ml-auto sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
-          {downloads.map((item) => (
-            <a
-              key={`${item.label}-${item.url}`}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100 sm:w-auto"
-            >
-              <Download size={16} aria-hidden />
-              {item.label || 'İndir'}
-            </a>
-          ))}
-          <Button
-            variant="secondary"
-            size="md"
-            iconLeft={Printer}
-            onClick={() => printGameRules(game)}
-            className="w-full sm:w-auto"
+      <div className="gd-facts-actions">
+        {downloads.map((item) => (
+          <a
+            key={`${item.label}-${item.url}`}
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gd-btn gd-btn--primary"
           >
-            {isDigital ? 'Rehberi Yazdır' : 'Kuralları Yazdır'}
-          </Button>
-        </div>
+            <Download size={16} aria-hidden="true" />
+            {item.label || 'İndir'}
+          </a>
+        ))}
+        <button type="button" className="gd-btn" onClick={() => printGameRules(game)}>
+          <Printer size={16} aria-hidden="true" />
+          {isDigital ? 'Rehberi Yazdır' : 'Kuralları Yazdır'}
+        </button>
       </div>
-    </div>
+    </section>
   );
 }

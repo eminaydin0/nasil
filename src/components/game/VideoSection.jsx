@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { PlayCircle } from 'lucide-react';
+import SectionHead from './SectionHead';
 
 /**
  * YouTube veya Vimeo URL'sinden embed URL'si uretir.
@@ -48,28 +49,17 @@ export default function VideoSection({ game }) {
   const title = game.videoTitle || `${game.name} Kuralı Ne - Video Anlatım`;
 
   return (
-    <section
-      id="video-anlatim"
-      aria-labelledby="video-anlatim-baslik"
-      className="bg-white rounded-xl shadow-sm p-6 mb-6 border border-warm-100"
-    >
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-sm">
-          <PlayCircle className="text-white" size={22} />
-        </div>
-        <div>
-          <h2 id="video-anlatim-baslik" className="text-lg font-bold text-warm-900">
-            {game?.name} nasıl oynanır, video var mı?
-          </h2>
-          <p className="text-xs text-warm-500">{title}</p>
-        </div>
-      </div>
-
-      <div className="relative w-full overflow-hidden rounded-xl bg-charcoal-900" style={{ aspectRatio: '16 / 9' }}>
+    <section id="video-anlatim" aria-labelledby="video-anlatim-baslik" className="gd-card gd-section">
+      <SectionHead
+        id="video-anlatim-baslik"
+        icon={PlayCircle}
+        title={`${game?.name} nasıl oynanır, video var mı?`}
+        subtitle={title}
+      />
+      <div className="gd-video-frame">
         <iframe
           src={embedUrl}
           title={title}
-          className="absolute inset-0 w-full h-full"
           frameBorder="0"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
