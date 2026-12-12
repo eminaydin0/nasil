@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { ArrowRight, ArrowLeft, ChevronRight, Compass, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
 import { LCP_HERO_IMAGE, heroImageSrc } from '../../constants/lcpHero';
 
 const AUTO_MS = 6500;
@@ -38,34 +37,8 @@ function padIndex(n) {
   return String(n).padStart(2, '0');
 }
 
-let slidesPromise = null;
-
-/** İlk slayt adresi gelince kapak görseli, React çizimini beklemeden istenir. */
-export function getSlides() {
-  if (!slidesPromise) {
-    slidesPromise = supabase
-      .from('carousel_slides')
-      .select('id, title, description, image_url, badge, button_text, button_link, order_index')
-      .eq('is_active', true)
-      .order('order_index', { ascending: true })
-      .then(({ data, error }) => {
-        if (error) throw error;
-        const rows = data || [];
-        const firstUrl = rows[0]?.image_url;
-        if (firstUrl) {
-          const preload = new Image();
-          preload.fetchPriority = 'high';
-          preload.src = firstUrl;
-        }
-        return rows;
-      })
-      .catch((error) => {
-        slidesPromise = null;
-        throw error;
-      });
-  }
-  return slidesPromise;
-}
+export { getSlides } from '../../lib/heroSlides';
+import { getSlides } from '../../lib/heroSlides';
 
 /**
  * HeroCarousel — editorial film-strip hero.

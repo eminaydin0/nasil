@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Gamepad2, Layers, Wrench } from 'lucide-react';
 import { LCP_HERO_IMAGE, heroImageSrc } from '../../constants/lcpHero';
 import { SITE_TOOLS } from '../../constants/tools';
-import { getSlides, normalizeSlideHref } from './HeroCarousel';
+import { normalizeSlideHref } from './HeroCarousel';
+import { getSlides, readCachedSlides } from '../../lib/heroSlides';
 
 const SLIDE_MS = 6500;
 
@@ -39,7 +40,7 @@ function SlideLink({ href, className, children }) {
   );
 }
 
-function HeroStage({ slides, index, paused, setPaused, go, goTo }) {
+function HeroStage({ slides, loading, index, paused, setPaused, go, goTo }) {
   const touchX = useRef(null);
   const count = slides.length;
   const next = count > 1 ? slides[(index + 1) % count] : null;
@@ -78,7 +79,9 @@ function HeroStage({ slides, index, paused, setPaused, go, goTo }) {
       onKeyDown={onKeyDown}
     >
       <div className="home-hero-glow" aria-hidden />
-      {count === 0 ? (
+      {count === 0 && loading ? (
+        <span className="home-hero-skeleton" aria-hidden />
+      ) : count === 0 ? (
         <img
           className="home-hero-fallback"
           src={LCP_HERO_IMAGE}
@@ -184,7 +187,9 @@ function HeroStage({ slides, index, paused, setPaused, go, goTo }) {
 }
 
 function HomeHero({ games = [] }) {
-  const [slides, setSlides] = useState([]);
+  // Son görülen slaytlarla başla: yenilemede önce eski/sabit fotoğraf görünmesin
+  const [slides, setSlides] = useState(() => readCachedSlides() || []);
+  const [loading, setLoading] = useState(slides.length === 0);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const categoryCount = useMemo(
@@ -201,10 +206,14 @@ function HomeHero({ games = [] }) {
     let cancelled = false;
     getSlides()
       .then((rows) => {
-        if (!cancelled) setSlides(rows || []);
+        if (cancelled) return;
+        const next = rows || [];
+        setSlides((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
+        setIndex((current) => (current < next.length ? current : 0));
       })
-      .catch(() => {
-        if (!cancelled) setSlides([]);
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
@@ -225,8 +234,6 @@ function HomeHero({ games = [] }) {
     <section className="home-hero" aria-labelledby="home-hero-title">
       <div className="container mx-auto px-3 sm:px-4">
         <div className="home-hero-stage">
-          <span className="home-hero-slash" aria-hidden />
-          <span className="home-hero-slash-light" aria-hidden />
           <div className="home-hero-copy">
             <div className="home-hero-copy-text" key={active.id}>
               <p className="home-kicker">{kicker}</p>
@@ -272,6 +279,7 @@ function HomeHero({ games = [] }) {
 
           <HeroStage
             slides={slides}
+            loading={loading}
             index={index}
             paused={paused}
             setPaused={setPaused}

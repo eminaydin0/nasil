@@ -5704,11 +5704,6 @@ body.home-night-body .mobile-nav-user-card p {
   padding: 0;
 }
 
-.home-hero-slash,
-.home-hero-slash-light {
-  display: none;
-}
-
 .home-hero-copy {
   position: relative;
   z-index: 2;
@@ -6057,6 +6052,16 @@ body.home-night-body .mobile-nav-user-card p {
 .home-hero-fallback {
   position: absolute;
   inset: 0;
+}
+
+.home-hero-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%) 0 0 / 220% 100%,
+    linear-gradient(135deg, #1c1915, #12100d);
+  animation: homeShimmer 1.4s linear infinite;
 }
 
 .home-hero-slide {
@@ -7682,29 +7687,6 @@ body.home-night-body .mobile-nav-user-card p {
     min-height: 540px;
   }
 
-  .home-hero-slash,
-  .home-hero-slash-light {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .home-hero-slash {
-    z-index: 3;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent 32%),
-      linear-gradient(180deg, #ffedd5 0%, #fb923c 16%, #ea580c 48%, #9a3412 100%);
-    clip-path: polygon(49.2% 0, 54.4% 0, 40.2% 100%, 35% 100%);
-    filter: drop-shadow(-10px 0 18px rgba(249, 115, 22, 0.72));
-  }
-
-  .home-hero-slash-light {
-    z-index: 4;
-    background: linear-gradient(#fff, rgba(255, 255, 255, 0.15));
-    clip-path: polygon(50.55% 0, 51.25% 0, 36.85% 100%, 36.15% 100%);
-  }
-
   .home-hero-copy {
     position: relative;
     z-index: 5;
@@ -7716,19 +7698,48 @@ body.home-night-body .mobile-nav-user-card p {
     padding: 2.6rem 2.4rem 2.6rem 2.8rem;
   }
 
+  /* Görsel sağda; sol kenarı metin alanına yumuşakça erir (eski turuncu şerit yerine) */
+  .home-hero-stage {
+    background:
+      radial-gradient(60% 80% at 0% 100%, rgba(249, 115, 22, 0.12), transparent 60%),
+      #100e0c;
+  }
+
   .home-hero-visual {
     position: absolute;
-    inset: 0 0 0 28%;
+    inset: 0 0 0 34%;
     z-index: 1;
     order: 0;
     height: auto;
     background: transparent;
-    clip-path: polygon(32% 0, 100% 0, 100% 100%, 10.3% 100%);
   }
 
-  .home-hero-visual::before,
+  .home-hero-visual .home-hero-slide,
+  .home-hero-visual .home-hero-fallback,
+  .home-hero-visual .home-hero-skeleton,
+  .home-hero-visual .home-hero-shade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 16%, #000 42%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 16%, #000 42%);
+  }
+
+  .home-hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(to bottom, rgba(16, 14, 12, 0.35), transparent 22%);
+    pointer-events: none;
+  }
+
   .home-hero-visual::after {
     content: none;
+  }
+
+  .home-hero-glow {
+    inset: 20% auto auto 18%;
+    width: 46%;
+    height: 60%;
+    opacity: 0.35;
   }
 
   .home-cats {

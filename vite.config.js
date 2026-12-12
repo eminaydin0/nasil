@@ -1,4 +1,3 @@
-import fs from 'fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import dotenv from 'dotenv';
@@ -21,23 +20,18 @@ function googleSiteVerificationPlugin() {
   };
 }
 
+/**
+ * Ana sayfada, son görülen ilk carousel slaytını (localStorage önbelleği) JS paketini
+ * beklemeden ön yükler. Önbellek yoksa (ilk ziyaret) hiçbir şey yapmaz; eski sabit
+ * kapak görseli artık önceden indirilmez, yenilemede eski fotoğraf görünmez.
+ */
 function lcpPreloadPlugin() {
   return {
     name: 'lcp-preload',
     transformIndexHtml(html) {
-      if (html.includes('rel="preload" as="image"')) return html;
-      let href = '';
-      try {
-        const src = fs.readFileSync(new URL('./src/constants/lcpHero.js', import.meta.url), 'utf8');
-        href = src.match(/LCP_HERO_IMAGE\s*=\s*'([^']+)'/)?.[1] || '';
-      } catch {
-        href = '';
-      }
-      if (!href) return html;
-      return html.replace(
-        '</head>',
-        `    <link rel="preload" as="image" href="${href}" fetchpriority="high" />\n  </head>`
-      );
+      if (html.includes('data-hero-preload')) return html;
+      const script = `<script data-hero-preload>try{if(location.pathname==='/'){var s=JSON.parse(localStorage.getItem('kuraline:hero-slides')||'null'),u=s&&s[0]&&s[0].image_url;if(u){if(u.indexOf('carousel/lcp-hero-0.webp')>-1)u='/lcp-hero-0.webp';var l=document.createElement('link');l.rel='preload';l.as='image';l.href=u;l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}}catch(e){}</script>`;
+      return html.replace('</head>', `    ${script}\n  </head>`);
     },
   };
 }

@@ -1,4 +1,5 @@
-import { LCP_HERO_IMAGE } from '../constants/lcpHero';
+import { LCP_HERO_IMAGE, heroImageSrc } from '../constants/lcpHero';
+import { getSlides, readCachedSlides } from './heroSlides';
 
 let pending = null;
 
@@ -17,20 +18,21 @@ export function afterHeroImage() {
       resolve();
     };
     const timer = window.setTimeout(finish, 2200);
-    const img = new Image();
-    img.onload = () => {
-      window.clearTimeout(timer);
-      finish();
+    const waitFor = (src) => {
+      const img = new Image();
+      img.onload = () => {
+        window.clearTimeout(timer);
+        finish();
+      };
+      img.onerror = img.onload;
+      img.src = heroImageSrc(src) || LCP_HERO_IMAGE;
+      if (img.complete && img.naturalWidth) img.onload();
     };
-    img.onerror = () => {
-      window.clearTimeout(timer);
-      finish();
-    };
-    img.src = LCP_HERO_IMAGE;
-    if (img.complete && img.naturalWidth) {
-      window.clearTimeout(timer);
-      finish();
-    }
+    // Ana sayfa dışında kapak yok; ilk slayt (önbellekten ya da sorgudan) beklenir
+    const cached = readCachedSlides()?.[0]?.image_url;
+    if (window.location.pathname !== '/') waitFor(null);
+    else if (cached) waitFor(cached);
+    else getSlides().then((rows) => waitFor(rows[0]?.image_url), () => waitFor(null));
   });
   return pending;
 }
