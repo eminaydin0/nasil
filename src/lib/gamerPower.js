@@ -107,3 +107,17 @@ export function formatGiveawayCountdown(endDate) {
   const minutes = Math.max(1, Math.floor(diffMs / (1000 * 60)));
   return { label: `${minutes} dk kaldı`, urgent: true };
 }
+
+/** Kampanyanın bitiş tarihi geçti mi? (tarih yoksa false) */
+export function isGiveawayExpired(endDate) {
+  if (!endDate || endDate === 'N/A') return false;
+  const t = new Date(endDate).getTime();
+  return !Number.isNaN(t) && t <= Date.now();
+}
+
+/** "Yakında bitenler" sıralama anahtarı: yaklaşanlar önce, tarihsizler sonra, bitmişler en sonda */
+export function giveawayEndSortKey(endDate) {
+  const t = new Date(endDate).getTime();
+  if (!endDate || endDate === 'N/A' || Number.isNaN(t)) return Number.MAX_SAFE_INTEGER - 1;
+  return isGiveawayExpired(endDate) ? Number.MAX_SAFE_INTEGER : t;
+}
