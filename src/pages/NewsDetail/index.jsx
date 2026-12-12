@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { useEffect, useMemo } from 'react';
-import { Calendar, Clock, Eye, Gamepad2, ArrowLeft, User, Tag } from 'lucide-react';
+import { Calendar, Clock, Eye, Gamepad2, User, Tag } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import SkeletonLoader from '../../components/common/SkeletonLoader';
@@ -133,18 +133,13 @@ function NewsDetailPage() {
         />
         <div className="news-article-hero-overlay" />
 
-        <div className="container relative mx-auto max-w-5xl px-4 pb-12 pt-6 sm:pb-16 sm:pt-10">
+        <div className="news-article-hero-inner">
           <Breadcrumb items={breadcrumbs} className="news-article-breadcrumb" />
 
-          <Link to="/haberler" className="news-article-back">
-            <ArrowLeft size={16} aria-hidden />
-            Haberler
-          </Link>
-
           <div className="news-article-hero-chips">
-            <span className="news-chip news-chip-accent">{post.category}</span>
+            <span className="news-hero-chip news-hero-chip--accent">{post.category}</span>
             {post.tags?.slice(0, 3).map((tag) => (
-              <span key={tag} className="news-chip news-chip-glass">
+              <span key={tag} className="news-hero-chip">
                 #{tag}
               </span>
             ))}
@@ -157,10 +152,10 @@ function NewsDetailPage() {
           <div className="news-article-byline">
             <div className="news-article-author">
               {post.authorAvatar ? (
-                <img src={post.authorAvatar} alt="" width="40" height="40" loading="lazy" className="news-article-avatar" />
+                <img src={post.authorAvatar} alt="" width="36" height="36" loading="lazy" className="news-article-avatar" />
               ) : (
                 <span className="news-article-avatar news-article-avatar-fallback">
-                  <User size={16} aria-hidden />
+                  <User size={15} aria-hidden />
                 </span>
               )}
               <div>
