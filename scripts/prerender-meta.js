@@ -28,6 +28,7 @@ import {
 } from '../src/lib/seoEngine.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
+import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
 dotenv.config();
@@ -57,12 +58,7 @@ function buildJsonLdBlock(structuredData) {
       ? [structuredData]
       : [];
   if (list.length === 0) return '';
-  return list
-    .map(
-      (schema) =>
-        `<script type="application/ld+json" data-prerender="1">${JSON.stringify(schema)}</script>`
-    )
-    .join('\n    ');
+  return list.map((schema) => jsonLdScript(schema)).join('\n    ');
 }
 
 function injectMeta(
@@ -155,7 +151,7 @@ function injectMeta(
   ];
 
   for (const [pattern, replacement] of replacements) {
-    out = out.replace(pattern, replacement);
+    out = out.replace(pattern, () => replacement);
   }
 
   // article:published_time / modified_time (haber + oyun) — og:type article'dan sonra ekle
@@ -172,14 +168,14 @@ function injectMeta(
       .join('\n    ');
     out = out.replace(
       /(<meta property="og:type" content="[^"]*" \/>)/,
-      `$1\n    ${articleTags}`
+      (m) => `${m}\n    ${articleTags}`
     );
   }
 
   // Route'a özel JSON-LD şemalarını </head>'den önce ekle
   const jsonLd = buildJsonLdBlock(structuredData);
   if (jsonLd) {
-    out = out.replace('</head>', `    ${jsonLd}\n  </head>`);
+    out = out.replace('</head>', () => `    ${jsonLd}\n  </head>`);
   }
 
   // Crawlable içerik: #root içine koy. React createRoot mount olunca bu içeriği
@@ -187,7 +183,7 @@ function injectMeta(
   if (bodyHtml) {
     out = out.replace(
       '<div id="root"></div>',
-      `<div id="root"><div id="prerender-content">${bodyHtml}</div></div>`
+      () => `<div id="root"><div id="prerender-content">${bodyHtml}</div></div>`
     );
   }
 
@@ -279,11 +275,8 @@ function buildGameBody(game, meta) {
 
 /** Haber sayfası için crawlable body. */
 function buildNewsBody(post) {
-  const parts = [`<h1>${escapeHtml(post.title)}</h1>`];
-  if (post.subtitle) parts.push(`<p>${escapeHtml(post.subtitle)}</p>`);
-  const text = stripMarkdown(post.content).slice(0, 1600);
-  if (text) parts.push(`<p>${escapeHtml(text)}</p>`);
-  return parts.filter(Boolean).join('\n');
+  // Haberin tam metni (başlıklar, listeler, linkler) — botlar JS'siz okur
+  return buildNewsArticleHtml(post);
 }
 
 async function fetchDynamicRoutes() {

@@ -42,3 +42,5 @@ User-agent: BLEXBot
 Disallow: /
 
 Sitemap: https://kuraline.xyz/sitemap.xml
+Sitemap: https://kuraline.xyz/sitemap-news.xml
+Sitemap: https://kuraline.xyz/sitemap-google-news.xml

@@ -27,6 +27,7 @@ import { calculateReadTimeMinutes, NEWS_CATEGORIES } from '../../utils/newsConte
 import { analyzeNewsSeo } from '../../lib/newsAlgorithm';
 import NewsSeoPreview from './NewsSeoPreview';
 import NewsContentEditor from './NewsContentEditor';
+import { NewsDraftAssistant, NewsDraftChecklist } from './NewsDraftAssistant';
 
 const EMPTY_FORM = {
   title: '',
@@ -64,6 +65,7 @@ function NewsManager() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [featuredFilter, setFeaturedFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [draftReview, setDraftReview] = useState(null);
 
   const loadData = async () => {
     try {
@@ -98,6 +100,38 @@ function NewsManager() {
     setShowForm(false);
     setSlugManual(false);
     setCoverPreview('');
+    setDraftReview(null);
+  };
+
+  // AI taslağını forma uygula. Kaynak linki gövdenin sonuna eklenir; haber taslak kalır.
+  const applyAiDraft = (draft) => {
+    const related = games.find((g) => g.name === draft.relatedGame);
+    let sourceLine = '';
+    try {
+      const url = new URL(draft.source?.url || '');
+      if (url.protocol === 'https:' || url.protocol === 'http:') {
+        const label = (draft.source.title || url.hostname).replace(/[[\]]/g, '').trim();
+        const href = url.toString().replace(/\(/g, '%28').replace(/\)/g, '%29');
+        sourceLine = `\n\nKaynak: [${label}](${href})`;
+      }
+    } catch {
+      // link yoksa ya da geçersizse kaynak satırı eklenmez
+    }
+    setFormData((prev) => ({
+      ...prev,
+      title: draft.title || prev.title,
+      slug: slugManual ? prev.slug : slugify(draft.title || prev.title),
+      subtitle: draft.subtitle || prev.subtitle,
+      excerpt: draft.excerpt || prev.excerpt,
+      content: `${draft.content}${sourceLine}`,
+      category: draft.category || prev.category,
+      tags: (draft.tags || []).join(', ') || prev.tags,
+      related_game_id: related ? String(related.id) : prev.related_game_id,
+      seo_title: draft.seoTitle || prev.seo_title,
+      seo_description: draft.seoDescription || prev.seo_description,
+      is_published: false,
+    }));
+    setDraftReview({ items: draft.needsVerification || [], sourceUrl: draft.source?.url || '' });
   };
 
   const handleCoverUpload = async (e) => {
@@ -486,6 +520,19 @@ function NewsManager() {
         size="3xl"
       >
         <form onSubmit={handleSubmit} className="space-y-5">
+          <NewsDraftAssistant
+            key={editingId || 'new'}
+            games={games}
+            hasContent={Boolean(formData.title.trim() || formData.content.trim())}
+            onDraft={applyAiDraft}
+          />
+          {draftReview && (
+            <NewsDraftChecklist
+              items={draftReview.items}
+              sourceUrl={draftReview.sourceUrl}
+              onDismiss={() => setDraftReview(null)}
+            />
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-bold text-warm-700">Başlık *</label>

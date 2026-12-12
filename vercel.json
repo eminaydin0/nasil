@@ -6,6 +6,18 @@
   "installCommand": "npm install",
   "rewrites": [
     {
+      "source": "/sitemap-news.xml",
+      "destination": "/api/feeds?kind=news-sitemap"
+    },
+    {
+      "source": "/sitemap-google-news.xml",
+      "destination": "/api/feeds?kind=google-news"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/feeds?kind=rss"
+    },
+    {
       "source": "/ads.txt",
       "destination": "/api/ads-txt"
     },
@@ -247,5 +259,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/ai/generate.js": {
+      "maxDuration": 60
+    }
+  }
 }

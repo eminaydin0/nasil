@@ -18,6 +18,8 @@ import { canonicalNewsSlug, storedNewsSlug } from '../src/constants/newsSlugRedi
 import { categoryToSlug } from '../src/utils/categorySlug.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { isPublishableGame } from '../src/constants/sitemapRoutes.js';
+import { buildNewsStructuredData } from '../src/lib/seoEngine.js';
+import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 
 const SITE_URL = 'https://kuraline.xyz';
 const SUPABASE_URL =
@@ -48,7 +50,10 @@ function truncate(text, max = 160) {
   return `${clean.slice(0, max - 1)}…`;
 }
 
-function injectMeta(html, { title, description, canonical, keywords, image, type = 'website', robots }) {
+function injectMeta(
+  html,
+  { title, description, canonical, keywords, image, type = 'website', robots, bodyHtml, structuredData, publishedTime, modifiedTime }
+) {
   const fullTitle = withBrand(title);
   const desc = description || 'Kuralı Ne? oyun rehberi platformu.';
   const ogImage = image || `${SITE_URL}/og-image.jpg`;
@@ -92,7 +97,7 @@ function injectMeta(html, { title, description, canonical, keywords, image, type
   ];
 
   for (const [re, replacement] of pairs) {
-    out = out.replace(re, replacement);
+    out = out.replace(re, () => replacement);
   }
 
   if (robots) {
@@ -110,14 +115,43 @@ function injectMeta(html, { title, description, canonical, keywords, image, type
     }
   }
 
-  const bodySnippet = `<div id="prerender-content"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(desc)}</p></div>`;
-  if (out.includes('id="prerender-content"')) {
-    out = out.replace(/<div id="prerender-content">[\s\S]*?<\/div>/, bodySnippet);
-  } else if (out.includes('<div id="root"></div>')) {
-    out = out.replace('<div id="root"></div>', `<div id="root">${bodySnippet}</div>`);
+  if (type === 'article' && (publishedTime || modifiedTime)) {
+    const articleTags = [
+      publishedTime ? `<meta property="article:published_time" content="${escapeHtml(publishedTime)}" />` : '',
+      modifiedTime ? `<meta property="article:modified_time" content="${escapeHtml(modifiedTime)}" />` : '',
+    ]
+      .filter(Boolean)
+      .join('\n    ');
+    out = out.replace(/(<meta property="og:type" content="[^"]*" \/>)/, (m) => `${m}\n    ${articleTags}`);
   }
 
-  return out;
+  const schemas = (Array.isArray(structuredData) ? structuredData : [structuredData]).filter(Boolean);
+  if (schemas.length) {
+    out = out.replace('</head>', () => `    ${schemas.map(jsonLdScript).join('\n    ')}\n  </head>`);
+  }
+
+  const bodySnippet = `<div id="prerender-content">${
+    bodyHtml || `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(desc)}</p>`
+  }</div>`;
+  return replaceRootContent(out, bodySnippet);
+}
+
+/** <div id="root"> elemanının içini, iç içe div'leri sayarak eşleşen kapanışa kadar değiştirir */
+function replaceRootContent(html, inner) {
+  const open = '<div id="root">';
+  const start = html.indexOf(open);
+  if (start === -1) return html;
+  const tagRe = /<\/?div\b[^>]*>/gi;
+  tagRe.lastIndex = start + open.length;
+  let depth = 1;
+  let match;
+  while ((match = tagRe.exec(html))) {
+    depth += match[0][1] === '/' ? -1 : 1;
+    if (depth === 0) {
+      return `${html.slice(0, start)}${open}${inner}</div>${html.slice(match.index + match[0].length)}`;
+    }
+  }
+  return html;
 }
 
 async function fetchBaseHtml(req) {
@@ -135,6 +169,9 @@ function notFoundHtml({ titlePath, listPath, listLabel }) {
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8"/><title>Sayfa bulunamadı - Kuralı Ne?</title><link rel="canonical" href="${SITE_URL}${titlePath}"/><meta name="robots" content="noindex, follow"/></head><body><h1>Sayfa bulunamadı</h1><p><a href="${SITE_URL}${listPath}">${listLabel}</a></p></body></html>`;
 }
 
+const NEWS_FIELDS =
+  'slug, title, subtitle, excerpt, content, seo_title, seo_description, cover_image, tags, category, author, read_time_minutes, published_at, created_at, updated_at, is_published';
+
 async function resolveNews(slug) {
   const canonical = canonicalNewsSlug(slug);
   if (canonical !== slug) {
@@ -144,7 +181,7 @@ async function resolveNews(slug) {
   const lookup = storedNewsSlug(slug);
   let { data, error } = await supabase
     .from('news_posts')
-    .select('slug, title, excerpt, seo_title, seo_description, cover_image, tags, category, is_published')
+    .select(NEWS_FIELDS)
     .eq('slug', slug)
     .eq('is_published', true)
     .maybeSingle();
@@ -152,7 +189,7 @@ async function resolveNews(slug) {
   if (!data && !error && lookup !== slug) {
     const fallback = await supabase
       .from('news_posts')
-      .select('slug, title, excerpt, seo_title, seo_description, cover_image, tags, category, is_published')
+      .select(NEWS_FIELDS)
       .eq('slug', lookup)
       .eq('is_published', true)
       .maybeSingle();
@@ -171,6 +208,26 @@ async function resolveNews(slug) {
     image: data.cover_image,
     canonical: `${SITE_URL}/haberler/${canonical}`,
     type: 'article',
+    publishedTime: data.published_at || data.created_at,
+    modifiedTime: data.updated_at || data.published_at || data.created_at,
+    bodyHtml: buildNewsArticleHtml(data),
+    structuredData: buildNewsStructuredData({
+      slug: canonical,
+      title: data.title,
+      subtitle: data.subtitle,
+      excerpt: data.excerpt,
+      content: data.content,
+      coverImage: data.cover_image,
+      category: data.category,
+      tags: data.tags,
+      author: data.author,
+      seoTitle: data.seo_title,
+      seoDescription: data.seo_description,
+      readTimeMinutes: data.read_time_minutes,
+      publishedAt: data.published_at,
+      createdAt: data.created_at,
+      updatedAt: data.updated_at,
+    }),
   };
 }
 

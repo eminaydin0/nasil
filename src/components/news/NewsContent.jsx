@@ -45,7 +45,14 @@ function renderInline(text) {
 
     if (type === 'link') {
       const [, label, href] = match;
-      const isExternal = href.startsWith('http');
+      const isExternal = /^https?:\/\//i.test(href);
+      const isInternal = href.startsWith('/') && !href.startsWith('//');
+      if (!isExternal && !isInternal) {
+        // javascript:, data: vb. adresler link olarak basılmaz
+        parts.push(label);
+        remaining = remaining.slice(idx + match[0].length);
+        continue;
+      }
       parts.push(
         <a
           key={key++}

@@ -39,9 +39,12 @@ if (USING_FALLBACK_CREDENTIALS) {
 
 const DYNAMIC_SITEMAP_FILES = [
   'sitemap-games.xml',
-  'sitemap-news.xml',
   'sitemap-categories.xml',
 ];
+
+// Haber sitemap'leri statik dosya değil: /api/feeds her istekte veritabanından üretir
+// (vercel.json rewrite). Statik dosya olsaydı Vercel onu öne alır ve yeni haber deploy'a kadar görünmezdi.
+const LIVE_NEWS_SITEMAPS = ['sitemap-news.xml', 'sitemap-google-news.xml'];
 
 const TOOL_SITEMAP_LASTMOD = '2026-11-01';
 
@@ -103,6 +106,7 @@ function writeStaticOnlySitemaps() {
   writeSitemapIndex([
     ...ALL_SITEMAP_FILES.map((file) => ({ file, lastmod: STATIC_SITEMAP_LASTMOD })),
     { file: 'sitemap-tools.xml', lastmod: TOOL_SITEMAP_LASTMOD },
+    ...LIVE_NEWS_SITEMAPS.map((file) => ({ file, lastmod: null })),
   ]);
   console.log(`✅ Statik sitemap (${staticEntries.length} URL) — dinamik veri alınamadı`);
 }
@@ -207,6 +211,12 @@ function reportSection(title, rows) {
 function writeSitemapIndex(files) {
   const body = files
     .map(({ file, lastmod }) => {
+      // lastmod: null → canlı üretilen sitemap; sabit tarih yazılmaz
+      if (lastmod === null) {
+        return `  <sitemap>
+    <loc>${SITEMAP_BASE_URL}/${file}</loc>
+  </sitemap>`;
+      }
       const stamp = toLastmod(lastmod) || STATIC_SITEMAP_LASTMOD;
       return `  <sitemap>
     <loc>${SITEMAP_BASE_URL}/${file}</loc>
@@ -322,7 +332,9 @@ async function generateSitemap() {
       image: ok ? sitemapImage(cover, post.title) : null,
     }));
   }
-  writeSitemap('sitemap-news.xml', wrapUrlset(newsEntries, true));
+  // Haber sitemap'i yazılmıyor (bkz. LIVE_NEWS_SITEMAPS); yukarıdaki döngü yalnız görsel raporu için.
+  const staleNewsSitemap = path.join(publicDir, 'sitemap-news.xml');
+  if (fs.existsSync(staleNewsSitemap)) fs.unlinkSync(staleNewsSitemap);
 
   const categoryLastmod = {};
   games.forEach((game) => {
@@ -363,7 +375,7 @@ async function generateSitemap() {
     { file: 'sitemap-static.xml', lastmod: STATIC_SITEMAP_LASTMOD },
     { file: 'sitemap-tools.xml', lastmod: TOOL_SITEMAP_LASTMOD },
     { file: 'sitemap-games.xml', lastmod: latestLastmod(games.map((game) => game.updated_at || game.created_at)) },
-    { file: 'sitemap-news.xml', lastmod: latestLastmod(news.map((post) => post.updated_at || post.published_at || post.created_at)) },
+    ...LIVE_NEWS_SITEMAPS.map((file) => ({ file, lastmod: null })),
     { file: 'sitemap-categories.xml', lastmod: latestLastmod(Object.values(categoryLastmod)) },
     ...(comparisonEntries.length > 0
       ? [{ file: 'sitemap-comparisons.xml', lastmod: latestLastmod(comparisons.flatMap(({ gameA, gameB }) => [gameA?.updated_at, gameB?.updated_at])) }]

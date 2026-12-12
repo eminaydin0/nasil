@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Calendar, Clock, Eye, Gamepad2, User, Tag } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 import Breadcrumb from '../../components/common/Breadcrumb';
@@ -10,6 +10,7 @@ import { coverSrc } from '../../lib/coverImage';
 import { useNewsPost } from '../../hooks/useNewsPost';
 import { useNews } from '../../hooks/useNews';
 import NewsCard from '../../components/news/NewsCard';
+import NewsListenBar from '../../components/news/NewsListenBar';
 import NewsContent from '../../components/news/NewsContent';
 import NewsShareBar from '../../components/news/NewsShareBar';
 import NewsSidebar from '../../components/news/NewsSidebar';
@@ -23,6 +24,7 @@ import { canonicalNewsSlug } from '../../constants/newsSlugRedirects';
 
 function NewsDetailPage() {
   const { slug } = useParams();
+  const contentRef = useRef(null);
   const canonicalSlug = canonicalNewsSlug(slug);
   const { post, loading, notFound, refetch } = useNewsPost(slug);
   const { rawPosts: allPosts } = useNews({ sort: 'trending' });
@@ -202,7 +204,15 @@ function NewsDetailPage() {
             </figure>
 
             <div className="news-article-content-wrap">
-              <NewsContent content={post.content} />
+              <NewsListenBar
+                key={post.slug}
+                title={post.title}
+                lead={lead}
+                contentRef={contentRef}
+              />
+              <div ref={contentRef}>
+                <NewsContent content={post.content} />
+              </div>
             </div>
 
             {post.tags?.length > 0 && (

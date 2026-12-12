@@ -18,6 +18,7 @@ export const AI_TASKS = {
   GAME_CONTENT: 'game_content',
   GAME_SEO: 'game_seo',
   NEWS_EXCERPT: 'news_excerpt',
+  NEWS_DRAFT: 'news_draft',
 };
 
 const POPULAR_GAMES = {
@@ -218,6 +219,9 @@ export function buildAdminPrompt(task, payload = {}) {
     case AI_TASKS.NEWS_EXCERPT:
     case 'news_excerpt':
       return buildNewsExcerptPrompt(payload);
+    case AI_TASKS.NEWS_DRAFT:
+    case 'news_draft':
+      return buildNewsDraftPrompt(payload);
     default:
       throw new Error(`Bilinmeyen AI görevi: ${task}`);
   }
@@ -325,6 +329,71 @@ Yalnızca geçerli JSON:
   "excerpt": "...",
   "seoTitle": "...",
   "seoDescription": "..."
+}`;
+}
+
+/**
+ * Kaynaktan haber taslağı. Model YALNIZ verilen kaynaktaki bilgiyi kullanır;
+ * eksik ya da şüpheli her şeyi needsVerification listesine yazar.
+ */
+export function buildNewsDraftPrompt(payload = {}) {
+  const source = payload.source || {};
+  const categories = Array.isArray(payload.categories) ? payload.categories : [];
+  const games = Array.isArray(payload.games) ? payload.games.slice(0, 300) : [];
+  const notes = String(payload.notes || '').trim().slice(0, 600);
+  const today = payload.today || '';
+
+  return `${SITE_CONTEXT}
+
+# Görev
+Aşağıdaki KAYNAK metinden ${SITE_NAME} için Türkçe bir oyun haberi taslağı yaz.
+Bugünün tarihi (Türkiye): ${today}
+
+# En önemli kural: kaynağa sadakat
+- Yalnız KAYNAK'ta açıkça yazan bilgileri kullan. Tarih, saat, fiyat, platform, sürüm, isim UYDURMA.
+- Kendi bilgin kaynakla çelişiyorsa kaynağı esas al; kaynakta yoksa hiç yazma.
+- Kaynakta olmayan ama okurun soracağı bilgileri (Türkiye saati, TL fiyatı, Türkçe dil desteği, sistem gereksinimi vb.)
+  metinde tahmin etme; needsVerification listesine "Kaynakta yok: ..." diye ekle.
+- Kaynaktaki saat başka bir saat dilimindeyse Türkiye saatine (UTC+3) çevirebilirsin; çevirdiğini needsVerification'a not et.
+- Kaynakta söylenti/iddia olarak geçen şeyi kesin bilgi gibi yazma ("iddia ediliyor", "söylentilere göre" de).
+- Başka sitelerden alıntı yapma, kaynağın cümlelerini kopyalama; kendi cümlelerinle yeniden yaz.
+
+# Yazım
+- Hedef okur: Türkiye'deki oyuncu. Ton: sıcak, net, abartısız. Büyük harfle bağırma, "ŞOK" yok.
+- Başlık soruya cevap veren ya da haberin özünü söyleyen bir cümle olsun; tık tuzağı olmasın.
+- İlk paragraf haberin özünü 2-3 cümlede versin: ne oldu, ne zaman, kimi ilgilendiriyor.
+- Gövde Markdown: 3-5 adet "## " ara başlık, kısa paragraflar, gerekiyorsa madde listesi.
+- Uzunluk: kaynağın elverdiği kadar, 300-700 kelime. Kaynak kısaysa kısa yaz, dolgu yapma.
+- Gövdeye kaynak linki, görsel, H1 ya da "Kaynak:" satırı EKLEME (sistem ekler).
+${notes ? `\n# Editör notu\n${notes}\n` : ''}
+# Seçimler
+- category şu listeden biri olmalı: ${categories.join(' | ') || 'Oyun Dünyası'}
+- relatedGame: haber aşağıdaki oyunlardan biriyle doğrudan ilgiliyse adını AYNEN yaz, değilse "".
+  Oyunlar: ${games.join(' | ') || '(liste yok)'}
+
+# KAYNAK
+Link: ${source.url || '(link yok, metin elle yapıştırıldı)'}
+Başlık: ${source.title || '-'}
+Açıklama: ${source.description || '-'}
+Kaynak yayın zamanı: ${source.published || '-'}
+Metin:
+"""
+${String(source.text || '').slice(0, 15000)}
+"""
+
+# Çıktı
+Yalnızca geçerli JSON döndür:
+{
+  "title": "en fazla 75 karakter",
+  "subtitle": "manşet altı tek cümle, en fazla 140 karakter",
+  "excerpt": "en fazla 160 karakter, haberin özü",
+  "seoTitle": "en fazla 60 karakter",
+  "seoDescription": "en fazla 155 karakter",
+  "category": "listeden biri",
+  "tags": ["3-6 etiket"],
+  "relatedGame": "listeden oyun adı ya da boş",
+  "content": "Markdown gövde",
+  "needsVerification": ["yayından önce kontrol edilmesi gereken her iddia ya da eksik bilgi"]
 }`;
 }
 

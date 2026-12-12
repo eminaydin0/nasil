@@ -1,7 +1,9 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { buildAdminPrompt, buildChatSystemInstruction } from '../../src/lib/ai/prompts.js';
+import { fetchSourceText } from './sourceFetch.js';
+import { normalizeNewsDraft } from './newsDraft.js';
 
-const ALLOWED_TASKS = new Set(['game_content', 'game_seo', 'news_excerpt']);
+const ALLOWED_TASKS = new Set(['game_content', 'game_seo', 'news_excerpt', 'news_draft']);
 
 const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-2.0-flash', 'gemini-2.5-flash'];
 
@@ -110,10 +112,13 @@ async function runGeminiChat(apiKey, { modelName, systemInstruction, history, la
   });
 }
 
-async function runGeminiGenerate(apiKey, { modelName, prompt }) {
+async function runGeminiGenerate(apiKey, { modelName, prompt, json = false }) {
   return withAiRetry(async () => {
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: modelName });
+    const model = genAI.getGenerativeModel({
+      model: modelName,
+      ...(json ? { generationConfig: { responseMimeType: 'application/json', temperature: 0.4 } } : {}),
+    });
     const result = await model.generateContent(prompt);
     return { text: result.response.text(), model: modelName };
   });
@@ -179,6 +184,42 @@ export function getAiHealthStatus() {
   };
 }
 
+/** Kaynak metni hazırla: elle yapıştırılan metin öncelikli, yoksa linkten çek */
+async function prepareNewsDraftPayload(payload = {}) {
+  const pasted = String(payload.sourceText || '').trim();
+  const url = String(payload.sourceUrl || '').trim();
+  let source = { url, title: '', description: '', published: '', text: pasted };
+
+  if (pasted.length < 200 && url) {
+    try {
+      const fetched = await fetchSourceText(url);
+      source = { ...fetched, text: [pasted, fetched.text].filter(Boolean).join('\n\n') };
+    } catch (err) {
+      return { error: err.message || 'Kaynak sayfa okunamadı. Metni elle yapıştırın.' };
+    }
+  }
+
+  if (source.text.length < 200) {
+    return { error: 'Kaynak metin çok kısa. Haberin metnini yapıştırın ya da çalışan bir link verin.' };
+  }
+
+  const today = new Date().toLocaleString('tr-TR', {
+    timeZone: 'Europe/Istanbul',
+    dateStyle: 'long',
+    timeStyle: 'short',
+  });
+
+  return {
+    payload: {
+      source,
+      notes: payload.notes,
+      games: Array.isArray(payload.games) ? payload.games.map(String).slice(0, 300) : [],
+      categories: Array.isArray(payload.categories) ? payload.categories.map(String) : [],
+      today,
+    },
+  };
+}
+
 /** @returns {{ status: number, body: object }} */
 export async function runAiGenerate({ task, payload = {}, adminSecretHeader }) {
   if (!checkAdminSecret(adminSecretHeader)) {
@@ -199,12 +240,23 @@ export async function runAiGenerate({ task, payload = {}, adminSecretHeader }) {
     return { status: 400, body: { error: 'Geçersiz task' } };
   }
 
+  let promptPayload = payload;
+  if (task === 'news_draft') {
+    const prepared = await prepareNewsDraftPayload(payload);
+    if (prepared.error) return { status: 400, body: { error: prepared.error } };
+    promptPayload = prepared.payload;
+  }
+
   try {
-    const prompt = buildPrompt(task, payload);
+    const prompt = buildPrompt(task, promptPayload);
     const { text, model: modelName } = await runWithModelFallback(apiKey, (model) =>
-      runGeminiGenerate(apiKey, { modelName: model, prompt })
+      runGeminiGenerate(apiKey, { modelName: model, prompt, json: task === 'news_draft' })
     );
-    const parsed = extractJson(text);
+    let parsed = extractJson(text);
+    if (task === 'news_draft') {
+      parsed = parsed ? normalizeNewsDraft(parsed, promptPayload) : null;
+      if (!parsed) return { status: 502, body: { error: 'AI taslağı okunamadı. Tekrar deneyin.' } };
+    }
 
     return {
       status: 200,
