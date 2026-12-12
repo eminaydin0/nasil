@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Gamepad2, Layers, Wrench } from 'lucide-react';
 import { LCP_HERO_IMAGE, heroImageSrc } from '../../constants/lcpHero';
@@ -39,16 +39,46 @@ function SlideLink({ href, className, children }) {
   );
 }
 
-function HeroStage({ slides, index, paused, setPaused, go }) {
+function HeroStage({ slides, index, paused, setPaused, go, goTo }) {
+  const touchX = useRef(null);
+  const count = slides.length;
+  const next = count > 1 ? slides[(index + 1) % count] : null;
+
+  const onPointerEnter = (event) => {
+    if (event.pointerType === 'mouse') setPaused(true);
+  };
+  const onPointerLeave = (event) => {
+    if (event.pointerType === 'mouse') setPaused(false);
+  };
+  const onTouchStart = (event) => {
+    touchX.current = event.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (event) => {
+    if (touchX.current == null) return;
+    const dx = (event.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+  };
+  const onKeyDown = (event) => {
+    if (event.key === 'ArrowRight') go(1);
+    else if (event.key === 'ArrowLeft') go(-1);
+  };
 
   return (
     <div
       className={`home-hero-visual${paused ? ' is-paused' : ''}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      style={{ '--hero-ms': `${SLIDE_MS}ms` }}
+      role={count > 1 ? 'region' : undefined}
+      aria-roledescription={count > 1 ? 'carousel' : undefined}
+      aria-label={count > 1 ? 'Öne çıkanlar' : undefined}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onKeyDown={onKeyDown}
     >
       <div className="home-hero-glow" aria-hidden />
-      {slides.length === 0 ? (
+      {count === 0 ? (
         <img
           className="home-hero-fallback"
           src={LCP_HERO_IMAGE}
@@ -62,6 +92,7 @@ function HeroStage({ slides, index, paused, setPaused, go }) {
       ) : (
         slides.map((slide, slideIndex) => {
           const on = slideIndex === index;
+          const near = on || slideIndex === 0 || slideIndex === (index + 1) % count;
           return (
             <div
               key={slide.id}
@@ -73,7 +104,7 @@ function HeroStage({ slides, index, paused, setPaused, go }) {
                 alt={on ? slide.title || '' : ''}
                 width="1280"
                 height="720"
-                loading={slideIndex === 0 ? 'eager' : 'lazy'}
+                loading={near ? 'eager' : 'lazy'}
                 fetchPriority={slideIndex === 0 ? 'high' : 'low'}
                 decoding="async"
               />
@@ -81,20 +112,71 @@ function HeroStage({ slides, index, paused, setPaused, go }) {
           );
         })
       )}
+      <span className="home-hero-shade" aria-hidden />
 
-      {slides.length > 1 && (
-        <div className="home-hero-pager">
-          <button type="button" aria-label="Önceki slayt" onClick={() => go(-1)}>
-            <ChevronLeft size={16} />
-          </button>
-          <span className="home-hero-count">
-            {String(index + 1).padStart(2, '0')}
-            <em>/</em>
-            {String(slides.length).padStart(2, '0')}
-          </span>
-          <button type="button" aria-label="Sonraki slayt" onClick={() => go(1)}>
-            <ChevronRight size={16} />
-          </button>
+      {count > 1 && (
+        <div className="home-hero-controls">
+          {next && (
+            <button
+              type="button"
+              className="home-hero-next"
+              onClick={() => go(1)}
+              aria-label={`Sıradaki: ${next.title || 'sonraki slayt'}`}
+            >
+              <span className="home-hero-next-thumb">
+                <img
+                  src={heroImageSrc(next.image_url)}
+                  alt=""
+                  width="96"
+                  height="54"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="home-hero-next-copy">
+                <small>Sıradaki</small>
+                <strong>{next.title}</strong>
+              </span>
+              <ChevronRight size={16} aria-hidden className="home-hero-next-arrow" />
+            </button>
+          )}
+
+          <div className="home-hero-rail">
+            <span className="home-hero-count" aria-live="polite">
+              <b>{String(index + 1).padStart(2, '0')}</b>
+              <em>/</em>
+              {String(count).padStart(2, '0')}
+            </span>
+            <div className="home-hero-dots">
+              {slides.map((slide, slideIndex) => {
+                const state =
+                  slideIndex === index ? ' is-on' : slideIndex < index ? ' is-done' : '';
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    className={`home-hero-dot${state}`}
+                    onClick={() => goTo(slideIndex)}
+                    aria-label={`Slayt ${slideIndex + 1}: ${slide.title || ''}`}
+                    aria-current={slideIndex === index ? 'true' : undefined}
+                  >
+                    <span
+                      className="home-hero-dot-fill"
+                      onAnimationEnd={slideIndex === index ? () => go(1) : undefined}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            <div className="home-hero-arrows">
+              <button type="button" aria-label="Önceki slayt" onClick={() => go(-1)}>
+                <ChevronLeft size={16} />
+              </button>
+              <button type="button" aria-label="Sonraki slayt" onClick={() => go(1)}>
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
@@ -129,17 +211,14 @@ function HomeHero({ games = [] }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (paused || slides.length < 2) return undefined;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % slides.length);
-    }, SLIDE_MS);
-    return () => window.clearInterval(timer);
-  }, [paused, slides.length]);
-
+  // Otomatik geçiş, aktif ilerleme çubuğunun animasyonu bitince olur:
+  // duraklatma (hover) çubukla birlikte durur, elle geçiş süreyi sıfırlar.
   const go = (step) => {
     if (slides.length < 2) return;
     setIndex((current) => (current + step + slides.length) % slides.length);
+  };
+  const goTo = (target) => {
+    if (target >= 0 && target < slides.length) setIndex(target);
   };
 
   return (
@@ -197,6 +276,7 @@ function HomeHero({ games = [] }) {
             paused={paused}
             setPaused={setPaused}
             go={go}
+            goTo={goTo}
           />
         </div>
       </div>
