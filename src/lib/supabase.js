@@ -227,7 +227,7 @@ export const uploadNewsImage = async (file, newsSlug) => {
     const filePath = `news/${fileName}`;
 
     const { error } = await supabase.storage.from('game-images').upload(filePath, image, {
-      cacheControl: '3600',
+      cacheControl: '31536000', // dosya adı zaman damgalı, içerik değişmez
       upsert: false,
       contentType: image.type || 'image/webp',
     });
@@ -256,7 +256,7 @@ export const uploadCategoryImage = async (file, categoryName) => {
     const filePath = `categories/${fileName}`;
 
     const { error } = await supabase.storage.from('game-images').upload(filePath, image, {
-      cacheControl: '3600',
+      cacheControl: '31536000', // dosya adı zaman damgalı, içerik değişmez
       upsert: false,
       contentType: image.type || 'image/webp',
     });
@@ -287,7 +287,7 @@ export const uploadGameImage = async (file, gameSlug) => {
     const { data, error } = await supabase.storage
       .from('game-images')
       .upload(filePath, image, {
-        cacheControl: '3600',
+        cacheControl: '31536000', // dosya adı zaman damgalı, içerik değişmez
         upsert: false,
         contentType: image.type || 'image/webp',
       });

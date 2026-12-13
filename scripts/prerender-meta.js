@@ -51,6 +51,39 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Ana sayfa carousel'inin ilk görseli: build anında HTML'e ön yükleme olarak yazılır,
+ * slaytlar da sayfaya gömülür. İlk ziyarette görsel JS + Supabase sorgusunu beklemez (LCP).
+ * Slaytlar sonradan değişirse istemci yine taze sorguyla günceller.
+ */
+async function fetchHeroHead() {
+  try {
+    const { data, error } = await supabase
+      .from('carousel_slides')
+      .select('id, title, description, image_url, badge, button_text, button_link, order_index')
+      .eq('is_active', true)
+      .order('order_index', { ascending: true });
+    if (error || !data?.length) return '';
+    const json = JSON.stringify(data).replace(/</g, '\\u003c');
+    let first = data[0].image_url || '';
+    if (first.includes('carousel/lcp-hero-0.webp')) first = '/lcp-hero-0.webp';
+    const preload = first
+      ? `<link rel="preload" as="image" href="${escapeHtml(first)}" fetchpriority="high" />\n    `
+      : '';
+    return `${preload}<script>window.__HERO_SLIDES__=${json}</script>\n    `;
+  } catch (err) {
+    console.warn('⚠️  carousel slaytları alınamadı, ön yükleme atlandı:', err?.message || err);
+    return '';
+  }
+}
+
+function injectHeroHead(html, heroHead) {
+  if (!heroHead) return html;
+  const marker = '<script data-hero-preload>';
+  if (html.includes(marker)) return html.replace(marker, `${heroHead}${marker}`);
+  return html.replace('</head>', `    ${heroHead}</head>`);
+}
+
 function buildJsonLdBlock(structuredData) {
   const list = Array.isArray(structuredData)
     ? structuredData.filter(Boolean)
@@ -442,7 +475,7 @@ async function main() {
     };
   });
 
-  const dynamicRoutes = await fetchDynamicRoutes();
+  const [dynamicRoutes, heroHead] = await Promise.all([fetchDynamicRoutes(), fetchHeroHead()]);
   const allRoutes = [...staticRoutes, ...dynamicRoutes];
 
   const seen = new Set();
@@ -454,7 +487,8 @@ async function main() {
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const html = injectMeta(baseHtml, route);
+    let html = injectMeta(baseHtml, route);
+    if (route.path === '/') html = injectHeroHead(html, heroHead);
     writeRouteHtml(route.path, html);
     count += 1;
   }

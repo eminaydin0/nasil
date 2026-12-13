@@ -9,10 +9,13 @@ const FIELDS = 'id, title, description, image_url, badge, button_text, button_li
 export function readCachedSlides() {
   try {
     const rows = JSON.parse(window.localStorage.getItem(HERO_CACHE_KEY) || 'null');
-    return Array.isArray(rows) && rows.length > 0 ? rows : null;
+    if (Array.isArray(rows) && rows.length > 0) return rows;
   } catch {
-    return null;
+    /* bozuk önbellek: build anındaki slaytlara düş */
   }
+  // İlk ziyaret: prerender'ın ana sayfa HTML'ine gömdüğü slaytlar
+  const embedded = typeof window !== 'undefined' ? window.__HERO_SLIDES__ : null;
+  return Array.isArray(embedded) && embedded.length > 0 ? embedded : null;
 }
 
 function writeCache(rows) {

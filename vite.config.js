@@ -30,7 +30,7 @@ function lcpPreloadPlugin() {
     name: 'lcp-preload',
     transformIndexHtml(html) {
       if (html.includes('data-hero-preload')) return html;
-      const script = `<script data-hero-preload>try{if(location.pathname==='/'){var s=JSON.parse(localStorage.getItem('kuraline:hero-slides')||'null'),u=s&&s[0]&&s[0].image_url;if(u){if(u.indexOf('carousel/lcp-hero-0.webp')>-1)u='/lcp-hero-0.webp';var l=document.createElement('link');l.rel='preload';l.as='image';l.href=u;l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}}catch(e){}</script>`;
+      const script = `<script data-hero-preload>(function(){try{if(location.pathname==='/'){var s=JSON.parse(localStorage.getItem('kuraline:hero-slides')||'null'),u=s&&s[0]&&s[0].image_url;if(u){if(u.indexOf('carousel/lcp-hero-0.webp')>-1)u='/lcp-hero-0.webp';if(document.querySelector('link[rel=preload][href="'+u+'"]'))return;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=u;l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}}catch(e){}})()</script>`;
       return html.replace('</head>', `    ${script}\n  </head>`);
     },
   };

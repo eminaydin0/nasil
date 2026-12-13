@@ -5785,14 +5785,15 @@ body.home-night-body .mobile-nav-user-card p {
 }
 
 .home-hero-go {
-  background: #f97316;
+  /* Beyaz yazı için WCAG AA kontrastı (≥4.5:1); #f97316 yalnızca 2.8:1 veriyordu */
+  background: #c2410c;
   color: #fff;
   padding: 0.85rem 1.2rem;
   box-shadow: 0 12px 30px -16px rgba(249, 115, 22, 0.9);
 }
 
 .home-hero-go:hover {
-  background: #ea580c;
+  background: #9a3412;
 }
 
 .home-hero-watch {
@@ -5984,9 +5985,11 @@ body.home-night-body .mobile-nav-user-card p {
   flex-wrap: wrap;
   gap: 1.35rem 1.7rem;
   margin: 1.7rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.home-hero-meter > div {
+.home-hero-meter > li {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -5994,7 +5997,8 @@ body.home-night-body .mobile-nav-user-card p {
   color: #f97316;
 }
 
-.home-hero-meter dd {
+.home-hero-meter-value {
+  display: block;
   margin: 0;
   color: #fafaf9;
   font-size: 1.45rem;
@@ -6003,7 +6007,8 @@ body.home-night-body .mobile-nav-user-card p {
   line-height: 1;
 }
 
-.home-hero-meter dt {
+.home-hero-meter-label {
+  display: block;
   margin-top: 0.15rem;
   color: #a8a29e;
   font-size: 0.72rem;

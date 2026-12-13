@@ -2,6 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://kuraline.xyz/oyun/the-last-of-us-part-ii</loc>
+    <lastmod>2026-12-12T23:18:19.554Z</lastmod>
+    <image:image>
+      <image:loc>https://image.api.playstation.com/vulcan/img/rnd/202010/2618/w48z6bzefZPrRcJHc7L8SO66.png</image:loc>
+      <image:title>The Last of Us Part II Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
+      <image:caption>Hayatta kalma mücadelesiyle dolu, duygu yüklü bir intikam hikayesi yaşamak isteyen tek kişilik oyunseverler için. Tek oyunculu ile oynanır. Süre yaklaşık 25</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/spider-man-2</loc>
+    <lastmod>2026-12-12T22:59:00.439Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/spider-man-2-1797116318654.webp</image:loc>
+      <image:title>Marvel&apos;s Spider-Man 2 Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
+      <image:caption>Örümcek Adam olarak New York&apos;u kurtar, yeni güçlerini keşfet ve ikonik düşmanlara karşı savaş. Tek oyunculu ile oynanır. Süre yaklaşık 30 dakika.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/zelda-tears-of-the-kingdom</loc>
+    <lastmod>2026-12-12T22:56:15.791Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/zelda-tears-of-the-kingdom-1797115980679.webp</image:loc>
+      <image:title>The Legend of Zelda: Tears of the Kingd… Rehberi | Kuralı Ne</image:title>
+      <image:caption>Hyrule krallığını kurtarmak için gökten yere keşfe çıkacağınız, macera dolu ödüllü bir açık dünya oyunu. Tek oyunculu ile oynanır. Süre yaklaşık 1 saat.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/league-of-legends</loc>
+    <lastmod>2026-12-12T22:55:26.691Z</lastmod>
+    <image:image>
+      <image:loc>https://media-cdn.t24.com.tr/media/library/2021/03/1614849266035-1.jpg</image:loc>
+      <image:title>League of Legends Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
+      <image:caption>Beşer kişilik takımlarla strateji kurup rakip üssü yok etmeye çalıştığınız rekabetçi ve heyecan dolu bir MOBA oyunudur. 5 kişi ile oynanır. Hazırlayın: Oyunu</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/control-resonant</loc>
+    <lastmod>2026-12-12T22:52:07.209Z</lastmod>
+    <image:image>
+      <image:loc>https://kuraline.xyz/media/control-resonant.webp</image:loc>
+      <image:title>CONTROL Resonant Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
+      <image:caption>Doğaüstü güçlerle gizemli binayı arındırıp hayatta kalın; tek kişilik sürükleyici bir aksiyon macerası. 1 kişi ile oynanır. Hazırlayın: Oyuna başlamadan önce</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/%C3%A7anak</loc>
+    <lastmod>2026-12-12T21:05:37.489Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/anak-1797109527730.webp</image:loc>
+      <image:title>Çanak Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
+      <image:caption>Ortadaki çanağı toplamak için şans ve risk yönetimini birleştiren, aile ve arkadaş ortamlarının vazgeçilmez kağıt oyunu. 2-4 kişi ile oynanır.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/dost-kaz%C4%B1%C4%9F%C4%B1</loc>
+    <lastmod>2026-12-12T21:03:58.588Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/dost-kaz-1797109431321.webp</image:loc>
+      <image:title>Dost Kazığı Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
+      <image:caption>Rakiplerinize kart kitleyip ceza almaktan kaçındığınız, arkadaş ortamlarının vazgeçilmezi eğlenceli bir iskambil oyunu. 3-4 kişi ile oynanır.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kuraline.xyz/oyun/bilye</loc>
+    <lastmod>2026-12-12T21:01:14.258Z</lastmod>
+    <image:image>
+      <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/bilye-1797109216719.webp</image:loc>
+      <image:title>Bilye Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
+      <image:caption>Kendi bilyenizle hedefleri vurarak en çok bilyeyi toplamayı amaçlayan, her yaştan oyuncuya hitap eden nostaljik bir oyun. 2+ kişi ile oynanır.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kuraline.xyz/oyun/kasik-oyunu</loc>
     <lastmod>2026-12-11T12:02:34.812Z</lastmod>
     <image:image>
@@ -119,15 +191,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://kuraline.xyz/oyun/league-of-legends</loc>
-    <lastmod>2026-12-11T11:49:26.090Z</lastmod>
-    <image:image>
-      <image:loc>https://media-cdn.t24.com.tr/media/library/2021/03/1614849266035-1.jpg</image:loc>
-      <image:title>League of Legends Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
-      <image:caption>Şampiyonunu seç, takım arkadaşlarınla strateji kur ve rakip üssünü yok et! 5 kişi ile oynanır. Arkadaşlarınla eğlenceli bir rekabete atıl. Hazırlık ve</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://kuraline.xyz/oyun/brawl-stars</loc>
     <lastmod>2026-12-11T11:49:25.777Z</lastmod>
     <image:image>
@@ -161,33 +224,6 @@
       <image:loc>https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/pubg-mobile-1786694652233.jpeg</image:loc>
       <image:title>PUBG Mobile Rehberi: Nasıl Oynanır, İpuçları | Kuralı Ne</image:title>
       <image:caption>PUBG Mobile, yüz oyuncunun hayatta kalma mücadelesi verdiği, nefes kesen bir battle royale oyunudur. 100 oyuncu battle royale ile oynanır. Süre yaklaşık 25</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/spider-man-2</loc>
-    <lastmod>2026-12-11T11:49:24.543Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/api/og?name=Marvel%27s+Spider-Man+2&amp;category=Konsol+Oyunlar%C4%B1&amp;players=Tek+oyunculu&amp;minutes=30</image:loc>
-      <image:title>Marvel&apos;s Spider-Man 2 Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
-      <image:caption>Örümcek Adam olarak New York&apos;u kurtar, yeni güçlerini keşfet ve ikonik düşmanlara karşı savaş. Tek oyunculu ile oynanır. Süre yaklaşık 30 dakika.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/zelda-tears-of-the-kingdom</loc>
-    <lastmod>2026-12-11T11:49:24.233Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/api/og?name=The+Legend+of+Zelda%3A+Tears+of+the+Kingdom&amp;category=Konsol+Oyunlar%C4%B1&amp;players=Tek+oyunculu&amp;minutes=60</image:loc>
-      <image:title>The Legend of Zelda: Tears of the Kingd… Rehberi | Kuralı Ne</image:title>
-      <image:caption>Hyrule&apos;un gökyüzüne ve yeraltına açılan açık dünya macerası. Tek oyunculu ile oynanır. Süre yaklaşık 1 saat. Ultrahand ile yarat. Nintendo eShop&apos;tan dijital</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/the-last-of-us-part-ii</loc>
-    <lastmod>2026-12-11T11:49:23.915Z</lastmod>
-    <image:image>
-      <image:loc>https://image.api.playstation.com/vulcan/img/rnd/202010/2618/w48z6bzefZPrRcJHc7L8SO66.png</image:loc>
-      <image:title>The Last of Us Part II Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
-      <image:caption>Hayatta kalma mücadelesiyle dolu, duygu yüklü bir intikam hikayesi yaşamak isteyen tek kişilik oyunseverler için. Tek oyunculu ile oynanır. Süre yaklaşık 25</image:caption>
     </image:image>
   </url>
   <url>
@@ -375,15 +411,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://kuraline.xyz/oyun/bilye</loc>
-    <lastmod>2026-12-11T11:49:16.992Z</lastmod>
-    <image:image>
-      <image:loc>https://images.pexels.com/photos/2923034/pexels-photo-2923034.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;dpr=1</image:loc>
-      <image:title>Bilye Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
-      <image:caption>Nişan alma ve bilye oyunu. 2+ kişi ile oynanır. Her oyuncunun bilyeleri vardır. Başlangıç çizgisi belirlenir. Oyuncular sırayla bilyeleri hedef çukura atmaya</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://kuraline.xyz/oyun/mangala</loc>
     <lastmod>2026-12-11T11:49:16.678Z</lastmod>
     <image:image>
@@ -426,24 +453,6 @@
       <image:loc>https://blog.ofix.com/wp-content/uploads/2022/01/papaz_kacti_ofix_blog.jpg</image:loc>
       <image:title>Papaz Kaçtı Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
       <image:caption>Papaz Kaçtı, aile ve arkadaşlarla oynanan, elinizde kalan son kartın bir Papaz olmamasını hedeflediğiniz keyifli bir kart oyunudur. 3-7 kişi ile oynanır.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/%C3%A7anak</loc>
-    <lastmod>2026-12-11T11:49:15.107Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/api/og?name=%C3%87anak&amp;category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&amp;players=2-4+ki%C5%9Fi</image:loc>
-      <image:title>Çanak Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
-      <image:caption>Hızlı refleks gerektiren oyun. 2-4 kişi ile oynanır. Deste oyunculara eşit dağıtılır. Oyuncular sırayla ellerinden birer kağıt ortaya atar. Üst üste aynı</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/dost-kaz%C4%B1%C4%9F%C4%B1</loc>
-    <lastmod>2026-12-11T11:49:14.801Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/api/og?name=Dost+Kaz%C4%B1%C4%9F%C4%B1&amp;category=Ka%C4%9F%C4%B1t+Oyunlar%C4%B1&amp;players=3-4+ki%C5%9Fi</image:loc>
-      <image:title>Dost Kazığı Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
-      <image:caption>Basit ve eğlenceli takma oyunu. 3-4 kişi ile oynanır. 52 kağıtlık deste kullanılır. Her oyuncuya eşit kağıt dağıtılır. İlk oyuncu bir kağıt atar, diğerleri aynı</image:caption>
     </image:image>
   </url>
   <url>
@@ -624,15 +633,6 @@
       <image:loc>https://kuraline.xyz/media/saklambac.webp</image:loc>
       <image:title>Saklambaç Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne</image:title>
       <image:caption>Evde en az üç kişiyle oynanan Saklambaçta amaç, ebeye yakalanmadan hedef noktaya ulaşıp güvenle sobelemektir. 3+ kişi ile oynanır. Belirleyin ev içindeki oyun</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://kuraline.xyz/oyun/control-resonant</loc>
-    <lastmod>2026-10-23T09:21:20.323Z</lastmod>
-    <image:image>
-      <image:loc>https://kuraline.xyz/media/control-resonant.webp</image:loc>
-      <image:title>CONTROL Resonant Rehberi: Nasıl Oynanır | Kuralı Ne</image:title>
-      <image:caption>CONTROL Resonant, Remedy Entertainment tarafından geliştirilen tek oyunculu aksiyon-macera RPG oyunudur. 1 kişi ile oynanır. Dylan Faden&apos;ın paranormale dönüşen</image:caption>
     </image:image>
   </url>
   <url>

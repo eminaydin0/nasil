@@ -3,7 +3,7 @@ import SEO from '../../components/common/SEO';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import { Link } from 'react-router-dom';
 import { PAGE_SEO, generateFAQSchema, SITE_CONFIG } from '../../constants/seo';
-import { SITE_TOOLS } from '../../constants/tools';
+import { SITE_TOOLS, toolPhoto } from '../../constants/tools';
 import { TOOLS_HUB_FAQS } from '../../constants/toolLandingCopy';
 
 const BOARD = [
@@ -26,7 +26,7 @@ function Shot({ tool, job, eager }) {
     <Link to={tool.link} className="tools-shot">
       <span className="tools-shot-visual">
         <img
-          src={tool.photo}
+          src={toolPhoto(tool.photo, 'md')}
           alt=""
           width="640"
           height="400"

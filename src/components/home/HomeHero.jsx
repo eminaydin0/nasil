@@ -252,29 +252,29 @@ function HomeHero({ games = [] }) {
             </div>
 
             {gameCount > 0 && categoryCount > 0 && (
-              <dl className="home-hero-meter">
-                <div>
+              <ul className="home-hero-meter">
+                <li>
                   <Gamepad2 size={18} aria-hidden />
                   <div>
-                    <dd>{gameCount}</dd>
-                    <dt>oyun rehberi</dt>
+                    <b className="home-hero-meter-value">{gameCount}</b>
+                    <span className="home-hero-meter-label">oyun rehberi</span>
                   </div>
-                </div>
-                <div>
+                </li>
+                <li>
                   <Layers size={18} aria-hidden />
                   <div>
-                    <dd>{categoryCount}</dd>
-                    <dt>kategori</dt>
+                    <b className="home-hero-meter-value">{categoryCount}</b>
+                    <span className="home-hero-meter-label">kategori</span>
                   </div>
-                </div>
-                <div>
+                </li>
+                <li>
                   <Wrench size={18} aria-hidden />
                   <div>
-                    <dd>{SITE_TOOLS.length}</dd>
-                    <dt>masa aracı</dt>
+                    <b className="home-hero-meter-value">{SITE_TOOLS.length}</b>
+                    <span className="home-hero-meter-label">masa aracı</span>
                   </div>
-                </div>
-              </dl>
+                </li>
+              </ul>
             )}
           </div>
 

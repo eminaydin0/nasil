@@ -193,3 +193,12 @@ export function getHomeTools(tools = SITE_TOOLS) {
 export function getRelatedTools(currentLink, limit = 4) {
   return SITE_TOOLS.filter((t) => t.link !== currentLink).slice(0, limit);
 }
+
+/**
+ * Araç fotoğrafının küçültülmüş WebP kopyası (scripts/make-tool-thumbs.mjs üretir).
+ * sm: 400px (küçük kartlar), md: 960px (öne çıkan / araçlar sayfası).
+ */
+export function toolPhoto(photo, size = 'sm') {
+  if (!photo) return photo;
+  return photo.replace(/\.(jpe?g|png)(\?.*)?$/i, `-${size}.webp$2`);
+}

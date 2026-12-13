@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { SITE_TOOLS } from '../../constants/tools';
+import { SITE_TOOLS, toolPhoto } from '../../constants/tools';
 
 function HomeToolRail() {
   const featured = SITE_TOOLS.find((tool) => tool.featured) || SITE_TOOLS[0];
@@ -23,7 +23,7 @@ function HomeToolRail() {
         <Link to={featured.link} className="home-tool-feature">
           {featured.photo ? (
             <img
-              src={featured.photo}
+              src={toolPhoto(featured.photo, 'md')}
               alt=""
               className="home-tool-feature-photo"
               width="720"
@@ -46,7 +46,7 @@ function HomeToolRail() {
             <Link key={tool.id} to={tool.link} className="home-tool-tile">
               {tool.photo ? (
                 <span className="home-tool-tile-shot">
-                  <img src={tool.photo} alt="" width="160" height="100" loading="lazy" />
+                  <img src={toolPhoto(tool.photo)} alt="" width="160" height="100" loading="lazy" decoding="async" />
                 </span>
               ) : null}
               <span className="home-tool-tile-copy">
