@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
+import { findSlugAlias } from '../utils/gameSlugAlias';
 
 export function useGame(slug) {
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
+  const [aliasSlug, setAliasSlug] = useState(null);
   const [viewCount, setViewCount] = useState(0);
 
   const loadGame = async () => {
@@ -14,6 +16,7 @@ export function useGame(slug) {
     setLoading(true);
     setError(null);
     setNotFound(false);
+    setAliasSlug(null);
     
     try {
       const fetchGame = () =>
@@ -32,6 +35,13 @@ export function useGame(slug) {
 
       if (gameError) throw gameError;
       if (!gameData) {
+        // Eski Türkçe karakterli slug (ör. site içi eski link): kayıtlı karşılığına yönlendir.
+        const { data: slugRows } = await supabase.from('games').select('slug');
+        const alias = findSlugAlias(slug, (slugRows || []).map((row) => row.slug));
+        if (alias) {
+          setAliasSlug(alias);
+          return;
+        }
         setNotFound(true);
         setGame(null);
         return;
@@ -109,5 +119,5 @@ export function useGame(slug) {
     loadGame();
   }, [slug]);
 
-  return { game, loading, error, notFound, viewCount, refetch: loadGame };
+  return { game, loading, error, notFound, aliasSlug, viewCount, refetch: loadGame };
 }

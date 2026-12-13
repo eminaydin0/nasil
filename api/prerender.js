@@ -19,6 +19,7 @@ import { canonicalNewsSlug, storedNewsSlug } from '../src/constants/newsSlugRedi
 import { categoryToSlug } from '../src/utils/categorySlug.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { isPublishableGame } from '../src/constants/sitemapRoutes.js';
+import { findSlugAlias, gamePath } from '../src/utils/gameSlugAlias.js';
 import { buildNewsStructuredData } from '../src/lib/seoEngine.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 
@@ -232,6 +233,11 @@ async function resolveNews(slug) {
   };
 }
 
+async function fetchGameSlugs() {
+  const { data } = await supabase.from('games').select('slug');
+  return (data || []).map((row) => row.slug);
+}
+
 async function resolveGame(slug) {
   const { data, error } = await supabase
     .from('games')
@@ -239,6 +245,11 @@ async function resolveGame(slug) {
     .eq('slug', slug)
     .maybeSingle();
 
+  if (!error && !data) {
+    // "pişti" ↔ "pisti": eski Türkçe karakterli adresler kayıtlı slug'a 301 ile gider.
+    const alias = findSlugAlias(slug, await fetchGameSlugs());
+    if (alias) return { redirect: `${SITE_URL}${gamePath(alias)}` };
+  }
   if (error || !data) return null;
 
   const title = getGameSeoHeadline(data.name, data.category);
@@ -309,7 +320,16 @@ async function resolveCompare(param) {
     supabase.from('games').select('slug, name, short_description, description, image, category, players, play_time_minutes').eq('slug', slugB).maybeSingle(),
   ]);
 
-  if (!a || !b) return null;
+  if (!a || !b) {
+    const slugs = await fetchGameSlugs();
+    const fixedA = a ? a.slug : findSlugAlias(slugA, slugs);
+    const fixedB = b ? b.slug : findSlugAlias(slugB, slugs);
+    if (fixedA && fixedB) {
+      const pair = `${fixedA}${COMPARISON_SEPARATOR}${fixedB}`;
+      return { redirect: `${SITE_URL}/karsilastir/${encodeURIComponent(pair)}` };
+    }
+    return null;
+  }
 
   const title = comparisonTitle(a, b);
   const description = comparisonDescription(a, b);

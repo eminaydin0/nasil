@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import SEO from '../../components/common/SEO';
 import Breadcrumb, { BREADCRUMB_TEMPLATES } from '../../components/common/Breadcrumb';
@@ -23,10 +23,11 @@ import {
   buildGameStructuredData,
 } from '../../lib/seoEngine';
 import { isPublishableGame } from '../../constants/sitemapRoutes';
+import { gamePath } from '../../utils/gameSlugAlias';
 
 function GameDetail() {
   const { slug } = useParams();
-  const { game, loading, notFound, viewCount, refetch } = useGame(slug);
+  const { game, loading, notFound, aliasSlug, viewCount, refetch } = useGame(slug);
   const [games, setGames] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
   const [commentRatingStats, setCommentRatingStats] = useState({ count: 0, average: 0 });
@@ -131,6 +132,10 @@ function GameDetail() {
   }, [game, aggregateRating]);
 
   const sections = useMemo(() => (game ? buildGameSections(game) : []), [game]);
+
+  if (aliasSlug) {
+    return <Navigate to={gamePath(aliasSlug)} replace />;
+  }
 
   if (loading) {
     return (

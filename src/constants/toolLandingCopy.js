@@ -60,8 +60,8 @@ export const TOOL_LANDING = {
       'Kalanı oku. Sıfırlanan elenir.',
     ],
     related: [
-      { to: '/oyun/düz-okey', label: 'Düz Okey kuralları' },
-      { to: '/oyun/perişan-okey', label: 'Perişan Okey nasıl oynanır' },
+      { to: '/oyun/duz-okey', label: 'Düz Okey kuralları' },
+      { to: '/oyun/perisan-okey', label: 'Perişan Okey nasıl oynanır' },
       { to: '/araclar/101-yazboz', label: '101 okey yazboz' },
     ],
     faqs: [
