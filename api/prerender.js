@@ -13,6 +13,7 @@ import {
   gameDescription,
   withBrand,
   stripHomeOnlySchemas,
+  headingFromTitle,
 } from '../src/lib/seoMeta.js';
 import { canonicalNewsSlug, storedNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { categoryToSlug } from '../src/utils/categorySlug.js';
@@ -131,7 +132,7 @@ function injectMeta(
   }
 
   const bodySnippet = `<div id="prerender-content">${
-    bodyHtml || `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(desc)}</p>`
+    bodyHtml || `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(desc)}</p>`
   }</div>`;
   return replaceRootContent(out, bodySnippet);
 }

@@ -27,7 +27,7 @@ import {
   buildNewsStructuredData,
 } from '../src/lib/seoEngine.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
-import { stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
+import { headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
@@ -280,8 +280,9 @@ function listBlock(heading, items, limit) {
 }
 
 /** Oyun sayfası için crawlable body. */
-function buildGameBody(game, meta) {
-  const parts = [`<h1>${escapeHtml(meta.title || game.name)}</h1>`];
+function buildGameBody(game) {
+  // Sayfadaki görünen H1 ile aynı (GameHeader); marka eki yalnız <title>'da kalır.
+  const parts = [`<h1>${escapeHtml(`${game.name} Nasıl Oynanır?`)}</h1>`];
   if (game.shortDescription) parts.push(`<p>${escapeHtml(game.shortDescription)}</p>`);
   if (game.description) {
     parts.push(`<p>${escapeHtml(stripMarkdown(game.description).slice(0, 600))}</p>`);
@@ -335,7 +336,7 @@ async function fetchDynamicRoutes() {
       image: game.image,
       imageAlt: `${game.name} — Kuralı Ne?`,
       structuredData: buildGameStructuredData(game),
-      bodyHtml: buildGameBody(game, meta),
+      bodyHtml: buildGameBody(game),
     });
 
     if (game.category) {
@@ -358,7 +359,7 @@ async function fetchDynamicRoutes() {
       title: meta.title,
       description: meta.description,
       keywords: meta.keywords,
-      bodyHtml: `<h1>${escapeHtml(meta.title)}</h1><ul>${listHtml}</ul>`,
+      bodyHtml: `<h1>${escapeHtml(headingFromTitle(meta.title))}</h1><ul>${listHtml}</ul>`,
     });
   });
 
@@ -373,7 +374,7 @@ async function fetchDynamicRoutes() {
         title: meta.title,
         description: meta.description,
         keywords: meta.keywords,
-        bodyHtml: `<h1>${escapeHtml(meta.title)}</h1><p>${escapeHtml(meta.description || '')}</p>`,
+        bodyHtml: `<h1>${escapeHtml(headingFromTitle(meta.title))}</h1><p>${escapeHtml(meta.description || '')}</p>`,
       });
     });
 
@@ -471,7 +472,7 @@ async function main() {
       path,
       bodyHtml:
         r.bodyHtml ||
-        `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><nav><a href="/oyunlar">Oyunlar</a> · <a href="/haberler">Haberler</a> · <a href="/ucretsiz-oyunlar">Bedava Oyunlar</a> · <a href="/indirimler">İndirimler</a> · <a href="/araclar">Araçlar</a></nav>`,
+        `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(description)}</p><nav><a href="/oyunlar">Oyunlar</a> · <a href="/haberler">Haberler</a> · <a href="/ucretsiz-oyunlar">Bedava Oyunlar</a> · <a href="/indirimler">İndirimler</a> · <a href="/araclar">Araçlar</a></nav>`,
     };
   });
 

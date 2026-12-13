@@ -69,6 +69,16 @@ export function questionParticle(phrase) {
   return 'mi';
 }
 
+/**
+ * <title> metninden sayfa içi H1 üretir: sondaki marka ekini atar
+ * ("X | Kuralı Ne", "X - Kuralı Ne?", "X — Kuralı Ne? | ..."). Baştaki marka korunur.
+ */
+export function headingFromTitle(title) {
+  const text = clean(title);
+  const stripped = text.replace(/\s*[|\-–—]\s*Kuralı Ne\??(\s*\|.*)?$/i, '').trim();
+  return stripped || text;
+}
+
 export function gameTitle(game) {
   const name = clean(game?.name);
   if (!name) return `Oyun Rehberi${BRAND_TAIL}`;
