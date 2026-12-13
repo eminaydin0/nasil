@@ -4,9 +4,21 @@ import { useDeals } from '../../hooks/useDeals';
 import { formatUsd } from '../../lib/cheapShark';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 
+function uniqueCheapest(deals) {
+  const best = new Map();
+  for (const deal of deals) {
+    const key = deal.gameId || deal.title.toLocaleLowerCase('tr-TR');
+    const prev = best.get(key);
+    if (!prev || deal.salePrice < prev.salePrice) best.set(key, deal);
+  }
+  // İlk geliş sırasını (fırsat puanı) koru
+  return deals.filter((deal) => best.get(deal.gameId || deal.title.toLocaleLowerCase('tr-TR')) === deal);
+}
+
 function HomeFreeShelf() {
-  const { deals, loading, error } = useDeals({ pageSize: 4, sortBy: 'Deal Rating' });
-  const rows = deals.slice(0, 4);
+  // Aynı oyun farklı mağazalardan birkaç kez gelebilir: fazladan çek, her oyunun en ucuzunu tut
+  const { deals, loading, error } = useDeals({ pageSize: 12, sortBy: 'Deal Rating' });
+  const rows = uniqueCheapest(deals).slice(0, 4);
 
   if (!loading && (error || rows.length === 0)) return null;
 

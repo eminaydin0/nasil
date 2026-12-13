@@ -13124,3 +13124,121 @@ body.home-night-body .comment-rule-select option {
   .news-article-page :is(.news-tts, .news-tts-mini).is-playing .news-tts-play::after { animation: none; }
   .news-article-page :is(.news-tts, .news-tts-mini) .news-tts-head { transition: none; }
 }
+
+/* ===== Ana sayfa — yılbaşı: kar + geri sayım şeridi (27 Aralık – 6 Ocak) ===== */
+.home-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.home-ny {
+  padding-top: 0.75rem;
+}
+
+.home-ny-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(249, 115, 22, 0.12), rgba(251, 191, 36, 0.08)),
+    rgba(20, 17, 14, 0.85);
+  padding: 0.3rem 0.3rem 0.3rem 0.95rem;
+  box-shadow: 0 10px 30px -18px rgba(249, 115, 22, 0.6);
+}
+
+.home-ny-text {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #d6d3d1;
+  white-space: nowrap;
+}
+
+.home-ny-text > svg {
+  color: #fbbf24;
+}
+
+.home-ny-text b,
+.home-ny-label b {
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+.home-ny-count {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.home-ny-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.2rem 0.45rem;
+}
+
+.home-ny-cell b {
+  color: #fafaf9;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-ny-cell:first-child b {
+  color: #fbbf24;
+}
+
+.home-ny-cell small {
+  color: #a8a29e;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.home-ny-snow-toggle {
+  display: grid;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #78716c;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home-ny-snow-toggle.is-on {
+  background: rgba(186, 230, 253, 0.12);
+  color: #bae6fd;
+}
+
+.home-ny-snow-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.home-ny-snow-toggle:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .home-ny-label {
+    display: none;
+  }
+}

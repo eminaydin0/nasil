@@ -12,6 +12,11 @@ const FALLBACK = {
     'Geleneksel Türk oyunları, yüzyıllardır nesilden nesile aktarılan kültürel mirasımızın önemli bir parçasıdır.\n\nTeknolojinin hızla geliştiği günümüzde, bu geleneksel oyunları dijital ortamda belgeleyerek gelecek nesillere aktarmak ve yaşatmak istiyoruz.',
 };
 
+function formatExact(n) {
+  const value = Math.max(0, Math.floor(Number(n) || 0));
+  return value > 0 ? value.toLocaleString('tr-TR') : '—';
+}
+
 function formatPlus(n) {
   const value = floorStat(n);
   if (value >= 5) return `${value.toLocaleString('tr-TR')}+`;
@@ -48,9 +53,9 @@ function HomeAbout() {
 
   const paragraphs = copy.content.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 4);
   const statsRow = [
-    { value: formatPlus(stats.games), label: 'Oyun rehberi' },
+    { value: formatExact(stats.games), label: 'Oyun rehberi' },
     { value: formatPlus(stats.reads), label: 'Okuma' },
-    { value: formatPlus(stats.categories), label: 'Kategori' },
+    { value: formatExact(stats.categories), label: 'Kategori' },
     { value: formatPlus(stats.comments), label: 'Topluluk yorumu' },
   ];
 

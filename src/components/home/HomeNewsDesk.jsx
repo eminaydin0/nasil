@@ -5,7 +5,7 @@ import { CARD_FALLBACK_IMAGE } from '../../constants/media';
 import { formatNewsDate } from '../../utils/newsContent';
 
 function HomeNewsDesk() {
-  const { posts, loading } = useNews({ limit: 5, sort: 'trending' });
+  const { posts, loading } = useNews({ limit: 5, sort: 'latest' });
   if (!loading && posts.length === 0) return null;
 
   const [featured, ...rest] = posts;

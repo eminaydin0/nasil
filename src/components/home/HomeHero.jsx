@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Gamepad2, Layers, Wrench } from 'lucide-react';
 import { LCP_HERO_IMAGE, heroImageSrc } from '../../constants/lcpHero';
 import { SITE_TOOLS } from '../../constants/tools';
+import { useSiteStats } from '../../hooks/useSiteStats';
 import { normalizeSlideHref } from './HeroCarousel';
 import { getSlides, readCachedSlides } from '../../lib/heroSlides';
 
@@ -192,10 +193,10 @@ function HomeHero({ games = [] }) {
   const [loading, setLoading] = useState(slides.length === 0);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const categoryCount = useMemo(
-    () => new Set(games.map((game) => game.category).filter(Boolean)).size,
-    [games]
-  );
+  // Alt bölümdeki (HomeAbout) sayılarla aynı kaynak: aktif kategori tablosu ve oyun sayısı
+  const { stats } = useSiteStats();
+  const gameCount = stats.games || games.length;
+  const categoryCount = stats.categories;
   const active = slides[index] || FALLBACK_SLIDE;
   const heading = titleParts(active.title);
   const kicker = (active.badge || '').trim() || FALLBACK_SLIDE.badge;
@@ -250,12 +251,12 @@ function HomeHero({ games = [] }) {
               </div>
             </div>
 
-            {games.length > 0 && (
+            {gameCount > 0 && categoryCount > 0 && (
               <dl className="home-hero-meter">
                 <div>
                   <Gamepad2 size={18} aria-hidden />
                   <div>
-                    <dd>{games.length}</dd>
+                    <dd>{gameCount}</dd>
                     <dt>oyun rehberi</dt>
                   </div>
                 </div>
