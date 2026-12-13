@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { ThumbsUp, ThumbsDown, ChevronDown, ChevronUp, Shuffle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ThumbsUp, ChevronDown, ChevronUp, Shuffle, Star, MessageCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
-import StarRating from '../common/StarRating';
 import { supabase } from '../../lib/supabase';
 import { trackCommentSubmit } from '../../utils/analytics';
 import { useAuth } from '../../context/AuthContext';
@@ -20,86 +20,211 @@ const checkHouseRuleSupport = () => {
   return houseRuleSupport;
 };
 
+const COMMENT_MIN_LENGTH = 10;
+const COMMENT_MAX_LENGTH = 1000;
+const INITIAL_COMMENTS_SHOW = 15;
+const INITIAL_REPLIES_SHOW = 3;
+const RATING_LABELS = ['', 'Kötü', 'Fena değil', 'İyi', 'Çok iyi', 'Harika!'];
+const SORT_OPTIONS = [
+  { value: 'popular', label: 'En popüler' },
+  { value: 'newest', label: 'En yeni' },
+  { value: 'oldest', label: 'En eski' },
+  { value: 'highest', label: 'En yüksek puan' },
+  { value: 'lowest', label: 'En düşük puan' },
+];
+
 const shortRule = (text, max = 60) => {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
 };
 
-const getAvatarColor = (name) => {
-  const colors = [
-    'bg-red-500', 'bg-orange-500', 'bg-amber-500',
-    'bg-yellow-500', 'bg-lime-500', 'bg-green-500',
-    'bg-emerald-500', 'bg-teal-500', 'bg-cyan-500',
-    'bg-sky-500', 'bg-blue-500', 'bg-indigo-500',
-    'bg-violet-500', 'bg-purple-500', 'bg-fuchsia-500',
-    'bg-pink-500', 'bg-rose-500',
-  ];
-  if (!name) return colors[0];
+const AVATAR_COLORS = [
+  '#ef4444', '#f97316', '#d97706', '#65a30d', '#16a34a', '#059669', '#0d9488',
+  '#0891b2', '#0284c7', '#2563eb', '#4f46e5', '#7c3aed', '#9333ea', '#c026d3', '#db2777', '#e11d48',
+];
+
+const avatarColor = (name) => {
   let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return colors[Math.abs(hash) % colors.length];
+  for (const ch of String(name || '')) hash = ch.charCodeAt(0) + ((hash << 5) - hash);
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
 };
 
-const getInitials = (name) => {
-  if (!name) return 'M';
-  return name
-    .split(' ')
+const initials = (name) =>
+  String(name || 'M')
+    .split(/\s+/)
+    .filter(Boolean)
     .slice(0, 2)
     .map((word) => word[0])
     .join('')
-    .toUpperCase();
-};
+    .toLocaleUpperCase('tr-TR') || 'M';
 
+/** Misafir adı ziyaretler arasında aynı kalır (eskiden her oturumda değişiyordu). */
 const getOrCreateGuestName = () => {
   if (typeof window === 'undefined') return 'Misafir';
-  let name = sessionStorage.getItem('guest_display_name');
-  if (!name) {
-    const num = Math.floor(1000 + Math.random() * 9000);
-    name = `Misafir ${num}`;
-    sessionStorage.setItem('guest_display_name', name);
+  try {
+    let name = localStorage.getItem('guest_display_name') || sessionStorage.getItem('guest_display_name');
+    if (!name) name = `Misafir ${Math.floor(1000 + Math.random() * 9000)}`;
+    localStorage.setItem('guest_display_name', name);
+    return name;
+  } catch {
+    return 'Misafir';
   }
-  return name;
 };
 
-const formatRelativeTime = (dateObj) => {
-  if (!dateObj || Number.isNaN(dateObj.getTime())) return '';
-  const diffSec = Math.floor((Date.now() - dateObj.getTime()) / 1000);
-  if (diffSec < 60) return 'Az önce';
-  const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin} dakika önce`;
-  const diffHour = Math.floor(diffMin / 60);
-  if (diffHour < 24) return `${diffHour} saat önce`;
-  const diffDay = Math.floor(diffHour / 24);
-  if (diffDay < 7) return `${diffDay} gün önce`;
-  const diffWeek = Math.floor(diffDay / 7);
-  if (diffWeek < 5) return `${diffWeek} hafta önce`;
-  const diffMonth = Math.floor(diffDay / 30);
-  if (diffMonth < 12) return `${diffMonth} ay önce`;
-  const diffYear = Math.floor(diffDay / 365);
-  return `${diffYear} yıl önce`;
+const toDate = (value) => {
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
 };
 
-const COMMENT_MIN_LENGTH = 10;
-const COMMENT_MAX_LENGTH = 1000;
-const INITIAL_COMMENTS_SHOW = 15;
-const INITIAL_REPLIES_SHOW = 2;
+const formatRelativeTime = (date) => {
+  if (!date) return '';
+  const sec = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (sec < 60) return 'Az önce';
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min} dakika önce`;
+  const hour = Math.floor(min / 60);
+  if (hour < 24) return `${hour} saat önce`;
+  const day = Math.floor(hour / 24);
+  if (day < 7) return `${day} gün önce`;
+  if (day < 35) return `${Math.floor(day / 7)} hafta önce`;
+  if (day < 365) return `${Math.floor(day / 30)} ay önce`;
+  return `${Math.floor(day / 365)} yıl önce`;
+};
 
-function Avatar({ name, avatarUrl, size = 'md' }) {
-  const sizeClass = size === 'sm' ? 'w-6 h-6 text-[10px]' : 'w-10 h-10 text-sm';
-  const color = getAvatarColor(name);
+const newReplyId = () =>
+  typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
+/**
+ * Yanıtlar veritabanında iç içe tutulabiliyor (eski kayıtlar). Ekranda tek seviye gösterilir:
+ * bir yanıta verilen yanıt "@isim" ile işaretlenir. Üst yoruma verilen yanıtta isim tekrar edilmez.
+ */
+function flattenReplies(replies, topAuthor) {
+  const out = [];
+  const walk = (list, parentName) => {
+    (list || []).forEach((reply) => {
+      if (!reply) return;
+      let mention = reply.mentionName || parentName || null;
+      if (mention && parentName === null && mention === topAuthor) mention = null;
+      out.push({ ...reply, dateObj: toDate(reply.dateObj || reply.date), mention });
+      if (reply.replies?.length) walk(reply.replies, reply.name);
+    });
+  };
+  walk(replies, null);
+  return out.sort((a, b) => (a.dateObj?.getTime() || 0) - (b.dateObj?.getTime() || 0));
+}
+
+function formatComment(row) {
+  return {
+    id: row.id,
+    name: row.author_name,
+    avatar: row.avatar_url,
+    rating: row.rating || 0,
+    comment: row.content,
+    authorUserId: row.author_user_id || null,
+    dateObj: toDate(row.created_at),
+    likes: row.likes || 0,
+    replies: Array.isArray(row.replies) ? row.replies : [],
+    isTestimonial: row.is_testimonial || false,
+    kind: row.kind || 'yorum',
+    ruleIndex: Number.isInteger(row.rule_index) ? row.rule_index : null,
+  };
+}
+
+function Avatar({ name, avatarUrl, size = 36 }) {
   return (
-    <div
-      className={`${sizeClass} shrink-0 rounded-full flex items-center justify-center text-white font-semibold overflow-hidden ${!avatarUrl ? color : ''}`}
+    <span
+      className="cmt-avatar"
+      style={{ width: size, height: size, fontSize: size * 0.38, background: avatarUrl ? undefined : avatarColor(name) }}
+      aria-hidden="true"
     >
       {avatarUrl ? (
-        <img src={avatarUrl} alt={name} width="40" height="40" loading="lazy" className="w-full h-full object-cover" />
+        <img src={avatarUrl} alt="" width={size} height={size} loading="lazy" referrerPolicy="no-referrer" />
       ) : (
-        getInitials(name)
+        initials(name)
       )}
+    </span>
+  );
+}
+
+function Stars({ value, size = 13 }) {
+  return (
+    <span className="cmt-stars" role="img" aria-label={`5 üzerinden ${value} puan`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <Star key={n} size={size} className={n <= value ? 'cmt-star cmt-star--on' : 'cmt-star'} aria-hidden="true" />
+      ))}
+    </span>
+  );
+}
+
+function StarInput({ value, onChange }) {
+  const [hover, setHover] = useState(0);
+  const shown = hover || value;
+  return (
+    <div className="cmt-rate">
+      <div className="cmt-rate__stars" role="radiogroup" aria-label="Puanın" onMouseLeave={() => setHover(0)}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            role="radio"
+            aria-checked={value === n}
+            aria-label={`${n} yıldız — ${RATING_LABELS[n]}`}
+            className={`cmt-rate__btn${n <= shown ? ' is-on' : ''}`}
+            onMouseEnter={() => setHover(n)}
+            onFocus={() => setHover(n)}
+            onBlur={() => setHover(0)}
+            onClick={() => onChange(value === n ? 0 : n)}
+          >
+            <Star size={22} aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <span className="cmt-rate__label">{shown ? RATING_LABELS[shown] : 'Puan ver'}</span>
     </div>
+  );
+}
+
+function TimeAgo({ date }) {
+  if (!date) return null;
+  return (
+    <time
+      className="cmt-time"
+      dateTime={date.toISOString()}
+      title={date.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' })}
+    >
+      {formatRelativeTime(date)}
+    </time>
+  );
+}
+
+/** Otomatik büyüyen textarea; Esc iptal, Ctrl/⌘+Enter gönder. */
+function GrowingTextarea({ value, onChange, onSubmit, onCancel, minRows = 2, ...rest }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }, [value]);
+  return (
+    <textarea
+      ref={ref}
+      rows={minRows}
+      value={value}
+      maxLength={COMMENT_MAX_LENGTH}
+      onChange={(e) => onChange(e.target.value.slice(0, COMMENT_MAX_LENGTH))}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && onCancel) {
+          e.preventDefault();
+          onCancel();
+        } else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && onSubmit) {
+          e.preventDefault();
+          onSubmit();
+        }
+      }}
+      className="cmt-textarea"
+      {...rest}
+    />
   );
 }
 
@@ -108,53 +233,36 @@ function CommentSection({ gameId, gameName, gameSlug, rules = [] }) {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sortBy, setSortBy] = useState('popular');
-  const [likedComments, setLikedComments] = useState(new Set());
+  const [likedComments, setLikedComments] = useState(() => new Set());
+  const [pendingLikes, setPendingLikes] = useState(() => new Set());
   const [visibleCount, setVisibleCount] = useState(INITIAL_COMMENTS_SHOW);
   const [submitting, setSubmitting] = useState(false);
-  const [replyingSubmitting, setReplyingSubmitting] = useState(false);
-
-  const [replyingTo, setReplyingTo] = useState(null);
+  const [replySubmitting, setReplySubmitting] = useState(false);
+  const [replyTarget, setReplyTarget] = useState(null); // { commentId, replyId, mention }
   const [replyText, setReplyText] = useState('');
+  const [expandedThreads, setExpandedThreads] = useState(() => new Set());
+  const [justAdded, setJustAdded] = useState(null);
 
-  const currentUserName = user?.user_metadata?.full_name || getOrCreateGuestName();
+  const [guestName] = useState(getOrCreateGuestName);
+  const currentUserName = user?.user_metadata?.full_name || guestName;
   const currentUserAvatar = user?.user_metadata?.avatar_url || null;
 
-  const [newComment, setNewComment] = useState({ rating: 0, comment: '' });
+  const [draft, setDraft] = useState({ rating: 0, comment: '' });
   const [composerOpen, setComposerOpen] = useState(false);
   const [houseRulesOn, setHouseRulesOn] = useState(false);
   const [composerKind, setComposerKind] = useState('yorum');
   const [composerRule, setComposerRule] = useState('');
   const [kindFilter, setKindFilter] = useState('all');
-  const newCommentRef = useRef(null);
   const composerRef = useRef(null);
+
+  const isHouseRule = houseRulesOn && composerKind === 'ev-kurali';
 
   const loadComments = useCallback(async () => {
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .from('comments')
-        .select('*')
-        .eq('game_id', gameId);
-
+      const { data, error } = await supabase.from('comments').select('*').eq('game_id', gameId);
       if (error) throw error;
-
-      const formattedComments = data.map((c) => ({
-        id: c.id,
-        name: c.author_name,
-        avatar: c.avatar_url,
-        rating: c.rating,
-        comment: c.content,
-        author_user_id: c.author_user_id || null,
-        dateObj: new Date(c.created_at),
-        date: new Date(c.created_at).toLocaleDateString('tr-TR'),
-        likes: c.likes || 0,
-        replies: c.replies || [],
-        isTestimonial: c.is_testimonial || false,
-        kind: c.kind || 'yorum',
-        ruleIndex: Number.isInteger(c.rule_index) ? c.rule_index : null,
-      }));
-
-      setComments(formattedComments);
+      setComments((data || []).map(formatComment));
     } catch (error) {
       console.error('Error loading comments:', error);
       toast.error('Yorumlar yüklenirken bir sorun oluştu.');
@@ -178,6 +286,13 @@ function CommentSection({ gameId, gameName, gameSlug, rules = [] }) {
     };
   }, []);
 
+  const resetComposer = useCallback(() => {
+    setComposerOpen(false);
+    setDraft({ rating: 0, comment: '' });
+    setComposerKind('yorum');
+    setComposerRule('');
+  }, []);
+
   useEffect(() => {
     if (!houseRulesOn) return undefined;
     const onHouseRule = (event) => {
@@ -185,9 +300,7 @@ function CommentSection({ gameId, gameName, gameSlug, rules = [] }) {
       setComposerKind('ev-kurali');
       setComposerRule(Number.isInteger(idx) ? String(idx) : '');
       setComposerOpen(true);
-      setTimeout(() => {
-        composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 50);
+      setTimeout(() => composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
     };
     window.addEventListener(HOUSE_RULE_EVENT, onHouseRule);
     return () => window.removeEventListener(HOUSE_RULE_EVENT, onHouseRule);
@@ -195,567 +308,519 @@ function CommentSection({ gameId, gameName, gameSlug, rules = [] }) {
 
   useEffect(() => {
     setVisibleCount(INITIAL_COMMENTS_SHOW);
-    setReplyingTo(null);
+    setReplyTarget(null);
     setReplyText('');
-    setComposerOpen(false);
-    setComposerKind('yorum');
-    setComposerRule('');
+    setExpandedThreads(new Set());
     setKindFilter('all');
-  }, [gameId]);
+    resetComposer();
+  }, [gameId, resetComposer]);
 
   useEffect(() => {
-    const storedLikes = JSON.parse(localStorage.getItem('liked_comments') || '[]');
-    const likesSet = new Set(storedLikes);
-    setLikedComments(likesSet);
-
-    const syncLikes = async () => {
-      if (!user) return;
-
-      try {
-        const { data, error } = await supabase
-          .from('comment_likes')
-          .select('comment_id')
-          .eq('user_id', user.id);
-
-        if (!error && data) {
-          const dbLikes = data.map((l) => l.comment_id);
-          const newSet = new Set([...likesSet, ...dbLikes]);
-          setLikedComments(newSet);
-          localStorage.setItem('liked_comments', JSON.stringify([...newSet]));
-        }
-      } catch (err) {
-        console.error('Error syncing likes:', err);
-      }
-    };
-
-    syncLikes();
+    let stored = [];
+    try {
+      stored = JSON.parse(localStorage.getItem('liked_comments') || '[]');
+    } catch {
+      stored = [];
+    }
+    const likes = new Set(stored);
+    setLikedComments(likes);
+    if (!user) return;
+    supabase
+      .from('comment_likes')
+      .select('comment_id')
+      .eq('user_id', user.id)
+      .then(({ data, error }) => {
+        if (error || !data) return;
+        const merged = new Set([...likes, ...data.map((row) => row.comment_id)]);
+        setLikedComments(merged);
+        localStorage.setItem('liked_comments', JSON.stringify([...merged]));
+      });
   }, [user]);
 
-  const houseRuleCount = useMemo(
-    () => comments.filter((c) => c.kind === 'ev-kurali').length,
-    [comments]
-  );
+  useEffect(() => {
+    if (!justAdded) return undefined;
+    const timer = setTimeout(() => {
+      document.getElementById(justAdded)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+    const clear = setTimeout(() => setJustAdded(null), 2400);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(clear);
+    };
+  }, [justAdded]);
+
+  const houseRuleCount = useMemo(() => comments.filter((c) => c.kind === 'ev-kurali').length, [comments]);
+
+  const ratingSummary = useMemo(() => {
+    const rated = comments.filter((c) => c.rating > 0);
+    if (!rated.length) return null;
+    return { count: rated.length, average: rated.reduce((sum, c) => sum + c.rating, 0) / rated.length };
+  }, [comments]);
 
   const sortedComments = useMemo(() => {
-    const sorted = kindFilter === 'ev-kurali'
-      ? comments.filter((c) => c.kind === 'ev-kurali')
-      : [...comments];
-    switch (sortBy) {
-      case 'newest':
-        return sorted.sort((a, b) => b.dateObj - a.dateObj);
-      case 'oldest':
-        return sorted.sort((a, b) => a.dateObj - b.dateObj);
-      case 'highest':
-        return sorted.sort((a, b) => b.rating - a.rating);
-      case 'lowest':
-        return sorted.sort((a, b) => a.rating - b.rating);
-      case 'popular':
-      default:
-        return sorted.sort((a, b) => b.likes - a.likes);
-    }
+    const list = kindFilter === 'ev-kurali' ? comments.filter((c) => c.kind === 'ev-kurali') : [...comments];
+    const newest = (a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0);
+    const byKey = {
+      newest,
+      oldest: (a, b) => -newest(a, b),
+      highest: (a, b) => b.rating - a.rating || newest(a, b),
+      lowest: (a, b) => (a.rating || 6) - (b.rating || 6) || newest(a, b),
+      popular: (a, b) => b.likes - a.likes || b.replies.length - a.replies.length || newest(a, b),
+    };
+    return list.sort(byKey[sortBy] || byKey.popular);
   }, [comments, sortBy, kindFilter]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const visibleComments = sortedComments.slice(0, visibleCount);
+  const hasMoreComments = sortedComments.length > visibleCount;
 
-    const trimmed = newComment.comment.trim();
-    const isHouseRule = houseRulesOn && composerKind === 'ev-kurali';
+  const isMine = useCallback(
+    (authorUserId, name) => (user?.id ? authorUserId === user.id : name === guestName),
+    [user, guestName]
+  );
 
-    if (!trimmed || (!isHouseRule && newComment.rating === 0)) {
-      toast.error(isHouseRule ? 'Lütfen sizde nasıl oynandığını yazın.' : 'Lütfen puan verin ve yorumunuzu yazın.');
-      return;
-    }
-    if (trimmed.length < COMMENT_MIN_LENGTH) {
-      toast.error(`Yorum en az ${COMMENT_MIN_LENGTH} karakter olmalıdır.`);
-      return;
-    }
-    if (trimmed.length > COMMENT_MAX_LENGTH) {
-      toast.error(`Yorum en fazla ${COMMENT_MAX_LENGTH} karakter olabilir.`);
-      return;
-    }
+  const notify = async (userId, payload) => {
+    if (!user?.id || !userId || userId === user.id) return;
+    await supabase.from('notifications').insert({
+      user_id: userId,
+      link: gameSlug ? `/oyun/${gameSlug}#yorumlar` : '#yorumlar',
+      ...payload,
+    });
+  };
 
+  // ── Yorum gönder ──
+  const trimmed = draft.comment.trim();
+  const needsRating = !isHouseRule && draft.rating === 0;
+  const tooShort = trimmed.length < COMMENT_MIN_LENGTH;
+  const canSubmit = !submitting && !needsRating && !tooShort;
+  const composerHint = needsRating
+    ? 'Paylaşmak için yıldızlarla puan ver.'
+    : tooShort
+      ? `En az ${COMMENT_MIN_LENGTH} karakter (${trimmed.length}/${COMMENT_MIN_LENGTH})`
+      : `${draft.comment.length}/${COMMENT_MAX_LENGTH}`;
+
+  const handleSubmit = async (event) => {
+    event?.preventDefault();
+    if (!canSubmit) return;
     setSubmitting(true);
     try {
-      const commentData = {
-        game_id: gameId,
-        author_name: currentUserName,
-        avatar_url: currentUserAvatar,
-        content: trimmed,
-        rating: newComment.rating > 0 ? newComment.rating : null,
-        likes: 0,
-        replies: [],
-        is_testimonial: false,
-        ...(user?.id && { author_user_id: user.id }),
-        ...(isHouseRule && {
-          kind: 'ev-kurali',
-          rule_index: composerRule === '' ? null : Number(composerRule),
-        }),
-      };
-
       const { data, error } = await supabase
         .from('comments')
-        .insert([commentData])
+        .insert([
+          {
+            game_id: gameId,
+            author_name: currentUserName,
+            avatar_url: currentUserAvatar,
+            content: trimmed,
+            rating: draft.rating > 0 ? draft.rating : null,
+            likes: 0,
+            replies: [],
+            is_testimonial: false,
+            ...(user?.id && { author_user_id: user.id }),
+            ...(isHouseRule && {
+              kind: 'ev-kurali',
+              rule_index: composerRule === '' ? null : Number(composerRule),
+            }),
+          },
+        ])
         .select()
         .single();
-
       if (error) throw error;
 
-      const formattedComment = {
-        id: data.id,
-        name: data.author_name,
-        avatar: data.avatar_url,
-        rating: data.rating,
-        comment: data.content,
-        dateObj: new Date(data.created_at),
-        date: new Date(data.created_at).toLocaleDateString('tr-TR'),
-        likes: 0,
-        replies: [],
-        isTestimonial: false,
-        kind: data.kind || 'yorum',
-        ruleIndex: Number.isInteger(data.rule_index) ? data.rule_index : null,
-      };
-
-      setComments([formattedComment, ...comments]);
-      setNewComment({ rating: 0, comment: '' });
-      setComposerOpen(false);
-      setComposerKind('yorum');
-      setComposerRule('');
-      setVisibleCount((c) => c + 1);
-
-      trackCommentSubmit(gameName || 'Unknown', gameId, newComment.rating);
-      toast.success(isHouseRule ? 'Ev kuralınız paylaşıldı!' : 'Yorumunuz paylaşıldı!');
-
-      setTimeout(() => {
-        newCommentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
+      const created = formatComment(data);
+      setComments((prev) => [created, ...prev]);
+      // Yeni yorum, seçili sıralamadan bağımsız olarak hemen görünsün
+      setSortBy('newest');
+      if (isHouseRule) setKindFilter('all');
+      setVisibleCount((c) => Math.max(c, INITIAL_COMMENTS_SHOW));
+      setJustAdded(`yorum-${created.id}`);
+      trackCommentSubmit(gameName || 'Unknown', gameId, draft.rating);
+      toast.success(isHouseRule ? 'Ev kuralın paylaşıldı!' : 'Yorumun paylaşıldı!');
+      resetComposer();
     } catch (error) {
       console.error('Error saving comment:', error);
-      toast.error('Yorum kaydedilemedi. Tekrar deneyin.');
+      toast.error('Yorum kaydedilemedi. Tekrar dene.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleReplySubmit = async (commentId, parentReplyId = null, mentionName = null) => {
-    const trimmed = replyText.trim();
-    if (!trimmed) {
-      toast.error('Lütfen yanıtınızı yazın.');
-      return;
-    }
-    if (trimmed.length > COMMENT_MAX_LENGTH) {
-      toast.error(`Yanıt en fazla ${COMMENT_MAX_LENGTH} karakter olabilir.`);
-      return;
-    }
-    setReplyingSubmitting(true);
+  // ── Yanıt gönder ──
+  const openReply = (commentId, replyId = null, mention = null, replyUserId = null) => {
+    const same = replyTarget && replyTarget.commentId === commentId && replyTarget.replyId === replyId;
+    setReplyTarget(same ? null : { commentId, replyId, mention, replyUserId });
+    setReplyText('');
+  };
 
+  const cancelReply = () => {
+    setReplyTarget(null);
+    setReplyText('');
+  };
+
+  const handleReplySubmit = async () => {
+    const text = replyText.trim();
+    if (!text || !replyTarget || replySubmitting) return;
+    const { commentId, mention, replyUserId } = replyTarget;
     const reply = {
-      id: Date.now(),
-      text: trimmed,
-      date: new Date().toLocaleDateString('tr-TR'),
-      dateObj: new Date(),
-      time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+      id: newReplyId(),
+      text,
+      dateObj: new Date().toISOString(),
       name: currentUserName,
       avatar: currentUserAvatar,
-      mentionName: mentionName || null,
+      mentionName: mention || null,
+      userId: user?.id || null,
       likes: 0,
-      replies: [],
     };
 
-    const updatedComments = comments.map((c) => {
-      if (c.id === commentId) {
-        if (parentReplyId) {
-          const addReplyToNested = (replies) =>
-            replies.map((r) => {
-              if (r.id === parentReplyId) {
-                return { ...r, replies: [...(r.replies || []), reply] };
-              }
-              if (r.replies?.length) {
-                return { ...r, replies: addReplyToNested(r.replies) };
-              }
-              return r;
-            });
-
-          return { ...c, replies: addReplyToNested(c.replies || []) };
-        }
-        return { ...c, replies: [...(c.replies || []), reply] };
-      }
-      return c;
-    });
-
-    setComments(updatedComments);
+    const before = comments;
+    setReplySubmitting(true);
+    // İyimser güncelleme: yanıt hemen görünür, zincir açılır.
+    setComments((prev) => prev.map((c) => (c.id === commentId ? { ...c, replies: [...c.replies, reply] } : c)));
+    setExpandedThreads((prev) => new Set(prev).add(commentId));
+    setJustAdded(`yanit-${reply.id}`);
+    setReplyTarget(null);
+    setReplyText('');
 
     try {
-      const targetComment = updatedComments.find((c) => c.id === commentId);
-      await supabase.from('comments').update({ replies: targetComment.replies }).eq('id', commentId);
+      // Sayfadaki kopyayı değil veritabanındaki güncel listeyi temel al: aynı anda yazılan
+      // ya da sayfa açıkken gelen yanıtlar ezilmesin.
+      const { data: fresh, error: readError } = await supabase
+        .from('comments')
+        .select('replies')
+        .eq('id', commentId)
+        .single();
+      if (readError) throw readError;
+      const replies = [...(Array.isArray(fresh?.replies) ? fresh.replies : []), reply];
+      const { error } = await supabase.from('comments').update({ replies }).eq('id', commentId);
+      if (error) throw error;
+      setComments((prev) => prev.map((c) => (c.id === commentId ? { ...c, replies } : c)));
 
-      const commentRepliedTo = comments.find((c) => c.id === commentId);
-      if (user?.id && commentRepliedTo?.author_user_id && commentRepliedTo.author_user_id !== user.id) {
-        const link = gameSlug ? `/oyun/${gameSlug}` : '#yorumlar';
-        await supabase.from('notifications').insert({
-          user_id: commentRepliedTo.author_user_id,
+      const parent = before.find((c) => c.id === commentId);
+      const snippet = `${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`;
+      await notify(parent?.authorUserId, {
+        type: 'comment_reply',
+        title: 'Yorumuna yanıt verildi',
+        content: `${currentUserName}: ${snippet}`,
+        icon: '💬',
+      });
+      if (replyUserId && replyUserId !== parent?.authorUserId) {
+        await notify(replyUserId, {
           type: 'comment_reply',
-          title: 'Yorumuna yanıt verildi',
-          content: `${currentUserName} yorumuna yanıt yazdı: ${trimmed.slice(0, 60)}${trimmed.length > 60 ? '…' : ''}`,
-          link,
+          title: 'Yanıtına yanıt verildi',
+          content: `${currentUserName}: ${snippet}`,
           icon: '💬',
         });
       }
-
-      setReplyText('');
-      setReplyingTo(null);
-      toast.success('Yanıtınız eklendi.');
     } catch (error) {
       console.error('Reply error:', error);
-      toast.error('Yanıt kaydedilemedi. Tekrar deneyin.');
+      setComments(before);
+      setReplyTarget(replyTarget);
+      setReplyText(text);
+      toast.error('Yanıt kaydedilemedi. Tekrar dene.');
     } finally {
-      setReplyingSubmitting(false);
+      setReplySubmitting(false);
     }
   };
 
+  // ── Beğeni ──
   const handleLike = async (commentId) => {
-    const isLiked = likedComments.has(commentId);
+    if (pendingLikes.has(commentId)) return;
+    const wasLiked = likedComments.has(commentId);
+    const delta = wasLiked ? -1 : 1;
+    const nextLiked = new Set(likedComments);
+    if (wasLiked) nextLiked.delete(commentId);
+    else nextLiked.add(commentId);
 
-    const updatedComments = comments.map((c) =>
-      c.id === commentId ? { ...c, likes: isLiked ? Math.max(0, c.likes - 1) : c.likes + 1 } : c
-    );
-    setComments(updatedComments);
-
-    const newLikedSet = new Set(likedComments);
-    if (isLiked) {
-      newLikedSet.delete(commentId);
-    } else {
-      newLikedSet.add(commentId);
-    }
-    setLikedComments(newLikedSet);
-    localStorage.setItem('liked_comments', JSON.stringify([...newLikedSet]));
+    setPendingLikes((prev) => new Set(prev).add(commentId));
+    setLikedComments(nextLiked);
+    localStorage.setItem('liked_comments', JSON.stringify([...nextLiked]));
+    setComments((prev) => prev.map((c) => (c.id === commentId ? { ...c, likes: Math.max(0, c.likes + delta) } : c)));
 
     try {
       if (user) {
-        if (isLiked) {
-          await supabase.from('comment_likes').delete().eq('user_id', user.id).eq('comment_id', commentId);
-        } else {
-          await supabase.from('comment_likes').insert({ user_id: user.id, comment_id: commentId });
-        }
+        if (wasLiked) await supabase.from('comment_likes').delete().eq('user_id', user.id).eq('comment_id', commentId);
+        else await supabase.from('comment_likes').insert({ user_id: user.id, comment_id: commentId });
       }
+      // Sayıyı veritabanındaki güncel değer üzerinden değiştir (başkasının beğenisi ezilmesin).
+      const { data } = await supabase.from('comments').select('likes').eq('id', commentId).single();
+      const likes = Math.max(0, (data?.likes || 0) + delta);
+      await supabase.from('comments').update({ likes }).eq('id', commentId);
+      setComments((prev) => prev.map((c) => (c.id === commentId ? { ...c, likes } : c)));
 
-      const targetComment = updatedComments.find((c) => c.id === commentId);
-      await supabase.from('comments').update({ likes: targetComment.likes }).eq('id', commentId);
-
-      if (!isLiked && user) {
-        const commentLiked = comments.find((c) => c.id === commentId);
-        if (commentLiked?.author_user_id && commentLiked.author_user_id !== user.id) {
-          const link = gameSlug ? `/oyun/${gameSlug}` : '#yorumlar';
-          await supabase.from('notifications').insert({
-            user_id: commentLiked.author_user_id,
-            type: 'comment_like',
-            title: 'Yorumun beğenildi',
-            content: `${currentUserName} yorumunu beğendi.`,
-            link,
-            icon: '❤️',
-          });
-        }
+      if (!wasLiked) {
+        const target = comments.find((c) => c.id === commentId);
+        await notify(target?.authorUserId, {
+          type: 'comment_like',
+          title: 'Yorumun beğenildi',
+          content: `${currentUserName} yorumunu beğendi.`,
+          icon: '❤️',
+        });
       }
     } catch (error) {
       console.error('Like error:', error);
+    } finally {
+      setPendingLikes((prev) => {
+        const next = new Set(prev);
+        next.delete(commentId);
+        return next;
+      });
     }
   };
 
-  const visibleComments = useMemo(
-    () => sortedComments.slice(0, visibleCount),
-    [sortedComments, visibleCount]
-  );
-  const hasMoreComments = sortedComments.length > visibleCount;
+  const toggleThread = (commentId) =>
+    setExpandedThreads((prev) => {
+      const next = new Set(prev);
+      if (next.has(commentId)) next.delete(commentId);
+      else next.add(commentId);
+      return next;
+    });
 
-  const sortOptions = [
-    { value: 'popular', label: 'En popüler' },
-    { value: 'newest', label: 'En yeni' },
-    { value: 'oldest', label: 'En eski' },
-    { value: 'highest', label: 'En yüksek puan' },
-    { value: 'lowest', label: 'En düşük puan' },
-  ];
+  const replyFormProps = {
+    replyText,
+    setReplyText,
+    onCancel: cancelReply,
+    onSubmit: handleReplySubmit,
+    submitting: replySubmitting,
+    currentUserName,
+    currentUserAvatar,
+  };
 
   return (
-    <section id="yorumlar" className="gd-card gd-section gd-comments overflow-hidden w-full">
-      {/* Başlık — YouTube tarzı */}
-      <div className="px-4 sm:px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-lg sm:text-xl font-bold text-warm-900 tabular-nums">
-            {loading ? '…' : `${comments.length} yorum`}
+    <section id="yorumlar" className="gd-card gd-section gd-comments cmt" aria-labelledby="yorumlar-baslik">
+      <header className="cmt-head">
+        <div className="cmt-head__title">
+          <h2 id="yorumlar-baslik">
+            Yorumlar
+            {!loading && <span className="cmt-count">{comments.length}</span>}
           </h2>
-          {houseRulesOn && houseRuleCount > 0 && (
-            <div className="comment-filter flex items-center gap-1 text-xs" role="group" aria-label="Yorum türü">
-              {[
-                { value: 'all', label: 'Tümü' },
-                { value: 'ev-kurali', label: `Ev kuralları (${houseRuleCount})` },
-              ].map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setKindFilter(opt.value)}
-                  aria-pressed={kindFilter === opt.value}
-                  className={`comment-filter__btn px-3 py-1 rounded-full font-semibold border transition-colors ${
-                    kindFilter === opt.value
-                      ? 'comment-filter__btn--on border-orange-500 text-orange-600 bg-orange-50'
-                      : 'border-warm-200 text-warm-600 hover:bg-warm-100'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+          {ratingSummary && (
+            <p className="cmt-summary">
+              <Star size={14} className="cmt-star cmt-star--on" aria-hidden="true" />
+              <strong>{ratingSummary.average.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</strong>
+              <span>· {ratingSummary.count} puan</span>
+            </p>
           )}
         </div>
-        {comments.length > 0 && (
-          <label className="flex items-center gap-2 text-sm text-warm-600 shrink-0">
-            <span className="font-medium whitespace-nowrap">Sıralama ölçütü:</span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="bg-transparent font-semibold text-warm-900 border-none outline-none cursor-pointer pr-1"
-            >
-              {sortOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-      </div>
 
-      <div className="px-4 sm:px-6 pb-6">
-        {/* Yorum yaz — YouTube tarzı composer */}
-        <div ref={composerRef} className="flex gap-3 sm:gap-4 mb-8">
-          <Avatar name={currentUserName} avatarUrl={currentUserAvatar} />
-          <div className="flex-1 min-w-0">
-            {!composerOpen ? (
-              <button
-                type="button"
-                onClick={() => setComposerOpen(true)}
-                className="w-full text-left pb-2 border-b border-warm-300 text-sm text-warm-500 hover:border-charcoal-900 transition-colors"
-              >
-                Yorum ekleyin…
-              </button>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-3">
-                {houseRulesOn && (
-                  <div className="comment-kind flex flex-wrap items-center gap-1 text-xs" role="group" aria-label="Ne paylaşmak istiyorsun?">
-                    {[
-                      { value: 'yorum', label: 'Yorum' },
-                      { value: 'ev-kurali', label: 'Bizde böyle oynanır' },
-                    ].map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setComposerKind(opt.value)}
-                        aria-pressed={composerKind === opt.value}
-                        className={`comment-filter__btn px-3 py-1 rounded-full font-semibold border transition-colors ${
-                          composerKind === opt.value
-                            ? 'comment-filter__btn--on border-orange-500 text-orange-600 bg-orange-50'
-                            : 'border-warm-200 text-warm-600 hover:bg-warm-100'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {houseRulesOn && composerKind === 'ev-kurali' && rules.length > 0 && (
-                  <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-warm-500 font-medium">
-                    Hangi kural?
-                    <select
-                      value={composerRule}
-                      onChange={(e) => setComposerRule(e.target.value)}
-                      className="comment-rule-select min-w-0 flex-1 bg-transparent border border-warm-300 rounded-lg px-2 py-1.5 text-sm text-warm-900 outline-none focus:border-charcoal-900"
-                    >
-                      <option value="">Genel / birden fazla kural</option>
-                      {rules.map((rule, idx) => (
-                        <option key={idx} value={String(idx)}>
-                          {idx + 1}. {shortRule(rule)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
-                <div className="flex items-center gap-2 pb-1">
-                  <span className="text-xs text-warm-500 font-medium">
-                    {houseRulesOn && composerKind === 'ev-kurali' ? 'Puanın (isteğe bağlı):' : 'Puanın:'}
-                  </span>
-                  <StarRating
-                    rating={newComment.rating}
-                    onRatingChange={(r) => setNewComment({ ...newComment, rating: r })}
-                    size={22}
-                  />
-                </div>
-                <textarea
-                  autoFocus
-                  value={newComment.comment}
-                  onChange={(e) =>
-                    setNewComment({ ...newComment, comment: e.target.value.slice(0, COMMENT_MAX_LENGTH) })
-                  }
-                  rows={3}
-                  maxLength={COMMENT_MAX_LENGTH}
-                  placeholder={
-                    houseRulesOn && composerKind === 'ev-kurali'
-                      ? `Sizde ${gameName || 'bu oyun'} nasıl oynanıyor? Örn: Bizde bu kural farklı, şöyle oynuyoruz…`
-                      : 'Oyun hakkında ne düşünüyorsun?'
-                  }
-                  className="w-full bg-transparent border-b border-warm-300 pb-2 text-sm text-warm-900 placeholder:text-warm-500 focus:border-charcoal-900 outline-none resize-none leading-relaxed"
-                />
-                <div className="flex items-center justify-end gap-2 pt-1">
+        {comments.length > 1 && (
+          <div className="cmt-head__tools">
+            {houseRulesOn && houseRuleCount > 0 && (
+              <div className="cmt-tabs" role="group" aria-label="Yorum türü">
+                {[
+                  { value: 'all', label: 'Tümü' },
+                  { value: 'ev-kurali', label: `Ev kuralları · ${houseRuleCount}` },
+                ].map((opt) => (
                   <button
+                    key={opt.value}
                     type="button"
-                    onClick={() => {
-                      setComposerOpen(false);
-                      setNewComment({ rating: 0, comment: '' });
-                      setComposerKind('yorum');
-                      setComposerRule('');
-                    }}
-                    className="px-4 py-2 text-sm font-semibold text-warm-700 rounded-full hover:bg-warm-100 transition-colors"
+                    aria-pressed={kindFilter === opt.value}
+                    className={`cmt-chip${kindFilter === opt.value ? ' is-on' : ''}`}
+                    onClick={() => setKindFilter(opt.value)}
                   >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <label className="cmt-sort">
+              <span className="sr-only">Sıralama</span>
+              <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                {SORT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={14} aria-hidden="true" />
+            </label>
+          </div>
+        )}
+      </header>
+
+      <div className="cmt-body">
+        {/* Yazma kutusu */}
+        <div ref={composerRef} className="cmt-composer">
+          <Avatar name={currentUserName} avatarUrl={currentUserAvatar} size={36} />
+          {!composerOpen ? (
+            <button type="button" className="cmt-composer__prompt" onClick={() => setComposerOpen(true)}>
+              {gameName ? `${gameName} hakkında ne düşünüyorsun?` : 'Yorum ekle…'}
+            </button>
+          ) : (
+            <form className="cmt-box" onSubmit={handleSubmit}>
+              {houseRulesOn && (
+                <div className="cmt-tabs" role="group" aria-label="Ne paylaşmak istiyorsun?">
+                  {[
+                    { value: 'yorum', label: 'Yorum' },
+                    { value: 'ev-kurali', label: 'Bizde böyle oynanır' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      aria-pressed={composerKind === opt.value}
+                      className={`cmt-chip${composerKind === opt.value ? ' is-on' : ''}`}
+                      onClick={() => setComposerKind(opt.value)}
+                    >
+                      {opt.value === 'ev-kurali' && <Shuffle size={12} aria-hidden="true" />}
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {isHouseRule && rules.length > 0 && (
+                <label className="cmt-rule">
+                  <span>Hangi kural?</span>
+                  <select value={composerRule} onChange={(e) => setComposerRule(e.target.value)}>
+                    <option value="">Genel / birden fazla kural</option>
+                    {rules.map((rule, idx) => (
+                      <option key={idx} value={String(idx)}>
+                        {idx + 1}. {shortRule(rule)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              <div className="cmt-box__rate">
+                <StarInput value={draft.rating} onChange={(rating) => setDraft((d) => ({ ...d, rating }))} />
+                {isHouseRule && <span className="cmt-muted">isteğe bağlı</span>}
+              </div>
+
+              <GrowingTextarea
+                autoFocus
+                minRows={3}
+                value={draft.comment}
+                onChange={(comment) => setDraft((d) => ({ ...d, comment }))}
+                onSubmit={handleSubmit}
+                onCancel={resetComposer}
+                aria-label="Yorumun"
+                placeholder={
+                  isHouseRule
+                    ? `Sizde ${gameName || 'bu oyun'} nasıl oynanıyor? Örn: Bizde bu kural farklı, şöyle oynuyoruz…`
+                    : 'Oyunu nasıl buldun? Kurallarda zorlandığın bir yer oldu mu?'
+                }
+              />
+
+              <div className="cmt-box__foot">
+                <p className={`cmt-hint${needsRating || tooShort ? '' : ' is-ok'}`} aria-live="polite">
+                  {composerHint}
+                </p>
+                <div className="cmt-box__actions">
+                  <button type="button" className="cmt-btn cmt-btn--ghost" onClick={resetComposer}>
                     İptal
                   </button>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="px-4 py-2 text-sm font-semibold text-white bg-charcoal-900 rounded-full hover:bg-charcoal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                  >
-                    {submitting ? 'Gönderiliyor…' : houseRulesOn && composerKind === 'ev-kurali' ? 'Paylaş' : 'Yorum yap'}
+                  <button type="submit" className="cmt-btn cmt-btn--primary" disabled={!canSubmit}>
+                    {submitting ? 'Gönderiliyor…' : isHouseRule ? 'Paylaş' : 'Yorum yap'}
                   </button>
                 </div>
-              </form>
-            )}
-          </div>
-        </div>
-
-        {/* Yorum listesi */}
-        <div ref={newCommentRef} className="space-y-6">
-          {loading ? (
-            <div className="space-y-6">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="flex gap-4 animate-pulse">
-                  <div className="w-10 h-10 rounded-full bg-warm-200 shrink-0" />
-                  <div className="flex-1 space-y-2">
-                    <div className="h-3 bg-warm-200 rounded w-1/4" />
-                    <div className="h-3 bg-warm-200 rounded w-full" />
-                    <div className="h-3 bg-warm-200 rounded w-3/4" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : comments.length === 0 ? (
-            <p className="text-sm text-warm-500 py-4">Henüz yorum yok. İlk yorumu sen yaz!</p>
-          ) : (
-            <>
-              {visibleComments.map((comment) => (
-                <CommentItem
-                  key={comment.id}
-                  comment={comment}
-                  handleLike={handleLike}
-                  replyingTo={replyingTo}
-                  setReplyingTo={setReplyingTo}
-                  replyText={replyText}
-                  setReplyText={setReplyText}
-                  handleReplySubmit={handleReplySubmit}
-                  currentUserName={currentUserName}
-                  currentUserAvatar={currentUserAvatar}
-                  likedComments={likedComments}
-                  replyingSubmitting={replyingSubmitting}
-                  rules={rules}
-                />
-              ))}
-              {hasMoreComments && (
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((c) => c + INITIAL_COMMENTS_SHOW)}
-                  className="flex items-center gap-2 text-sm font-semibold text-warm-700 hover:text-warm-900 py-2"
-                >
-                  <ChevronDown size={18} />
-                  Daha fazla yorum göster ({sortedComments.length - visibleCount})
-                </button>
+              </div>
+              {!user && (
+                <p className="cmt-as">
+                  <strong>{guestName}</strong> olarak paylaşacaksın ·{' '}
+                  <Link to="/auth">Giriş yap</Link>, yanıtlardan haberin olsun.
+                </p>
               )}
-            </>
+            </form>
           )}
         </div>
+
+        {/* Liste */}
+        {loading ? (
+          <div className="cmt-list" aria-busy="true">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="cmt-skel">
+                <span className="cmt-skel__avatar" />
+                <div>
+                  <span className="cmt-skel__line" style={{ width: '30%' }} />
+                  <span className="cmt-skel__line" />
+                  <span className="cmt-skel__line" style={{ width: '70%' }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : comments.length === 0 ? (
+          <div className="cmt-empty">
+            <MessageCircle size={28} aria-hidden="true" />
+            <p className="cmt-empty__title">Henüz yorum yok</p>
+            <p className="cmt-empty__text">Oynadıysan puan ver, ilk yorumu sen yaz.</p>
+            {!composerOpen && (
+              <button type="button" className="cmt-btn cmt-btn--primary" onClick={() => setComposerOpen(true)}>
+                İlk yorumu yaz
+              </button>
+            )}
+          </div>
+        ) : (
+          <ol className="cmt-list">
+            {visibleComments.map((comment) => (
+              <CommentItem
+                key={comment.id}
+                comment={comment}
+                rules={rules}
+                isLiked={likedComments.has(comment.id)}
+                likePending={pendingLikes.has(comment.id)}
+                onLike={() => handleLike(comment.id)}
+                mine={isMine(comment.authorUserId, comment.name)}
+                isMine={isMine}
+                expanded={expandedThreads.has(comment.id)}
+                onToggleThread={() => toggleThread(comment.id)}
+                replyTarget={replyTarget}
+                openReply={openReply}
+                highlight={justAdded}
+                replyFormProps={replyFormProps}
+              />
+            ))}
+          </ol>
+        )}
+
+        {hasMoreComments && (
+          <button
+            type="button"
+            className="cmt-more"
+            onClick={() => setVisibleCount((c) => c + INITIAL_COMMENTS_SHOW)}
+          >
+            Daha fazla yorum göster ({sortedComments.length - visibleCount})
+            <ChevronDown size={16} aria-hidden="true" />
+          </button>
+        )}
       </div>
     </section>
   );
 }
 
-function ActionBar({ likeCount, isLiked, onLike, onReply, replyLabel = 'Yanıtla' }) {
+function ReplyForm({ mention, replyText, setReplyText, onCancel, onSubmit, submitting, currentUserName, currentUserAvatar }) {
   return (
-    <div className="flex items-center gap-1 mt-1">
-      <button
-        type="button"
-        onClick={onLike}
-        className={`group flex items-center gap-1.5 p-2 rounded-full hover:bg-warm-100 transition-colors ${isLiked ? 'text-warm-900' : 'text-warm-600'}`}
-        aria-label="Beğen"
-      >
-        <ThumbsUp size={16} className={isLiked ? 'fill-current' : ''} />
-        {likeCount > 0 && <span className="text-xs font-medium tabular-nums">{likeCount}</span>}
-      </button>
-      <button
-        type="button"
-        className="p-2 rounded-full text-warm-600 hover:bg-warm-100 transition-colors"
-        aria-label="Beğenme"
-        tabIndex={-1}
-      >
-        <ThumbsDown size={16} />
-      </button>
-      <button
-        type="button"
-        onClick={onReply}
-        className="px-3 py-2 text-xs font-semibold text-warm-600 hover:bg-warm-100 rounded-full transition-colors"
-      >
-        {replyLabel}
-      </button>
-    </div>
-  );
-}
-
-function ReplyForm({
-  mentionName,
-  replyText,
-  setReplyText,
-  onCancel,
-  onSubmit,
-  submitting,
-  currentUserName,
-  currentUserAvatar,
-}) {
-  return (
-    <div className="flex gap-3 mt-3">
-      <Avatar name={currentUserName} avatarUrl={currentUserAvatar} size="sm" />
-      <div className="flex-1 min-w-0">
-        {mentionName && (
-          <p className="text-xs text-warm-500 mb-1">
-            <span className="text-orange-600 font-medium">{mentionName}</span> yanıtlanıyor
+    <div className="cmt-reply-form">
+      <Avatar name={currentUserName} avatarUrl={currentUserAvatar} size={28} />
+      <div className="cmt-box cmt-box--compact">
+        {mention && (
+          <p className="cmt-replying">
+            <span className="cmt-mention">@{mention}</span> kişisine yanıt
           </p>
         )}
-        <textarea
+        <GrowingTextarea
           autoFocus
+          minRows={1}
           value={replyText}
-          onChange={(e) => setReplyText(e.target.value.slice(0, COMMENT_MAX_LENGTH))}
-          rows={2}
-          placeholder="Yanıt ekle…"
-          className="w-full bg-transparent border-b border-warm-300 pb-2 text-sm text-warm-900 placeholder:text-warm-500 focus:border-charcoal-900 outline-none resize-none"
+          onChange={setReplyText}
+          onSubmit={onSubmit}
+          onCancel={onCancel}
+          aria-label="Yanıtın"
+          placeholder="Yanıtını yaz…"
         />
-        <div className="flex justify-end gap-2 mt-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="px-3 py-1.5 text-xs font-semibold text-warm-700 rounded-full hover:bg-warm-100"
-          >
-            İptal
-          </button>
-          <button
-            type="button"
-            onClick={onSubmit}
-            disabled={submitting || !replyText.trim()}
-            className="px-3 py-1.5 text-xs font-semibold text-white bg-charcoal-900 rounded-full hover:bg-charcoal-800 disabled:opacity-50"
-          >
-            {submitting ? '…' : 'Yanıtla'}
-          </button>
+        <div className="cmt-box__foot">
+          <p className="cmt-hint is-ok">Ctrl + Enter ile gönder</p>
+          <div className="cmt-box__actions">
+            <button type="button" className="cmt-btn cmt-btn--ghost" onClick={onCancel}>
+              İptal
+            </button>
+            <button
+              type="button"
+              className="cmt-btn cmt-btn--primary"
+              onClick={onSubmit}
+              disabled={submitting || !replyText.trim()}
+            >
+              {submitting ? 'Gönderiliyor…' : 'Yanıtla'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -764,240 +829,140 @@ function ReplyForm({
 
 function CommentItem({
   comment,
-  handleLike,
-  replyingTo,
-  setReplyingTo,
-  replyText,
-  setReplyText,
-  handleReplySubmit,
-  currentUserName,
-  currentUserAvatar,
-  likedComments,
-  replyingSubmitting,
-  rules = [],
+  rules,
+  isLiked,
+  likePending,
+  onLike,
+  mine,
+  isMine,
+  expanded,
+  onToggleThread,
+  replyTarget,
+  openReply,
+  highlight,
+  replyFormProps,
 }) {
-  const [repliesExpanded, setRepliesExpanded] = useState(false);
-  const [visibleReplyCount, setVisibleReplyCount] = useState(INITIAL_REPLIES_SHOW);
-  const isReplying = replyingTo === comment.id;
-  const isLiked = likedComments?.has(comment.id);
-  const replyCount = comment.replies?.length || 0;
-  const visibleReplies = repliesExpanded
-    ? comment.replies?.slice(0, visibleReplyCount) || []
-    : [];
+  const [visibleReplies, setVisibleReplies] = useState(INITIAL_REPLIES_SHOW);
+  const replies = useMemo(() => flattenReplies(comment.replies, comment.name), [comment.replies, comment.name]);
+  const replyCount = replies.length;
+  const domId = `yorum-${comment.id}`;
+  const replyingHere = replyTarget?.commentId === comment.id;
+  const replyingToComment = replyingHere && replyTarget.replyId === null;
+  const rule = comment.ruleIndex !== null ? rules[comment.ruleIndex] : null;
+
+  // Yeni eklenen yanıt sayfalamanın dışında kalmasın
+  const highlightIndex = replies.findIndex((r) => `yanit-${r.id}` === highlight);
+  const shownReplies = Math.max(visibleReplies, highlightIndex + 1);
 
   return (
-    <article className="flex gap-3 sm:gap-4">
-      <Avatar name={comment.name} avatarUrl={comment.avatar} />
-
-      <div className="flex-1 min-w-0">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className="text-sm font-semibold text-warm-900">{comment.name}</span>
-          {comment.isTestimonial && (
-            <span className="text-[10px] font-bold text-orange-600 uppercase tracking-wide">Onaylı</span>
-          )}
-          <span className="text-xs text-warm-500">{formatRelativeTime(comment.dateObj)}</span>
-          {comment.rating > 0 && (
-            <span className="text-xs text-amber-600 font-medium">★ {comment.rating}/5</span>
-          )}
+    <li id={domId} className={`cmt-item${highlight === domId ? ' is-new' : ''}`}>
+      <Avatar name={comment.name} avatarUrl={comment.avatar} size={36} />
+      <div className="cmt-item__main">
+        <div className="cmt-meta">
+          <span className="cmt-name">{comment.name}</span>
+          {mine && <span className="cmt-badge">Sen</span>}
+          {comment.isTestimonial && <span className="cmt-badge cmt-badge--accent">Onaylı</span>}
+          <TimeAgo date={comment.dateObj} />
         </div>
 
-        {comment.kind === 'ev-kurali' && (
-          <a
-            href={comment.ruleIndex !== null && rules[comment.ruleIndex] ? `#adim-${comment.ruleIndex + 1}` : '#nasil-oynanir'}
-            className="house-rule-badge mt-1 inline-flex max-w-full items-center gap-1 rounded-full bg-orange-50 border border-orange-200 px-2 py-0.5 text-[11px] font-semibold text-orange-700 hover:bg-orange-100"
-            title={comment.ruleIndex !== null && rules[comment.ruleIndex] ? rules[comment.ruleIndex] : undefined}
-          >
-            <Shuffle size={11} aria-hidden="true" className="shrink-0" />
-            <span className="truncate">
-              Ev kuralı
-              {comment.ruleIndex !== null && rules[comment.ruleIndex] ? ` · ${comment.ruleIndex + 1}. adım` : ''}
-            </span>
-          </a>
-        )}
-
-        <p className="text-sm text-warm-900 leading-relaxed mt-1 break-words whitespace-pre-wrap">
-          {comment.comment}
-        </p>
-
-        <ActionBar
-          likeCount={comment.likes}
-          isLiked={isLiked}
-          onLike={() => handleLike(comment.id)}
-          onReply={() => setReplyingTo(isReplying ? null : comment.id)}
-        />
-
-        {isReplying && (
-          <ReplyForm
-            mentionName={comment.name}
-            replyText={replyText}
-            setReplyText={setReplyText}
-            onCancel={() => setReplyingTo(null)}
-            onSubmit={() => handleReplySubmit(comment.id, null, comment.name)}
-            submitting={replyingSubmitting}
-            currentUserName={currentUserName}
-            currentUserAvatar={currentUserAvatar}
-          />
-        )}
-
-        {replyCount > 0 && !repliesExpanded && (
-          <button
-            type="button"
-            onClick={() => setRepliesExpanded(true)}
-            className="flex items-center gap-2 mt-2 ml-1 text-sm font-semibold text-orange-600 hover:text-orange-700"
-          >
-            <ChevronDown size={18} />
-            {replyCount} yanıt
-          </button>
-        )}
-
-        {repliesExpanded && replyCount > 0 && (
-          <div className="mt-3 space-y-4 pl-1 border-l-2 border-warm-200 ml-3">
-            {visibleReplies.map((reply) => (
-              <ReplyItem
-                key={reply.id}
-                reply={reply}
-                commentId={comment.id}
-                parentName={comment.name}
-                handleReplySubmit={handleReplySubmit}
-                replyingTo={replyingTo}
-                setReplyingTo={setReplyingTo}
-                replyText={replyText}
-                setReplyText={setReplyText}
-                currentUserName={currentUserName}
-                currentUserAvatar={currentUserAvatar}
-                replyingSubmitting={replyingSubmitting}
-              />
-            ))}
-
-            {visibleReplyCount < replyCount && (
-              <button
-                type="button"
-                onClick={() => setVisibleReplyCount((c) => c + INITIAL_REPLIES_SHOW)}
-                className="flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700 ml-12"
+        {(comment.rating > 0 || comment.kind === 'ev-kurali') && (
+          <div className="cmt-tags">
+            {comment.rating > 0 && <Stars value={comment.rating} />}
+            {comment.kind === 'ev-kurali' && (
+              <a
+                href={rule ? `#adim-${comment.ruleIndex + 1}` : '#nasil-oynanir'}
+                className="cmt-house"
+                title={rule || undefined}
               >
-                <ChevronDown size={18} />
-                Daha fazla yanıt göster
-              </button>
+                <Shuffle size={11} aria-hidden="true" />
+                Ev kuralı{rule ? ` · ${comment.ruleIndex + 1}. adım` : ''}
+              </a>
             )}
-
-            <button
-              type="button"
-              onClick={() => {
-                setRepliesExpanded(false);
-                setVisibleReplyCount(INITIAL_REPLIES_SHOW);
-              }}
-              className="flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700 ml-12"
-            >
-              <ChevronUp size={18} />
-              Yanıtları gizle
-            </button>
           </div>
         )}
-      </div>
-    </article>
-  );
-}
 
-function ReplyItem({
-  reply,
-  commentId,
-  parentName,
-  handleReplySubmit,
-  replyingTo,
-  setReplyingTo,
-  replyText,
-  setReplyText,
-  currentUserName,
-  currentUserAvatar,
-  replyingSubmitting,
-}) {
-  const [nestedExpanded, setNestedExpanded] = useState(false);
-  const isReplying = replyingTo === reply.id;
-  const nestedCount = reply.replies?.length || 0;
+        <p className="cmt-text">{comment.comment}</p>
 
-  return (
-    <div className="flex gap-3 ml-2">
-      <Avatar name={reply.name} avatarUrl={reply.avatar} size="sm" />
-
-      <div className="flex-1 min-w-0">
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          <span className="text-xs font-semibold text-warm-900">{reply.name}</span>
-          <span className="text-[11px] text-warm-500">
-            {reply.dateObj ? formatRelativeTime(reply.dateObj) : reply.time || reply.date}
-          </span>
-        </div>
-
-        <p className="text-sm text-warm-900 leading-relaxed mt-0.5 break-words">
-          {(reply.mentionName || parentName) && (
-            <span className="text-orange-600 font-medium mr-1">
-              {reply.mentionName || parentName}
-            </span>
-          )}
-          {reply.text}
-        </p>
-
-        <button
-          type="button"
-          onClick={() => setReplyingTo(isReplying ? null : reply.id)}
-          className="mt-1 px-2 py-1 text-xs font-semibold text-warm-600 hover:bg-warm-100 rounded-full transition-colors"
-        >
-          Yanıtla
-        </button>
-
-        {isReplying && (
-          <ReplyForm
-            mentionName={reply.name}
-            replyText={replyText}
-            setReplyText={setReplyText}
-            onCancel={() => setReplyingTo(null)}
-            onSubmit={() => handleReplySubmit(commentId, reply.id, reply.name)}
-            submitting={replyingSubmitting}
-            currentUserName={currentUserName}
-            currentUserAvatar={currentUserAvatar}
-          />
-        )}
-
-        {nestedCount > 0 && !nestedExpanded && (
+        <div className="cmt-actions">
           <button
             type="button"
-            onClick={() => setNestedExpanded(true)}
-            className="flex items-center gap-1 mt-2 text-xs font-semibold text-orange-600 hover:text-orange-700"
+            className={`cmt-action${isLiked ? ' is-on' : ''}`}
+            onClick={onLike}
+            disabled={likePending}
+            aria-pressed={isLiked}
+            aria-label={isLiked ? 'Beğeniyi geri al' : 'Beğen'}
           >
-            <ChevronDown size={16} />
-            {nestedCount} yanıt
+            <ThumbsUp size={15} aria-hidden="true" />
+            {comment.likes > 0 && <span>{comment.likes}</span>}
+          </button>
+          <button
+            type="button"
+            className={`cmt-action${replyingToComment ? ' is-on' : ''}`}
+            onClick={() => openReply(comment.id)}
+            aria-expanded={replyingToComment}
+          >
+            Yanıtla
+          </button>
+        </div>
+
+        {replyingToComment && <ReplyForm mention={null} {...replyFormProps} />}
+
+        {replyCount > 0 && (
+          <button type="button" className="cmt-thread-toggle" onClick={onToggleThread} aria-expanded={expanded}>
+            {expanded ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+            {expanded ? 'Yanıtları gizle' : `${replyCount} yanıt`}
           </button>
         )}
 
-        {nestedExpanded && nestedCount > 0 && (
-          <div className="mt-2 space-y-3 pl-1 border-l-2 border-warm-200 ml-1">
-            {reply.replies.map((nested) => (
-              <ReplyItem
-                key={nested.id}
-                reply={nested}
-                commentId={commentId}
-                parentName={reply.name}
-                handleReplySubmit={handleReplySubmit}
-                replyingTo={replyingTo}
-                setReplyingTo={setReplyingTo}
-                replyText={replyText}
-                setReplyText={setReplyText}
-                currentUserName={currentUserName}
-                currentUserAvatar={currentUserAvatar}
-                replyingSubmitting={replyingSubmitting}
-              />
-            ))}
-            <button
-              type="button"
-              onClick={() => setNestedExpanded(false)}
-              className="flex items-center gap-1 text-xs font-semibold text-orange-600 hover:text-orange-700 ml-8"
-            >
-              <ChevronUp size={16} />
-              Yanıtları gizle
-            </button>
-          </div>
+        {expanded && replyCount > 0 && (
+          <ol className="cmt-replies">
+            {replies.slice(0, shownReplies).map((reply) => {
+              const replyDomId = `yanit-${reply.id}`;
+              const replyingThis = replyingHere && replyTarget.replyId === reply.id;
+              return (
+                <li key={reply.id} id={replyDomId} className={`cmt-reply${highlight === replyDomId ? ' is-new' : ''}`}>
+                  <Avatar name={reply.name} avatarUrl={reply.avatar} size={28} />
+                  <div className="cmt-item__main">
+                    <div className="cmt-meta">
+                      <span className="cmt-name">{reply.name}</span>
+                      {isMine(reply.userId, reply.name) && <span className="cmt-badge">Sen</span>}
+                      <TimeAgo date={reply.dateObj} />
+                    </div>
+                    <p className="cmt-text">
+                      {reply.mention && <span className="cmt-mention">@{reply.mention}</span>}
+                      {reply.text}
+                    </p>
+                    <div className="cmt-actions">
+                      <button
+                        type="button"
+                        className={`cmt-action${replyingThis ? ' is-on' : ''}`}
+                        onClick={() => openReply(comment.id, reply.id, reply.name, reply.userId || null)}
+                        aria-expanded={replyingThis}
+                      >
+                        Yanıtla
+                      </button>
+                    </div>
+                    {replyingThis && <ReplyForm mention={reply.name} {...replyFormProps} />}
+                  </div>
+                </li>
+              );
+            })}
+            {shownReplies < replyCount && (
+              <li>
+                <button
+                  type="button"
+                  className="cmt-thread-toggle"
+                  onClick={() => setVisibleReplies(shownReplies + INITIAL_REPLIES_SHOW * 2)}
+                >
+                  <ChevronDown size={16} aria-hidden="true" />
+                  {replyCount - shownReplies} yanıt daha
+                </button>
+              </li>
+            )}
+          </ol>
         )}
       </div>
-    </div>
+    </li>
   );
 }
 
