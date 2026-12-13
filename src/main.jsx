@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
 import App from './App.jsx'
 import { hasAnalyticsConsent, initAnalytics } from './utils/analytics'
+import { dedupeHeadTags } from './lib/dedupeHeadTags'
 
 if (hasAnalyticsConsent()) {
   initAnalytics();
@@ -41,6 +42,9 @@ if ('serviceWorker' in navigator) {
       });
   });
 }
+
+// React'in eklediği title/meta/canonical/JSON-LD'nin statik kopyalarını sil (render'dan önce başlamalı)
+dedupeHeadTags();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

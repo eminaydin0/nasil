@@ -36,8 +36,9 @@ function HomePage() {
   const homeSeo = useMemo(() => buildHomeSeoMeta(games), [games]);
 
   const structuredData = useMemo(() => {
+    // WebSite şeması generateHomeSitelinkSchemas içinde (@id + sitelink bölümleriyle) geliyor;
+    // SCHEMA_TEMPLATES.website de eklenirse sayfada iki WebSite olur.
     const schemas = [
-      SCHEMA_TEMPLATES.website,
       SCHEMA_TEMPLATES.organization,
       ...generateHomeSitelinkSchemas(),
     ];

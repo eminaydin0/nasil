@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Botlar için yazılan #prerender-content, JS çalışan tarayıcıda React açılana kadar gizli.
+         Uygulama 8 sn'de açılmazsa (JS hatası) metin geri gelir; JS kapalıysa hiç gizlenmez. -->
+    <style>html.js-boot #prerender-content{display:none}</style>
+    <script>document.documentElement.classList.add('js-boot');setTimeout(function(){document.documentElement.classList.remove('js-boot')},8000)</script>
     
     <!-- Preconnect & DNS Prefetch for Performance -->
     <link rel="preconnect" href="https://yjnipjcevnxrzlgfmeci.supabase.co" crossorigin />
