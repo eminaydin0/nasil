@@ -14,6 +14,10 @@
       "destination": "/api/feeds?kind=google-news"
     },
     {
+      "source": "/sitemap-games.xml",
+      "destination": "/api/feeds?kind=games-sitemap"
+    },
+    {
       "source": "/rss.xml",
       "destination": "/api/feeds?kind=rss"
     },

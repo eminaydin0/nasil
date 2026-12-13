@@ -37,14 +37,13 @@ if (USING_FALLBACK_CREDENTIALS) {
   );
 }
 
-const DYNAMIC_SITEMAP_FILES = [
-  'sitemap-games.xml',
-  'sitemap-categories.xml',
-];
+const DYNAMIC_SITEMAP_FILES = ['sitemap-categories.xml'];
 
 // Haber sitemap'leri statik dosya değil: /api/feeds her istekte veritabanından üretir
 // (vercel.json rewrite). Statik dosya olsaydı Vercel onu öne alır ve yeni haber deploy'a kadar görünmezdi.
+// Oyun sitemap'i de aynı şekilde canlı (kind=games-sitemap): admin'den eklenen oyun deploy beklemez.
 const LIVE_NEWS_SITEMAPS = ['sitemap-news.xml', 'sitemap-google-news.xml'];
+const LIVE_GAME_SITEMAP = 'sitemap-games.xml';
 
 const TOOL_SITEMAP_LASTMOD = '2026-11-01';
 
@@ -106,6 +105,7 @@ function writeStaticOnlySitemaps() {
   writeSitemapIndex([
     ...ALL_SITEMAP_FILES.map((file) => ({ file, lastmod: STATIC_SITEMAP_LASTMOD })),
     { file: 'sitemap-tools.xml', lastmod: TOOL_SITEMAP_LASTMOD },
+    { file: LIVE_GAME_SITEMAP, lastmod: null },
     ...LIVE_NEWS_SITEMAPS.map((file) => ({ file, lastmod: null })),
   ]);
   console.log(`✅ Statik sitemap (${staticEntries.length} URL) — dinamik veri alınamadı`);
@@ -316,7 +316,10 @@ async function generateSitemap() {
       image: ok ? sitemapImage(cover, gameTitle(game), gameDescription(game)) : null,
     }));
   }
-  writeSitemap('sitemap-games.xml', wrapUrlset(gameEntries, true));
+  // Oyun sitemap'i yazılmıyor (bkz. LIVE_GAME_SITEMAP); döngü görsel raporu ve sayım için.
+  // Eski statik dosya kalırsa Vercel onu rewrite'tan önce sunar ve canlı liste görünmez.
+  const staleGamesSitemap = path.join(publicDir, LIVE_GAME_SITEMAP);
+  if (fs.existsSync(staleGamesSitemap)) fs.unlinkSync(staleGamesSitemap);
 
   // ── Haberler ──
   const newsEntries = [];
@@ -374,7 +377,7 @@ async function generateSitemap() {
   writeSitemapIndex([
     { file: 'sitemap-static.xml', lastmod: STATIC_SITEMAP_LASTMOD },
     { file: 'sitemap-tools.xml', lastmod: TOOL_SITEMAP_LASTMOD },
-    { file: 'sitemap-games.xml', lastmod: latestLastmod(games.map((game) => game.updated_at || game.created_at)) },
+    { file: LIVE_GAME_SITEMAP, lastmod: null },
     ...LIVE_NEWS_SITEMAPS.map((file) => ({ file, lastmod: null })),
     { file: 'sitemap-categories.xml', lastmod: latestLastmod(Object.values(categoryLastmod)) },
     ...(comparisonEntries.length > 0

@@ -3,10 +3,15 @@
  *   /sitemap-news.xml         → tüm yayındaki haberler (kind=news-sitemap)
  *   /sitemap-google-news.xml  → son 48 saatin haberleri, Google News formatı (kind=google-news)
  *   /rss.xml                  → son 30 haber, tam metin (kind=rss)
+ *   /sitemap-games.xml        → yayındaki tüm oyunlar (kind=games-sitemap); admin'den eklenen
+ *                               oyun deploy beklemeden sitemap'e girer
  */
 import { createClient } from '@supabase/supabase-js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { markdownToHtml } from '../src/lib/newsServerHtml.js';
+import { isPublishableGame } from '../src/constants/sitemapRoutes.js';
+import { absoluteCover } from '../src/lib/coverImage.js';
+import { gameDescription, gameTitle } from '../src/lib/seoMeta.js';
 
 const SITE_URL = 'https://kuraline.xyz';
 const SITE_NAME = 'Kuralı Ne?';
@@ -19,7 +24,7 @@ const SUPABASE_ANON_KEY =
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const GOOGLE_NEWS_WINDOW_MS = 48 * 60 * 60 * 1000;
-const KINDS = new Set(['news-sitemap', 'google-news', 'rss']);
+const KINDS = new Set(['news-sitemap', 'google-news', 'rss', 'games-sitemap']);
 
 export function escapeXml(text) {
   return String(text ?? '')
@@ -167,6 +172,42 @@ ${items}
 </rss>`;
 }
 
+/** Oyun sitemap'i: her oyun için adres, gerçek güncelleme tarihi ve kapak görseli. */
+export function buildGamesSitemap(games) {
+  const urls = games
+    .map((game) => {
+      const lastmod = iso(game.updated_at || game.created_at);
+      const image = absolute(absoluteCover(game));
+      return [
+        '  <url>',
+        `    <loc>${escapeXml(`${SITE_URL}/oyun/${encodeURIComponent(game.slug)}`)}</loc>`,
+        lastmod ? `    <lastmod>${lastmod}</lastmod>` : '',
+        image
+          ? `    <image:image>\n      <image:loc>${escapeXml(image)}</image:loc>\n      <image:title>${escapeXml(gameTitle(game))}</image:title>\n      <image:caption>${escapeXml(gameDescription(game))}</image:caption>\n    </image:image>`
+          : '',
+        '  </url>',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls}
+</urlset>`;
+}
+
+async function fetchPublishableGames() {
+  const { data, error } = await supabase
+    .from('games')
+    .select('slug, name, image, category, players, difficulty, play_time_minutes, short_description, description, updated_at, created_at')
+    .order('updated_at', { ascending: false });
+  if (error) throw error;
+  return (data || []).filter(isPublishableGame);
+}
+
 async function fetchPublishedNews(kind) {
   const fields =
     kind === 'rss'
@@ -192,12 +233,20 @@ export default async function handler(req, res) {
   if (!KINDS.has(kind)) {
     res.statusCode = 400;
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    return res.end('kind=news-sitemap|google-news|rss gerekli');
+    return res.end('kind=news-sitemap|google-news|rss|games-sitemap gerekli');
   }
 
   try {
-    const posts = await fetchPublishedNews(kind);
     let body;
+    if (kind === 'games-sitemap') {
+      body = buildGamesSitemap(await fetchPublishableGames());
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+      return res.end(body);
+    }
+
+    const posts = await fetchPublishedNews(kind);
     if (kind === 'rss') body = buildRss(posts);
     else if (kind === 'google-news') body = buildGoogleNewsSitemap(posts);
     else body = buildNewsSitemap(posts);
