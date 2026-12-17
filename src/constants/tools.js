@@ -22,7 +22,8 @@ export const SITE_TOOLS = [
   {
     id: 'tombala',
     title: 'Tombala',
-    description: 'Online tombala torbası, yazdırılabilir tombala kartı ve telefonda dijital kart.',
+    job: 'Kartlar hazır, sayıyı çek, çinko de',
+    description: 'Yazıcısız online tombala: kart dağıtımı, sayı çekme, çinko takibi ve telefondan telefona oda.',
     icon: Ticket,
     link: '/araclar/tombala',
     badge: 'Yılbaşı',
@@ -33,7 +34,8 @@ export const SITE_TOOLS = [
   {
     id: 'isim-sehir-hayvan',
     title: 'İsim Şehir Hayvan',
-    description: 'Rastgele harf, geri sayım, puan tablosu ve yazdırılabilir oyun kâğıdı.',
+    job: 'Harfi çek, cevapları telefondan yazın',
+    description: 'Rastgele harf, geri sayım, telefondan cevap yazma, otomatik puan ve yazdırılabilir kâğıt.',
     icon: MapPinned,
     link: '/araclar/isim-sehir-hayvan',
     badge: 'Yeni',
@@ -44,6 +46,7 @@ export const SITE_TOOLS = [
   {
     id: 'sessiz-sinema',
     title: 'Sessiz Sinema Kelime Üretici',
+    job: 'Kartı gör, anlat, puanı kap',
     description: 'Film, dizi, kitap ve şarkı kartları; süre ve takım puanı tek ekranda.',
     icon: Clapperboard,
     link: '/araclar/sessiz-sinema',
@@ -55,7 +58,8 @@ export const SITE_TOOLS = [
   {
     id: '101-yazboz',
     title: '101 Okey Yazboz',
-    description: 'Yüzbir oyunu için ceza puanları, el geçmişi ve otomatik toplamlar.',
+    job: 'Cezayı yaz, skoru gruba at',
+    description: 'Yüzbir için hazır ceza düğmeleri, otomatik toplam ve WhatsApp’tan skor paylaşma.',
     icon: Grid3X3,
     link: '/araclar/101-yazboz',
     badge: 'Yeni',
@@ -66,7 +70,8 @@ export const SITE_TOOLS = [
   {
     id: 'okey-sayaci',
     title: 'Okey Puan Sayacı',
-    description: 'Düşmeli okeyde ceza puanlarını kaybetmeyin. Normal ve okey çift bitiş seçenekleri.',
+    job: 'Bitene dokun, puan kendi düşsün',
+    description: 'Düşmeli okeyde eli bitirene dokunun, diğerlerinden 2 ya da 4 puan düşsün.',
     icon: Trophy,
     link: '/araclar/okey-sayaci',
     color: 'red',
@@ -76,7 +81,8 @@ export const SITE_TOOLS = [
   {
     id: 'batak-yazboz',
     title: 'Batak & King Yazboz',
-    description: 'İhaleli batak veya king için tur bazlı yazboz. Toplamlar otomatik hesaplanır.',
+    job: 'Eli yaz, toplam kendi gelsin',
+    description: 'İhaleli batak veya king için el el yazboz. Toplam ve sıralama otomatik.',
     icon: PencilLine,
     link: '/araclar/batak-yazboz',
     color: 'amber',
@@ -86,7 +92,8 @@ export const SITE_TOOLS = [
   {
     id: 'takim-olusturucu',
     title: 'Takım Oluşturucu',
-    description: 'İsimleri yazın — takımlar adil şekilde rastgele dağılsın.',
+    job: 'İsimleri yaz, takımlar karışsın',
+    description: 'İsimleri yazın, takımlar rastgele ve eşit dağılsın; sonucu gruba atın.',
     icon: Users,
     link: '/araclar/takim-olusturucu',
     color: 'rose',
@@ -96,6 +103,7 @@ export const SITE_TOOLS = [
   {
     id: 'halisaha-takim-olusturucu',
     title: 'Halısaha Takım Oluşturucu',
+    job: 'Dizilişi kur, gruba at',
     description: '5v5–11v11 hazır taktiklerle diziliş kurun, PNG indirin.',
     icon: Users,
     link: '/araclar/halisaha-takim-olusturucu',
@@ -108,7 +116,8 @@ export const SITE_TOOLS = [
   {
     id: 'karar-carki',
     title: 'Karar Çarkı',
-    description: 'Seçenekleri yaz, çevir — kura ve karar için renkli şans çarkı.',
+    job: 'Seçenekleri yaz, çevir',
+    description: 'Hazır listeler ya da kendi seçenekleriniz; çevirin, karar çıksın.',
     icon: CircleDot,
     link: '/araclar/karar-carki',
     badge: 'Yeni',
@@ -119,7 +128,8 @@ export const SITE_TOOLS = [
   {
     id: 'kura-cek',
     title: 'Kura Çekme',
-    description: 'İsimleri ekle, kutudan rastgele kazananı seç.',
+    job: 'Torbadan isim çek',
+    description: 'İsimleri ekleyin, kurayı çekin; çıkanı listeden düşürün, sonucu paylaşın.',
     icon: Shuffle,
     link: '/araclar/kura-cek',
     badge: 'Yeni',
@@ -130,7 +140,8 @@ export const SITE_TOOLS = [
   {
     id: 'zar-at',
     title: 'Zar At',
-    description: 'Tek veya çift zar, animasyonlu atışlar ve sonuç geçmişi.',
+    job: 'Masaya dokun, zar yuvarlansın',
+    description: 'Bir ile altı arası zar, toplam ve son atışlar.',
     icon: Dices,
     link: '/araclar/zar-at',
     color: 'sky',
@@ -140,27 +151,14 @@ export const SITE_TOOLS = [
   {
     id: 'skor-tablosu',
     title: 'Basit Skor Tablosu',
-    description: 'Her oyuna uyumlu nötr tablo; isimleri düzenleyin, sıralama güncellensin.',
+    job: 'Her oyuna uyan puan tablosu',
+    description: 'Her oyuna uyan skor tablosu: artı eksiyle ya da tur tur puan yazın.',
     icon: Trophy,
     link: '/araclar/skor-tablosu',
     color: 'indigo',
     category: 'utility',
     photo: '/media/tools/skor-tablosu.jpg?v=2',
   },
-];
-
-export const TOOL_FEATURES = [
-  { label: 'Tamamen ücretsiz' },
-  { label: 'Kayıt gerektirmez' },
-  { label: 'Mobil uyumlu' },
-  { label: 'Anında açılır' },
-];
-
-export const TOOL_HIGHLIGHTS = [
-  { label: '12 araç', sub: 'Masa başı ihtiyaçları' },
-  { label: 'Ücretsiz', sub: 'Reklamsız kullanım' },
-  { label: 'Mobil', sub: 'Telefonda da rahat' },
-  { label: 'Hızlı', sub: 'Kurulum yok' },
 ];
 
 export function groupToolsByCategory(tools = SITE_TOOLS) {
@@ -172,10 +170,6 @@ export function groupToolsByCategory(tools = SITE_TOOLS) {
       items: tools.filter((t) => t.category === key),
     }))
     .filter((g) => g.items.length > 0);
-}
-
-export function getFeaturedTool(tools = SITE_TOOLS) {
-  return tools.find((t) => t.featured) || null;
 }
 
 export function getHomeTools(tools = SITE_TOOLS) {
@@ -190,8 +184,25 @@ export function getHomeTools(tools = SITE_TOOLS) {
   return ids.map((id) => tools.find((t) => t.id === id)).filter(Boolean);
 }
 
-export function getRelatedTools(currentLink, limit = 4) {
-  return SITE_TOOLS.filter((t) => t.link !== currentLink).slice(0, limit);
+/** Aynı masada birlikte kullanılan araçlar. */
+const RELATED = {
+  tombala: ['isim-sehir-hayvan', 'sessiz-sinema', 'kura-cek', 'karar-carki'],
+  'isim-sehir-hayvan': ['tombala', 'sessiz-sinema', 'takim-olusturucu', 'karar-carki'],
+  'sessiz-sinema': ['takim-olusturucu', 'isim-sehir-hayvan', 'tombala', 'karar-carki'],
+  '101-yazboz': ['okey-sayaci', 'batak-yazboz', 'zar-at', 'kura-cek'],
+  'okey-sayaci': ['101-yazboz', 'batak-yazboz', 'zar-at', 'kura-cek'],
+  'batak-yazboz': ['101-yazboz', 'okey-sayaci', 'skor-tablosu', 'kura-cek'],
+  'takim-olusturucu': ['halisaha-takim-olusturucu', 'skor-tablosu', 'sessiz-sinema', 'kura-cek'],
+  'halisaha-takim-olusturucu': ['takim-olusturucu', 'skor-tablosu', 'kura-cek', 'karar-carki'],
+  'karar-carki': ['kura-cek', 'zar-at', 'takim-olusturucu', 'sessiz-sinema'],
+  'kura-cek': ['karar-carki', 'takim-olusturucu', 'zar-at', 'tombala'],
+  'zar-at': ['skor-tablosu', 'karar-carki', 'kura-cek', '101-yazboz'],
+  'skor-tablosu': ['takim-olusturucu', 'batak-yazboz', '101-yazboz', 'zar-at'],
+};
+
+export function getRelatedTools(currentLink) {
+  const current = SITE_TOOLS.find((tool) => tool.link === currentLink);
+  return (RELATED[current?.id] || []).map((id) => SITE_TOOLS.find((tool) => tool.id === id));
 }
 
 /**

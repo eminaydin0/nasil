@@ -1,223 +1,133 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Confetti } from './ui/kit';
+import { useStored } from './ui/hooks';
+import ListEditor from './ui/ListEditor';
+import { vibrate } from './party/useCountdown';
 
-const WHEEL_COLORS = ['#e31c79', '#f97316', '#f5c400', '#8fd14f', '#2f6fed', '#6d28d9'];
-const MAX_OPTIONS = 12;
+const PRESETS = [
+  { label: 'Evet / Hayır', items: ['Evet', 'Hayır'] },
+  { label: 'Ne oynayalım?', items: ['101', 'Batak', 'Tabu', 'Pişti', 'Tavla', 'UNO', 'Tombala', 'Sessiz Sinema'] },
+  { label: 'Ceza', items: ['Şarkı söyle', 'Çay demle', '10 şınav', 'Taklit yap', 'Bulaşıkları yıka', 'Fıkra anlat'] },
+  { label: 'Ne yiyelim?', items: ['Döner', 'Pizza', 'Lahmacun', 'Çiğ köfte', 'Burger', 'Ev yemeği'] },
+  { label: 'Doğruluk / Cesaret', items: ['Doğruluk', 'Cesaret', 'Doğruluk', 'Cesaret'] },
+];
+const COLORS = ['#c5301f', '#f0e4cb', '#1d5fa9', '#e09a1a', '#1b7a4b', '#7a3aa0'];
+const SPIN_MS = 4200;
 
-function parseOptions(text) {
-  return text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .slice(0, MAX_OPTIONS);
+function sanitize(raw) {
+  const items = Array.isArray(raw?.items) ? raw.items.filter((n) => typeof n === 'string').slice(0, 24) : null;
+  return { items: items ?? PRESETS[1].items };
+}
+
+function colorOf(index, total) {
+  // Son dilim ilkiyle aynı renge denk gelirse yan yana iki aynı renk olur
+  const c = index % COLORS.length;
+  return COLORS[index === total - 1 && c === 0 && total > 1 ? 2 : c];
+}
+
+function slicePath(start, end) {
+  const point = (deg) => {
+    const rad = ((deg - 90) * Math.PI) / 180;
+    return `${200 + 192 * Math.cos(rad)} ${200 + 192 * Math.sin(rad)}`;
+  };
+  return `M200 200 L${point(start)} A192 192 0 ${end - start > 180 ? 1 : 0} 1 ${point(end)} Z`;
 }
 
 export default function DecisionWheel() {
-  const [options, setOptions] = useState([]);
-  const [draft, setDraft] = useState('');
-  const [bulk, setBulk] = useState(false);
-  const [bulkText, setBulkText] = useState('');
-  const [dropWinner, setDropWinner] = useState(false);
-  const [rotation, setRotation] = useState(0);
+  const [{ items }, setState] = useStored('kuraline_cark_v1', sanitize);
+  const [angle, setAngle] = useState(0);
   const [spinning, setSpinning] = useState(false);
-  const [winner, setWinner] = useState(null);
-  const [cheer, setCheer] = useState(false);
-  const rotationRef = useRef(0);
-  const dropRef = useRef(false);
-  dropRef.current = dropWinner;
+  const [result, setResult] = useState(null);
+  const timer = useRef(0);
+  const slice = 360 / Math.max(1, items.length);
 
-  const segmentAngle = options.length > 0 ? 360 / options.length : 0;
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const conicGradient =
-    options.length === 0
-      ? 'conic-gradient(#292524 0deg 360deg)'
-      : `conic-gradient(from 0deg, ${options
-          .map((_, i) => {
-            const color = WHEEL_COLORS[i % WHEEL_COLORS.length];
-            const step = 100 / options.length;
-            return `${color} ${i * step}% ${(i + 1) * step}%`;
-          })
-          .join(', ')})`;
+  const change = (next) => {
+    if (spinning) return;
+    setResult(null);
+    setState({ items: next });
+  };
 
-  useEffect(() => {
-    if (!cheer) return undefined;
-    const id = window.setTimeout(() => setCheer(false), 3400);
-    return () => window.clearTimeout(id);
-  }, [cheer, winner]);
-
-  const spin = useCallback(() => {
-    if (options.length < 2 || spinning) return;
-
-    const winnerIndex = Math.floor(Math.random() * options.length);
-    const centerAngle = winnerIndex * segmentAngle + segmentAngle / 2;
-    const extraSpins = 5 + Math.floor(Math.random() * 3);
-    const align = (360 - (centerAngle % 360)) % 360;
-    const delta = (align - (rotationRef.current % 360) + 360) % 360;
-    const target = rotationRef.current + extraSpins * 360 + delta;
-    const label = options[winnerIndex];
-
+  const spin = () => {
+    if (spinning || items.length < 2) return;
+    const pick = Math.floor(Math.random() * items.length);
+    const jitter = (Math.random() - 0.5) * slice * 0.7;
+    const target = 360 - (pick * slice + slice / 2 + jitter);
+    setResult(null);
     setSpinning(true);
-    setWinner(null);
-    setCheer(false);
-    rotationRef.current = target;
-    setRotation(target);
-
-    window.setTimeout(() => {
+    setAngle((a) => a + 360 * 6 + ((((target - a) % 360) + 360) % 360));
+    timer.current = window.setTimeout(() => {
       setSpinning(false);
-      setWinner({ label, index: winnerIndex });
-      setCheer(true);
-      if (!dropRef.current) return;
-      setOptions((current) => current.filter((_, index) => index !== winnerIndex));
-      rotationRef.current = 0;
-      setRotation(0);
-    }, 4200);
-  }, [options, segmentAngle, spinning]);
-
-  const addOption = (event) => {
-    event.preventDefault();
-    const next = draft.trim();
-    if (!next || options.length >= MAX_OPTIONS) return;
-    setOptions((current) => [...current, next]);
-    setDraft('');
-    setWinner(null);
+      setResult(items[pick]);
+      vibrate([60, 60, 140]);
+    }, SPIN_MS);
   };
 
-  const removeOption = (index) => {
-    setOptions((current) => current.filter((_, i) => i !== index));
-    setWinner(null);
-  };
-
-  const toggleBulk = () => {
-    if (bulk) {
-      const parsed = parseOptions(bulkText);
-      if (parsed.length > 0) setOptions(parsed);
-      setBulk(false);
-      setWinner(null);
-      return;
-    }
-    setBulkText(options.join('\n'));
-    setBulk(true);
-  };
+  const size = items.length > 14 ? 11 : items.length > 8 ? 14 : 18;
+  const room = items.length > 14 ? 15 : items.length > 8 ? 13 : 11;
 
   return (
-    <div className="wheel-app">
-      {cheer && winner ? (
-        <button type="button" className="wheel-cheer" onClick={() => setCheer(false)}>
-          <span>Tebrikler</span>
-          <strong>{winner.label}</strong>
-        </button>
-      ) : null}
-      <aside className="wheel-panel">
-        <button type="button" className="wheel-go" onClick={spin} disabled={options.length < 2 || spinning}>
-          {spinning ? (
-            'Çark dönüyor…'
-          ) : (
-            <>
-              Çevir <i className="wheel-go-play" aria-hidden /> bas ve çarkı çevir!
-            </>
-          )}
-        </button>
+    <div className="tk-split">
+      <div className="tk-stack" style={{ position: 'relative' }}>
+        {result ? <Confetti key={angle} /> : null}
+        <div className="tk-wheel">
+          <span className="tk-wheel-pin" aria-hidden />
+          <svg viewBox="0 0 400 400" role="img" aria-label={`${items.length} seçenekli çark`}>
+            <circle cx="200" cy="200" r="199" fill="#cdb98f" />
+            <g
+              className="tk-wheel-disc"
+              style={{ transform: `rotate(${angle}deg)`, transition: spinning ? `transform ${SPIN_MS}ms cubic-bezier(0.12, 0.75, 0.1, 1)` : 'none' }}
+            >
+              {items.length < 2 ? <circle cx="200" cy="200" r="192" fill={items.length ? COLORS[0] : '#3a3129'} /> : null}
+              {items.map((item, i) => {
+                const fill = colorOf(i, items.length);
+                return (
+                  <g key={`${item}-${i}`}>
+                    {items.length > 1 ? <path d={slicePath(i * slice, (i + 1) * slice)} fill={fill} stroke="#1a1410" strokeWidth="2" /> : null}
+                    <text
+                      x="380"
+                      y="200"
+                      textAnchor="end"
+                      dominantBaseline="central"
+                      fontSize={size}
+                      fontWeight="800"
+                      fill={fill === COLORS[1] || fill === COLORS[3] ? '#231c13' : '#fff'}
+                      transform={`rotate(${i * slice + slice / 2 - 90} 200 200)`}
+                    >
+                      {item.length > room ? `${item.slice(0, room - 1)}…` : item}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
+          <button type="button" className="tk-wheel-hub" onClick={spin} disabled={spinning || items.length < 2}>
+            {spinning ? '…' : 'Çevir'}
+          </button>
+        </div>
+        <div className="tk-tile tk-result-tile" style={{ justifySelf: 'center', minHeight: '6.5rem', padding: '1rem' }} role="status">
+          <strong style={{ fontSize: 'clamp(1.4rem, 6vw, 2rem)' }}>{spinning ? 'Dönüyor…' : result || (items.length < 2 ? 'En az iki seçenek ekle' : 'Çarkı çevir')}</strong>
+        </div>
+      </div>
 
-        <p className="wheel-count">Seçenek sayısı: {options.length}</p>
-        {winner && !spinning ? (
-          <p className="wheel-result">
-            Sonuç: <strong>{winner.label}</strong>
-          </p>
+      <div className="tk-stack">
+        <div>
+          <span className="tk-label">Hazır çarklar</span>
+          <div className="tk-chips">
+            {PRESETS.map((preset) => (
+              <button key={preset.label} type="button" className="tk-chip" onClick={() => change(preset.items)} disabled={spinning}>
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ListEditor items={items} onChange={change} label="Çarktakiler" placeholder="Seçenek yaz" max={24} />
+        {items.length ? (
+          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => change([])} disabled={spinning}>
+            Çarkı boşalt
+          </button>
         ) : null}
-
-        <div className="wheel-bulk">
-          <span>Seçilen çıksın</span>
-          <button
-            type="button"
-            className="wheel-switch"
-            role="switch"
-            aria-checked={dropWinner}
-            aria-label="Seçilen çıksın"
-            onClick={() => setDropWinner((on) => !on)}
-          >
-            <i />
-          </button>
-        </div>
-
-        <div className="wheel-bulk">
-          <span>Toplu Seçenek Gir</span>
-          <button
-            type="button"
-            className="wheel-switch"
-            role="switch"
-            aria-checked={bulk}
-            aria-label="Toplu seçenek gir"
-            onClick={toggleBulk}
-          >
-            <i />
-          </button>
-        </div>
-
-        {bulk ? (
-          <textarea
-            className="wheel-bulk-box"
-            value={bulkText}
-            onChange={(event) => setBulkText(event.target.value)}
-            aria-label="Seçenekler, satır başına bir tane"
-          />
-        ) : (
-          <>
-            <form className="wheel-add" onSubmit={addOption}>
-              <input
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                placeholder="Çarka seçenek ekleyin"
-                aria-label="Çarka seçenek ekleyin"
-                maxLength={40}
-              />
-              <button type="submit">Ekle</button>
-            </form>
-            {options.length === 0 ? (
-              <p className="wheel-empty">Henüz seçenek yok. Eklediklerin çarka yazılır.</p>
-            ) : (
-              <ul className="wheel-list">
-                {options.map((label, index) => (
-                  <li key={`${label}-${index}`}>
-                    <span>{label}</span>
-                    <button type="button" aria-label={`${label} seçeneğini kaldır`} onClick={() => removeOption(index)}>
-                      ×
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
-      </aside>
-
-      <div className="wheel-stage">
-        <div className="wheel-pointer" aria-hidden />
-        <div
-          className={`wheel-disc${spinning ? ' is-spinning' : ''}`}
-          style={{ background: conicGradient, transform: `rotate(${rotation}deg)` }}
-          role="img"
-          aria-label="Karar çarkı"
-        >
-          {options.map((label, index) => {
-            const angle = index * segmentAngle + segmentAngle / 2;
-            const flip = angle > 90 && angle < 270;
-            return (
-              <span
-                key={`${label}-${index}`}
-                className="wheel-label"
-                style={{ transform: `rotate(${angle}deg) translateY(-30cqw)` }}
-              >
-                <em className={flip ? 'is-flip' : undefined}>{label}</em>
-              </span>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          className="wheel-hub"
-          onClick={spin}
-          disabled={options.length < 2 || spinning}
-          aria-label="Çarkı çevir"
-        />
       </div>
     </div>
   );

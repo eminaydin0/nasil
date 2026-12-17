@@ -1,136 +1,147 @@
 import { useState } from 'react';
-import { Users, Shuffle } from 'lucide-react';
-import { showError } from '../../utils/toast';
-import { tool } from './toolStyles';
+import { Link, useNavigate } from 'react-router-dom';
+import { MessageCircle, Shuffle, Trophy } from 'lucide-react';
+import { splitTeams } from '../../lib/shuffle';
+import { Segment } from './ui/kit';
+import { tint } from './ui/tint';
+import { useStored } from './ui/hooks';
+import { handOffNames, rememberNames } from './ui/roster';
+import ListEditor from './ui/ListEditor';
+import ShareSheet from './ui/ShareSheet';
+
+const COUNTS = [2, 3, 4, 5, 6];
+
+function sanitize(raw) {
+  const text = (list) => (Array.isArray(list) ? list.filter((n) => typeof n === 'string') : []);
+  return {
+    names: text(raw?.names).slice(0, 60),
+    count: COUNTS.includes(raw?.count) ? raw.count : 2,
+    teams: Array.isArray(raw?.teams) ? raw.teams.map(text) : [],
+  };
+}
 
 export default function TeamGenerator() {
-  const [names, setNames] = useState('');
-  const [teamCount, setTeamCount] = useState(2);
-  const [teams, setTeams] = useState([]);
-  const [isGenerating, setIsGenerating] = useState(false);
+  const navigate = useNavigate();
+  const [state, setState] = useStored('kuraline_takimlar_v1', sanitize);
+  const [held, setHeld] = useState(null);
+  const [share, setShare] = useState(false);
+  const { names, count, teams } = state;
 
-  const generateTeams = () => {
-    const nameList = names.split('\n').filter(n => n.trim().length > 0);
-    
-    if (nameList.length < 2) {
-      showError('Lütfen en az 2 isim giriniz.');
-      return;
-    }
+  const deal = () => {
+    rememberNames(names);
+    setHeld(null);
+    setState({ ...state, teams: splitTeams(names, count) });
+  };
 
-    setIsGenerating(true);
-    setTeams([]);
-
-    setTimeout(() => {
-      const shuffled = [...nameList].sort(() => 0.5 - Math.random());
-      const newTeams = Array.from({ length: teamCount }, () => []);
-      
-      shuffled.forEach((name, index) => {
-        newTeams[index % teamCount].push(name.trim());
-      });
-
-      setTeams(newTeams);
-      setIsGenerating(false);
-    }, 600);
+  // Bir isme, sonra başka takımdaki isme dokun: yer değiştirirler. Takım başlığına dokun: oraya geçer.
+  const tapName = (t, i) => {
+    if (!held) return setHeld({ t, i });
+    if (held.t === t) return setHeld(held.i === i ? null : { t, i });
+    const next = teams.map((team) => [...team]);
+    [next[held.t][held.i], next[t][i]] = [next[t][i], next[held.t][held.i]];
+    setState({ ...state, teams: next });
+    return setHeld(null);
+  };
+  const moveTo = (t) => {
+    if (!held || held.t === t) return;
+    const next = teams.map((team) => [...team]);
+    next[t].push(...next[held.t].splice(held.i, 1));
+    setState({ ...state, teams: next });
+    setHeld(null);
   };
 
   return (
-    <div className="min-w-0 overflow-x-clip p-4 sm:p-8">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="flex flex-col gap-4">
-          <div>
-            <label className={tool.label}>
-              Oyuncu İsimleri (Her satıra bir isim)
-            </label>
-            <textarea
-              value={names}
-              onChange={(e) => setNames(e.target.value)}
-              placeholder="Ahmet&#10;Mehmet&#10;Ayşe&#10;Fatma..."
-              className={tool.textarea}
-            />
-          </div>
-
-          <div>
-            <label className={tool.label}>
-              Takım Sayısı: <span className="font-bold text-orange-600">{teamCount}</span>
-            </label>
-            <input 
-              type="range" 
-              min="2" 
-              max="5" 
-              value={teamCount} 
-              onChange={(e) => setTeamCount(Number(e.target.value))}
-              className={tool.range}
-            />
-            <div className="flex justify-between text-xs text-warm-400 mt-1">
-              <span>2 Takım</span>
-              <span>5 Takım</span>
+    <div className="tk-split">
+      <div className="tk-stack" style={{ order: teams.length ? 0 : 1 }}>
+        {teams.length ? (
+          <>
+            <div className="tk-teams" aria-live="polite">
+              {teams.map((team, t) => (
+                <section key={t} className="tk-tile tk-team" style={tint(t)}>
+                  <h3>
+                    Takım {t + 1}
+                    <small>{team.length} kişi</small>
+                  </h3>
+                  {team.map((name, i) => (
+                    <button key={`${name}-${i}`} type="button" aria-pressed={held?.t === t && held.i === i} onClick={() => tapName(t, i)}>
+                      {name}
+                    </button>
+                  ))}
+                  {held && held.t !== t ? (
+                    <button type="button" onClick={() => moveTo(t)} style={{ justifyContent: 'center', borderStyle: 'dashed' }}>
+                      Buraya geçsin
+                    </button>
+                  ) : null}
+                </section>
+              ))}
             </div>
+            <p className="tk-note tk-note--center">
+              {held ? 'Yer değişeceği ismi seç ya da takımını değiştir.' : 'Birini taşımak için adına dokun.'}
+            </p>
+            <div className="tk-row">
+              <button type="button" className="tk-btn tk-btn--wa tk-grow" onClick={() => setShare(true)}>
+                <MessageCircle size={18} aria-hidden />
+                Takımları gruba at
+              </button>
+              <button
+                type="button"
+                className="tk-btn tk-grow"
+                onClick={() => {
+                  handOffNames(teams.map((_, t) => `Takım ${t + 1}`));
+                  navigate('/araclar/skor-tablosu');
+                }}
+              >
+                <Trophy size={17} aria-hidden />
+                Skor tutmaya başla
+              </button>
+            </div>
+            <p className="tk-note tk-note--center">
+              Maç için diziliş lazımsa{' '}
+              <Link to="/araclar/halisaha-takim-olusturucu" className="tk-link">
+                halı saha sayfasına
+              </Link>{' '}
+              geç.
+            </p>
+          </>
+        ) : (
+          <div className="tk-teams" aria-hidden>
+            {Array.from({ length: count }, (_, t) => (
+              <div key={t} className="tk-tile tk-team" style={{ ...tint(t), minHeight: '9rem' }}>
+                <h3>
+                  Takım {t + 1}
+                  <small>{names.length ? `${Math.ceil((names.length - t) / count)} kişi` : ''}</small>
+                </h3>
+              </div>
+            ))}
           </div>
-
-          <button
-            onClick={generateTeams}
-            disabled={isGenerating}
-            className={tool.primaryBtn}
-          >
-            {isGenerating ? <Shuffle className="animate-spin" /> : <Shuffle />}
-            {isGenerating ? 'Oluşturuluyor...' : 'Takımları Kur'}
-          </button>
-        </div>
-
-        <div className={`${tool.panel} max-h-[min(420px,55vh)] min-h-[200px]`}>
-           {teams.length > 0 ? (
-             <div className="space-y-4">
-               {teams.map((team, idx) => {
-                 const grad = [
-                   'from-orange-500/[0.12] to-red-600/[0.08]',
-                   'from-emerald-500/[0.12] to-teal-600/[0.08]',
-                   'from-indigo-500/[0.12] to-purple-600/[0.08]',
-                   'from-amber-500/[0.14] to-orange-600/[0.08]',
-                   'from-pink-500/[0.1] to-rose-600/[0.08]',
-                 ][idx % 5];
-                 return (
-                 <div
-                   key={idx}
-                   className="animate-fade-up relative overflow-hidden rounded-2xl border border-warm-200/70 bg-white p-[1px] shadow-soft"
-                   style={{ animationDelay: `${idx * 90}ms` }}
-                 >
-                   <div className={`rounded-[calc(1rem-1px)] bg-gradient-to-br ${grad} p-4`}>
-                   <div className="rounded-xl border border-white/60 bg-white/90 px-4 py-3 backdrop-blur-sm">
-                   <div className="mb-3 flex items-center justify-between gap-2 border-b border-warm-200/70 pb-2">
-                     <h4 className="font-display flex items-center gap-2 font-bold tracking-tight text-charcoal-900">
-                       <span className="grid h-8 w-8 place-items-center rounded-xl bg-charcoal-900 text-[13px] font-black text-white">
-                         {idx + 1}
-                       </span>
-                       Takım {idx + 1}
-                     </h4>
-                     <span className="text-[10px] font-bold uppercase tracking-widest text-warm-400">
-                       {team.length} kişi
-                     </span>
-                   </div>
-                   <ul className="space-y-2.5">
-                     {team.map((player, pIdx) => (
-                       <li key={pIdx} className="flex items-center gap-3 text-[14px] font-semibold text-warm-800">
-                         <span className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-orange-400 to-red-500" />
-                         <span>{player}</span>
-                       </li>
-                     ))}
-                   </ul>
-                   </div>
-                   </div>
-                 </div>
-                 );
-               })}
-             </div>
-           ) : (
-             <div className="flex h-full min-h-[220px] flex-col items-center justify-center gap-3 text-center text-warm-400">
-               <Users size={52} className="animate-float text-orange-200" aria-hidden />
-               <p className="max-w-[200px] text-sm font-semibold leading-relaxed">
-                 İsimleri girin — takımlar saniyede hazır olur.
-               </p>
-             </div>
-           )}
-        </div>
+        )}
       </div>
+
+      <div className="tk-stack">
+        <ListEditor items={names} label="Kimler var?" placeholder="İsim yaz" onChange={(next) => setState({ ...state, names: next })} />
+        <div>
+          <span className="tk-label">Kaç takım?</span>
+          <Segment label="Takım sayısı" value={count} onChange={(next) => setState({ ...state, count: next })} options={COUNTS.map((n) => ({ value: n, label: n }))} />
+        </div>
+        <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={deal} disabled={names.length < count}>
+          <Shuffle size={19} aria-hidden />
+          {teams.length ? 'Yeniden karıştır' : 'Takımları kur'}
+        </button>
+        {names.length < count ? <p className="tk-note tk-note--center">{count} takım için en az {count} isim lazım.</p> : null}
+      </div>
+
+      {share ? (
+        <ShareSheet
+          onClose={() => setShare(false)}
+          data={{
+            tool: 'Takım Oluşturucu',
+            path: '/araclar/takim-olusturucu',
+            heading: 'Takımlar hazır',
+            sub: `${teams.flat().length} kişi, ${teams.length} takım`,
+            rows: teams.map((team, t) => ({ name: `Takım ${t + 1}: ${team.join(', ')}`, color: t })),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

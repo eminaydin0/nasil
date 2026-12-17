@@ -72,7 +72,7 @@ export const TOOL_PAGE_SEO = {
   '101-yazboz': {
     title: '101 Yazboz Online — Ücretsiz 101 Okey Puan Tablosu',
     description:
-      '101 yazboz online: kağıt kalem yok. -101/-202 kısayol, otomatik toplam, el geçmişi. Ücretsiz 101 okey yazboz — kayıt yok, mobilde aç.',
+      '101 yazboz online: -101/-202 düğmeleri, otomatik toplam, skoru WhatsApp’a at, telefona ekle. Ücretsiz 101 okey yazboz, kayıt yok.',
     keywords:
       '101 yazboz, 101 okey yazboz, 101 yazboz online, 101 okey puan tablosu, 101 okey ceza puanları, online yazboz, 101 okey yazboz ücretsiz, yüzbir yazboz',
   },
@@ -107,7 +107,7 @@ export const TOOL_PAGE_SEO = {
   'zar-at': {
     title: 'Online Zar At — Tek ve Çift Zar (Ücretsiz)',
     description:
-      'Online zar at: tek veya çift zar, animasyonlu sonuç. Tavla ve masa oyunları için ücretsiz dijital zar — kayıt yok.',
+      'Online zar at: 1–6 zar, toplam ve son atışlar. Tavla ve masa oyunları için ücretsiz dijital zar, kayıt yok.',
     keywords: 'zar at, online zar, online zar at, dijital zar, çift zar, tavla zarı, zar atma aracı',
   },
   'skor-tablosu': {
@@ -134,14 +134,14 @@ export const TOOL_PAGE_SEO = {
   tombala: {
     title: 'Online Tombala — Torba, Tombala Kartı Yazdır ve Dijital Kart',
     description:
-      'Online tombala: torbadan 1–90 sayı çek, sesli okut, tombala kartı yazdır ya da telefonda dijital kartla oyna. Yılbaşı için ücretsiz, kayıtsız tombala.',
+      'Online tombala oyna: kartlar ekranda, herkes kendi telefonundan katılır, sayılar sesli okunur. İstersen tombala kartı yazdır. Ücretsiz, kayıt yok.',
     keywords:
       'tombala, online tombala, tombala torbası, tombala kartı, tombala kartı yazdır, tombala kartı pdf, tombala sayı çekme, yılbaşı tombala, dijital tombala, tombala oyna',
   },
   'isim-sehir-hayvan': {
     title: 'İsim Şehir Hayvan Online — Harf Çek, Süre Tut, Kâğıt Yazdır',
     description:
-      'İsim şehir hayvan online: rastgele harf çek, süre tut, puan tablosunu doldur ve boş isim şehir hayvan kâğıdını yazdır. Ücretsiz, kayıtsız oyun aracı.',
+      'İsim şehir hayvan online oyna: harfi çek, herkes telefonundan yazsın, puan kendiliğinden hesaplansın. Boş kâğıt da yazdırılır. Ücretsiz, kayıt yok.',
     keywords:
       'isim şehir hayvan, isim şehir hayvan online, isim şehir hayvan harf çekme, isim şehir hayvan kağıdı, isim şehir hayvan tablosu pdf, isim şehir hayvan yazdır, rastgele harf, isim şehir oyunu',
   },

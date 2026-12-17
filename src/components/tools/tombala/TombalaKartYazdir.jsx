@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Printer, RefreshCw } from 'lucide-react';
-import { tool } from '../toolStyles';
+import { ArrowLeft, Printer, RefreshCw } from 'lucide-react';
 import { generateCards, MAX_PRINT_CARDS } from '../../../lib/tombala';
 import TombalaCard from './TombalaCard';
 
@@ -15,7 +14,7 @@ function clampCount(value) {
   return Math.min(MAX_PRINT_CARDS, n);
 }
 
-export default function TombalaKartYazdir() {
+export default function TombalaKartYazdir({ onBack }) {
   const [count, setCount] = useState(DEFAULT_COUNT);
   const [title, setTitle] = useState(DEFAULT_TITLE);
   const [cards, setCards] = useState(() => generateCards(DEFAULT_COUNT));
@@ -44,57 +43,50 @@ export default function TombalaKartYazdir() {
   const labelFor = (index) => `${cleanTitle ? `${cleanTitle} · ` : ''}Kart ${index + 1}`;
 
   return (
-    <div className="tombala-print-tool">
-      <div className="tombala-print-form">
-        <div>
-          <label htmlFor="tombala-count" className={tool.label}>
-            Kart sayısı (1–{MAX_PRINT_CARDS})
-          </label>
-          <input
-            id="tombala-count"
-            type="number"
-            min={1}
-            max={MAX_PRINT_CARDS}
-            inputMode="numeric"
-            value={count}
-            onChange={(e) => setCount(e.target.value)}
-            onBlur={() => setCount(clampCount(count))}
-            className={tool.input}
-          />
+    <div className="tk-split">
+      <div className="tk-stack" style={{ order: 1 }}>
+        <div className="tk-row">
+          <div className="tk-grow">
+            <label htmlFor="tombala-count" className="tk-label">
+              Kaç kart? (en çok {MAX_PRINT_CARDS})
+            </label>
+            <input
+              id="tombala-count"
+              type="number"
+              min={1}
+              max={MAX_PRINT_CARDS}
+              inputMode="numeric"
+              value={count}
+              onChange={(e) => setCount(e.target.value)}
+              onBlur={regenerate}
+              className="tk-input tk-input--num"
+            />
+          </div>
+          <div style={{ flex: '2 1 12rem' }}>
+            <label htmlFor="tombala-title" className="tk-label">
+              Kartın üstünde ne yazsın?
+            </label>
+            <input id="tombala-title" type="text" maxLength={40} value={title} onChange={(e) => setTitle(e.target.value)} className="tk-input" placeholder="Boş kalabilir" />
+          </div>
         </div>
-        <div>
-          <label htmlFor="tombala-title" className={tool.label}>
-            Kart başlığı (isteğe bağlı)
-          </label>
-          <input
-            id="tombala-title"
-            type="text"
-            maxLength={40}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className={tool.input}
-            placeholder="Örn. Aile Tombalası 2027"
-          />
-        </div>
-        <div className="tombala-print-actions">
-          <button type="button" onClick={regenerate} className={tool.secondaryBtn}>
-            <RefreshCw size={16} aria-hidden />
-            Kartları üret
-          </button>
-          <button type="button" onClick={print} className={tool.primaryBtn}>
-            <Printer size={18} aria-hidden />
-            Yazdır / PDF kaydet
-          </button>
-        </div>
-        <p className="tombala-hint">
-          Her kart farklıdır: 15 sayı, her satırda 5 sayı. A4 sayfaya 12 kart sığar. Yazdırma
-          penceresinde “PDF olarak kaydet” seçilirse dosya olarak iner.
-        </p>
+        <button type="button" onClick={print} className="tk-btn tk-btn--main tk-btn--big">
+          <Printer size={19} aria-hidden />
+          Yazdır ya da PDF kaydet
+        </button>
+        <button type="button" onClick={regenerate} className="tk-btn">
+          <RefreshCw size={17} aria-hidden />
+          Başka kartlar üret
+        </button>
+        <p className="tk-note">Bir A4 sayfaya 12 kart sığar. Her kart farklıdır.</p>
+        <button type="button" onClick={onBack} className="tk-btn tk-btn--quiet">
+          <ArrowLeft size={17} aria-hidden />
+          Oyuna dön
+        </button>
       </div>
 
-      <div className="tombala-print-preview">
+      <div className="tk-print-preview">
         {cards.map((card, index) => (
-          <TombalaCard key={index} card={card} label={labelFor(index)} />
+          <TombalaCard key={index} card={card} label={labelFor(index)} variant="play" />
         ))}
       </div>
 

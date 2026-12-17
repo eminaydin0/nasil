@@ -20,17 +20,17 @@ Kategori sayfaları hâlâ geliştirme aşamasında olduğundan değişebilir. K
 
 ## Araçlar
 
-- [101 Okey yazboz](https://kuraline.xyz/araclar/101-yazboz): Yüzbir oyunu ceza puanı ve el toplamı.
+- [101 Okey yazboz](https://kuraline.xyz/araclar/101-yazboz): Yüzbir ceza puanı, otomatik toplam, WhatsApp’tan skor paylaşma.
 - [Okey puan sayacı](https://kuraline.xyz/araclar/okey-sayaci): Düşmeli okey ceza puanı sayacı.
 - [Batak ve King yazboz](https://kuraline.xyz/araclar/batak-yazboz): İhaleli batak veya king için tur yazbozu.
 - [Takım oluşturucu](https://kuraline.xyz/araclar/takim-olusturucu): İsimleri rastgele takımlara dağıtır.
 - [Halısaha takım oluşturucu](https://kuraline.xyz/araclar/halisaha-takim-olusturucu): 5v5–11v11 diziliş kurar.
 - [Karar çarkı](https://kuraline.xyz/araclar/karar-carki): Seçenekler arasında çark çevirir.
 - [Kura çekme](https://kuraline.xyz/araclar/kura-cek): İsim listesinden rastgele kazanan seçer.
-- [Tombala](https://kuraline.xyz/araclar/tombala): 1–90 tombala torbası, yazdırılabilir kart ve telefonda dijital kart.
-- [İsim Şehir Hayvan](https://kuraline.xyz/araclar/isim-sehir-hayvan): Rastgele harf, süre, puan tablosu ve yazdırılabilir oyun kâğıdı.
+- [Tombala](https://kuraline.xyz/araclar/tombala): Yazıcısız tombala: kart dağıtımı, sayı çekme, çinko takibi, telefondan telefona oda. Kart yazdırma da var.
+- [İsim Şehir Hayvan](https://kuraline.xyz/araclar/isim-sehir-hayvan): Rastgele harf, süre, telefondan cevap yazma, otomatik puan ve yazdırılabilir kâğıt.
 - [Sessiz Sinema kelime üretici](https://kuraline.xyz/araclar/sessiz-sinema): Film, dizi, kitap, şarkı kartları; süre ve takım puanı.
-- [Zar at](https://kuraline.xyz/araclar/zar-at): Tek veya çift zar.
+- [Zar at](https://kuraline.xyz/araclar/zar-at): Birden altıya kadar zar.
 - [Skor tablosu](https://kuraline.xyz/araclar/skor-tablosu): Oyundan bağımsız puan tablosu.
 
 ## Taranmayacak yollar

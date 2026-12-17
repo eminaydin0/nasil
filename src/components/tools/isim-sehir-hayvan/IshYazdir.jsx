@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Printer } from 'lucide-react';
-import { tool } from '../toolStyles';
+import { ArrowLeft, Printer } from 'lucide-react';
+import { Segment } from '../ui/kit';
 
 const PRINT_CLASS = 'ish-printing';
 const ROW_OPTIONS = [10, 12, 15, 20];
@@ -9,7 +9,7 @@ const ROW_OPTIONS = [10, 12, 15, 20];
 // A4 yatayda satırlara ~150 mm kalır; satır yüksekliği sayfayı doldursun, taşmasın.
 const rowHeightMm = (rows) => Math.min(14, Math.floor((150 / rows) * 10) / 10);
 
-function Sheet({ categories, rows, variant }) {
+function PaperSheet({ categories, rows, variant }) {
   return (
     <div className={`ish-sheet ish-sheet--${variant}`} style={{ '--ish-row-h': `${rowHeightMm(rows)}mm` }}>
       <div className="ish-sheet-head">
@@ -51,8 +51,7 @@ function Sheet({ categories, rows, variant }) {
   );
 }
 
-export default function IshYazdir({ game }) {
-  const { categories } = game;
+export default function IshYazdir({ categories, onBack }) {
   const [rows, setRows] = useState(12);
   const [copies, setCopies] = useState(4);
 
@@ -71,27 +70,18 @@ export default function IshYazdir({ game }) {
   };
 
   return (
-    <div className="tombala-print-tool">
-      <div className="tombala-print-form">
+    <div className="tk-split">
+      <div className="ish-sheet-preview" style={{ minWidth: 0 }}>
+        <PaperSheet categories={categories} rows={Math.min(rows, 6)} variant="screen" />
+      </div>
+      <div className="tk-stack">
         <div>
-          <p className={tool.label}>Satır sayısı (tur)</p>
-          <div className="ish-segment">
-            {ROW_OPTIONS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={`ish-segment-btn${rows === n ? ' ish-segment-btn--on' : ''}`}
-                aria-pressed={rows === n}
-                onClick={() => setRows(n)}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
+          <span className="tk-label">Bir kâğıtta kaç harf?</span>
+          <Segment label="Satır sayısı" value={rows} onChange={setRows} options={ROW_OPTIONS.map((n) => ({ value: n, label: n }))} />
         </div>
         <div>
-          <label htmlFor="ish-copies" className={tool.label}>
-            Kaç kopya (oyuncu sayısı)
+          <label htmlFor="ish-copies" className="tk-label">
+            Kaç kişi için? (en çok 12)
           </label>
           <input
             id="ish-copies"
@@ -102,28 +92,24 @@ export default function IshYazdir({ game }) {
             value={copies}
             onChange={(e) => setCopies(e.target.value)}
             onBlur={() => setCopies(Math.min(12, Math.max(1, Math.floor(Number(copies)) || 1)))}
-            className={tool.input}
+            className="tk-input tk-input--num"
           />
         </div>
-        <button type="button" onClick={print} className={tool.primaryBtn}>
-          <Printer size={18} aria-hidden />
-          Yazdır / PDF kaydet
+        <button type="button" onClick={print} className="tk-btn tk-btn--main tk-btn--big">
+          <Printer size={19} aria-hidden />
+          Yazdır ya da PDF kaydet
         </button>
-        <p className="tombala-hint ish-hint-left">
-          Kâğıt, Oyun sekmesindeki kategorilerle çıkar ({categories.length} sütun). Her kopya ayrı A4 yatay
-          sayfadır. Yazdırma penceresinden PDF olarak da kaydedilir.
-        </p>
-      </div>
-
-      <div className="ish-sheet-preview">
-        <Sheet categories={categories} rows={Math.min(rows, 6)} variant="screen" />
-        <p className="tombala-hint">Önizleme ilk 6 satırı gösterir; kâğıtta {rows} satır olur.</p>
+        <p className="tk-note">Herkese ayrı bir A4 yatay sayfa çıkar.</p>
+        <button type="button" onClick={onBack} className="tk-btn tk-btn--quiet">
+          <ArrowLeft size={17} aria-hidden />
+          Oyuna dön
+        </button>
       </div>
 
       {createPortal(
         <div className="ish-print-sheet" aria-hidden>
           {Array.from({ length: Math.min(12, Math.max(1, Math.floor(Number(copies)) || 1)) }, (_, i) => (
-            <Sheet key={i} categories={categories} rows={rows} variant="print" />
+            <PaperSheet key={i} categories={categories} rows={rows} variant="print" />
           ))}
         </div>,
         document.body

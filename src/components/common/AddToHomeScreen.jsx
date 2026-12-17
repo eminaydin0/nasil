@@ -1,50 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { X, Share2, Smartphone } from 'lucide-react';
+import { isIOS, isStandalone, promptInstall, useInstall } from '../../lib/install';
 
 const STORAGE_KEY = 'add_to_home_dismissed';
 const DISMISS_DAYS = 7;
-
-const isStandalone = () =>
-  window.matchMedia('(display-mode: standalone)').matches ||
-  window.navigator.standalone === true ||
-  document.referrer.includes('android-app://');
-
-const isIOS = () =>
-  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 const isMobile = () =>
   /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
   window.innerWidth < 768;
 
+const shouldOffer = () => {
+  if (isStandalone() || !isMobile()) return false;
+  const dismissed = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+  return isNaN(dismissed) || Date.now() - dismissed >= DISMISS_DAYS * 24 * 60 * 60 * 1000;
+};
+
 export default function AddToHomeScreen() {
-  const [visible, setVisible] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [isIOSDevice, setIsIOSDevice] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (isStandalone()) return;
-    if (!isMobile()) return;
-
-    const dismissed = localStorage.getItem(STORAGE_KEY);
-    if (dismissed) {
-      const parsed = parseInt(dismissed, 10);
-      if (!isNaN(parsed) && Date.now() - parsed < DISMISS_DAYS * 24 * 60 * 60 * 1000) return;
-    }
-
-    setIsIOSDevice(isIOS());
-
-    const handler = (e) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-
-    window.addEventListener('beforeinstallprompt', handler);
-    setVisible(true);
-
-    return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
+  const [visible, setVisible] = useState(shouldOffer);
+  const { pathname } = useLocation();
+  const install = useInstall();
+  const isIOSDevice = isIOS();
 
   const handleDismiss = () => {
     setVisible(false);
@@ -52,13 +28,13 @@ export default function AddToHomeScreen() {
   };
 
   const handleInstall = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') handleDismiss();
+    if (await promptInstall()) handleDismiss();
   };
 
-  if (!visible) return null;
+  // Oyun oynanırken skorun üstünü kapatmasın; 101 yazbozunun kendi "Telefona ekle" düğmesi var.
+  if (!visible || pathname.startsWith('/araclar/')) return null;
+  // Android'de tarayıcı hazır değilse düğme hiçbir şey yapmaz, hiç göstermeyelim.
+  if (!isIOSDevice && install !== 'prompt') return null;
 
   return (
     <div className="safe-area-x add-to-home-prompt fixed bottom-[calc(5.5rem+var(--mobile-bottom-ui,0px)+var(--safe-bottom))] left-4 right-4 z-[45] animate-slideUp sm:bottom-20 sm:left-auto sm:right-4 sm:max-w-sm">
@@ -86,7 +62,7 @@ export default function AddToHomeScreen() {
                   </>
                 ) : (
                   <>
-                    Uygulama gibi kullanın. İnternet bağlantısı olmadan da erişebilirsiniz.
+                    Tek dokunuşla, uygulama gibi açılsın.
                   </>
                 )}
               </p>

@@ -1,0 +1,143 @@
+import { useEffect, useState } from 'react';
+import { sanitizeTable, seatName } from '../../../lib/ishGame';
+import { useWakeLock } from '../ui/hooks';
+import { deviceId, useRoom } from '../ui/room';
+import { tint } from '../ui/tint';
+import { readStored, writeStored } from '../ui/storage';
+import JoinRoom from '../ui/JoinRoom';
+import { unlockAudio, useCountdown } from '../party/useCountdown';
+import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles } from './IshViews';
+import { useDraft } from './useDraft';
+
+const SEAT_KEY = 'kuraline_ish_koltuk_v1';
+
+/** Odaya telefondan katılan oyuncu: cevaplarını yazar, puanı masayı kuran telefondan görür. */
+export default function IshGuest({ code, onLeave }) {
+  const [id] = useState(deviceId);
+  const [name, setName] = useState(() => {
+    const seat = readStored(SEAT_KEY, null);
+    return seat?.code === code ? seat.name : '';
+  });
+  const [table, setTable] = useState(null);
+  const [values, setValues] = useDraft(table);
+  const timer = useCountdown();
+  const { status, online, send } = useRoom({
+    kind: 'ish',
+    code: name ? code : null,
+    id,
+    onMessage: (msg) => {
+      if (msg.type !== 'state') return;
+      const next = sanitizeTable(msg.table, '');
+      if (next.phase !== 'write') timer.stop();
+      else if (next.round !== table?.round || table.phase !== 'write') timer.start(Math.max(1, Number(msg.left) || 1));
+      setTable(next);
+    },
+  });
+  useWakeLock(Boolean(name));
+
+  const me = table?.players.find((p) => p.id === id);
+  const hostOnline = online.some((key) => key.startsWith('ev-'));
+
+  useEffect(() => {
+    if (!name || status !== 'open') return undefined;
+    const hello = () => document.visibilityState === 'visible' && send({ type: 'hello', id, name });
+    document.addEventListener('visibilitychange', hello);
+    let interval = 0;
+    if (!me) {
+      hello();
+      interval = window.setInterval(hello, 2500);
+    }
+    return () => {
+      document.removeEventListener('visibilitychange', hello);
+      window.clearInterval(interval);
+    };
+  }, [name, status, me, send, id]);
+
+  // Stop denince yazdıklarını yollar; masaya ulaşana kadar tekrarlar
+  const missing = table?.phase === 'check' && me && !table.answers[id];
+  const round = table?.round;
+  useEffect(() => {
+    if (!missing) return undefined;
+    const push = () => send({ type: 'answers', id, round, answers: values });
+    push();
+    const interval = window.setInterval(push, 1500);
+    return () => window.clearInterval(interval);
+  }, [missing, round, values, send, id]);
+
+  const leave = () => {
+    send({ type: 'leave', id });
+    writeStored(SEAT_KEY, null);
+    window.setTimeout(onLeave, 150);
+  };
+
+  if (!name) {
+    return (
+      <JoinRoom
+        code={code}
+        game="İsim Şehir"
+        onCancel={onLeave}
+        onJoin={(value) => {
+          unlockAudio();
+          writeStored(SEAT_KEY, { code, name: value });
+          setName(value);
+        }}
+      />
+    );
+  }
+
+  if (!me) {
+    return (
+      <div className="tk-narrow tk-stack tk-note--center" role="status">
+        <p className="tk-title">{status === 'open' && !hostOnline ? 'Masayı kuran henüz bağlı değil' : 'Masaya oturuyorsun…'}</p>
+        <p className="tk-note">Oda {code}. Masayı kuran telefonda isim şehir sayfası açık olmalı.</p>
+        <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
+          Vazgeç
+        </button>
+      </div>
+    );
+  }
+
+  const lost = status !== 'open' ? 'Bağlantı koptu, yeniden bağlanıyor…' : !hostOnline ? 'Masayı kuranın ekranı kapandı. Açınca oyun sürer.' : '';
+
+  return (
+    <div className="tk-narrow tk-stack">
+      {lost ? <p className="tk-note tk-note--bad">{lost}</p> : null}
+      {table.phase === 'write' ? (
+        <>
+          <LetterBar letter={table.letter} left={timer.left} note={`${table.round}. harf`} />
+          <AnswerSheet table={table} values={values} onChange={setValues} onDone={() => send({ type: 'answers', id, round, answers: values, stop: true })} />
+        </>
+      ) : table.phase === 'check' ? (
+        <>
+          <LetterBar letter={table.letter} left={0} note="Cevaplar karşılaştırılıyor" />
+          <CheckTable table={table} />
+        </>
+      ) : table.phase === 'lobby' ? (
+        <>
+          <p className="tk-title">Masadasın. Harf çekilince cevap kâğıdın açılır.</p>
+          <ul className="tk-players">
+            {table.players.map((player, i) => (
+              <li key={player.id} style={tint(i)}>
+                <span className="tk-dot" aria-hidden />
+                <span>
+                  {seatName(player, i)} {player.id === id ? <small>· sen</small> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <p className="tk-title">{table.phase === 'over' ? 'Oyun bitti' : 'Sıradaki harf bekleniyor'}</p>
+          <ScoreTiles table={table} />
+          <RoundTable table={table} />
+        </>
+      )}
+      {table.phase !== 'write' ? (
+        <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
+          Masadan kalk
+        </button>
+      ) : null}
+    </div>
+  );
+}

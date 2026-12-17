@@ -465,6 +465,13 @@ function write404Page(baseHtml) {
   fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8');
 }
 
+/** 101 yazbozu telefona kendi adıyla eklenir ve doğrudan yazbozla açılır. */
+function withScorepadManifest(html) {
+  return html
+    .replace('href="/manifest.json"', 'href="/manifest-101.json"')
+    .replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, (_, tag) => `${tag}101 Yazboz`);
+}
+
 async function main() {
   if (!fs.existsSync(indexPath)) {
     console.warn('⚠️  prerender-meta atlandı: dist/index.html bulunamadı.');
@@ -502,6 +509,7 @@ async function main() {
 
     let html = injectPageData(injectMeta(baseHtml, route), route.pageData);
     if (route.path === '/') html = injectHeroHead(html, heroHead);
+    if (route.path === '/araclar/101-yazboz') html = withScorepadManifest(html);
     writeRouteHtml(route.path, html);
     count += 1;
   }

@@ -32,11 +32,11 @@ const POPULAR_GAMES = {
 
 const SITE_TOOLS = `Site araçları (${SITE_URL}/araclar):
 - Halısaha takım oluşturucu: 5v5–11v11 diziliş, PNG indir
-- 101 okey yazboz, okey sayacı, batak/king yazboz
+- 101 okey yazboz (skor WhatsApp'a gider, telefona eklenir), okey sayacı, batak/king yazboz
 - Karar çarkı: seçenek yaz, çevir
 - Kura çekme: isim listesinden kazanan
 - Takım oluşturucu, zar at, skor tablosu
-- Yılbaşı/parti: tombala (torba + kart yazdır), isim şehir hayvan (harf + süre + kâğıt), sessiz sinema kelime üretici
+- Yılbaşı/parti: tombala (yazıcısız, herkes kendi telefonundan), isim şehir hayvan (telefondan yazılır, puan otomatik), sessiz sinema kelime üretici
 Araç önerirken linke yönlendir; kuralları araçla karıştırma.`;
 
 /** Kullanıcı chat asistanı — system instruction */

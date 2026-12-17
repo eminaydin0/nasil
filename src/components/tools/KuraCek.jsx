@@ -1,147 +1,144 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { Gift, Shuffle, Sparkles, Trash2, Users } from 'lucide-react';
-import { tool } from './toolStyles';
+import { useEffect, useRef, useState } from 'react';
+import { MessageCircle, RotateCcw } from 'lucide-react';
+import { shuffle } from '../../lib/shuffle';
+import { Confetti, Segment, Switch } from './ui/kit';
+import { useStored } from './ui/hooks';
+import { rememberNames } from './ui/roster';
+import ListEditor from './ui/ListEditor';
+import ShareSheet from './ui/ShareSheet';
+import { vibrate } from './party/useCountdown';
 
-const DEFAULT_NAMES = ['Ali', 'Ayşe', 'Mehmet', 'Zeynep', 'Can', 'Elif'];
-
-function parseNames(text) {
-  return text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .slice(0, 50);
+/** winners: [{ name, index }] — index, listedeki satır; aynı isim iki kez yazılabilir. */
+function sanitize(raw) {
+  const names = Array.isArray(raw?.names) ? raw.names.filter((n) => typeof n === 'string').slice(0, 60) : [];
+  return {
+    names,
+    winners: Array.isArray(raw?.winners) ? raw.winners.filter((w) => w && names[w.index] === w.name) : [],
+    drop: raw?.drop !== false,
+    count: [1, 2, 3, 5].includes(raw?.count) ? raw.count : 1,
+  };
 }
 
 export default function KuraCek() {
-  const [rawText, setRawText] = useState(DEFAULT_NAMES.join('\n'));
-  const [displayName, setDisplayName] = useState('');
-  const [winner, setWinner] = useState(null);
-  const [drawing, setDrawing] = useState(false);
-  const timerRef = useRef(null);
+  const [state, setState] = useStored('kuraline_kura_v1', sanitize);
+  const [shown, setShown] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [share, setShare] = useState(false);
+  const timer = useRef(0);
+  const { names, winners, drop, count } = state;
+  const out = drop ? winners.map((w) => w.index) : [];
+  const pool = names.map((name, index) => ({ name, index })).filter((entry) => !out.includes(entry.index));
+  const take = Math.min(count, pool.length);
 
-  const names = useMemo(() => parseNames(rawText), [rawText]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const draw = useCallback(() => {
-    if (names.length < 2 || drawing) return;
-
-    const winnerIndex = Math.floor(Math.random() * names.length);
-    const winnerName = names[winnerIndex];
-
-    setDrawing(true);
-    setWinner(null);
-
-    let tick = 0;
-    const totalTicks = 28 + Math.floor(Math.random() * 12);
-    let delay = 40;
-
-    const runTick = () => {
-      const randomIndex = Math.floor(Math.random() * names.length);
-      setDisplayName(names[randomIndex]);
-      tick += 1;
-
-      if (tick >= totalTicks) {
-        setDisplayName(winnerName);
-        setWinner(winnerName);
-        setDrawing(false);
+  const draw = () => {
+    if (busy || !pool.length) return;
+    rememberNames(names);
+    const picked = shuffle(pool).slice(0, take);
+    setBusy(true);
+    let delay = 50;
+    const tick = () => {
+      setShown([pool[Math.floor(Math.random() * pool.length)].name]);
+      delay *= 1.13;
+      if (delay < 330) {
+        timer.current = window.setTimeout(tick, delay);
         return;
       }
-
-      delay = Math.min(220, delay + 8);
-      timerRef.current = window.setTimeout(runTick, delay);
+      setShown(picked.map((p) => p.name));
+      setBusy(false);
+      vibrate([60, 60, 140]);
+      setState((s) => ({ ...s, winners: [...s.winners, ...picked] }));
     };
+    tick();
+  };
 
-    runTick();
-  }, [names, drawing]);
+  const result = !busy && shown;
 
   return (
-    <div className="relative min-w-0 overflow-x-clip p-4 sm:p-8">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,340px)] lg:items-start">
-        <div className="flex flex-col items-center">
-          <div className={`kura-drum ${drawing ? 'kura-drum--active' : ''}`}>
-            <div className="kura-drum-glow" aria-hidden />
-            <div className="kura-drum-inner">
-              <Gift size={28} className="kura-drum-icon" aria-hidden />
-              <p className="kura-drum-label">{drawing ? 'Kura dönüyor…' : 'Kazanan'}</p>
-              <p className={`kura-drum-name ${drawing ? 'kura-drum-name--shuffle' : ''}`}>
-                {displayName || winner || '—'}
-              </p>
-            </div>
-            <div className="kura-drum-orbit" aria-hidden>
-              {[0, 1, 2, 3].map((i) => (
-                <span key={i} className="kura-drum-ball" style={{ '--i': i }} />
+    <div className="tk-split">
+      <div className="tk-stack">
+        <div className={`tk-panel tk-draw${busy ? ' tk-draw--busy' : ''}`} style={{ position: 'relative' }}>
+          {result ? <Confetti key={winners.length} /> : null}
+          <div className="tk-tile" role="status">
+            <small>{busy ? 'Çekiliyor…' : result ? (shown.length > 1 ? 'Kazananlar' : 'Kazanan') : pool.length ? `Torbada ${pool.length} isim var` : 'Torba boş'}</small>
+            <strong>{shown ? shown.join(', ') : '?'}</strong>
+          </div>
+        </div>
+        <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={draw} disabled={busy || !pool.length}>
+          {take > 1 ? `${take} isim çek` : 'Kura çek'}
+        </button>
+        {winners.length ? (
+          <>
+            <ol className="tk-rank">
+              {winners.map((winner, i) => (
+                <li key={i}>
+                  <span>{i + 1}.</span>
+                  <span>{winner.name}</span>
+                </li>
               ))}
+            </ol>
+            <div className="tk-row">
+              <button type="button" className="tk-btn tk-btn--wa tk-grow" onClick={() => setShare(true)}>
+                <MessageCircle size={18} aria-hidden />
+                Sonucu gruba at
+              </button>
+              <button
+                type="button"
+                className="tk-btn tk-btn--quiet tk-grow"
+                disabled={busy}
+                onClick={() => {
+                  setShown(null);
+                  setState({ ...state, winners: [] });
+                }}
+              >
+                <RotateCcw size={17} aria-hidden />
+                Baştan başla
+              </button>
             </div>
-          </div>
-
-          {winner && !drawing && (
-            <div className="wheel-result mt-6">
-              <Sparkles size={16} aria-hidden />
-              <span>
-                Tebrikler: <strong>{winner}</strong>
-              </span>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={draw}
-            disabled={names.length < 2 || drawing}
-            className={`${tool.primaryBtn} mt-6 max-w-xs`}
-          >
-            <Shuffle size={18} className={drawing ? 'animate-pulse' : ''} aria-hidden />
-            {drawing ? 'Çekiliyor…' : 'Kura çek'}
-          </button>
-        </div>
-
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="kura-names" className={tool.label}>
-              İsimler (satır başına bir tane, en fazla 50)
-            </label>
-            <textarea
-              id="kura-names"
-              value={rawText}
-              onChange={(e) => setRawText(e.target.value)}
-              className={tool.textarea}
-              placeholder={'Ali\nAyşe\nMehmet'}
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (timerRef.current) window.clearTimeout(timerRef.current);
-              setRawText(DEFAULT_NAMES.join('\n'));
-              setDisplayName('');
-              setWinner(null);
-              setDrawing(false);
-            }}
-            className={tool.secondaryBtn}
-          >
-            <Trash2 size={16} aria-hidden />
-            Sıfırla
-          </button>
-
-          {names.length > 0 && (
-            <div className="kura-name-chips">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-warm-500">
-                <Users size={12} aria-hidden />
-                {names.length} katılımcı
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {names.map((name) => (
-                  <span
-                    key={name}
-                    className={`kura-chip ${winner === name ? 'kura-chip--winner' : ''}`}
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+          </>
+        ) : null}
       </div>
+
+      <div className="tk-stack">
+        <ListEditor
+          items={names}
+          out={out}
+          label="Katılanlar"
+          placeholder="İsim yaz"
+          onChange={(next, removed) =>
+            !busy &&
+            setState({
+              ...state,
+              names: next,
+              winners:
+                removed === undefined
+                  ? winners
+                  : winners
+                      .filter((w) => w.index !== removed)
+                      .map((w) => (w.index > removed ? { ...w, index: w.index - 1 } : w)),
+            })
+          }
+        />
+        <div>
+          <span className="tk-label">Tek seferde kaç isim çıksın?</span>
+          <Segment label="Kazanan sayısı" value={count} onChange={(next) => setState({ ...state, count: next })} options={[1, 2, 3, 5].map((n) => ({ value: n, label: n }))} />
+        </div>
+        <Switch label="Çıkan bir daha çıkmasın" checked={drop} onChange={(next) => setState({ ...state, drop: next })} />
+      </div>
+
+      {share ? (
+        <ShareSheet
+          onClose={() => setShare(false)}
+          data={{
+            tool: 'Kura Çekme',
+            path: '/araclar/kura-cek',
+            heading: winners.length > 1 ? 'Kura sonucu' : `${winners[0].name} çıktı`,
+            sub: `${names.length} isim arasından`,
+            rows: winners.map((w) => ({ name: w.name })),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

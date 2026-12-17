@@ -1,7 +1,7 @@
 /**
  * Tek tombala kartı: 3×9 ızgara. onToggle verilirse hücreler dokunulabilir olur.
  */
-export default function TombalaCard({ card, marked, onToggle, label, variant = 'screen' }) {
+export default function TombalaCard({ card, marked, last, onToggle, label, variant = 'screen' }) {
   const markedSet = marked instanceof Set ? marked : new Set(marked || []);
   const interactive = typeof onToggle === 'function';
 
@@ -18,8 +18,13 @@ export default function TombalaCard({ card, marked, onToggle, label, variant = '
               const isMarked = markedSet.has(value);
               if (!interactive) {
                 return (
-                  <span key={colIndex} className="tombala-cell" role="cell">
+                  <span
+                    key={colIndex}
+                    className={`tombala-cell${isMarked ? ' tombala-cell--marked' : ''}${value === last ? ' tombala-cell--last' : ''}`}
+                    role="cell"
+                  >
                     {value}
+                    {isMarked ? <span className="sr-only"> çıktı</span> : null}
                   </span>
                 );
               }

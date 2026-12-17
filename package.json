@@ -14,7 +14,7 @@
     "indexnow": "node scripts/indexnow-submit.js",
     "test:seo": "node --test tests/seoMeta.test.js tests/indexNow.test.js",
     "test:tombala": "node --test tests/tombala.test.js",
-    "test:party": "node --test tests/tombala.test.js tests/isimSehirHayvan.test.js tests/sessizSinema.test.js"
+    "test:party": "node --test tests/scorepad.test.js tests/tombalaGame.test.js tests/ishGame.test.js tests/tombala.test.js tests/isimSehirHayvan.test.js tests/sessizSinema.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -22,6 +22,7 @@
     "@vercel/og": "^1.0.3",
     "axios": "^1.13.2",
     "lucide-react": "^0.562.0",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-ga4": "^3.0.1",

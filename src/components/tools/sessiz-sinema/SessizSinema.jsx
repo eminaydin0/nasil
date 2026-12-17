@@ -1,324 +1,271 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Check, Eye, EyeOff, Plus, RefreshCw, RotateCcw, Timer, Trash2, Trophy, X } from 'lucide-react';
-import { tool } from '../toolStyles';
-import {
-  SS_CATEGORIES,
-  SS_DURATIONS,
-  SS_MAX_TEAMS,
-  SS_MIN_TEAMS,
-  cardKey,
-  pickCard,
-  poolSize,
-  sanitizeState,
-} from '../../../lib/sessizSinema';
-import { readStored, writeStored } from '../tombala/storage';
+import { useCallback, useState } from 'react';
+import { Check, Crown, Eye, EyeOff, MessageCircle, Plus, RefreshCw, Settings2, Timer, X } from 'lucide-react';
+import { SS_CATEGORIES, SS_DURATIONS, SS_MAX_TEAMS, SS_MIN_TEAMS, cardKey, pickCard, poolSize, sanitizeState } from '../../../lib/sessizSinema';
+import { ConfirmSheet, Segment, Sheet } from '../ui/kit';
+import { tint } from '../ui/tint';
+import { useStored, useWakeLock } from '../ui/hooks';
+import ShareSheet from '../ui/ShareSheet';
 import { useCountdown } from '../party/useCountdown';
 import TimerRing from '../party/TimerRing';
 
-const STORAGE_KEY = 'kuraline_sessiz_sinema_v1';
-const TEAM_LETTERS = ['A', 'B', 'C', 'D'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+const teamName = (team, i) => team.name.trim() || `Takım ${LETTERS[i]}`;
 
 /**
  * Akış: ready (kart kapalı) → peek (anlatıcı bakar) → acting (süre işler) → result → sıradaki takım.
  */
 export default function SessizSinema() {
-  const [game, setGame] = useState(() => sanitizeState(readStored(STORAGE_KEY, null)));
+  const [game, setGame] = useStored('kuraline_sessiz_sinema_v1', sanitizeState);
   const [phase, setPhase] = useState('ready');
   const [card, setCard] = useState(null);
   const [showCard, setShowCard] = useState(false);
   const [outcome, setOutcome] = useState(null);
-  const [exhausted, setExhausted] = useState(false);
+  const [sheet, setSheet] = useState(null);
+  useWakeLock(phase === 'acting');
 
   const { categories, duration, teams, turn, used } = game;
-  const team = teams[turn] || teams[0];
-  const left = poolSize(categories) - used.filter((k) => categories.includes(k.split('::')[0])).length;
-
-  useEffect(() => {
-    writeStored(STORAGE_KEY, game);
-  }, [game]);
-
+  const current = teamName(teams[turn], turn);
+  const left = Math.max(0, poolSize(categories) - used.filter((k) => categories.includes(k.split('::')[0])).length);
+  const best = Math.max(...teams.map((t) => t.score));
   const patch = (changes) => setGame((prev) => ({ ...prev, ...(typeof changes === 'function' ? changes(prev) : changes) }));
 
-  const finishTurn = useCallback((result) => {
-    setOutcome(result);
-    setPhase('result');
-    setShowCard(true);
-    if (result === 'won') {
-      setGame((prev) => ({
-        ...prev,
-        teams: prev.teams.map((t, i) => (i === prev.turn ? { ...t, score: t.score + 1 } : t)),
-      }));
-    }
-  }, []);
-
+  const finishTurn = useCallback(
+    (result) => {
+      setOutcome(result);
+      setPhase('result');
+      if (result !== 'won') return;
+      setGame((prev) => ({ ...prev, teams: prev.teams.map((t, i) => (i === prev.turn ? { ...t, score: t.score + 1 } : t)) }));
+    },
+    [setGame]
+  );
   const timer = useCountdown({ onFinish: () => finishTurn('timeout') });
 
-  const drawCard = () => {
-    const { card: next, exhausted: empty } = pickCard({ categories, used });
-    if (empty) {
-      setExhausted(true);
-      return false;
-    }
-    setExhausted(false);
-    setCard(next);
-    patch((prev) => ({ used: [...prev.used, cardKey(next)] }));
-    return true;
-  };
-
   const peek = () => {
-    if (drawCard()) {
-      setShowCard(true);
-      setPhase('peek');
+    // Kartlar bittiyse deste kendiliğinden yeniden karışır
+    let pile = used;
+    let { card: next } = pickCard({ categories, used: pile });
+    if (!next) {
+      pile = [];
+      next = pickCard({ categories, used: pile }).card;
     }
+    setCard(next);
+    patch({ used: [...pile, cardKey(next)] });
+    setPhase('peek');
   };
-
   const startActing = () => {
     setShowCard(false);
     setPhase('acting');
     timer.start(duration);
   };
-
-  const guessed = () => {
+  const end = (result) => {
     timer.stop();
-    finishTurn('won');
+    finishTurn(result);
   };
-
-  const giveUp = () => {
-    timer.stop();
-    finishTurn('lost');
-  };
-
   const nextTeam = () => {
     patch((prev) => ({ turn: (prev.turn + 1) % prev.teams.length }));
     setCard(null);
-    setOutcome(null);
-    setShowCard(false);
-    setPhase('ready');
-    timer.reset();
-  };
-
-  const resetCards = () => {
-    patch({ used: [] });
-    setExhausted(false);
-  };
-
-  const resetScores = () => {
-    if (!window.confirm('Puanlar sıfırlansın mı? Takımlar ve çıkan kartlar kalır.')) return;
-    timer.reset();
-    patch((prev) => ({ teams: prev.teams.map((t) => ({ ...t, score: 0 })), turn: 0 }));
-    setCard(null);
-    setOutcome(null);
     setPhase('ready');
   };
-
-  const toggleCategory = (c) => {
-    patch((prev) => {
-      const on = prev.categories.includes(c);
-      if (on && prev.categories.length === 1) return {};
-      return { categories: on ? prev.categories.filter((x) => x !== c) : [...prev.categories, c] };
-    });
-    setExhausted(false);
-  };
-
-  const renameTeam = (index, name) => {
-    patch((prev) => ({ teams: prev.teams.map((t, i) => (i === index ? { ...t, name: name.slice(0, 20) } : t)) }));
-  };
-
-  const addTeam = () => {
-    patch((prev) =>
-      prev.teams.length >= SS_MAX_TEAMS
-        ? {}
-        : { teams: [...prev.teams, { name: `Takım ${TEAM_LETTERS[prev.teams.length]}`, score: 0 }] }
-    );
-  };
-
-  const removeTeam = (index) => {
-    patch((prev) => {
-      if (prev.teams.length <= SS_MIN_TEAMS) return {};
-      const teamsLeft = prev.teams.filter((_, i) => i !== index);
-      return { teams: teamsLeft, turn: prev.turn % teamsLeft.length };
-    });
-  };
-
-  const best = Math.max(...teams.map((t) => t.score));
-  const midTurn = phase === 'peek' || phase === 'acting';
 
   return (
-    <div className="tombala-app">
-      <div className="ss-scoreboard" aria-label="Skor">
-        {teams.map((t, i) => (
-          <div
-            key={i}
-            className={`ss-team${i === turn ? ' ss-team--turn' : ''}${best > 0 && t.score === best ? ' ss-team--lead' : ''}`}
-          >
-            <span className="ss-team-name">{t.name || `Takım ${TEAM_LETTERS[i]}`}</span>
-            <span className="ss-team-score">{t.score}</span>
-            {i === turn ? <span className="ss-team-tag">Sıra</span> : null}
+    <div className="tk-stack">
+      <div className="tk-scores" style={{ gridTemplateColumns: `repeat(${teams.length > 2 ? 'auto-fit, minmax(130px, 1fr)' : '2, minmax(0, 1fr)'})` }}>
+        {teams.map((team, i) => (
+          <div key={i} className={`tk-tile tk-score${i === turn ? ' tk-score--lead' : ''}`} style={tint(i)}>
+            <span className="tk-score-name">{teamName(team, i)}</span>
+            <span className="tk-score-total">{team.score}</span>
+            <span className="tk-score-sub">{i === turn ? 'Sıra onlarda' : best > 0 && team.score === best ? <Crown size={16} aria-label="Önde" /> : ''}</span>
           </div>
         ))}
       </div>
 
-      <div className="ss-stage">
+      <div className="tk-narrow tk-stack" style={{ justifyItems: 'center', minHeight: '20rem', alignContent: 'center' }}>
         {phase === 'ready' ? (
-          <div className="ss-panel">
-            <p className="ss-turn">
-              Sıra <strong>{team.name}</strong> takımında
-            </p>
-            <p className="ss-instructions">
-              Anlatıcı telefonu alsın, ekranı kimse görmesin. Kartı gör, ne olduğunu ezberle, sonra süreyi başlat.
-            </p>
-            {exhausted ? (
-              <div className="ss-warning">
-                Seçili kategorilerde kart kalmadı.{' '}
-                <button type="button" className="ish-link" onClick={resetCards}>
-                  Kartları karıştır
-                </button>{' '}
-                ya da yeni kategori aç.
-              </div>
-            ) : null}
-            <button type="button" className={`${tool.primaryBtn} ss-main-btn`} onClick={peek}>
-              <Eye size={18} aria-hidden />
-              Kartı gör (yalnız anlatıcı)
+          <>
+            <p className="tk-title tk-note--center">{current}: anlatacak kişi telefonu alsın, ekranı kimse görmesin.</p>
+            <button type="button" className="tk-btn tk-btn--main tk-btn--big tk-btn--block" onClick={peek}>
+              <Eye size={20} aria-hidden />
+              Kartı gör
             </button>
-            <p className="tombala-hint">Bu kategorilerde {Math.max(0, left)} kart kaldı.</p>
-          </div>
+            <p className="tk-note">{left ? `Destede ${left} kart var` : 'Deste bitti, yeniden karışacak'}</p>
+          </>
         ) : null}
 
-        {phase === 'peek' && card ? (
-          <div className="ss-panel">
-            <div className="ss-card">
-              <span className="ss-card-category">{card.category}</span>
-              <span className="ss-card-title">{card.title}</span>
-              <span className="ss-card-words">
-                {card.words} kelime · parmakla göster
-              </span>
-            </div>
-            <div className="ss-row">
-              <button type="button" className={tool.secondaryBtn} onClick={peek}>
-                <RefreshCw size={16} aria-hidden />
-                Başka kart
-              </button>
-              <button type="button" className={tool.primaryBtn} onClick={startActing}>
-                <Timer size={18} aria-hidden />
-                Süreyi başlat
-              </button>
-            </div>
-            <p className="tombala-hint">Süre başlayınca kart ekrandan saklanır.</p>
-          </div>
-        ) : null}
-
-        {phase === 'acting' && card ? (
-          <div className="ss-panel">
-            <TimerRing left={timer.left} total={timer.total} label={team.name} size="lg" />
-            <button type="button" className="ss-reveal" onClick={() => setShowCard((v) => !v)}>
-              {showCard ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}
-              {showCard ? `${card.title} (gizle)` : 'Anlatıcı kartı tekrar görsün'}
+        {phase === 'peek' ? (
+          <>
+            <CardTile card={card} />
+            <button type="button" className="tk-btn tk-btn--main tk-btn--big tk-btn--block" onClick={startActing}>
+              <Timer size={20} aria-hidden />
+              Süreyi başlat
             </button>
-            <div className="ss-row">
-              <button type="button" className="ss-btn-won" onClick={guessed}>
-                <Check size={20} aria-hidden />
-                Bildiler!
-              </button>
-              <button type="button" className="ss-btn-lost" onClick={giveUp}>
-                <X size={20} aria-hidden />
-                Pas / bilemediler
-              </button>
-            </div>
-          </div>
+            <button type="button" className="tk-btn tk-btn--quiet tk-btn--block" onClick={peek}>
+              <RefreshCw size={17} aria-hidden />
+              Başka kart
+            </button>
+          </>
         ) : null}
 
-        {phase === 'result' && card ? (
-          <div className="ss-panel">
-            <p className={`ss-result ss-result--${outcome}`} role="status">
-              {outcome === 'won' ? `+1 puan ${team.name}!` : outcome === 'timeout' ? 'Süre doldu!' : 'Bilemediler.'}
+        {phase === 'acting' ? (
+          <>
+            <TimerRing left={timer.left} total={timer.total} label={current} size="lg" />
+            <button type="button" className="tk-btn tk-btn--good tk-btn--big tk-btn--block" onClick={() => end('won')}>
+              <Check size={22} aria-hidden />
+              Bildiler!
+            </button>
+            <div className="tk-row" style={{ width: '100%' }}>
+              <button type="button" className="tk-btn tk-btn--quiet tk-grow" onClick={() => setShowCard(!showCard)}>
+                {showCard ? <EyeOff size={17} aria-hidden /> : <Eye size={17} aria-hidden />}
+                {showCard ? card.title : 'Kartı bir daha gör'}
+              </button>
+              <button type="button" className="tk-btn tk-btn--quiet tk-grow" onClick={() => end('lost')}>
+                <X size={17} aria-hidden />
+                Pas
+              </button>
+            </div>
+          </>
+        ) : null}
+
+        {phase === 'result' ? (
+          <>
+            <p className="tk-news" role="status" style={outcome === 'won' ? undefined : { background: 'var(--tk-raised)', color: 'var(--tk-text)' }}>
+              {outcome === 'won' ? `${current} +1 puan` : outcome === 'timeout' ? 'Süre doldu!' : 'Bilemediler'}
             </p>
-            <div className="ss-card ss-card--reveal">
-              <span className="ss-card-category">{card.category}</span>
-              <span className="ss-card-title">{card.title}</span>
-            </div>
-            <button type="button" className={`${tool.primaryBtn} ss-main-btn`} onClick={nextTeam}>
-              Sıradaki: {teams[(turn + 1) % teams.length].name}
+            <CardTile card={card} />
+            <button type="button" className="tk-btn tk-btn--main tk-btn--big tk-btn--block" onClick={nextTeam}>
+              Sıradaki: {teamName(teams[(turn + 1) % teams.length], (turn + 1) % teams.length)}
             </button>
-          </div>
+          </>
         ) : null}
       </div>
 
-      <div className="ss-settings">
-        <section>
-          <p className={tool.label}>Kategoriler</p>
-          <div className="ish-chip-row">
-            {SS_CATEGORIES.map((c) => {
-              const on = categories.includes(c);
-              return (
-                <button
-                  key={c}
-                  type="button"
-                  className={`ish-chip${on ? ' ish-chip--on' : ''}`}
-                  aria-pressed={on}
-                  onClick={() => toggleCategory(c)}
-                  disabled={midTurn}
-                >
-                  {c}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        <section>
-          <p className={tool.label}>Tur süresi</p>
-          <div className="ish-segment">
-            {SS_DURATIONS.map((sec) => (
-              <button
-                key={sec}
-                type="button"
-                className={`ish-segment-btn${duration === sec ? ' ish-segment-btn--on' : ''}`}
-                aria-pressed={duration === sec}
-                onClick={() => patch({ duration: sec })}
-                disabled={midTurn}
-              >
-                {sec < 120 ? `${sec} sn` : `${sec / 60} dk`}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <p className={tool.label}>Takımlar</p>
-          <div className="ss-team-edit">
-            {teams.map((t, i) => (
-              <div key={i} className="ss-team-edit-row">
-                <input
-                  value={t.name}
-                  onChange={(e) => renameTeam(i, e.target.value)}
-                  className={tool.input}
-                  aria-label={`${i + 1}. takım adı`}
-                />
-                {teams.length > SS_MIN_TEAMS ? (
-                  <button type="button" onClick={() => removeTeam(i)} aria-label={`${t.name} takımını çıkar`} disabled={midTurn}>
-                    <Trash2 size={15} aria-hidden />
-                  </button>
-                ) : null}
-              </div>
-            ))}
-          </div>
-          <div className="ss-row ss-row--start">
-            <button type="button" className={tool.secondaryBtn} onClick={addTeam} disabled={teams.length >= SS_MAX_TEAMS || midTurn}>
-              <Plus size={16} aria-hidden />
-              Takım ekle
-            </button>
-            <button type="button" className={tool.secondaryBtn} onClick={resetScores}>
-              <RotateCcw size={16} aria-hidden />
-              Puanları sıfırla
-            </button>
-          </div>
+      {phase === 'ready' || phase === 'result' ? (
+        <div className="tk-row tk-row--center">
+          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setSheet('settings')}>
+            <Settings2 size={17} aria-hidden />
+            Takımlar ve kartlar
+          </button>
           {best > 0 ? (
-            <p className="tombala-hint ish-hint-left">
-              <Trophy size={12} aria-hidden /> Bilinen her kart 1 puan. Önde: {teams.filter((t) => t.score === best).map((t) => t.name).join(', ')}
-            </p>
+            <button type="button" className="tk-btn tk-btn--wa" onClick={() => setSheet('share')}>
+              <MessageCircle size={18} aria-hidden />
+              Skoru gruba at
+            </button>
           ) : null}
-        </section>
-      </div>
+        </div>
+      ) : null}
+
+      {sheet === 'settings' ? (
+        <Sheet
+          title="Takımlar ve kartlar"
+          onClose={() => setSheet(null)}
+          footer={
+            <>
+              <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setSheet('reset')} disabled={best === 0}>
+                Puanları sıfırla
+              </button>
+              <button type="button" className="tk-btn tk-btn--main" onClick={() => setSheet(null)}>
+                Tamam
+              </button>
+            </>
+          }
+        >
+          <div className="tk-stack tk-stack--lg">
+            <div className="tk-stack">
+              <span className="tk-label" style={{ margin: 0 }}>
+                Takımlar
+              </span>
+              {teams.map((team, i) => (
+                <div key={i} className="tk-name">
+                  <span className="tk-dot" style={tint(i)} aria-hidden />
+                  <input
+                    className="tk-input"
+                    value={team.name}
+                    maxLength={20}
+                    aria-label={`${i + 1}. takım adı`}
+                    onChange={(event) => patch({ teams: teams.map((t, n) => (n === i ? { ...t, name: event.target.value } : t)) })}
+                  />
+                  {teams.length > SS_MIN_TEAMS ? (
+                    <button
+                      type="button"
+                      className="tk-iconbtn tk-iconbtn--bare"
+                      aria-label={`${teamName(team, i)} çıkar`}
+                      onClick={() => patch({ teams: teams.filter((_, n) => n !== i), turn: turn % (teams.length - 1) })}
+                    >
+                      <X size={18} aria-hidden />
+                    </button>
+                  ) : null}
+                </div>
+              ))}
+              {teams.length < SS_MAX_TEAMS ? (
+                <button type="button" className="tk-btn tk-btn--quiet" onClick={() => patch({ teams: [...teams, { name: `Takım ${LETTERS[teams.length]}`, score: 0 }] })}>
+                  <Plus size={17} aria-hidden />
+                  Takım ekle
+                </button>
+              ) : null}
+            </div>
+            <div>
+              <span className="tk-label">Kartlar nereden gelsin?</span>
+              <div className="tk-chips">
+                {SS_CATEGORIES.map((name) => {
+                  const on = categories.includes(name);
+                  return (
+                    <button
+                      key={name}
+                      type="button"
+                      className={`tk-chip${on ? ' tk-chip--on' : ''}`}
+                      aria-pressed={on}
+                      disabled={on && categories.length === 1}
+                      onClick={() => patch({ categories: on ? categories.filter((c) => c !== name) : [...categories, name] })}
+                    >
+                      {name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div>
+              <span className="tk-label">Tur süresi</span>
+              <Segment label="Tur süresi" value={duration} onChange={(next) => patch({ duration: next })} options={SS_DURATIONS.map((n) => ({ value: n, label: `${n} sn` }))} />
+            </div>
+          </div>
+        </Sheet>
+      ) : null}
+      {sheet === 'reset' ? (
+        <ConfirmSheet
+          title="Puanları sıfırla"
+          text="Takımlar ve çıkan kartlar kalır."
+          confirmText="Sıfırla"
+          onClose={() => setSheet(null)}
+          onConfirm={() => {
+            patch({ teams: teams.map((t) => ({ ...t, score: 0 })), turn: 0 });
+            setCard(null);
+            setPhase('ready');
+          }}
+        />
+      ) : null}
+      {sheet === 'share' ? (
+        <ShareSheet
+          onClose={() => setSheet(null)}
+          data={{
+            tool: 'Sessiz Sinema',
+            path: '/araclar/sessiz-sinema',
+            heading: teams.filter((t) => t.score === best).length === 1 ? `${teamName(teams.find((t) => t.score === best), teams.findIndex((t) => t.score === best))} önde` : 'Berabere',
+            rows: teams
+              .map((team, i) => ({ name: teamName(team, i), value: team.score, lead: team.score === best, color: i }))
+              .sort((a, b) => b.value - a.value),
+          }}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function CardTile({ card }) {
+  return (
+    <div className="tk-tile tk-result-tile">
+      <small>
+        {card.category} · {card.words} kelime
+      </small>
+      <strong>{card.title}</strong>
     </div>
   );
 }
