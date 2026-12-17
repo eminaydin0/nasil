@@ -29,6 +29,7 @@ import {
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
+import { buildGamesListHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
 dotenv.config();
@@ -434,7 +435,13 @@ async function fetchDynamicRoutes() {
     });
   });
 
-  return routes;
+  // Liste sayfaları: genel gezinme bloğunun altına tüm oyun ve haber linkleri
+  const listHtml = {
+    '/oyunlar': buildGamesListHtml(games),
+    '/haberler': buildNewsListHtml(newsPosts || []),
+  };
+
+  return { routes, listHtml };
 }
 
 /**
@@ -476,7 +483,10 @@ async function main() {
     };
   });
 
-  const [dynamicRoutes, heroHead] = await Promise.all([fetchDynamicRoutes(), fetchHeroHead()]);
+  const [{ routes: dynamicRoutes, listHtml }, heroHead] = await Promise.all([fetchDynamicRoutes(), fetchHeroHead()]);
+  staticRoutes.forEach((route) => {
+    if (listHtml[route.path]) route.bodyHtml += listHtml[route.path];
+  });
   const allRoutes = [...staticRoutes, ...dynamicRoutes];
 
   const seen = new Set();

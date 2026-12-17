@@ -23,6 +23,7 @@ import DealsManager from '../../components/admin/DealsManager';
 import AdminDashboardTab from '../../components/admin/tabs/AdminDashboardTab';
 import AdminAnalyticsTab from '../../components/admin/tabs/AdminAnalyticsTab';
 import { supabase } from '../../lib/supabase';
+import { notifyIndexNow } from '../../lib/indexNow';
 import { useCategories } from '../../hooks/useCategories';
 import { useConfirm } from '../../components/ui';
 
@@ -383,6 +384,7 @@ function AdminPanel() {
         if (error) throw error;
         gameId = data.id;
       }
+      notifyIndexNow('game', gameData.slug);
 
       if (gameData.gallery) {
         const { error: deleteError } = await supabase

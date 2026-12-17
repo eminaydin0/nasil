@@ -18,6 +18,7 @@ import {
 import { Link } from 'react-router-dom';
 import { needsWebpReupload, isUnsplashUrl, isSharedPexelsUrl } from '../../lib/coverImage';
 import { toWebpFile } from '../../lib/imageFile';
+import { notifyIndexNow } from '../../lib/indexNow';
 import { supabase, uploadNewsImage, deleteGameImage } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 import { useConfirm, Modal, Button } from '../ui';
@@ -304,6 +305,7 @@ function NewsManager() {
         if (error) throw error;
         toast.success('Haber eklendi');
       }
+      if (payload.is_published) notifyIndexNow('news', payload.slug);
 
       resetForm();
       loadData();
@@ -362,6 +364,7 @@ function NewsManager() {
         .eq('id', post.id);
       if (error) throw error;
       toast.success(next ? 'Haber yayınlandı' : 'Haber taslağa alındı');
+      if (next) notifyIndexNow('news', post.slug);
       loadData();
     } catch (_error) {
       toast.error('Durum güncellenemedi');
