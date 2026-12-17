@@ -30,6 +30,8 @@ import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 import { buildGamesListHtml, buildHomeNewsHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
+import { GAME_PAGE_SELECT, NEWS_PAGE_SELECT, injectPageData } from '../src/lib/pageData.js';
+import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
 dotenv.config();
@@ -319,11 +321,10 @@ async function fetchDynamicRoutes() {
 
   const { data: gamesRaw } = await supabase
     .from('games')
-    .select(
-      'id, slug, name, category, players, difficulty, image, short_description, description, rules, tips, video_url, video_title, play_time_minutes, faq, created_at, updated_at'
-    )
+    .select(GAME_PAGE_SELECT)
     .order('updated_at', { ascending: false });
 
+  const gameRows = new Map((gamesRaw || []).map((row) => [row.slug, row]));
   const games = (gamesRaw || []).filter(isPublishableGame).map(formatGameRow);
   const gamesByCategory = {};
 
@@ -338,6 +339,7 @@ async function fetchDynamicRoutes() {
       imageAlt: `${game.name} — Kuralı Ne?`,
       structuredData: buildGameStructuredData(game),
       bodyHtml: buildGameBody(game),
+      pageData: { kind: 'game', slug: game.slug, row: gameRows.get(game.slug) },
     });
 
     if (game.category) {
@@ -381,9 +383,7 @@ async function fetchDynamicRoutes() {
 
   const { data: newsPosts } = await supabase
     .from('news_posts')
-    .select(
-      'slug, title, subtitle, excerpt, content, cover_image, category, tags, author, seo_title, seo_description, read_time_minutes, published_at, created_at, updated_at'
-    )
+    .select(NEWS_PAGE_SELECT)
     .eq('is_published', true);
 
   (newsPosts || []).forEach((post) => {
@@ -432,6 +432,7 @@ async function fetchDynamicRoutes() {
         updatedAt: post.updated_at,
       }),
       bodyHtml: buildNewsBody(post),
+      pageData: { kind: 'news', slug: canonicalNewsSlug(post.slug), row: post },
     });
   });
 
@@ -499,7 +500,7 @@ async function main() {
     if (seen.has(key)) continue;
     seen.add(key);
 
-    let html = injectMeta(baseHtml, route);
+    let html = injectPageData(injectMeta(baseHtml, route), route.pageData);
     if (route.path === '/') html = injectHeroHead(html, heroHead);
     writeRouteHtml(route.path, html);
     count += 1;

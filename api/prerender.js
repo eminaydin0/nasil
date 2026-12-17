@@ -21,6 +21,7 @@ import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { isPublishableGame } from '../src/constants/sitemapRoutes.js';
 import { findSlugAlias, gamePath } from '../src/utils/gameSlugAlias.js';
 import { buildNewsStructuredData } from '../src/lib/seoEngine.js';
+import { GAME_PAGE_SELECT, NEWS_PAGE_SELECT, injectPageData } from '../src/lib/pageData.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 
 const SITE_URL = 'https://kuraline.xyz';
@@ -171,9 +172,6 @@ function notFoundHtml({ titlePath, listPath, listLabel }) {
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8"/><title>Sayfa bulunamadı - Kuralı Ne?</title><link rel="canonical" href="${SITE_URL}${titlePath}"/><meta name="robots" content="noindex, follow"/></head><body><h1>Sayfa bulunamadı</h1><p><a href="${SITE_URL}${listPath}">${listLabel}</a></p></body></html>`;
 }
 
-const NEWS_FIELDS =
-  'slug, title, subtitle, excerpt, content, seo_title, seo_description, cover_image, tags, category, author, read_time_minutes, published_at, created_at, updated_at, is_published';
-
 async function resolveNews(slug) {
   const canonical = canonicalNewsSlug(slug);
   if (canonical !== slug) {
@@ -183,7 +181,7 @@ async function resolveNews(slug) {
   const lookup = storedNewsSlug(slug);
   let { data, error } = await supabase
     .from('news_posts')
-    .select(NEWS_FIELDS)
+    .select(NEWS_PAGE_SELECT)
     .eq('slug', slug)
     .eq('is_published', true)
     .maybeSingle();
@@ -191,7 +189,7 @@ async function resolveNews(slug) {
   if (!data && !error && lookup !== slug) {
     const fallback = await supabase
       .from('news_posts')
-      .select(NEWS_FIELDS)
+      .select(NEWS_PAGE_SELECT)
       .eq('slug', lookup)
       .eq('is_published', true)
       .maybeSingle();
@@ -213,6 +211,7 @@ async function resolveNews(slug) {
     publishedTime: data.published_at || data.created_at,
     modifiedTime: data.updated_at || data.published_at || data.created_at,
     bodyHtml: buildNewsArticleHtml(data),
+    pageData: { kind: 'news', slug: canonical, row: data },
     structuredData: buildNewsStructuredData({
       slug: canonical,
       title: data.title,
@@ -241,7 +240,7 @@ async function fetchGameSlugs() {
 async function resolveGame(slug) {
   const { data, error } = await supabase
     .from('games')
-    .select('slug, name, short_description, description, image, category, players, difficulty, play_time_minutes, rules')
+    .select(GAME_PAGE_SELECT)
     .eq('slug', slug)
     .maybeSingle();
 
@@ -261,6 +260,7 @@ async function resolveGame(slug) {
     keywords: `${data.name} kuralı ne, ${data.name} kuralları, ${data.name} nasıl oynanır, ${data.category || ''}, kuralı ne`.replace(/,\s*,/g, ','),
     image: absoluteCover(data),
     canonical: `${SITE_URL}/oyun/${data.slug}`,
+    pageData: { kind: 'game', slug: data.slug, row: data },
     type: 'article',
   };
 }
@@ -388,7 +388,7 @@ export default async function handler(req, res) {
     }
 
     const baseHtml = await fetchBaseHtml(req);
-    const html = injectMeta(baseHtml, meta);
+    const html = injectPageData(injectMeta(baseHtml, meta), meta.pageData);
 
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

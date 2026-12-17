@@ -35,7 +35,9 @@ function NewsDetailPage() {
 
   useEffect(() => {
     if (post) trackNewsView(post.title, post.id, post.category);
-  }, [post]);
+    // Taze veri aynı haberi yeniler; görüntülenme iki kez sayılmasın.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [post?.id]);
 
   const seoMeta = useMemo(() => buildNewsSeoMeta(post), [post]);
   const structuredData = useMemo(() => buildNewsStructuredData(post), [post]);

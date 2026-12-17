@@ -2,29 +2,29 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { formatNewsPost } from './useNews';
 import { storedNewsSlug } from '../constants/newsSlugRedirects';
+import { NEWS_PAGE_SELECT, readPageData } from '../lib/pageData';
 
 export function useNewsPost(slug) {
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [post, setPost] = useState(() => formatNewsPost(readPageData('news', slug)));
+  const [loading, setLoading] = useState(() => !post);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
 
   const loadPost = useCallback(async () => {
     if (!slug) return;
 
-    setLoading(true);
+    // HTML'e gömülü kayıt varsa sayfa dolu kalır; istek başarısız olursa da silinmez.
+    const embedded = formatNewsPost(readPageData('news', slug));
+    if (embedded) setPost(embedded);
+    setLoading(!embedded);
     setError(null);
     setNotFound(false);
 
     try {
-      const select = `
-          *,
-          related_game:games!related_game_id(id, slug, name, image, short_description)
-        `;
       const fetchBySlug = (value) =>
         supabase
           .from('news_posts')
-          .select(select)
+          .select(NEWS_PAGE_SELECT)
           .eq('slug', value)
           .eq('is_published', true)
           .maybeSingle();
@@ -52,7 +52,7 @@ export function useNewsPost(slug) {
     } catch (err) {
       console.error('Error loading news post:', err);
       setError(err.message);
-      setPost(null);
+      setPost(embedded);
     } finally {
       setLoading(false);
     }

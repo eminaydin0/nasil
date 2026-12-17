@@ -1,10 +1,36 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { findSlugAlias } from '../utils/gameSlugAlias';
+import { GAME_PAGE_SELECT, readPageData } from '../lib/pageData';
+
+function formatGame(gameData) {
+  if (!gameData) return null;
+  return {
+    id: gameData.id,
+    slug: gameData.slug,
+    name: gameData.name,
+    category: gameData.category,
+    players: gameData.players,
+    difficulty: gameData.difficulty,
+    image: gameData.image,
+    gallery: gameData.gallery ? gameData.gallery.map(item => item.image_url) : [],
+    shortDescription: gameData.short_description,
+    description: gameData.description,
+    rules: Array.isArray(gameData.rules) ? gameData.rules : [],
+    tips: Array.isArray(gameData.tips) ? gameData.tips : [],
+    videoUrl: gameData.video_url || null,
+    videoTitle: gameData.video_title || null,
+    playTimeMinutes: gameData.play_time_minutes || null,
+    faq: Array.isArray(gameData.faq) ? gameData.faq : [],
+    digitalInfo: gameData.digital_info || null,
+    createdAt: gameData.created_at,
+    updatedAt: gameData.updated_at,
+  };
+}
 
 export function useGame(slug) {
-  const [game, setGame] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [game, setGame] = useState(() => formatGame(readPageData('game', slug)));
+  const [loading, setLoading] = useState(() => !game);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [aliasSlug, setAliasSlug] = useState(null);
@@ -13,7 +39,10 @@ export function useGame(slug) {
   const loadGame = async () => {
     if (!slug) return;
     
-    setLoading(true);
+    // HTML'e gömülü kayıt varsa sayfa dolu kalır; istek başarısız olursa da silinmez.
+    const embedded = formatGame(readPageData('game', slug));
+    if (embedded) setGame(embedded);
+    setLoading(!embedded);
     setError(null);
     setNotFound(false);
     setAliasSlug(null);
@@ -22,7 +51,7 @@ export function useGame(slug) {
       const fetchGame = () =>
         supabase
           .from('games')
-          .select('*, gallery:game_gallery_images(image_url)')
+          .select(GAME_PAGE_SELECT)
           .eq('slug', slug)
           .maybeSingle();
 
@@ -47,34 +76,14 @@ export function useGame(slug) {
         return;
       }
       
-      const foundGame = {
-        id: gameData.id,
-        slug: gameData.slug,
-        name: gameData.name,
-        category: gameData.category,
-        players: gameData.players,
-        difficulty: gameData.difficulty,
-        image: gameData.image,
-        gallery: gameData.gallery ? gameData.gallery.map(item => item.image_url) : [],
-        shortDescription: gameData.short_description,
-        description: gameData.description,
-        rules: Array.isArray(gameData.rules) ? gameData.rules : [],
-        tips: Array.isArray(gameData.tips) ? gameData.tips : [],
-        videoUrl: gameData.video_url || null,
-        videoTitle: gameData.video_title || null,
-        playTimeMinutes: gameData.play_time_minutes || null,
-        faq: Array.isArray(gameData.faq) ? gameData.faq : [],
-        digitalInfo: gameData.digital_info || null,
-        createdAt: gameData.created_at,
-        updatedAt: gameData.updated_at,
-      };
+      const foundGame = formatGame(gameData);
       
       setGame(foundGame);
       await updateViewCount(gameData.id);
     } catch (err) {
       console.error('Error loading game:', err);
       setError(err.message);
-      setGame(null);
+      setGame(embedded);
     } finally {
       setTimeout(() => setLoading(false), 300);
     }

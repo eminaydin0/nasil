@@ -108,7 +108,9 @@ function GameDetail() {
     if (game) {
       trackGameView(game.name, game.id);
     }
-  }, [game]);
+    // Taze veri aynı oyunu yeniler; görüntülenme iki kez sayılmasın.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game?.id]);
 
   const aggregateRating = useMemo(() => (
     commentRatingStats.count > 0
