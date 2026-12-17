@@ -29,7 +29,7 @@ import {
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
-import { buildGamesListHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
+import { buildGamesListHtml, buildHomeNewsHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
 
 dotenv.config();
@@ -435,8 +435,9 @@ async function fetchDynamicRoutes() {
     });
   });
 
-  // Liste sayfaları: genel gezinme bloğunun altına tüm oyun ve haber linkleri
+  // Genel gezinme bloğunun altına: ana sayfada son haberler, listelerde tüm oyun ve haber linkleri
   const listHtml = {
+    '/': buildHomeNewsHtml(newsPosts || []),
     '/oyunlar': buildGamesListHtml(games),
     '/haberler': buildNewsListHtml(newsPosts || []),
   };

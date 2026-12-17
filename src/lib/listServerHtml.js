@@ -1,5 +1,5 @@
 /**
- * /oyunlar ve /haberler liste sayfalarının botlar için düz HTML'i (build prerender).
+ * /oyunlar ve /haberler listelerinin, ana sayfadaki son haberlerin botlar için düz HTML'i (build prerender).
  * JS çalıştırmayan botlar oyun ve haber sayfalarına buradaki linklerden ulaşır.
  */
 import { escapeHtml } from './newsServerHtml.js';
@@ -38,11 +38,12 @@ export function buildGamesListHtml(games = []) {
 }
 
 /** En yeni haber üstte; gelecek tarihli haberler listeye girmez. posts: news_posts satırları */
-export function buildNewsListHtml(posts = [], now = Date.now()) {
+export function buildNewsListHtml(posts = [], { now = Date.now(), limit = Infinity } = {}) {
   const time = (post) => new Date(post.published_at || post.created_at).getTime();
   const items = posts
     .filter((post) => post?.slug && post?.title && !(time(post) > now))
     .sort((a, b) => (time(b) || 0) - (time(a) || 0))
+    .slice(0, limit)
     .map((post) => {
       const href = `/haberler/${encodeURIComponent(canonicalNewsSlug(post.slug))}`;
       const summary = String(post.excerpt || post.subtitle || '').trim();
@@ -50,4 +51,10 @@ export function buildNewsListHtml(posts = [], now = Date.now()) {
     })
     .join('');
   return items ? `<ul>${items}</ul>` : '';
+}
+
+/** Ana sayfa: son haberler, başlığı /haberler'e gider. */
+export function buildHomeNewsHtml(posts = [], limit = 10) {
+  const list = buildNewsListHtml(posts, { limit });
+  return list ? `<h2>${link('/haberler', 'Son Haberler')}</h2>${list}` : '';
 }

@@ -1,5 +1,6 @@
 /**
  * Haber akışları — her istekte veritabanından üretilir (deploy beklemeden güncel).
+ *   /sitemap.xml              → sitemap dizini; haber ve oyun tarihleri canlı (kind=sitemap-index)
  *   /sitemap-news.xml         → tüm yayındaki haberler (kind=news-sitemap)
  *   /sitemap-google-news.xml  → son 48 saatin haberleri, Google News formatı (kind=google-news)
  *   /rss.xml                  → son 30 haber, tam metin (kind=rss)
@@ -9,7 +10,13 @@
 import { createClient } from '@supabase/supabase-js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { markdownToHtml } from '../src/lib/newsServerHtml.js';
-import { isPublishableGame } from '../src/constants/sitemapRoutes.js';
+import {
+  generateComparisonPairs,
+  isPublishableGame,
+  STATIC_SITEMAP_LASTMOD,
+  TOOL_SITEMAP_LASTMOD,
+} from '../src/constants/sitemapRoutes.js';
+import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { absoluteCover } from '../src/lib/coverImage.js';
 import { gameDescription, gameTitle } from '../src/lib/seoMeta.js';
 
@@ -24,7 +31,7 @@ const SUPABASE_ANON_KEY =
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const GOOGLE_NEWS_WINDOW_MS = 48 * 60 * 60 * 1000;
-const KINDS = new Set(['news-sitemap', 'google-news', 'rss', 'games-sitemap']);
+const KINDS = new Set(['news-sitemap', 'google-news', 'rss', 'games-sitemap', 'sitemap-index']);
 
 export function escapeXml(text) {
   return String(text ?? '')
@@ -199,6 +206,50 @@ ${urls}
 </urlset>`;
 }
 
+function latest(values) {
+  const times = values.map((value) => new Date(value).getTime()).filter((time) => !Number.isNaN(time));
+  return times.length ? new Date(Math.max(...times)).toISOString() : '';
+}
+
+/**
+ * Sitemap dizini. Haberde yayın tarihi kullanılır: news_posts.updated_at her görüntülenmede
+ * de değiştiği için "yeni haber var" sinyali olarak güvenilmez.
+ * Veri alınamazsa (null) ilgili satır lastmod'suz yazılır; dizin yine de tam kalır.
+ */
+export function buildSitemapIndex({ games = null, posts = null } = {}) {
+  const gamesLastmod = latest((games || []).map((game) => game.updated_at || game.created_at));
+  const newsLastmod = latest((posts || []).map(publishedAt));
+  const hasComparisons = generateComparisonPairs(games || []).some(({ gameA, gameB }) =>
+    isIndexableComparison(gameA, gameB)
+  );
+  const files = [
+    ['sitemap-static.xml', iso(STATIC_SITEMAP_LASTMOD)],
+    ['sitemap-tools.xml', iso(TOOL_SITEMAP_LASTMOD)],
+    ['sitemap-games.xml', gamesLastmod],
+    ['sitemap-news.xml', newsLastmod],
+    ['sitemap-google-news.xml', newsLastmod],
+    ['sitemap-categories.xml', gamesLastmod],
+    ...(hasComparisons ? [['sitemap-comparisons.xml', gamesLastmod]] : []),
+  ];
+  const body = files
+    .map(([file, lastmod]) =>
+      [
+        '  <sitemap>',
+        `    <loc>${SITE_URL}/${file}</loc>`,
+        lastmod ? `    <lastmod>${lastmod}</lastmod>` : '',
+        '  </sitemap>',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${body}
+</sitemapindex>`;
+}
+
 async function fetchPublishableGames() {
   const { data, error } = await supabase
     .from('games')
@@ -233,11 +284,21 @@ export default async function handler(req, res) {
   if (!KINDS.has(kind)) {
     res.statusCode = 400;
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    return res.end('kind=news-sitemap|google-news|rss|games-sitemap gerekli');
+    return res.end('kind=news-sitemap|google-news|rss|games-sitemap|sitemap-index gerekli');
   }
 
   try {
     let body;
+    if (kind === 'sitemap-index') {
+      const [games, posts] = await Promise.allSettled([fetchPublishableGames(), fetchPublishedNews(kind)]);
+      [games, posts].filter((r) => r.reason).forEach((r) => console.error('[api/feeds] sitemap-index', r.reason));
+      body = buildSitemapIndex({ games: games.value, posts: posts.value });
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+      return res.end(body);
+    }
+
     if (kind === 'games-sitemap') {
       body = buildGamesSitemap(await fetchPublishableGames());
       res.statusCode = 200;

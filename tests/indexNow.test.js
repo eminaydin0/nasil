@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { INDEXNOW_KEY, ownUrls, submitToIndexNow } from '../server/indexNow.js';
-import { buildGamesListHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
+import { buildSitemapIndex } from '../api/feeds.js';
+import { buildGamesListHtml, buildHomeNewsHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
 
 test('anahtar dosyası public altında ve içeriği anahtarla aynı', () => {
   const file = new URL(`../public/${INDEXNOW_KEY}.txt`, import.meta.url);
@@ -49,9 +50,33 @@ test('haber listesi yeniden eskiye; gelecek tarihli haber girmez, eski slug kano
       { slug: 'yeni', title: 'Yeni', published_at: '2026-12-17T00:00:00Z' },
       { slug: 'gelecek', title: 'Gelecek', published_at: '2026-12-20T00:00:00Z' },
     ],
-    now
+    { now }
   );
   assert.ok(html.indexOf('/haberler/yeni') < html.indexOf('/haberler/gta-6-cikis-tarihi-belli-oldu'));
   assert.ok(html.includes('/haberler/gta-6-cikis-tarihi-belli-oldu'));
   assert.ok(!html.includes('gelecek'));
+});
+
+test('ana sayfada yalnız son 10 haber', () => {
+  const posts = Array.from({ length: 12 }, (_, i) => ({
+    slug: `h${i}`,
+    title: `H${i}`,
+    published_at: `2026-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`,
+  }));
+  const html = buildHomeNewsHtml(posts);
+  assert.equal(html.match(/<li>/g).length, 10);
+  assert.ok(html.includes('/haberler/h11') && !html.includes('/haberler/h1"'));
+  assert.equal(buildHomeNewsHtml([]), '');
+});
+
+test('sitemap dizini haberde yayın tarihini yazar, veri yoksa tarihsiz ama tam kalır', () => {
+  const xml = buildSitemapIndex({
+    games: [{ slug: 'okey', name: 'Okey', updated_at: '2026-12-13T00:00:00Z' }],
+    posts: [{ published_at: '2026-12-15T00:00:00Z', updated_at: '2026-12-17T00:00:00Z' }],
+  });
+  assert.match(xml, /sitemap-news\.xml<\/loc>\n {4}<lastmod>2026-12-15T/);
+  assert.match(xml, /sitemap-games\.xml<\/loc>\n {4}<lastmod>2026-12-13T/);
+  const empty = buildSitemapIndex();
+  assert.equal(empty.match(/<loc>/g).length, 6);
+  assert.equal(empty.match(/<lastmod>/g).length, 2);
 });

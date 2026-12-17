@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import {
   STATIC_SITEMAP_PAGES,
   STATIC_SITEMAP_LASTMOD,
+  TOOL_SITEMAP_LASTMOD,
   getToolSitemapPages,
   isPublishableGame,
   generateComparisonPairs,
@@ -39,15 +40,13 @@ if (USING_FALLBACK_CREDENTIALS) {
 
 const DYNAMIC_SITEMAP_FILES = ['sitemap-categories.xml'];
 
-// Haber sitemap'leri statik dosya değil: /api/feeds her istekte veritabanından üretir
-// (vercel.json rewrite). Statik dosya olsaydı Vercel onu öne alır ve yeni haber deploy'a kadar görünmezdi.
-// Oyun sitemap'i de aynı şekilde canlı (kind=games-sitemap): admin'den eklenen oyun deploy beklemez.
-const LIVE_NEWS_SITEMAPS = ['sitemap-news.xml', 'sitemap-google-news.xml'];
-const LIVE_GAME_SITEMAP = 'sitemap-games.xml';
+// Bu sitemap'ler statik dosya değil: /api/feeds her istekte veritabanından üretir (vercel.json rewrite).
+// Vercel statik dosyayı rewrite'tan önce sunar; public/ altında kalan eski kopya canlı listeyi gizler.
+const LIVE_SITEMAPS = ['sitemap.xml', 'sitemap-news.xml', 'sitemap-google-news.xml', 'sitemap-games.xml'];
 
-const TOOL_SITEMAP_LASTMOD = '2026-11-01';
-
-const ALL_SITEMAP_FILES = ['sitemap-static.xml', ...DYNAMIC_SITEMAP_FILES];
+function removeStaleLiveSitemaps() {
+  for (const file of LIVE_SITEMAPS) fs.rmSync(path.join(publicDir, file), { force: true });
+}
 
 function sitemapHasUrls(filename) {
   try {
@@ -102,12 +101,6 @@ function writeStaticOnlySitemaps() {
     }
   }
 
-  writeSitemapIndex([
-    ...ALL_SITEMAP_FILES.map((file) => ({ file, lastmod: STATIC_SITEMAP_LASTMOD })),
-    { file: 'sitemap-tools.xml', lastmod: TOOL_SITEMAP_LASTMOD },
-    { file: LIVE_GAME_SITEMAP, lastmod: null },
-    ...LIVE_NEWS_SITEMAPS.map((file) => ({ file, lastmod: null })),
-  ]);
   console.log(`✅ Statik sitemap (${staticEntries.length} URL) — dinamik veri alınamadı`);
 }
 
@@ -208,33 +201,9 @@ function reportSection(title, rows) {
   return `## ${title}\n\n${body}\n`;
 }
 
-function writeSitemapIndex(files) {
-  const body = files
-    .map(({ file, lastmod }) => {
-      // lastmod: null → canlı üretilen sitemap; sabit tarih yazılmaz
-      if (lastmod === null) {
-        return `  <sitemap>
-    <loc>${SITEMAP_BASE_URL}/${file}</loc>
-  </sitemap>`;
-      }
-      const stamp = toLastmod(lastmod) || STATIC_SITEMAP_LASTMOD;
-      return `  <sitemap>
-    <loc>${SITEMAP_BASE_URL}/${file}</loc>
-    <lastmod>${stamp}</lastmod>
-  </sitemap>`;
-    })
-    .join('\n');
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${body}
-</sitemapindex>`;
-
-  writeSitemap('sitemap.xml', xml);
-}
-
 async function generateSitemap() {
   console.log('🚀 Sitemap üretimi başlıyor…');
+  removeStaleLiveSitemaps();
   const toolPages = getToolSitemapPages();
 
   const { data: gamesRaw, error: gamesError } = await supabase
@@ -316,10 +285,7 @@ async function generateSitemap() {
       image: ok ? sitemapImage(cover, gameTitle(game), gameDescription(game)) : null,
     }));
   }
-  // Oyun sitemap'i yazılmıyor (bkz. LIVE_GAME_SITEMAP); döngü görsel raporu ve sayım için.
-  // Eski statik dosya kalırsa Vercel onu rewrite'tan önce sunar ve canlı liste görünmez.
-  const staleGamesSitemap = path.join(publicDir, LIVE_GAME_SITEMAP);
-  if (fs.existsSync(staleGamesSitemap)) fs.unlinkSync(staleGamesSitemap);
+  // Oyun sitemap'i yazılmıyor (bkz. LIVE_SITEMAPS); döngü görsel raporu ve sayım için.
 
   // ── Haberler ──
   const newsEntries = [];
@@ -335,9 +301,7 @@ async function generateSitemap() {
       image: ok ? sitemapImage(cover, post.title) : null,
     }));
   }
-  // Haber sitemap'i yazılmıyor (bkz. LIVE_NEWS_SITEMAPS); yukarıdaki döngü yalnız görsel raporu için.
-  const staleNewsSitemap = path.join(publicDir, 'sitemap-news.xml');
-  if (fs.existsSync(staleNewsSitemap)) fs.unlinkSync(staleNewsSitemap);
+  // Haber sitemap'i yazılmıyor (bkz. LIVE_SITEMAPS); yukarıdaki döngü yalnız görsel raporu için.
 
   const categoryLastmod = {};
   games.forEach((game) => {
@@ -372,18 +336,6 @@ async function generateSitemap() {
   } else if (fs.existsSync(comparisonSitemap)) {
     fs.unlinkSync(comparisonSitemap);
   }
-
-  // ── Index (sitemap-index.xml ayrıca üretilmez; 301 ile sitemap.xml'e gider) ──
-  writeSitemapIndex([
-    { file: 'sitemap-static.xml', lastmod: STATIC_SITEMAP_LASTMOD },
-    { file: 'sitemap-tools.xml', lastmod: TOOL_SITEMAP_LASTMOD },
-    { file: LIVE_GAME_SITEMAP, lastmod: null },
-    ...LIVE_NEWS_SITEMAPS.map((file) => ({ file, lastmod: null })),
-    { file: 'sitemap-categories.xml', lastmod: latestLastmod(Object.values(categoryLastmod)) },
-    ...(comparisonEntries.length > 0
-      ? [{ file: 'sitemap-comparisons.xml', lastmod: latestLastmod(comparisons.flatMap(({ gameA, gameB }) => [gameA?.updated_at, gameB?.updated_at])) }]
-      : []),
-  ]);
 
   fs.writeFileSync(
     path.join(process.cwd(), 'MISSING_IMAGES.md'),

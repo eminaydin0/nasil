@@ -24,6 +24,7 @@ export const JUNK_GAME_SLUGS = new Set([
 
 /** Statik sayfalar elle güncellenir. Üretim anındaki saat lastmod olmaz. */
 export const STATIC_SITEMAP_LASTMOD = '2026-10-31';
+export const TOOL_SITEMAP_LASTMOD = '2026-11-01';
 export const JUNK_SLUG_PATTERN = /^(test|demo|deneme)(-|_|$)/i;
 
 export function isPublishableGame(game) {

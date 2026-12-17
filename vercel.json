@@ -6,6 +6,10 @@
   "installCommand": "npm install",
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/feeds?kind=sitemap-index"
+    },
+    {
       "source": "/sitemap-news.xml",
       "destination": "/api/feeds?kind=news-sitemap"
     },
