@@ -1,9 +1,11 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import AdminLogin from '../../components/admin/AdminLogin';
-import AdminSidebar, { ADMIN_NAV_ITEMS } from '../../components/admin/AdminSidebar';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import { ADMIN_NAV_ITEMS } from '../../components/admin/adminNav';
 import AdminTopbar from '../../components/admin/AdminTopbar';
+import AdminCommandPalette from '../../components/admin/AdminCommandPalette';
 import GamesTable from '../../components/admin/GamesTable';
 import GameModal from '../../components/admin/GameModal';
 import CommentsManager from '../../components/admin/CommentsManager';
@@ -21,7 +23,7 @@ import NewsEngagementManager, {
 import FreeGamesManager from '../../components/admin/FreeGamesManager';
 import DealsManager from '../../components/admin/DealsManager';
 import WordManager from '../../components/admin/WordManager';
-import { clearWordAdminToken } from '../../lib/wordAdmin';
+import { clearWordAdminToken, hasWordAdminToken, wordAdmin } from '../../lib/wordAdmin';
 import AdminDashboardTab from '../../components/admin/tabs/AdminDashboardTab';
 import AdminAnalyticsTab from '../../components/admin/tabs/AdminAnalyticsTab';
 import { supabase } from '../../lib/supabase';
@@ -71,6 +73,9 @@ function AdminPanel() {
   const [sortedGames, setSortedGames] = useState([]);
   const [unreadContactCount, setUnreadContactCount] = useState(0);
   const [recentNewsCommentsCount, setRecentNewsCommentsCount] = useState(0);
+  const [pendingWordsCount, setPendingWordsCount] = useState(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const wordsFetchedAt = useRef(0);
 
   useEffect(() => {
     const adminData = localStorage.getItem('adminData') || sessionStorage.getItem('adminData');
@@ -87,8 +92,26 @@ function AdminPanel() {
     }
   }, [tabParam, navigate]);
 
+  // Onay bekleyen kelimeler Edge Function'dan gelir; her 20 sn'de değil, en fazla dakikada bir sorulur.
+  const loadPendingWords = useCallback(async (force = false) => {
+    if (!hasWordAdminToken()) {
+      setPendingWordsCount(null);
+      return;
+    }
+    if (!force && Date.now() - wordsFetchedAt.current < 60_000) return;
+    wordsFetchedAt.current = Date.now();
+    try {
+      const s = await wordAdmin('stats');
+      setPendingWordsCount(s?.suggestions?.pending || 0);
+    } catch {
+      /* fonksiyon yoksa ya da token düştüyse rozet gösterme */
+      setPendingWordsCount(null);
+    }
+  }, []);
+
   // Unread contact + unseen news comments for badges
   const loadBadges = useCallback(async () => {
+    loadPendingWords();
     try {
       const [contactRes, newsComments] = await Promise.all([
         supabase
@@ -102,7 +125,7 @@ function AdminPanel() {
     } catch (err) {
       console.error('Badge count error:', err);
     }
-  }, []);
+  }, [loadPendingWords]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -139,10 +162,12 @@ function AdminPanel() {
     setUnreadContactCount(count);
   }, []);
 
+  // target: 'news' ya da 'words?gorunum=pending' gibi sorgulu bir sekme
   const handleTabChange = useCallback(
-    (tabId) => {
+    (target) => {
+      const [tabId, search] = String(target).split('?');
       const next = VALID_ADMIN_TABS.has(tabId) ? tabId : 'dashboard';
-      navigate(`/admin-panel/${next}`);
+      navigate(`/admin-panel/${next}${search ? `?${search}` : ''}`);
       if (tabId === 'news-engagement' || tabId === 'contact') {
         setTimeout(() => loadBadges(), 400);
       } else {
@@ -152,11 +177,55 @@ function AdminPanel() {
     [loadBadges, navigate]
   );
 
-  const handleBellClick = useCallback(() => {
-    if (unreadContactCount > 0) handleTabChange('contact');
-    else if (recentNewsCommentsCount > 0) handleTabChange('news-engagement');
-    else handleTabChange('contact');
-  }, [unreadContactCount, recentNewsCommentsCount, handleTabChange]);
+  // Kelime sayfasında onay/ret yapıldıysa oradan çıkınca rozet hemen güncellensin
+  const prevTab = useRef(activeTab);
+  useEffect(() => {
+    if (prevTab.current === 'words' && activeTab !== 'words') loadPendingWords(true);
+    prevTab.current = activeTab;
+  }, [activeTab, loadPendingWords]);
+
+  const handleQuickAction = useCallback(
+    (actionId) => {
+      if (actionId === 'new-game') {
+        handleTabChange('games');
+        setEditingGame(null);
+        setShowAddModal(true);
+      } else if (actionId === 'new-news') handleTabChange('news?yeni=1');
+      else if (actionId === 'add-words') handleTabChange('words?yeni=1');
+      else if (actionId === 'pending-words') handleTabChange('words?gorunum=pending');
+      else if (actionId === 'open-site') window.open('/', '_blank', 'noopener');
+    },
+    [handleTabChange]
+  );
+
+  // Admin modu: kök yazı boyutu ve sade buton/form stilleri (index.css html.admin-root)
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('admin-root');
+    return () => root.classList.remove('admin-root');
+  }, []);
+
+  // Ctrl+K / ⌘K: hızlı arama
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isAuthenticated]);
+
+  const pending = useMemo(
+    () => ({
+      contact: unreadContactCount,
+      newsComments: recentNewsCommentsCount,
+      words: pendingWordsCount,
+    }),
+    [unreadContactCount, recentNewsCommentsCount, pendingWordsCount]
+  );
 
   // Açık sekmedeyken yeni öğe gelirse o sekmenin badge'ini şişirme
   useEffect(() => {
@@ -518,19 +587,21 @@ function AdminPanel() {
   }
 
   return (
-    <div className="admin-shell min-h-screen bg-[#f4f1ea] font-sans text-charcoal-900">
+    <div className="admin-shell min-h-screen font-sans text-charcoal-900">
       <div className="flex min-h-screen">
         <AdminSidebar
           activeTab={activeTab}
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
           onLogout={handleLogout}
+          onSearch={() => setPaletteOpen(true)}
           gameCount={games.length}
           collapsed={sidebarCollapsed}
           onToggleCollapse={toggleSidebarCollapse}
           badges={{
             contact: unreadContactCount,
             'news-engagement': recentNewsCommentsCount,
+            words: pendingWordsCount,
           }}
         />
 
@@ -538,18 +609,21 @@ function AdminPanel() {
           <AdminTopbar
             activeTab={activeTab}
             onMenuClick={() => setSidebarOpen(true)}
-            unreadCount={unreadContactCount + recentNewsCommentsCount}
-            onBellClick={handleBellClick}
+            onSearch={() => setPaletteOpen(true)}
+            onAction={handleQuickAction}
+            onGo={handleTabChange}
+            pending={pending}
           />
 
-          <main key={activeTab} className="flex-1 px-4 py-5 md:px-7 md:py-7">
+          <main key={activeTab} className="flex-1 px-3 py-4 sm:px-4 md:px-6 md:py-5">
             <div className="mx-auto max-w-[1400px]">
               {activeTab === 'dashboard' && (
                 <AdminDashboardTab
                   stats={stats}
                   sortedGames={sortedGames}
-                  games={games}
+                  pending={pending}
                   onTabChange={handleTabChange}
+                  onAction={handleQuickAction}
                 />
               )}
 
@@ -601,6 +675,14 @@ function AdminPanel() {
           </main>
         </div>
       </div>
+
+      <AdminCommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onGo={handleTabChange}
+        onAction={handleQuickAction}
+        badges={{ contact: unreadContactCount, 'news-engagement': recentNewsCommentsCount, words: pendingWordsCount }}
+      />
 
       {showAddModal && (
         <GameModal

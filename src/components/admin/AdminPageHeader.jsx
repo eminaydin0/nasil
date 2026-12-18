@@ -4,13 +4,13 @@
  */
 function AdminPageHeader({ description, actions, stats }) {
   return (
-    <div className="admin-page-header mb-6 flex flex-col gap-3 border-b border-warm-200/60 pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <div className="admin-page-header mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
         {description && (
-          <p className="max-w-2xl text-sm leading-relaxed text-warm-600">{description}</p>
+          <p className="max-w-2xl text-[13px] leading-relaxed text-warm-500">{description}</p>
         )}
         {stats && (
-          <div className="mt-2.5 flex flex-wrap gap-2">{stats}</div>
+          <div className="mt-2 flex flex-wrap gap-1.5">{stats}</div>
         )}
       </div>
       {actions && (

@@ -32,7 +32,7 @@ export default function AddToHomeScreen() {
   };
 
   // Oyun oynanırken skorun üstünü kapatmasın; 101 yazbozunun kendi "Telefona ekle" düğmesi var.
-  if (!visible || pathname.startsWith('/araclar/')) return null;
+  if (!visible || pathname.startsWith('/araclar/') || pathname.startsWith('/admin-panel')) return null;
   // Android'de tarayıcı hazır değilse düğme hiçbir şey yapmaz, hiç göstermeyelim.
   if (!isIOSDevice && install !== 'prompt') return null;
 

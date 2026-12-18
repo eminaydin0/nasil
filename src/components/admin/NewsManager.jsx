@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Plus,
   Pencil,
@@ -14,21 +15,72 @@ import {
   ExternalLink,
   Copy,
   X,
+  ArrowUp,
+  ArrowDown,
+  ArrowUpDown,
+  RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { needsWebpReupload, isUnsplashUrl, isSharedPexelsUrl } from '../../lib/coverImage';
 import { toWebpFile } from '../../lib/imageFile';
 import { notifyIndexNow } from '../../lib/indexNow';
 import { supabase, uploadNewsImage, deleteGameImage } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 import { useConfirm, Modal, Button } from '../ui';
-import { AdminToolbar, AdminSearchInput, AdminFilterSelect, AdminTableWrap } from './adminUi';
+import {
+  AdminToolbar,
+  AdminSearchInput,
+  AdminFilterSelect,
+  AdminTableWrap,
+  AdminPagination,
+  AdminTabs,
+  AdminBadge,
+  AdminIconButton,
+  AdminEmpty,
+  AdminBulkBar,
+  AdminBulkButton,
+  AdminFormSection,
+  AdminField,
+  adminInput,
+} from './adminUi';
+import { usePagination } from './usePagination';
 import { slugify } from '../../utils/slugify';
 import { calculateReadTimeMinutes, NEWS_CATEGORIES } from '../../utils/newsContent';
 import { analyzeNewsSeo } from '../../lib/newsAlgorithm';
 import NewsSeoPreview from './NewsSeoPreview';
 import NewsContentEditor from './NewsContentEditor';
 import { NewsDraftAssistant, NewsDraftChecklist } from './NewsDraftAssistant';
+
+const CHECKBOX = 'h-4 w-4 cursor-pointer rounded border-warm-300 align-middle';
+
+const seoTone = (score) => (score >= 80 ? 'green' : score >= 60 ? 'amber' : 'red');
+
+function SortHeader({ column, children, align = 'left', sort, onSort }) {
+  const active = sort.key === column;
+  const Icon = active ? (sort.dir === 'asc' ? ArrowUp : ArrowDown) : ArrowUpDown;
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(column)}
+      className={`group inline-flex items-center gap-1 uppercase hover:text-charcoal-900 ${active ? 'text-charcoal-900' : ''} ${
+        align === 'right' ? 'flex-row-reverse' : ''
+      }`}
+    >
+      {children}
+      <Icon size={12} className={active ? 'text-orange-600' : 'text-warm-300 group-hover:text-warm-500'} />
+    </button>
+  );
+}
+
+function CharCount({ value, max, min = 0 }) {
+  const n = (value || '').length;
+  const tone = n === 0 ? 'text-warm-400' : n > max ? 'text-rose-600' : n < min ? 'text-amber-600' : 'text-emerald-600';
+  return (
+    <span className={`tabular-nums font-semibold ${tone}`}>
+      {n}/{max}
+    </span>
+  );
+}
 
 const EMPTY_FORM = {
   title: '',
@@ -67,6 +119,12 @@ function NewsManager() {
   const [featuredFilter, setFeaturedFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [draftReview, setDraftReview] = useState(null);
+  // Form açıldığındaki hali: değişiklik varsa kapatırken sorulur
+  const [initialForm, setInitialForm] = useState(EMPTY_FORM);
+  const [sort, setSort] = useState({ key: '', dir: 'desc' });
+  const [selected, setSelected] = useState(() => new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const formRef = useRef(null);
 
   const loadData = async () => {
     try {
@@ -95,8 +153,23 @@ function NewsManager() {
     loadData();
   }, []);
 
+  // Üst bardaki "Yeni > Haber" ya da Özet'teki kısayol: /admin-panel/news?yeni=1
+  const [searchParams, setSearchParams] = useSearchParams();
+  useEffect(() => {
+    if (searchParams.get('yeni') !== '1') return;
+    setFormData(EMPTY_FORM);
+    setInitialForm(EMPTY_FORM);
+    setEditingId(null);
+    setSlugManual(false);
+    setCoverPreview('');
+    setDraftReview(null);
+    setShowForm(true);
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   const resetForm = () => {
     setFormData(EMPTY_FORM);
+    setInitialForm(EMPTY_FORM);
     setEditingId(null);
     setShowForm(false);
     setSlugManual(false);
@@ -204,7 +277,7 @@ function NewsManager() {
   };
 
   const handleEdit = (post) => {
-    setFormData({
+    const next = {
       title: post.title || '',
       slug: post.slug || '',
       subtitle: post.subtitle || '',
@@ -223,7 +296,9 @@ function NewsManager() {
       published_at: post.published_at
         ? new Date(post.published_at).toISOString().slice(0, 16)
         : '',
-    });
+    };
+    setFormData(next);
+    setInitialForm(next);
     setCoverPreview(post.cover_image || '');
     setEditingId(post.id);
     setSlugManual(true);

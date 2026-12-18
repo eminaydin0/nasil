@@ -321,14 +321,133 @@ h1, h2, h3, h4, h5, h6 {
   color: #fafaf9;
 }
 
-/* Admin shell */
-.admin-sidebar {
-  box-shadow: 4px 0 32px -12px rgba(13, 12, 10, 0.45);
+/* ============================================================
+   Admin — sade, sıkı (dense) yönetim arayüzü
+   html.admin-root yalnızca admin paneli açıkken eklenir; sitenin
+   geri kalanını etkilemez. Tüm rem ölçüleri ~%6 küçülür.
+   ============================================================ */
+html.admin-root {
+  font-size: 15px;
+  --admin-border: #ebe7e1;
+  --admin-ink: #1c1917;
+  --admin-muted: #78716c;
+  --admin-bg: #f6f5f2;
 }
 
+html.admin-root body {
+  background: var(--admin-bg);
+}
+
+.admin-shell {
+  background: var(--admin-bg);
+}
+
+/* Kartlar: daha az gölge, ince kenar */
+.admin-shell .admin-card,
+.admin-shell .admin-table-wrap {
+  border-radius: 0.875rem;
+  border-color: var(--admin-border);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+}
+
+/* Tablolar: sıkı satırlar, yapışkan olmayan sade başlık */
+.admin-shell .admin-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-shell .admin-table-wrap thead {
+  background: #faf9f7;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-shell .admin-table-wrap th {
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #78716c;
+  white-space: nowrap;
+}
+
+.admin-shell .admin-table-wrap td {
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid #f1eee9;
+  color: var(--admin-ink);
+  vertical-align: middle;
+}
+
+.admin-shell .admin-table-wrap tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.admin-shell .admin-table-wrap tbody tr:hover {
+  background: #fbfaf8;
+}
+
+.admin-shell .admin-table-wrap tbody tr[data-selected='true'] {
+  background: #fff7ed;
+}
+
+/* Butonlar: admin içinde düz, sakin, küçük (sitede değişmez) */
+html.admin-root [data-btn] {
+  transform: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+html.admin-root [data-btn='primary'] {
+  background: #f97316;
+  box-shadow: 0 1px 2px rgba(234, 88, 12, 0.25);
+}
+
+html.admin-root [data-btn='primary']:hover {
+  background: #ea580c;
+}
+
+html.admin-root [data-btn='secondary'],
+html.admin-root [data-btn='dark'] {
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+}
+
+html.admin-root [data-btn-size='md'] {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.625rem;
+}
+
+html.admin-root [data-btn-size='lg'] {
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.7rem;
+  font-size: 0.875rem;
+}
+
+html.admin-root [data-btn-size='sm'] {
+  padding: 0.35rem 0.65rem;
+}
+
+/* Form alanları: admin içinde tek tip yükseklik ve odak rengi */
+.admin-shell input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus,
+html.admin-root [role='dialog'] input:not([type='checkbox']):not([type='radio']):focus,
+html.admin-root [role='dialog'] select:focus,
+html.admin-root [role='dialog'] textarea:focus {
+  outline: none;
+  border-color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18);
+}
+
+.admin-shell input[type='checkbox'],
+html.admin-root [role='dialog'] input[type='checkbox'] {
+  accent-color: #f97316;
+}
+
+/* Yan menü */
 .admin-sidebar nav {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: rgba(28, 25, 23, 0.14) transparent;
 }
 
 .admin-sidebar nav::-webkit-scrollbar {
@@ -336,77 +455,25 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .admin-sidebar nav::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(28, 25, 23, 0.14);
   border-radius: 999px;
 }
 
-.admin-topbar {
-  box-shadow: 0 1px 0 rgba(28, 25, 23, 0.04);
-}
-
-/* Admin — ortak yüzey / tablo / buton uyumu */
-.admin-shell {
-  --admin-radius: 1rem;
-  --admin-border: rgba(231, 229, 228, 0.7);
-  --admin-muted: #78716c;
-  --admin-ink: #16140f;
-}
-
-.admin-shell .admin-card,
-.admin-shell .admin-table-wrap {
-  border-radius: var(--admin-radius);
-}
-
-.admin-shell .admin-table-wrap table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-
-.admin-shell .admin-table-wrap thead {
-  background: #fdfaf4;
-  border-bottom: 1px solid var(--admin-border);
-}
-
-.admin-shell .admin-table-wrap th {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #57534e;
-  white-space: nowrap;
-}
-
-.admin-shell .admin-table-wrap td {
-  padding: 0.875rem 1rem;
-  border-top: 1px solid rgba(231, 229, 228, 0.55);
-  color: var(--admin-ink);
-  vertical-align: middle;
-}
-
-.admin-shell .admin-table-wrap tbody tr {
-  transition: background-color 0.15s ease;
-}
-
-.admin-shell .admin-table-wrap tbody tr:hover {
-  background: rgba(253, 250, 244, 0.85);
-}
-
-.admin-shell .admin-page-actions .inline-flex,
-.admin-shell .admin-page-actions button {
-  border-radius: 0.75rem;
-}
-
 .admin-sidebar--collapsed {
-  width: 4.5rem;
+  width: 4.25rem;
 }
 
-/* Eski kart sınıflarını admin shell içinde hizala */
-.admin-shell main > div > div > .rounded-2xl.border.bg-white,
-.admin-shell main .rounded-2xl.border.border-warm-200\/60.bg-white {
-  border-color: rgba(231, 229, 228, 0.72);
+html.admin-root ::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border: 2px solid var(--admin-bg);
+}
+
+html.admin-root ::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+html.admin-root ::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Custom scrollbar - sıcak turuncu */

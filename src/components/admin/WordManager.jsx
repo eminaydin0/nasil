@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
+import { useSearchParams } from 'react-router-dom';
 import {
   BookOpenCheck,
   Bot,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Eye,
   EyeOff,
   KeyRound,
@@ -17,7 +16,20 @@ import {
   X,
 } from 'lucide-react';
 import { Button, Modal, useConfirm } from '../ui';
-import { AdminCard, AdminEmpty, AdminFilterSelect, AdminSearchInput, AdminTableWrap, AdminToolbar } from './adminUi';
+import {
+  AdminBadge,
+  AdminBulkBar,
+  AdminBulkButton,
+  AdminCard,
+  AdminEmpty,
+  AdminFilterSelect,
+  AdminIconButton,
+  AdminPagination,
+  AdminSearchInput,
+  AdminTableWrap,
+  AdminTabs,
+  AdminToolbar,
+} from './adminUi';
 import { hasWordAdminToken, wordAdmin, wordAdminLogin } from '../../lib/wordAdmin';
 import { CATEGORY_LABELS, categoryLabel } from '../../../supabase/functions/_shared/wordRules.js';
 import { ALPHABET } from '../../lib/isimSehirHayvan';
@@ -37,25 +49,14 @@ const AI_FILTERS = [
   { value: 'queued', label: 'AI kuyruğunda' },
 ];
 
-const AI_BADGE = {
-  valid: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  invalid: 'bg-rose-50 text-rose-700 ring-rose-200',
-  uncertain: 'bg-amber-50 text-amber-800 ring-amber-200',
-};
+const AI_TONE = { valid: 'green', invalid: 'red', uncertain: 'amber' };
 const AI_TEXT = { valid: 'Geçerli', invalid: 'Geçersiz', uncertain: 'Emin değil' };
 
 const CATEGORY_OPTIONS = Object.entries(CATEGORY_LABELS);
 const LETTERS = ALPHABET.filter((l) => l !== 'Ğ');
 
-function Chip({ children, tone = 'warm' }) {
-  const tones = {
-    warm: 'bg-cream-100 text-warm-700 ring-warm-200',
-    orange: 'bg-orange-50 text-orange-700 ring-orange-200',
-    green: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-    red: 'bg-rose-50 text-rose-700 ring-rose-200',
-    amber: 'bg-amber-50 text-amber-800 ring-amber-200',
-  };
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ring-1 ${tones[tone]}`}>{children}</span>;
+function Chip({ children, tone = 'gray' }) {
+  return <AdminBadge tone={tone === 'warm' ? 'gray' : tone}>{children}</AdminBadge>;
 }
 
 /** Sunucuda şifre doğrulaması: admin girişi tarayıcıda yapıldığı için sözlüğe yazmak ayrı token ister. */
@@ -210,6 +211,21 @@ function WordManager() {
   const [editing, setEditing] = useState(null);
   const [adding, setAdding] = useState(false);
 
+  // Kısayollar: ?yeni=1 → kelime ekleme penceresi, ?gorunum=pending → onay bekleyenler
+  const [searchParams, setSearchParams] = useSearchParams();
+  useEffect(() => {
+    const wanted = searchParams.get('gorunum');
+    const add = searchParams.get('yeni') === '1';
+    if (!add && !wanted) return;
+    if (wanted && VIEWS.some((v) => v.id === wanted)) {
+      setView(wanted);
+      setPage(0);
+      setAi('');
+    }
+    if (add) setAdding(true);
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   // Arama yazarken her harfte istek atılmasın
   useEffect(() => {
     const t = setTimeout(() => setQuery(q), 300);
@@ -314,36 +330,42 @@ function WordManager() {
     });
 
   return (
-    <div className="space-y-5">
-      {/* Sayaçlar */}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="space-y-3">
+      {/* Sayaçlar: tek şerit */}
+      <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-warm-200/70 bg-white sm:grid-cols-4 sm:divide-x sm:divide-warm-200/70">
         {[
           { label: 'Sözlükteki kelime', value: stats?.active, sub: stats ? `${stats.total} kayıt, ${stats.total - stats.active} pasif` : '' },
-          { label: 'Onay bekleyen', value: suggestions.pending, sub: suggestions.queued ? `${suggestions.queued} tanesi AI kuyruğunda` : 'AI kuyruğu boş' },
-          { label: 'Onaylanan öneri', value: suggestions.approved, sub: 'Sözlüğe eklendi' },
+          { label: 'Onay bekleyen', value: suggestions.pending, sub: suggestions.queued ? `${suggestions.queued} tanesi AI kuyruğunda` : 'AI kuyruğu boş', go: 'pending' },
+          { label: 'Onaylanan öneri', value: suggestions.approved, sub: 'Sözlüğe eklendi', go: 'approved' },
           {
             label: 'Bugün AI isteği',
             value: stats?.ai?.requests ?? 0,
             sub: !stats ? '' : !stats.aiConfigured ? 'GEMINI_API_KEY tanımlı değil' : `sınır ${stats.dailyLimit} · ${stats.models?.[0] || ''}`,
           },
         ].map((card) => (
-          <AdminCard key={card.label} className="!p-4">
-            <div className="text-xs font-bold uppercase tracking-wide text-warm-500">{card.label}</div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-charcoal-900">{card.value ?? '—'}</div>
-            <div className="mt-0.5 truncate text-xs text-warm-500">{card.sub}</div>
-          </AdminCard>
+          <button
+            key={card.label}
+            type="button"
+            disabled={!card.go}
+            onClick={() => card.go && resetFilters(card.go)}
+            className="min-w-0 px-4 py-3 text-left enabled:hover:bg-[#faf9f7] disabled:cursor-default"
+          >
+            <div className="text-[11px] font-semibold text-warm-500">{card.label}</div>
+            <div className="text-xl font-extrabold tabular-nums text-charcoal-900">{card.value != null ? Number(card.value).toLocaleString('tr-TR') : '—'}</div>
+            <div className="truncate text-[11px] text-warm-400">{card.sub}</div>
+          </button>
         ))}
       </div>
 
       {stats?.ai?.cooldown_until && new Date(stats.ai.cooldown_until) > new Date() ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[13px] text-amber-900">
           Gemini kotası doldu ya da hata verdi; {new Date(stats.ai.cooldown_until).toLocaleTimeString('tr-TR')} saatine kadar AI kullanılmıyor. Oyun sözlük ve cache ile sürüyor. Son hata: {stats.ai.last_error}
         </div>
       ) : null}
 
       {stats?.byCategory?.length ? (
-        <AdminCard className="!p-4">
-          <div className="flex flex-wrap gap-2">
+        <AdminCard className="!p-2.5">
+          <div className="flex flex-wrap gap-1.5">
             {stats.byCategory.map((c) => (
               <button
                 key={c.category}
@@ -352,8 +374,8 @@ function WordManager() {
                   setCategory(category === c.category ? '' : c.category);
                   setPage(0);
                 }}
-                className={`rounded-full px-3 py-1 text-xs font-bold ring-1 transition-colors ${
-                  category === c.category ? 'bg-orange-500 text-white ring-orange-500' : 'bg-cream-50 text-warm-700 ring-warm-200 hover:bg-cream-100'
+                className={`rounded-md px-2 py-1 text-xs font-semibold ring-1 transition-colors ${
+                  category === c.category ? 'bg-orange-500 text-white ring-orange-500' : 'bg-white text-warm-700 ring-warm-200 hover:bg-warm-100'
                 }`}
               >
                 {categoryLabel(c.category)} <span className="tabular-nums opacity-70">{c.count}</span>
@@ -364,26 +386,24 @@ function WordManager() {
       ) : null}
 
       {/* Görünümler */}
-      <div className="flex flex-wrap gap-1.5" role="tablist">
-        {VIEWS.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            role="tab"
-            aria-selected={view === v.id}
-            onClick={() => resetFilters(v.id)}
-            className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
-              view === v.id ? 'bg-charcoal-900 text-white' : 'bg-white text-warm-700 ring-1 ring-warm-200 hover:bg-cream-50'
-            }`}
-          >
-            {v.label}
-            {counts[v.id] ? <span className="ml-1.5 tabular-nums opacity-70">{counts[v.id]}</span> : null}
-          </button>
-        ))}
-      </div>
+      <AdminTabs
+        value={view}
+        onChange={resetFilters}
+        tabs={VIEWS.map((v) => ({ id: v.id, label: v.label, count: counts[v.id] || null }))}
+      />
 
       <AdminToolbar
         search={<AdminSearchInput value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Kelime ara (Türkçe karakter şart değil)" />}
+        hasActiveFilters={Boolean(q || category || letter || active || ai)}
+        onClear={() => {
+          setQ('');
+          setCategory('');
+          setLetter('');
+          setActive('');
+          setAi('');
+          setPage(0);
+        }}
+        resultCount={data.count}
         filters={
           <>
             <AdminFilterSelect value={category} onChange={(e) => { setCategory(e.target.value); setPage(0); }} aria-label="Kategori">
@@ -440,46 +460,43 @@ function WordManager() {
       />
 
       {/* Toplu işlem */}
-      {ids.length ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm">
-          <strong className="mr-1 text-orange-800">{ids.length} seçili</strong>
-          {view === 'dictionary' ? (
-            <>
-              <Button size="sm" variant="secondary" iconLeft={Eye} disabled={Boolean(busy)} onClick={() => run('on', 'set_active', { ids, active: true }, 'Aktifleştirildi')}>
-                Aktifleştir
-              </Button>
-              <Button size="sm" variant="secondary" iconLeft={EyeOff} disabled={Boolean(busy)} onClick={() => run('off', 'set_active', { ids, active: false }, 'Pasifleştirildi')}>
-                Pasifleştir
-              </Button>
-              <Button size="sm" variant="ghost" iconLeft={Trash2} disabled={Boolean(busy)} onClick={() => removeWords(ids)}>
-                Sil
-              </Button>
-            </>
-          ) : (
-            <>
-              {view !== 'approved' ? (
-                <Button size="sm" variant="primary" iconLeft={Check} loading={busy === 'approve'} disabled={Boolean(busy)} onClick={() => run('approve', 'review', { ids, decision: 'approve' }, (r) => `${r.updated} onaylandı, ${r.added} sözlüğe eklendi`)}>
-                  Onayla
-                </Button>
-              ) : null}
-              {view !== 'rejected' ? (
-                <Button size="sm" variant="secondary" iconLeft={X} disabled={Boolean(busy)} onClick={() => run('reject', 'review', { ids, decision: 'reject' }, `${ids.length} kelime reddedildi`)}>
-                  Reddet
-                </Button>
-              ) : null}
-              {view !== 'pending' ? (
-                <Button size="sm" variant="ghost" iconLeft={RotateCcw} disabled={Boolean(busy)} onClick={() => run('undo', 'review', { ids, decision: 'pending' }, 'Onay bekleyenlere alındı')}>
-                  Bekleyene al
-                </Button>
-              ) : (
-                <Button size="sm" variant="ghost" iconLeft={Bot} disabled={Boolean(busy) || !stats?.aiConfigured} onClick={() => run('ai', 'run_ai', { ids }, (r) => `${r.checked} kelime AI ile yeniden kontrol edildi`)}>
-                  AI ile yeniden kontrol
-                </Button>
-              )}
-            </>
-          )}
-        </div>
-      ) : null}
+      <AdminBulkBar count={ids.length} onClear={() => setSelected(new Set())}>
+        {view === 'dictionary' ? (
+          <>
+            <AdminBulkButton icon={Eye} disabled={Boolean(busy)} onClick={() => run('on', 'set_active', { ids, active: true }, 'Aktifleştirildi')}>
+              Aktifleştir
+            </AdminBulkButton>
+            <AdminBulkButton icon={EyeOff} disabled={Boolean(busy)} onClick={() => run('off', 'set_active', { ids, active: false }, 'Pasifleştirildi')}>
+              Pasifleştir
+            </AdminBulkButton>
+            <AdminBulkButton icon={Trash2} tone="danger" disabled={Boolean(busy)} onClick={() => removeWords(ids)}>
+              Sil
+            </AdminBulkButton>
+          </>
+        ) : (
+          <>
+            {view !== 'approved' ? (
+              <AdminBulkButton icon={Check} disabled={Boolean(busy)} onClick={() => run('approve', 'review', { ids, decision: 'approve' }, (r) => `${r.updated} onaylandı, ${r.added} sözlüğe eklendi`)}>
+                Onayla
+              </AdminBulkButton>
+            ) : null}
+            {view !== 'rejected' ? (
+              <AdminBulkButton icon={X} tone="danger" disabled={Boolean(busy)} onClick={() => run('reject', 'review', { ids, decision: 'reject' }, `${ids.length} kelime reddedildi`)}>
+                Reddet
+              </AdminBulkButton>
+            ) : null}
+            {view !== 'pending' ? (
+              <AdminBulkButton icon={RotateCcw} disabled={Boolean(busy)} onClick={() => run('undo', 'review', { ids, decision: 'pending' }, 'Onay bekleyenlere alındı')}>
+                Bekleyene al
+              </AdminBulkButton>
+            ) : (
+              <AdminBulkButton icon={Bot} disabled={Boolean(busy) || !stats?.aiConfigured} onClick={() => run('ai', 'run_ai', { ids }, (r) => `${r.checked} kelime AI ile yeniden kontrol edildi`)}>
+                AI ile kontrol
+              </AdminBulkButton>
+            )}
+          </>
+        )}
+      </AdminBulkBar>
 
       {loading && !data.rows.length ? (
         <div className="flex justify-center py-16">
@@ -492,9 +509,22 @@ function WordManager() {
           description={view === 'pending' ? 'Oyuncuların sözlükte olmayan cevapları burada birikir.' : 'Filtreleri değiştirip tekrar deneyin.'}
         />
       ) : (
-        <AdminTableWrap>
-          <table className={`w-full min-w-[720px] text-left text-sm ${loading ? 'opacity-60' : ''}`}>
-            <thead className="border-b border-warm-100 bg-cream-50 text-xs font-bold uppercase tracking-wide text-warm-500">
+        <AdminTableWrap
+          footer={
+            <AdminPagination
+              page={page + 1}
+              pageCount={pages}
+              total={data.count}
+              pageSize={data.pageSize || 50}
+              setPage={(n) => {
+                setPage(n - 1);
+                setSelected(new Set());
+              }}
+            />
+          }
+        >
+          <table className={`w-full min-w-[720px] text-left ${loading ? 'opacity-60' : ''}`}>
+            <thead>
               <tr>
                 <th className="w-10 px-4 py-3">
                   <input type="checkbox" checked={allChecked} onChange={toggleAll} aria-label="Tümünü seç" className="accent-orange-500" />
@@ -518,7 +548,7 @@ function WordManager() {
             </thead>
             <tbody className="divide-y divide-warm-100">
               {data.rows.map((row) => (
-                <tr key={row.id} className={`hover:bg-cream-50/80 ${selected.has(row.id) ? 'bg-orange-50/40' : ''}`}>
+                <tr key={row.id} data-selected={selected.has(row.id)}>
                   <td className="px-4 py-2.5">
                     <input type="checkbox" checked={selected.has(row.id)} onChange={() => toggle(row.id)} aria-label={`${row.word} seç`} className="accent-orange-500" />
                   </td>
@@ -562,9 +592,9 @@ function WordManager() {
                       <td className="px-4 py-2.5">
                         {row.ai_verdict ? (
                           <div className="space-y-0.5">
-                            <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-bold ring-1 ${AI_BADGE[row.ai_verdict]}`}>
+                            <AdminBadge tone={AI_TONE[row.ai_verdict]}>
                               {AI_TEXT[row.ai_verdict]} · %{Math.round((row.ai_confidence || 0) * 100)}
-                            </span>
+                            </AdminBadge>
                             {row.ai_reason ? <div className="max-w-xs truncate text-xs text-warm-500" title={row.ai_reason}>{row.ai_reason}</div> : null}
                           </div>
                         ) : (
@@ -576,46 +606,31 @@ function WordManager() {
                     </>
                   )}
                   <td className="px-4 py-2.5 text-right">
-                    <div className="inline-flex gap-1">
+                    <div className="inline-flex gap-0.5">
                       {view === 'dictionary' ? (
                         editing?.id === row.id ? (
                           <>
-                            <button type="button" onClick={saveEdit} disabled={busy === 'edit'} className="rounded-lg p-1.5 text-emerald-600 hover:bg-emerald-50" title="Kaydet">
-                              <Check size={16} />
-                            </button>
-                            <button type="button" onClick={() => setEditing(null)} className="rounded-lg p-1.5 text-warm-500 hover:bg-warm-100" title="Vazgeç">
-                              <X size={16} />
-                            </button>
+                            <AdminIconButton icon={Check} label="Kaydet" tone="success" onClick={saveEdit} disabled={busy === 'edit'} />
+                            <AdminIconButton icon={X} label="Vazgeç" onClick={() => setEditing(null)} />
                           </>
                         ) : (
                           <>
-                            <button type="button" onClick={() => setEditing({ id: row.id, word: row.word, category: row.category })} className="rounded-lg p-1.5 text-warm-500 hover:bg-warm-100 hover:text-orange-600" title="Düzenle">
-                              <Pencil size={15} />
-                            </button>
-                            <button
-                              type="button"
+                            <AdminIconButton icon={Pencil} label="Düzenle" tone="brand" onClick={() => setEditing({ id: row.id, word: row.word, category: row.category })} />
+                            <AdminIconButton
+                              icon={row.is_active ? EyeOff : Eye}
+                              label={row.is_active ? 'Pasifleştir' : 'Aktifleştir'}
                               onClick={() => run('toggle', 'set_active', { ids: [row.id], active: !row.is_active }, row.is_active ? 'Pasifleştirildi' : 'Aktifleştirildi')}
-                              className="rounded-lg p-1.5 text-warm-500 hover:bg-warm-100"
-                              title={row.is_active ? 'Pasifleştir' : 'Aktifleştir'}
-                            >
-                              {row.is_active ? <EyeOff size={15} /> : <Eye size={15} />}
-                            </button>
-                            <button type="button" onClick={() => removeWords([row.id])} className="rounded-lg p-1.5 text-warm-500 hover:bg-rose-50 hover:text-rose-600" title="Sil">
-                              <Trash2 size={15} />
-                            </button>
+                            />
+                            <AdminIconButton icon={Trash2} label="Sil" tone="danger" onClick={() => removeWords([row.id])} />
                           </>
                         )
                       ) : (
                         <>
                           {view !== 'approved' ? (
-                            <button type="button" onClick={() => run('approve', 'review', { ids: [row.id], decision: 'approve' }, `${row.word} sözlüğe eklendi`)} className="rounded-lg p-1.5 text-emerald-600 hover:bg-emerald-50" title="Onayla, sözlüğe ekle">
-                              <Check size={16} />
-                            </button>
+                            <AdminIconButton icon={Check} label="Onayla, sözlüğe ekle" tone="success" onClick={() => run('approve', 'review', { ids: [row.id], decision: 'approve' }, `${row.word} sözlüğe eklendi`)} />
                           ) : null}
                           {view !== 'rejected' ? (
-                            <button type="button" onClick={() => run('reject', 'review', { ids: [row.id], decision: 'reject' }, `${row.word} reddedildi`)} className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50" title="Reddet">
-                              <X size={16} />
-                            </button>
+                            <AdminIconButton icon={X} label="Reddet" tone="danger" onClick={() => run('reject', 'review', { ids: [row.id], decision: 'reject' }, `${row.word} reddedildi`)} />
                           ) : null}
                         </>
                       )}
@@ -627,22 +642,6 @@ function WordManager() {
           </table>
         </AdminTableWrap>
       )}
-
-      {data.count > (data.pageSize || 50) ? (
-        <div className="flex items-center justify-between text-sm text-warm-600">
-          <span>
-            {data.count} kayıt · sayfa {page + 1}/{pages}
-          </span>
-          <div className="flex gap-2">
-            <Button size="sm" variant="secondary" iconLeft={ChevronLeft} disabled={page === 0 || loading} onClick={() => setPage(page - 1)}>
-              Önceki
-            </Button>
-            <Button size="sm" variant="secondary" iconRight={ChevronRight} disabled={page + 1 >= pages || loading} onClick={() => setPage(page + 1)}>
-              Sonraki
-            </Button>
-          </div>
-        </div>
-      ) : null}
 
       <AddWordsModal open={adding} onClose={() => setAdding(false)} onDone={refresh} defaultCategory={category || 'isim'} />
     </div>

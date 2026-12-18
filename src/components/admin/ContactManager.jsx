@@ -2,26 +2,70 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   Loader2,
   Mail,
+  MailOpen,
   Phone,
   MapPin,
   Trash2,
-  Check,
   MessageCircle,
-  Eye,
   User,
-  Calendar,
   Reply,
-  ExternalLink,
+  Copy,
+  Settings2,
+  ChevronLeft,
+  ChevronRight,
+  CheckCheck,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
-import { useConfirm, TextField, Button, Modal, Avatar } from '../ui';
-import { AdminToolbar, AdminFilterSelect, AdminSearchInput } from './adminUi';
+import { useConfirm, TextField, Button, Modal } from '../ui';
+import {
+  AdminToolbar,
+  AdminSearchInput,
+  AdminTabs,
+  AdminTableWrap,
+  AdminPagination,
+  AdminEmpty,
+  AdminBadge,
+  AdminIconButton,
+  AdminBulkBar,
+  AdminBulkButton,
+} from './adminUi';
+import { usePagination } from './usePagination';
 
 const DEFAULT_CONTACT = {
   email: 'eminaydinyazilim@gmail.com',
   phone: '0553 882 76 46',
   address: 'İstanbul, Türkiye',
+};
+
+const formatDate = (dateStr) => {
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('tr-TR', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
+/** Gelen kutusu tarzı kısa tarih: bugün → saat, bu yıl → gün ay, daha eski → gg.aa.yyyy */
+const shortDate = (dateStr) => {
+  const d = new Date(dateStr);
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) {
+    return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  }
+  if (d.getFullYear() === now.getFullYear()) {
+    return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  }
+  return d.toLocaleDateString('tr-TR');
+};
+
+const initials = (name) => {
+  const parts = (name || '?').trim().split(/\s+/);
+  if (parts.length === 1) return (parts[0][0] || '?').toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
 function ContactManager({ onUnreadChange }) {
@@ -30,10 +74,14 @@ function ContactManager({ onUnreadChange }) {
   const [saving, setSaving] = useState(false);
   const [messages, setMessages] = useState([]);
   const [messagesLoading, setMessagesLoading] = useState(true);
-  const [activeSubTab, setActiveSubTab] = useState('messages');
+  const [infoOpen, setInfoOpen] = useState(false);
   const [contactInfo, setContactInfo] = useState({ email: '', phone: '', address: '' });
+  const [savedInfo, setSavedInfo] = useState({ email: '', phone: '', address: '' });
   const [viewerMessageId, setViewerMessageId] = useState(null);
   const [search, setSearch] = useState('');
+  const [tab, setTab] = useState('all'); // all | unread | read
+  const [selected, setSelected] = useState(() => new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   /** Listede ve modalda her zaman güncel satır kullanılır */
   const viewerMessage = useMemo(
@@ -42,9 +90,9 @@ function ContactManager({ onUnreadChange }) {
     [messages, viewerMessageId]
   );
 
-  /** Tam metni özetler — listede sığdırır */
-  const previewMessage = (text, max = 140) => {
-    const t = (text || '').trim();
+  /** Tam metni tek satıra indirger — listede sığdırır */
+  const previewMessage = (text, max = 160) => {
+    const t = (text || '').replace(/\s+/g, ' ').trim();
     if (!t) return '—';
     return t.length > max ? `${t.slice(0, max)}…` : t;
   };
@@ -86,17 +134,20 @@ function ContactManager({ onUnreadChange }) {
       if (error) {
         if (error.code === 'PGRST116') {
           setContactInfo(DEFAULT_CONTACT);
+          setSavedInfo(DEFAULT_CONTACT);
         } else {
           throw error;
         }
       } else {
         try {
           const parsed = JSON.parse(data.content);
-          setContactInfo({
+          const next = {
             email: parsed.email || '',
             phone: parsed.phone || '',
             address: parsed.address || '',
-          });
+          };
+          setContactInfo(next);
+          setSavedInfo(next);
         } catch (e) {
           console.error('Error parsing contact info:', e);
           setContactInfo({ email: '', phone: '', address: '' });
@@ -129,7 +180,7 @@ function ContactManager({ onUnreadChange }) {
   }, [loadContent, loadMessages]);
 
   const handleSave = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     setSaving(true);
     try {
       const { error } = await supabase.from('site_content').upsert(
@@ -143,13 +194,25 @@ function ContactManager({ onUnreadChange }) {
         { onConflict: 'section_key' }
       );
       if (error) throw error;
+      setSavedInfo(contactInfo);
       toast.success('İletişim bilgileri güncellendi');
+      setInfoOpen(false);
     } catch (error) {
       console.error('Error saving contact info:', error);
       toast.error('Kaydedilirken hata oluştu');
     } finally {
       setSaving(false);
     }
+  };
+
+  const infoDirty =
+    contactInfo.email !== savedInfo.email ||
+    contactInfo.phone !== savedInfo.phone ||
+    contactInfo.address !== savedInfo.address;
+
+  const closeInfo = () => {
+    setContactInfo(savedInfo);
+    setInfoOpen(false);
   };
 
   const markAsRead = async (id, isRead, silent = false) => {
@@ -196,6 +259,12 @@ function ContactManager({ onUnreadChange }) {
         syncUnreadFromList(next);
         return next;
       });
+      setSelected((prev) => {
+        if (!prev.has(id)) return prev;
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
       if (viewerMessageId === id) setViewerMessageId(null);
       toast.success('Mesaj silindi');
     } catch (_err) {
@@ -208,15 +277,72 @@ function ContactManager({ onUnreadChange }) {
     if (viewerMessage) deleteMessage(viewerMessage.id);
   };
 
-  const formatDate = (dateStr) => {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('tr-TR', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+  /* ---------- Toplu işlemler ---------- */
+  const bulkMarkRead = async (isRead) => {
+    const ids = [...selected];
+    if (!ids.length) return;
+    setBulkBusy(true);
+    try {
+      const { error } = await supabase
+        .from('contact_messages')
+        .update({ is_read: isRead })
+        .in('id', ids);
+      if (error) throw error;
+      const idSet = new Set(ids);
+      setMessages((prev) => {
+        const next = prev.map((m) => (idSet.has(m.id) ? { ...m, is_read: isRead } : m));
+        syncUnreadFromList(next);
+        return next;
+      });
+      setSelected(new Set());
+      toast.success(
+        isRead ? `${ids.length} mesaj okundu işaretlendi` : `${ids.length} mesaj okunmadı işaretlendi`
+      );
+    } catch (_err) {
+      toast.error('Güncellenemedi');
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const bulkDelete = async () => {
+    const ids = [...selected];
+    if (!ids.length) return;
+    const ok = await confirm({
+      type: 'danger',
+      title: `${ids.length} mesajı sil`,
+      description: 'Seçili mesajlar kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+      confirmText: 'Evet, Sil',
+      cancelText: 'Vazgeç',
     });
+    if (!ok) return;
+    setBulkBusy(true);
+    try {
+      const { error } = await supabase.from('contact_messages').delete().in('id', ids);
+      if (error) throw error;
+      const idSet = new Set(ids);
+      setMessages((prev) => {
+        const next = prev.filter((m) => !idSet.has(m.id));
+        syncUnreadFromList(next);
+        return next;
+      });
+      if (viewerMessageId != null && idSet.has(viewerMessageId)) setViewerMessageId(null);
+      setSelected(new Set());
+      toast.success(`${ids.length} mesaj silindi`);
+    } catch (_err) {
+      toast.error('Silinemedi');
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const copyEmail = async (email) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      toast.success('E-posta kopyalandı');
+    } catch (_err) {
+      toast.error('Kopyalanamadı');
+    }
   };
 
   const replyMailHref = useMemo(() => {
@@ -228,273 +354,433 @@ function ContactManager({ onUnreadChange }) {
     )}`;
   }, [viewerMessage]);
 
+  const unreadCount = messages.filter((m) => !m.is_read).length;
+  const readCount = messages.length - unreadCount;
+
+  const filteredMessages = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return messages.filter((m) => {
+      // Açık olan mesaj (okununca) sekmeden düşmesin
+      if (m.id !== viewerMessageId) {
+        if (tab === 'unread' && m.is_read) return false;
+        if (tab === 'read' && !m.is_read) return false;
+      }
+      if (!q) return true;
+      return (
+        m.name?.toLowerCase().includes(q) ||
+        m.email?.toLowerCase().includes(q) ||
+        m.subject?.toLowerCase().includes(q) ||
+        m.message?.toLowerCase().includes(q)
+      );
+    });
+  }, [messages, search, tab, viewerMessageId]);
+
+  const pager = usePagination(filteredMessages, { resetKey: `${search}|${tab}` });
+
+  /* Modal içinde önceki / sonraki */
+  const viewerIndex = viewerMessage ? filteredMessages.findIndex((m) => m.id === viewerMessage.id) : -1;
+  const prevMsg = viewerIndex > 0 ? filteredMessages[viewerIndex - 1] : null;
+  const nextMsg =
+    viewerIndex >= 0 && viewerIndex < filteredMessages.length - 1 ? filteredMessages[viewerIndex + 1] : null;
+
+  const pageIds = pager.items.map((m) => m.id);
+  const allOnPageSelected = pageIds.length > 0 && pageIds.every((id) => selected.has(id));
+  const someOnPageSelected = pageIds.some((id) => selected.has(id));
+
+  const toggleOne = (id) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const togglePage = () => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (allOnPageSelected) pageIds.forEach((id) => next.delete(id));
+      else pageIds.forEach((id) => next.add(id));
+      return next;
+    });
+  };
+
+  const changeTab = (id) => {
+    setTab(id);
+    setSelected(new Set());
+  };
+
+  const selectedMsgs = messages.filter((m) => selected.has(m.id));
+  const selectedHasUnread = selectedMsgs.some((m) => !m.is_read);
+  const selectedHasRead = selectedMsgs.some((m) => m.is_read);
+
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-2xl border border-warm-200/60 bg-white shadow-soft">
-        <Loader2 className="animate-spin text-orange-500" size={28} />
+      <div className="flex h-48 items-center justify-center rounded-2xl border border-warm-200/70 bg-white">
+        <Loader2 className="animate-spin text-orange-500" size={22} />
       </div>
     );
   }
 
-  const unreadCount = messages.filter((m) => !m.is_read).length;
-  const filteredMessages = messages.filter((m) => {
-    const q = search.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      m.name?.toLowerCase().includes(q) ||
-      m.email?.toLowerCase().includes(q) ||
-      m.subject?.toLowerCase().includes(q) ||
-      m.message?.toLowerCase().includes(q)
-    );
-  });
-
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <AdminTabs
+          value={tab}
+          onChange={changeTab}
+          tabs={[
+            { id: 'all', label: 'Tümü', count: messages.length },
+            { id: 'unread', label: 'Okunmamış', count: unreadCount },
+            { id: 'read', label: 'Okunmuş', count: readCount },
+          ]}
+        />
+        <Button variant="secondary" size="sm" iconLeft={Settings2} onClick={() => setInfoOpen(true)}>
+          İletişim bilgileri
+        </Button>
+      </div>
+
       <AdminToolbar
         search={
-          activeSubTab === 'messages' ? (
-            <AdminSearchInput
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="İsim, e-posta veya mesaj ile ara..."
-            />
-          ) : null
+          <AdminSearchInput
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="İsim, e-posta veya mesaj ile ara..."
+          />
         }
-        filters={
-          <AdminFilterSelect
-            value={activeSubTab}
-            onChange={(e) => setActiveSubTab(e.target.value)}
-            aria-label="İletişim sekmesi"
-          >
-            <option value="messages">
-              Gelen Mesajlar{unreadCount > 0 ? ` (${unreadCount})` : ''}
-            </option>
-            <option value="info">Bilgileri Düzenle</option>
-          </AdminFilterSelect>
-        }
+        onClear={() => setSearch('')}
+        hasActiveFilters={Boolean(search)}
+        resultCount={filteredMessages.length}
       />
 
-      {/* Mesajlar */}
-      {activeSubTab === 'messages' && (
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-5 shadow-soft sm:p-6">
-          {messagesLoading ? (
-            <div className="flex justify-center py-12">
-              <Loader2 className="animate-spin text-orange-500" size={28} />
-            </div>
-          ) : messages.length === 0 ? (
-            <div className="py-12 text-center">
-              <MessageCircle size={32} className="mx-auto mb-2 text-warm-400" />
-              <p className="text-sm font-semibold text-warm-700">Henüz mesaj bulunmuyor</p>
-            </div>
-          ) : filteredMessages.length === 0 ? (
-            <div className="py-12 text-center">
-              <MessageCircle size={32} className="mx-auto mb-2 text-warm-400" />
-              <p className="text-sm font-semibold text-warm-700">Sonuç bulunamadı</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-warm-400">
-                Satıra veya görüntüle düğmesine tıklayın — tam metin yeni sekmeden yanıtlamayı da içerir.
-              </p>
-              {filteredMessages.map((msg) => (
-                <div
+      {messagesLoading ? (
+        <div className="flex h-48 items-center justify-center rounded-2xl border border-warm-200/70 bg-white">
+          <Loader2 className="animate-spin text-orange-500" size={22} />
+        </div>
+      ) : messages.length === 0 ? (
+        <AdminEmpty
+          icon={MessageCircle}
+          title="Henüz mesaj bulunmuyor"
+          description="İletişim formundan gelen mesajlar burada listelenecek."
+        />
+      ) : filteredMessages.length === 0 ? (
+        <AdminEmpty
+          icon={MessageCircle}
+          title="Sonuç bulunamadı"
+          description={
+            search
+              ? 'Aramanızla eşleşen mesaj yok.'
+              : tab === 'unread'
+                ? 'Okunmamış mesaj yok — hepsi okundu.'
+                : 'Bu sekmede mesaj yok.'
+          }
+          action={
+            search || tab !== 'all' ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setSearch('');
+                  changeTab('all');
+                }}
+              >
+                Filtreleri temizle
+              </Button>
+            ) : null
+          }
+        />
+      ) : (
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          {/* Başlık satırı */}
+          <div className="flex h-9 items-center gap-3 border-b border-warm-200/70 bg-[#faf9f7] px-3 text-[11px] font-bold uppercase tracking-wide text-warm-500">
+            <input
+              type="checkbox"
+              checked={allOnPageSelected}
+              ref={(el) => {
+                if (el) el.indeterminate = !allOnPageSelected && someOnPageSelected;
+              }}
+              onChange={togglePage}
+              aria-label="Bu sayfadakilerin tümünü seç"
+              className="h-3.5 w-3.5 accent-orange-500"
+            />
+            <span className="w-2" aria-hidden />
+            <span className="hidden w-52 shrink-0 sm:block">Gönderen</span>
+            <span className="hidden flex-1 sm:block">Mesaj</span>
+            <span className="flex-1 sm:hidden">Mesajlar</span>
+            <span className="hidden w-24 text-right sm:block">Tarih</span>
+            <span className="hidden w-[4.5rem] sm:block" aria-hidden />
+          </div>
+
+          <ul className="divide-y divide-warm-100">
+            {pager.items.map((msg) => {
+              const unread = !msg.is_read;
+              const isSel = selected.has(msg.id);
+              const isOpen = msg.id === viewerMessageId;
+              return (
+                <li
                   key={msg.id}
                   role="button"
                   tabIndex={0}
                   onClick={() => openViewer(msg)}
                   onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       openViewer(msg);
                     }
                   }}
-                  className={`cursor-pointer rounded-xl border p-4 text-left transition-colors ${
-                    msg.is_read
-                      ? 'border-warm-200/60 bg-cream-50 hover:border-orange-300/60 hover:bg-white'
-                      : 'border-orange-200 bg-orange-50/60 hover:border-orange-400 hover:bg-orange-50'
+                  className={`group flex cursor-pointer items-center gap-3 px-3 py-2 text-[13px] transition-colors focus:outline-none focus-visible:bg-orange-50/60 ${
+                    isSel || isOpen ? 'bg-orange-50/70' : 'bg-white hover:bg-[#fbfaf8]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <Avatar name={msg.name || '?'} size="sm" className="shrink-0" />
-                        <span className="text-sm font-bold text-charcoal-900">{msg.name}</span>
-                        <span className="truncate text-xs font-semibold text-warm-500">{msg.email}</span>
-                        {!msg.is_read && (
-                          <span className="rounded-md bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                            Yeni
-                          </span>
-                        )}
-                      </div>
-                      <p className="line-clamp-2 text-sm leading-relaxed text-warm-700">
-                        {previewMessage(msg.message)}
-                      </p>
-                      <p className="mt-2 flex items-center gap-1 text-[11px] font-medium text-warm-500">
-                        <Calendar size={11} aria-hidden /> {formatDate(msg.created_at)}
-                      </p>
+                  <input
+                    type="checkbox"
+                    checked={isSel}
+                    onChange={() => toggleOne(msg.id)}
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`${msg.name || 'Mesaj'} seç`}
+                    className="h-3.5 w-3.5 shrink-0 accent-orange-500"
+                  />
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${unread ? 'bg-orange-500' : 'bg-transparent'}`}
+                    title={unread ? 'Okunmadı' : undefined}
+                    aria-label={unread ? 'Okunmadı' : undefined}
+                  />
+
+                  {/* Masaüstü: tek satır */}
+                  <div className="hidden min-w-0 w-52 shrink-0 sm:block">
+                    <div className={`truncate ${unread ? 'font-bold text-charcoal-900' : 'font-medium text-warm-700'}`}>
+                      {msg.name || 'Ziyaretçi'}
                     </div>
-                    <div className="flex shrink-0 flex-col gap-1 sm:flex-row">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openViewer(msg);
-                        }}
-                        className="grid h-8 w-8 place-items-center rounded-lg bg-orange-500/15 text-orange-700 transition-colors hover:bg-orange-500/25"
-                        title="Görüntüle"
-                      >
-                        <Eye size={16} aria-hidden />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          markAsRead(msg.id, !msg.is_read);
-                        }}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-warm-600 transition-colors hover:bg-warm-100 hover:text-charcoal-900"
-                        title={msg.is_read ? 'Okunmadı işaretle' : 'Okundu işaretle'}
-                      >
-                        <Check size={15} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          deleteMessage(msg.id);
-                        }}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-rose-600 transition-colors hover:bg-rose-50"
-                        title="Sil"
-                      >
-                        <Trash2 size={15} />
-                      </button>
-                    </div>
+                    <div className="truncate text-[11px] text-warm-500">{msg.email}</div>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+                  <p className={`hidden min-w-0 flex-1 truncate sm:block ${unread ? 'font-semibold text-charcoal-900' : 'text-warm-600'}`}>
+                    {previewMessage(msg.message)}
+                  </p>
+
+                  {/* Mobil: iki satır */}
+                  <div className="min-w-0 flex-1 sm:hidden">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className={`truncate ${unread ? 'font-bold text-charcoal-900' : 'font-medium text-warm-700'}`}>
+                        {msg.name || 'Ziyaretçi'}
+                      </span>
+                      <span className={`shrink-0 text-[11px] tabular-nums ${unread ? 'font-semibold text-charcoal-900' : 'text-warm-500'}`}>
+                        {shortDate(msg.created_at)}
+                      </span>
+                    </div>
+                    <p className={`truncate text-xs ${unread ? 'text-charcoal-800' : 'text-warm-500'}`}>
+                      {previewMessage(msg.message, 90)}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`hidden w-24 shrink-0 text-right text-xs tabular-nums sm:block ${unread ? 'font-semibold text-charcoal-900' : 'text-warm-500'}`}
+                    title={formatDate(msg.created_at)}
+                  >
+                    {shortDate(msg.created_at)}
+                  </span>
+
+                  <div
+                    className="hidden w-[4.5rem] shrink-0 items-center justify-end gap-0.5 sm:flex"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <AdminIconButton
+                      icon={unread ? MailOpen : Mail}
+                      label={unread ? 'Okundu işaretle' : 'Okunmadı işaretle'}
+                      tone="brand"
+                      onClick={() => markAsRead(msg.id, unread)}
+                    />
+                    <AdminIconButton icon={Trash2} label="Sil" tone="danger" onClick={() => deleteMessage(msg.id)} />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </AdminTableWrap>
       )}
 
-      {/* Bilgi düzenleme */}
-      {activeSubTab === 'info' && (
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-5 shadow-soft sm:p-6">
-          <h3 className="mb-5 font-display text-lg font-bold text-charcoal-900">
-            Yayında görünen iletişim kutusu
-          </h3>
-          <form onSubmit={handleSave} className="space-y-5">
-            <TextField
-              label="E-posta"
-              type="email"
-              value={contactInfo.email}
-              onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
-              icon={Mail}
-              tone="subtle"
-              placeholder="iletisim@siteniz.com"
-            />
-            <TextField
-              label="Telefon"
-              type="text"
-              value={contactInfo.phone}
-              onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
-              icon={Phone}
-              tone="subtle"
-              placeholder="05XX XXX XX XX"
-            />
-            <TextField
-              as="textarea"
-              label="Konum özeti"
-              rows={3}
-              value={contactInfo.address}
-              onChange={(e) => setContactInfo({ ...contactInfo, address: e.target.value })}
-              icon={MapPin}
-              tone="subtle"
-              placeholder="İl, Türkiye"
-              hint="/iletisim ve şema için tek satır yeter."
-            />
+      <AdminBulkBar count={selected.size} onClear={() => setSelected(new Set())}>
+        {selectedHasUnread && (
+          <AdminBulkButton icon={CheckCheck} onClick={() => bulkMarkRead(true)} disabled={bulkBusy}>
+            Okundu işaretle
+          </AdminBulkButton>
+        )}
+        {selectedHasRead && (
+          <AdminBulkButton icon={Mail} onClick={() => bulkMarkRead(false)} disabled={bulkBusy}>
+            Okunmadı yap
+          </AdminBulkButton>
+        )}
+        <AdminBulkButton icon={Trash2} tone="danger" onClick={bulkDelete} disabled={bulkBusy}>
+          Sil
+        </AdminBulkButton>
+      </AdminBulkBar>
 
-            <div className="border-t border-warm-200/60 pt-4">
-              <Button type="submit" size="md" loading={saving}>
-                Kaydet ve canlı yayına al
-              </Button>
-            </div>
-          </form>
-        </div>
-      )}
-
+      {/* Mesaj görüntüleyici */}
       <Modal
         open={Boolean(viewerMessage)}
         onClose={() => setViewerMessageId(null)}
         size="xl"
         icon={User}
         title={viewerMessage?.name || 'Ziyaretçi'}
-        description={viewerMessage ? formatDate(viewerMessage.created_at) : ''}
+        description={viewerMessage ? `${viewerMessage.email} · ${formatDate(viewerMessage.created_at)}` : ''}
+        footerStart={
+          viewerMessage ? (
+            <div className="flex items-center gap-1">
+              <AdminIconButton
+                icon={ChevronLeft}
+                label="Önceki mesaj"
+                onClick={() => prevMsg && openViewer(prevMsg)}
+                disabled={!prevMsg}
+              />
+              <AdminIconButton
+                icon={ChevronRight}
+                label="Sonraki mesaj"
+                onClick={() => nextMsg && openViewer(nextMsg)}
+                disabled={!nextMsg}
+              />
+              {viewerIndex >= 0 && (
+                <span className="px-1 tabular-nums">
+                  {viewerIndex + 1} / {filteredMessages.length}
+                </span>
+              )}
+            </div>
+          ) : null
+        }
         footer={
           viewerMessage ? (
             <>
-              <Button variant="secondary" size="md" onClick={() => setViewerMessageId(null)}>
-                Kapat
+              <Button
+                variant="ghost"
+                size="sm"
+                iconLeft={Trash2}
+                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                onClick={() => deleteFromViewer()}
+              >
+                Sil
               </Button>
               <Button
                 variant="secondary"
-                size="md"
+                size="sm"
+                iconLeft={viewerMessage.is_read ? Mail : CheckCheck}
                 onClick={() => markAsRead(viewerMessage.id, !viewerMessage.is_read)}
               >
                 {viewerMessage.is_read ? 'Okunmadı yap' : 'Okundu işaretle'}
               </Button>
-              <Button size="md" href={replyMailHref} iconLeft={Reply}>
+              <Button size="sm" href={replyMailHref} iconLeft={Reply}>
                 Yanıtla
-              </Button>
-              <Button
-                size="md"
-                className="bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700"
-                onClick={() => deleteFromViewer()}
-              >
-                Sil
               </Button>
             </>
           ) : null
         }
       >
         {viewerMessage && (
-          <div className="space-y-5">
-            <div className="flex flex-wrap gap-4 rounded-2xl border border-warm-200/70 bg-gradient-to-br from-orange-50/80 to-white p-4">
-              <a
-                href={`mailto:${viewerMessage.email}`}
-                className="inline-flex flex-1 min-w-[12rem] items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-orange-700 shadow-soft ring-1 ring-warm-200 transition-colors hover:bg-orange-50"
-              >
-                <Mail size={16} className="shrink-0" aria-hidden /> {viewerMessage.email}
-              </a>
-              <a
-                href={replyMailHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-700 hover:text-orange-900"
-              >
-                <ExternalLink size={13} aria-hidden /> Posta kutusunda aç
-              </a>
-            </div>
+          <div className="space-y-3">
+            <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 rounded-xl border border-warm-200/70 bg-[#faf9f7] px-3.5 py-3 text-[13px]">
+              <dt className="text-xs font-semibold text-warm-500">Gönderen</dt>
+              <dd className="flex min-w-0 items-center gap-2 font-semibold text-charcoal-900">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-orange-100 text-[10px] font-bold text-orange-700">
+                  {initials(viewerMessage.name)}
+                </span>
+                <span className="truncate">{viewerMessage.name || 'Ziyaretçi'}</span>
+              </dd>
+
+              <dt className="self-center text-xs font-semibold text-warm-500">E-posta</dt>
+              <dd className="flex min-w-0 items-center gap-1">
+                <a
+                  href={`mailto:${viewerMessage.email}`}
+                  className="truncate font-semibold text-orange-700 hover:text-orange-800 hover:underline"
+                >
+                  {viewerMessage.email}
+                </a>
+                <AdminIconButton icon={Copy} label="E-postayı kopyala" onClick={() => copyEmail(viewerMessage.email)} />
+              </dd>
+
+              <dt className="text-xs font-semibold text-warm-500">Tarih</dt>
+              <dd className="text-charcoal-900">{formatDate(viewerMessage.created_at)}</dd>
+
+              {viewerMessage.subject ? (
+                <>
+                  <dt className="text-xs font-semibold text-warm-500">Konu</dt>
+                  <dd className="text-charcoal-900">{viewerMessage.subject}</dd>
+                </>
+              ) : null}
+
+              <dt className="text-xs font-semibold text-warm-500">Durum</dt>
+              <dd>
+                {viewerMessage.is_read ? (
+                  <AdminBadge tone="green" dot>
+                    Okundu
+                  </AdminBadge>
+                ) : (
+                  <AdminBadge tone="orange" dot>
+                    Okunmadı
+                  </AdminBadge>
+                )}
+              </dd>
+            </dl>
+
             <div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-warm-500">
-                Mesaj
-              </p>
-              <div className="max-h-[min(52vh,28rem)] overflow-y-auto whitespace-pre-wrap rounded-2xl border border-warm-200/70 bg-warm-50/60 p-5 text-[15px] leading-relaxed text-charcoal-900">
+              <p className="mb-1.5 text-xs font-semibold text-warm-500">Mesaj</p>
+              <div className="max-h-[min(50vh,26rem)] overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-warm-200/70 bg-white p-3.5 text-sm leading-relaxed text-charcoal-900">
                 {viewerMessage.message || '—'}
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-warm-500">
-              <span title="Kayıt benzersiz kodu">
-                ID:{' '}
-                <code className="rounded-md bg-warm-100 px-1.5 py-0.5 font-mono text-warm-800">
-                  {String(viewerMessage.id).slice(0, 12)}
-                  {(String(viewerMessage.id).length > 12 ? '…' : '')}
-                </code>
-              </span>
-              <span>·</span>
-              <span>{viewerMessage.is_read ? 'Okundu' : 'Okunmadı'} (otomatik güncellenir)</span>
-            </div>
           </div>
         )}
+      </Modal>
+
+      {/* Yayındaki iletişim bilgileri */}
+      <Modal
+        open={infoOpen}
+        onClose={closeInfo}
+        size="md"
+        icon={Settings2}
+        title="İletişim bilgileri"
+        description="Sitede (/iletisim) yayında görünen iletişim kutusu."
+        dirty={infoDirty}
+        onSubmit={() => handleSave()}
+        footer={
+          <>
+            <Button variant="secondary" size="sm" onClick={closeInfo}>
+              Vazgeç
+            </Button>
+            <Button size="sm" loading={saving} onClick={() => handleSave()} disabled={!infoDirty}>
+              Kaydet ve yayına al
+            </Button>
+          </>
+        }
+      >
+        <form onSubmit={handleSave} className="space-y-3">
+          <TextField
+            label="E-posta"
+            type="email"
+            value={contactInfo.email}
+            onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
+            icon={Mail}
+            tone="subtle"
+            placeholder="iletisim@siteniz.com"
+          />
+          <TextField
+            label="Telefon"
+            type="text"
+            value={contactInfo.phone}
+            onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
+            icon={Phone}
+            tone="subtle"
+            placeholder="05XX XXX XX XX"
+          />
+          <TextField
+            as="textarea"
+            label="Konum özeti"
+            rows={2}
+            value={contactInfo.address}
+            onChange={(e) => setContactInfo({ ...contactInfo, address: e.target.value })}
+            icon={MapPin}
+            tone="subtle"
+            placeholder="İl, Türkiye"
+            hint="/iletisim ve şema için tek satır yeter."
+          />
+          <button type="submit" className="hidden" aria-hidden tabIndex={-1} />
+        </form>
       </Modal>
     </div>
   );

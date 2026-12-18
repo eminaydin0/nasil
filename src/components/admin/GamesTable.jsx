@@ -12,11 +12,44 @@ import {
   Eye,
   Search,
   ExternalLink,
-  Filter,
+  Gamepad2,
+  CheckSquare,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { Button } from '../ui';
-import { AdminCard, AdminTableWrap, AdminSearchInput } from './adminUi';
+import {
+  AdminTableWrap,
+  AdminSearchInput,
+  AdminToolbar,
+  AdminFilterSelect,
+  AdminPagination,
+  AdminBadge,
+  AdminIconButton,
+  AdminBulkBar,
+  AdminBulkButton,
+  AdminEmpty,
+} from './adminUi';
+import { usePagination } from './usePagination';
+
+const DIFFICULTY_TONE = { Kolay: 'green', Orta: 'amber', Zor: 'red' };
+
+const CHECKBOX = 'h-4 w-4 cursor-pointer rounded border-warm-300 align-middle';
+
+function SortHeader({ column, children, align = 'left', sortBy, sortDirection, onSort }) {
+  const active = sortBy === column;
+  const Icon = active ? (sortDirection === 'asc' ? ArrowUp : ArrowDown) : ArrowUpDown;
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(column)}
+      className={`group items-center gap-1 uppercase hover:text-charcoal-900 ${active ? 'text-charcoal-900' : ''} ${
+        align === 'right' ? 'flex w-full flex-row-reverse justify-start' : 'inline-flex'
+      }`}
+    >
+      {children}
+      <Icon size={12} className={active ? 'text-orange-600' : 'text-warm-300 group-hover:text-warm-500'} />
+    </button>
+  );
+}
 
 function GamesTable({
   games,
@@ -34,31 +67,60 @@ function GamesTable({
 }) {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  const [difficultyFilter, setDifficultyFilter] = useState('all');
 
   const categories = useMemo(() => {
     const set = new Set(games.map((g) => g.category).filter(Boolean));
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'tr'));
   }, [games]);
 
+  const difficulties = useMemo(() => {
+    const set = new Set(games.map((g) => g.difficulty).filter(Boolean));
+    return ['Kolay', 'Orta', 'Zor'].filter((d) => set.has(d)).concat([...set].filter((d) => !DIFFICULTY_TONE[d]));
+  }, [games]);
+
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = search.trim().toLocaleLowerCase('tr');
     return sortedGames.filter((g) => {
       if (categoryFilter !== 'all' && g.category !== categoryFilter) return false;
+      if (difficultyFilter !== 'all' && g.difficulty !== difficultyFilter) return false;
       if (!q) return true;
       return (
-        g.name?.toLowerCase().includes(q) ||
-        g.category?.toLowerCase().includes(q) ||
-        g.slug?.toLowerCase().includes(q)
+        g.name?.toLocaleLowerCase('tr').includes(q) ||
+        g.category?.toLocaleLowerCase('tr').includes(q) ||
+        g.slug?.toLowerCase().includes(q) ||
+        String(g.id) === q
       );
     });
-  }, [sortedGames, search, categoryFilter]);
+  }, [sortedGames, search, categoryFilter, difficultyFilter]);
+
+  const pager = usePagination(filtered, {
+    resetKey: `${search}|${categoryFilter}|${difficultyFilter}|${sortBy}|${sortDirection}`,
+  });
+  const pageRows = pager.items;
+
+  const hasActiveFilters = Boolean(search) || categoryFilter !== 'all' || difficultyFilter !== 'all';
+  const clearFilters = () => {
+    setSearch('');
+    setCategoryFilter('all');
+    setDifficultyFilter('all');
+  };
+
+  // "Tümünü seç" yalnız görünen sayfayı seçer; tüm sonuçlar toplu çubuktan seçilebilir.
+  const selectedSet = useMemo(() => new Set(selectedGames), [selectedGames]);
+  const pageSelectedCount = pageRows.filter((g) => selectedSet.has(g.id)).length;
+  const allPageSelected = pageRows.length > 0 && pageSelectedCount === pageRows.length;
+  const somePageSelected = pageSelectedCount > 0 && !allPageSelected;
+  const allFilteredSelected = filtered.length > 0 && filtered.every((g) => selectedSet.has(g.id));
 
   const handleSelectAll = (checked) => {
-    if (checked) {
-      setSelectedGames(filtered.map((g) => g.id));
-    } else {
-      setSelectedGames([]);
-    }
+    const ids = pageRows.map((g) => g.id);
+    if (checked) setSelectedGames([...new Set([...selectedGames, ...ids])]);
+    else setSelectedGames(selectedGames.filter((id) => !ids.includes(id)));
+  };
+
+  const selectAllFiltered = () => {
+    setSelectedGames([...new Set([...selectedGames, ...filtered.map((g) => g.id)])]);
   };
 
   const handleSelectGame = (gameId, checked) => {
@@ -66,348 +128,317 @@ function GamesTable({
     else setSelectedGames(selectedGames.filter((id) => id !== gameId));
   };
 
-  const getSortIcon = (column) => {
-    if (sortBy === column) {
-      return sortDirection === 'asc' ? (
-        <ArrowUp size={14} className="text-orange-600" />
-      ) : (
-        <ArrowDown size={14} className="text-orange-600" />
-      );
-    }
-    return <ArrowUpDown size={14} className="text-warm-400 group-hover:text-orange-600" />;
-  };
+  const sortProps = { sortBy, sortDirection, onSort };
+
+  const rowActions = (game) => (
+    <div className="inline-flex items-center gap-0.5">
+      {game.slug && <AdminIconButton icon={ExternalLink} label="Sitede aç" to={`/oyun/${game.slug}`} />}
+      <AdminIconButton icon={Edit2} label="Düzenle" tone="brand" onClick={() => onEdit(game)} />
+      <AdminIconButton icon={Trash2} label="Sil" tone="danger" onClick={() => onDelete(game.id)} />
+    </div>
+  );
+
+  const noResults = (
+    <div className="flex flex-col items-center gap-1.5 py-10 text-center text-warm-500">
+      <Search size={20} className="text-warm-400" />
+      <p className="text-[13px] font-semibold text-charcoal-900">Sonuç bulunamadı</p>
+      <p className="text-xs">Arama veya filtreleri değiştirmeyi deneyin.</p>
+      {hasActiveFilters && (
+        <button type="button" onClick={clearFilters} className="mt-1 text-xs font-semibold text-orange-600 hover:text-orange-700">
+          Filtreleri temizle
+        </button>
+      )}
+    </div>
+  );
 
   return (
-    <div className="space-y-5">
-      <AdminCard>
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          <div className="relative min-w-0 flex-1">
-            <Search
-              size={16}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-warm-400"
-            />
-            <AdminSearchInput
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Oyun adı, kategori veya slug ile ara..."
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-[11rem] flex-1 sm:flex-none">
-              <Filter
-                size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-warm-400"
-              />
-              <select
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-                className="w-full appearance-none rounded-xl border border-warm-200 bg-cream-50 py-2.5 pl-9 pr-8 text-sm font-semibold text-charcoal-900 transition-colors focus:border-orange-400 focus:bg-white focus:outline-none"
-                aria-label="Kategori filtresi"
+    <div className="space-y-3">
+      <AdminToolbar
+        search={
+          <AdminSearchInput
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Oyun adı, kategori, slug veya ID ile ara…"
+          />
+        }
+        filters={
+          <>
+            <AdminFilterSelect
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              aria-label="Kategori filtresi"
+            >
+              <option value="all">Tüm kategoriler</option>
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </AdminFilterSelect>
+            {difficulties.length > 1 && (
+              <AdminFilterSelect
+                value={difficultyFilter}
+                onChange={(e) => setDifficultyFilter(e.target.value)}
+                aria-label="Zorluk filtresi"
               >
-                <option value="all">Tüm kategoriler</option>
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
+                <option value="all">Tüm zorluklar</option>
+                {difficulties.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
                   </option>
                 ))}
-              </select>
-            </div>
-
-            {selectedGames.length > 0 && (
-              <Button
-                type="button"
-                variant="primary"
-                size="md"
-                iconLeft={Trash2}
-                onClick={onBulkDelete}
-                className="!bg-none !bg-rose-500 hover:!bg-rose-600 !shadow-soft"
-              >
-                Sil ({selectedGames.length})
-              </Button>
+              </AdminFilterSelect>
             )}
+          </>
+        }
+        onClear={clearFilters}
+        hasActiveFilters={hasActiveFilters}
+        resultCount={filtered.length}
+        actions={
+          <>
             <Button type="button" variant="secondary" size="md" iconLeft={Download} onClick={onExport}>
               Yedekle
             </Button>
             <Button type="button" variant="primary" size="md" iconLeft={Plus} onClick={onAddNew}>
               Yeni Oyun
             </Button>
-          </div>
-        </div>
-      </AdminCard>
+          </>
+        }
+      />
 
-      {/* Tablo - Desktop */}
-      <AdminTableWrap className="hidden md:block">
-          <table>
+      {games.length === 0 ? (
+        <AdminEmpty
+          icon={Gamepad2}
+          title="Henüz oyun yok"
+          description="İlk oyunu ekleyerek başlayın; kaydettikten sonra sitede görünür."
+          action={
+            <Button type="button" variant="primary" size="sm" iconLeft={Plus} onClick={onAddNew}>
+              Yeni Oyun
+            </Button>
+          }
+        />
+      ) : (
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          {/* Masaüstü tablo */}
+          <table className="hidden md:table">
             <thead>
               <tr>
-                <th className="w-12">
+                <th className="w-10">
                   <input
                     type="checkbox"
-                    checked={selectedGames.length === filtered.length && filtered.length > 0}
+                    checked={allPageSelected}
+                    ref={(el) => {
+                      if (el) el.indeterminate = somePageSelected;
+                    }}
                     onChange={(e) => handleSelectAll(e.target.checked)}
-                    className="h-4 w-4 cursor-pointer rounded border-warm-300 text-orange-500 focus:ring-orange-500/30"
+                    className={CHECKBOX}
+                    aria-label="Bu sayfadakileri seç"
+                    title="Bu sayfadakileri seç"
                   />
                 </th>
-                <th>
-                  <button
-                    type="button"
-                    onClick={() => onSort('id')}
-                    className="group inline-flex items-center gap-1.5 hover:text-charcoal-900"
-                  >
-                    ID {getSortIcon('id')}
-                  </button>
+                <th className="w-14">
+                  <SortHeader {...sortProps} column="id">ID</SortHeader>
                 </th>
                 <th>
-                  <button
-                    type="button"
-                    onClick={() => onSort('name')}
-                    className="group inline-flex items-center gap-1.5 hover:text-charcoal-900"
-                  >
-                    Oyun {getSortIcon('name')}
-                  </button>
+                  <SortHeader {...sortProps} column="name">Oyun</SortHeader>
                 </th>
                 <th>
-                  <button
-                    type="button"
-                    onClick={() => onSort('category')}
-                    className="group inline-flex items-center gap-1.5 hover:text-charcoal-900"
-                  >
-                    Kategori {getSortIcon('category')}
-                  </button>
+                  <SortHeader {...sortProps} column="category">Kategori</SortHeader>
+                </th>
+                <th className="hidden lg:table-cell">Zorluk</th>
+                <th>
+                  <SortHeader {...sortProps} column="rating" align="right">
+                    Puan
+                  </SortHeader>
                 </th>
                 <th>
-                  <button
-                    type="button"
-                    onClick={() => onSort('rating')}
-                    className="group inline-flex items-center gap-1.5 hover:text-charcoal-900"
-                  >
-                    <Star size={12} className="fill-amber-400 text-amber-400" />
-                    Puan {getSortIcon('rating')}
-                  </button>
+                  <SortHeader {...sortProps} column="comments" align="right">
+                    Yorum
+                  </SortHeader>
                 </th>
                 <th>
-                  <button
-                    type="button"
-                    onClick={() => onSort('comments')}
-                    className="group inline-flex items-center gap-1.5 hover:text-charcoal-900"
-                  >
-                    <MessageCircle size={12} className="text-purple-500" />
-                    Yorum {getSortIcon('comments')}
-                  </button>
+                  <SortHeader {...sortProps} column="views" align="right">
+                    Görüntülenme
+                  </SortHeader>
                 </th>
-                <th>
-                  <button
-                    type="button"
-                    onClick={() => onSort('views')}
-                    className="group inline-flex items-center gap-1.5 hover:text-charcoal-900"
-                  >
-                    <Eye size={12} className="text-emerald-500" />
-                    Görüntülenme {getSortIcon('views')}
-                  </button>
+                <th className="w-28">
+                  <span className="flex justify-end">İşlem</span>
                 </th>
-                <th className="text-right">İşlem</th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="!py-16 text-center">
-                    <div className="mx-auto flex max-w-xs flex-col items-center gap-2 text-warm-500">
-                      <Search size={24} className="text-warm-400" />
-                      <p className="text-sm font-semibold">Sonuç bulunamadı</p>
-                      <p className="text-xs">Arama veya filtreleri temizleyin.</p>
-                    </div>
-                  </td>
+                  <td colSpan="9">{noResults}</td>
                 </tr>
               ) : (
-                filtered.map((game) => (
-                  <tr key={game.id} className="group">
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={selectedGames.includes(game.id)}
-                        onChange={(e) => handleSelectGame(game.id, e.target.checked)}
-                        className="h-4 w-4 cursor-pointer rounded border-warm-300 text-orange-500 focus:ring-orange-500/30"
-                      />
-                    </td>
-                    <td>
-                      <span className="inline-grid h-7 w-9 place-items-center rounded-md bg-warm-100 text-xs font-bold text-warm-700 group-hover:bg-orange-100 group-hover:text-orange-700">
-                        {game.id}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="flex items-center gap-3">
-                        <img width="64" height="64"
-                          src={game.image}
-                          alt={game.name}
-                          loading="lazy"
-                          className="h-12 w-16 shrink-0 rounded-lg object-cover ring-1 ring-warm-200/60"
+                pageRows.map((game) => {
+                  const selected = selectedSet.has(game.id);
+                  return (
+                    <tr key={game.id} data-selected={selected}>
+                      <td>
+                        <input
+                          type="checkbox"
+                          checked={selected}
+                          onChange={(e) => handleSelectGame(game.id, e.target.checked)}
+                          className={CHECKBOX}
+                          aria-label={`${game.name} seç`}
                         />
-                        <div className="min-w-0">
-                          <div className="truncate font-semibold text-charcoal-900 group-hover:text-orange-600">
-                            {game.name}
+                      </td>
+                      <td className="text-xs font-semibold tabular-nums text-warm-500">#{game.id}</td>
+                      <td>
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          {game.image ? (
+                            <img
+                              width="48"
+                              height="36"
+                              src={game.image}
+                              alt=""
+                              loading="lazy"
+                              className="h-9 w-12 shrink-0 rounded-md bg-warm-100 object-cover ring-1 ring-black/5"
+                            />
+                          ) : (
+                            <span className="grid h-9 w-12 shrink-0 place-items-center rounded-md bg-warm-100 text-warm-400">
+                              <Gamepad2 size={15} />
+                            </span>
+                          )}
+                          <div className="min-w-0">
+                            <button
+                              type="button"
+                              onClick={() => onEdit(game)}
+                              className="block max-w-[22rem] truncate text-left font-semibold text-charcoal-900 hover:text-orange-600"
+                              title="Düzenle"
+                            >
+                              {game.name}
+                            </button>
+                            <div className="max-w-[22rem] truncate text-xs text-warm-500">
+                              {[game.players, game.slug && `/${game.slug}`].filter(Boolean).join(' · ')}
+                            </div>
                           </div>
-                          <div className="truncate text-xs text-warm-500">{game.players}</div>
                         </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="inline-flex rounded-md bg-warm-100 px-2 py-0.5 text-xs font-semibold text-warm-700">
-                        {game.category}
-                      </span>
-                    </td>
-                    <td>
-                      {game.rating > 0 ? (
-                        <div className="inline-flex items-center gap-1 text-sm">
-                          <Star size={13} className="fill-amber-400 text-amber-400" />
-                          <span className="font-bold text-charcoal-900">
+                      </td>
+                      <td>{game.category ? <AdminBadge>{game.category}</AdminBadge> : <span className="text-warm-400">—</span>}</td>
+                      <td className="hidden lg:table-cell">
+                        {game.difficulty ? (
+                          <AdminBadge tone={DIFFICULTY_TONE[game.difficulty] || 'gray'} dot>
+                            {game.difficulty}
+                          </AdminBadge>
+                        ) : (
+                          <span className="text-warm-400">—</span>
+                        )}
+                      </td>
+                      <td className="text-right tabular-nums">
+                        {game.rating > 0 ? (
+                          <span className="inline-flex items-center gap-1 font-semibold">
+                            <Star size={12} className="fill-amber-400 text-amber-400" />
                             {game.rating.toFixed(1)}
                           </span>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-warm-400">—</span>
-                      )}
-                    </td>
-                    <td>
-                      <div className="inline-flex items-center gap-1 text-sm font-bold text-purple-600">
-                        <MessageCircle size={13} />
-                        {game.commentCount || 0}
-                      </div>
-                    </td>
-                    <td>
-                      <div className="inline-flex items-center gap-1 text-sm font-bold text-emerald-600">
-                        <Eye size={13} />
-                        {(game.views || 0).toLocaleString('tr-TR')}
-                      </div>
-                    </td>
-                    <td className="text-right">
-                      <div className="inline-flex items-center gap-1">
-                        {game.slug && (
-                          <Link
-                            to={`/oyun/${game.slug}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="grid h-8 w-8 place-items-center rounded-lg text-warm-500 transition-all hover:bg-warm-100 hover:text-charcoal-900"
-                            title="Sitede aç"
-                          >
-                            <ExternalLink size={15} />
-                          </Link>
+                        ) : (
+                          <span className="text-warm-400">—</span>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => onEdit(game)}
-                          className="grid h-8 w-8 place-items-center rounded-lg text-blue-600 transition-all hover:bg-blue-50"
-                          title="Düzenle"
-                        >
-                          <Edit2 size={15} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onDelete(game.id)}
-                          className="grid h-8 w-8 place-items-center rounded-lg text-rose-600 transition-all hover:bg-rose-50"
-                          title="Sil"
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                      </td>
+                      <td className="text-right tabular-nums text-warm-700">{(game.commentCount || 0).toLocaleString('tr-TR')}</td>
+                      <td className="text-right tabular-nums text-warm-700">{(game.views || 0).toLocaleString('tr-TR')}</td>
+                      <td className="text-right">{rowActions(game)}</td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
-      </AdminTableWrap>
 
-      {/* Mobil Kart Görünümü */}
-      <div className="space-y-3 md:hidden">
-        {filtered.length === 0 ? (
-          <AdminCard className="py-10 text-center">
-            <Search size={24} className="mx-auto mb-2 text-warm-400" />
-            <p className="text-sm font-semibold text-warm-700">Sonuç bulunamadı</p>
-            <p className="mt-1 text-xs text-warm-500">Arama veya filtreleri temizleyin.</p>
-          </AdminCard>
-        ) : (
-          filtered.map((game) => (
-            <AdminCard key={game.id} padding={false}>
-              <div className="flex gap-3 p-3">
-                <img width="64" height="64"
-                  src={game.image}
-                  alt={game.name}
-                  loading="lazy"
-                  className="h-20 w-28 shrink-0 rounded-xl object-cover ring-1 ring-warm-200/60"
+          {/* Mobil liste */}
+          <div className="md:hidden">
+            {filtered.length > 0 && (
+              <label className="flex items-center gap-2 border-b border-warm-200/70 bg-[#faf9f7] px-3 py-2 text-xs font-semibold text-warm-600">
+                <input
+                  type="checkbox"
+                  checked={allPageSelected}
+                  ref={(el) => {
+                    if (el) el.indeterminate = somePageSelected;
+                  }}
+                  onChange={(e) => handleSelectAll(e.target.checked)}
+                  className={CHECKBOX}
                 />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-bold text-charcoal-900">
-                        {game.name}
-                      </div>
-                      <div className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] text-warm-500">
-                        <span className="rounded-md bg-warm-100 px-1.5 py-0.5 font-semibold text-warm-700">
-                          #{game.id}
+                Bu sayfadakileri seç
+              </label>
+            )}
+            {filtered.length === 0 ? (
+              noResults
+            ) : (
+              <ul className="divide-y divide-warm-100">
+                {pageRows.map((game) => {
+                  const selected = selectedSet.has(game.id);
+                  return (
+                    <li key={game.id} className={`flex items-center gap-2.5 px-3 py-2.5 ${selected ? 'bg-orange-50/70' : ''}`}>
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={(e) => handleSelectGame(game.id, e.target.checked)}
+                        className={`${CHECKBOX} shrink-0`}
+                        aria-label={`${game.name} seç`}
+                      />
+                      {game.image ? (
+                        <img
+                          width="48"
+                          height="36"
+                          src={game.image}
+                          alt=""
+                          loading="lazy"
+                          className="h-9 w-12 shrink-0 rounded-md bg-warm-100 object-cover ring-1 ring-black/5"
+                        />
+                      ) : (
+                        <span className="grid h-9 w-12 shrink-0 place-items-center rounded-md bg-warm-100 text-warm-400">
+                          <Gamepad2 size={15} />
                         </span>
-                        <span className="rounded-md bg-orange-100 px-1.5 py-0.5 font-semibold text-orange-700">
-                          {game.category}
-                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <button
+                          type="button"
+                          onClick={() => onEdit(game)}
+                          className="block w-full truncate text-left text-[13px] font-semibold text-charcoal-900"
+                        >
+                          {game.name}
+                        </button>
+                        <div className="mt-0.5 flex items-center gap-2 overflow-hidden text-[11px] text-warm-500">
+                          {game.category && <AdminBadge className="max-w-[8rem] truncate">{game.category}</AdminBadge>}
+                          <span className="inline-flex items-center gap-0.5 tabular-nums">
+                            <Eye size={11} /> {(game.views || 0).toLocaleString('tr-TR')}
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 tabular-nums">
+                            <MessageCircle size={11} /> {game.commentCount || 0}
+                          </span>
+                          {game.rating > 0 && (
+                            <span className="inline-flex items-center gap-0.5 tabular-nums">
+                              <Star size={11} className="fill-amber-400 text-amber-400" />
+                              {game.rating.toFixed(1)}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={selectedGames.includes(game.id)}
-                      onChange={(e) => handleSelectGame(game.id, e.target.checked)}
-                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-warm-300 text-orange-500 focus:ring-orange-500/30"
-                    />
-                  </div>
-                  <div className="mt-2 flex items-center gap-3 text-[11px]">
-                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                      <Eye size={12} /> {(game.views || 0).toLocaleString('tr-TR')}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-purple-600">
-                      <MessageCircle size={12} /> {game.commentCount || 0}
-                    </span>
-                    {game.rating > 0 && (
-                      <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
-                        <Star size={12} className="fill-amber-400 text-amber-400" />
-                        {game.rating.toFixed(1)}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-              <div className="flex border-t border-warm-200/60">
-                {game.slug && (
-                  <Link
-                    to={`/oyun/${game.slug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex flex-1 items-center justify-center gap-1.5 py-2.5 text-xs font-semibold text-warm-700 hover:bg-warm-50"
-                  >
-                    <ExternalLink size={13} />
-                    Görüntüle
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={() => onEdit(game)}
-                  className="flex flex-1 items-center justify-center gap-1.5 border-l border-warm-200/60 py-2.5 text-xs font-semibold text-blue-600 hover:bg-blue-50"
-                >
-                  <Edit2 size={13} />
-                  Düzenle
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onDelete(game.id)}
-                  className="flex flex-1 items-center justify-center gap-1.5 border-l border-warm-200/60 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50"
-                >
-                  <Trash2 size={13} />
-                  Sil
-                </button>
-              </div>
-            </AdminCard>
-          ))
+                      <div className="flex shrink-0 items-center">
+                        <AdminIconButton icon={Edit2} label="Düzenle" tone="brand" onClick={() => onEdit(game)} />
+                        <AdminIconButton icon={Trash2} label="Sil" tone="danger" onClick={() => onDelete(game.id)} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </AdminTableWrap>
+      )}
+
+      <AdminBulkBar count={selectedGames.length} onClear={() => setSelectedGames([])}>
+        {!allFilteredSelected && filtered.length > pageRows.length && (
+          <AdminBulkButton icon={CheckSquare} onClick={selectAllFiltered}>
+            Tüm sonuçları seç ({filtered.length})
+          </AdminBulkButton>
         )}
-      </div>
+        <AdminBulkButton icon={Trash2} tone="danger" onClick={onBulkDelete}>
+          Sil
+        </AdminBulkButton>
+      </AdminBulkBar>
     </div>
   );
 }

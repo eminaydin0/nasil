@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Cookie, X, Settings } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { initAnalytics, hasAnalyticsConsent } from '../../utils/analytics';
 import { setGoogleAnalyticsConsentDenied } from '../../lib/googleAnalytics';
 
@@ -11,6 +11,8 @@ import { setGoogleAnalyticsConsentDenied } from '../../lib/googleAnalytics';
 function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  // Yönetim panelinde çerez bandı işi kapatmasın
+  const inAdmin = useLocation().pathname.startsWith('/admin-panel');
 
   useEffect(() => {
     const consent = localStorage.getItem('cookie_consent');
@@ -24,7 +26,7 @@ function CookieConsent() {
   }, []);
 
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && !inAdmin) {
       document.body.dataset.cookieBanner = 'true';
     } else {
       delete document.body.dataset.cookieBanner;
@@ -32,7 +34,7 @@ function CookieConsent() {
     return () => {
       delete document.body.dataset.cookieBanner;
     };
-  }, [isVisible]);
+  }, [isVisible, inAdmin]);
 
   const acceptAll = () => {
     localStorage.setItem('cookie_consent', JSON.stringify({
@@ -56,7 +58,7 @@ function CookieConsent() {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  if (!isVisible || inAdmin) return null;
 
   return (
     <>

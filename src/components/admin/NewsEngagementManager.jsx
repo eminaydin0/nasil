@@ -444,6 +444,7 @@ export async function fetchNewsDashboardStats() {
         likes: c.likes || 0,
         postTitle: postTitles[c.news_post_id] || 'Haber',
         date: new Date(c.created_at).toLocaleDateString('tr-TR'),
+        createdAt: c.created_at,
       })),
       commentCount: commentCountRes.count || 0,
     };

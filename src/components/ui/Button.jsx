@@ -52,6 +52,9 @@ const Button = forwardRef(function Button(
 
   const classes = `inline-flex items-center justify-center select-none transition-all duration-300 ease-spring ${variantClass} ${sizeClass} ${widthClass} ${stateClass} ${className}`;
 
+  // Admin paneli bu işaretlerle butonları sadeleştirir (bkz. index.css html.admin-root)
+  const marks = { 'data-btn': variant, 'data-btn-size': variant === 'link' ? undefined : size };
+
   const content = (
     <>
       {loading ? (
@@ -66,7 +69,7 @@ const Button = forwardRef(function Button(
 
   if (to) {
     return (
-      <Link ref={ref} to={to} className={classes} {...rest}>
+      <Link ref={ref} to={to} className={classes} {...marks} {...rest}>
         {content}
       </Link>
     );
@@ -74,7 +77,7 @@ const Button = forwardRef(function Button(
 
   if (href) {
     return (
-      <a ref={ref} href={href} className={classes} {...rest}>
+      <a ref={ref} href={href} className={classes} {...marks} {...rest}>
         {content}
       </a>
     );
@@ -82,7 +85,7 @@ const Button = forwardRef(function Button(
 
   const Component = as || 'button';
   return (
-    <Component ref={ref} type={Component === 'button' ? type : undefined} disabled={disabled || loading} className={classes} {...rest}>
+    <Component ref={ref} type={Component === 'button' ? type : undefined} disabled={disabled || loading} className={classes} {...marks} {...rest}>
       {content}
     </Component>
   );
