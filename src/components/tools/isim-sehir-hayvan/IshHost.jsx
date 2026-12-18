@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle, Plus, Printer, QrCode, Settings2, X } from 'lucide-react';
 import { ALPHABET, DEFAULT_CATEGORIES, DURATIONS, EXTRA_CATEGORIES, MAX_CATEGORIES, addCategory, leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { MAX_SEATS, closeRound, freshGame, nextLetter, sanitizeTable, seat, seatName, submit, toggleReject, unseat } from '../../../lib/ishGame';
+import { MAX_SEATS, closeRound, freshGame, nextLetter, sanitizeTable, seat, seatName, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
 import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet } from '../ui/kit';
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
@@ -14,6 +14,7 @@ import ScoreSheet from '../scorepad/ScoreSheet';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
 import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles } from './IshViews';
 import { useDraft } from './useDraft';
+import { useWordChecks } from './useWordChecks';
 
 const PATH = '/araclar/isim-sehir-hayvan';
 
@@ -34,6 +35,7 @@ export default function IshHost({ onPrint }) {
   const stop = () => setTable((t) => (t.phase === 'write' ? { ...t, phase: 'check' } : t));
   const timer = useCountdown({ onFinish: stop });
   useWakeLock(phase === 'write' || phase === 'check');
+  const words = useWordChecks(table, setTable);
 
   const publish = (t) => ({ type: 'state', table: t, left: Math.max(0, Math.round((t.endsAt - Date.now()) / 1000)) });
   const { status, online, send } = useRoom({
@@ -241,14 +243,23 @@ export default function IshHost({ onPrint }) {
   if (phase === 'check') {
     return (
       <div className="tk-narrow tk-stack">
-        <LetterBar letter={table.letter} left={0} note={paper ? 'Süre bitti, cevapları okuyun' : 'Yanlış cevaba dokun, puanı silinsin'} />
+        <LetterBar letter={table.letter} left={0} note={paper ? 'Süre bitti, cevapları okuyun' : 'Hakem sensin: cevaba dokun, kararı değiştir'} />
         {paper ? (
           <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => setSheet('score')}>
             Puanları yaz
           </button>
         ) : (
           <>
-            <CheckTable table={table} onReject={(id, c) => setTable(toggleReject(table, id, c))} />
+            <CheckTable table={table} onToggle={(id, c) => setTable(toggleAnswer(table, id, c))} />
+            {words.waiting ? (
+              <p className="tk-note tk-note--center" role="status">
+                {words.waiting} cevap kontrol ediliyor… Beklemezsen bunlar 0 sayılır; dokunarak kabul edebilirsin.
+              </p>
+            ) : words.offline ? (
+              <p className="tk-note tk-note--center" role="status">
+                Kelime kontrolüne ulaşılamadı. Harfe uyan cevaplar sayılıyor, yanlışlara dokunarak sil.
+              </p>
+            ) : null}
             <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => setTable(closeRound(table))}>
               Puanları tabloya yaz
             </button>
@@ -372,6 +383,13 @@ function Settings({ table, onChange, onClose, onPrint }) {
           <Printer size={17} aria-hidden />
           Bu başlıklarla kâğıt yazdır
         </button>
+        <p className="tk-note tk-note--center">
+          Cevaplar sözlük ve yapay zekâyla kontrol edilir. Şehir verisi:{' '}
+          <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">
+            GeoNames
+          </a>{' '}
+          (CC BY 4.0)
+        </p>
       </div>
     </Sheet>
   );

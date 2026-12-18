@@ -1,0 +1,518 @@
+Arçelik
+Beko
+Vestel
+Profilo
+Altus
+Regal
+Grundig
+Arzum
+Sinbo
+Fakir
+Ülker
+Eti
+Torku
+Pınar
+Sütaş
+Tamek
+Tat
+Tukaş
+Dimes
+Uludağ
+Beypazarı
+Kızılay
+Erikli
+Sırma
+Saka
+Banvit
+Şenpiliç
+Keskinoğlu
+Namet
+Dardanel
+Superfresh
+Koska
+Hacı Bekir
+Hafız Mustafa
+Mado
+Simit Sarayı
+Kahve Dünyası
+Tavuk Dünyası
+Baydöner
+Komagene
+HD İskender
+Köfteci Yusuf
+Big Chefs
+BİM
+A101
+Şok
+Migros
+CarrefourSA
+Macrocenter
+Metro
+Trendyol
+Hepsiburada
+n11
+Getir
+Yemeksepeti
+Sahibinden
+Çiçeksepeti
+Turkcell
+Türk Telekom
+Vodafone
+Türk Hava Yolları
+THY
+Pegasus
+AJet
+SunExpress
+Koton
+LC Waikiki
+DeFacto
+Mavi
+Colin's
+Kiğılı
+Altınyıldız
+Damat
+Tween
+Ramsey
+Network
+Beymen
+Vakko
+İpekyol
+Machka
+Sarar
+Derimod
+Desa
+Flo
+Kinetix
+Lumberjack
+Hotiç
+Greyder
+Penti
+Suwen
+Mudo
+Boyner
+Karaca
+Emsan
+Korkmaz
+Paşabahçe
+Şişecam
+Kütahya Porselen
+Porland
+Bellona
+İstikbal
+Doğtaş
+Yataş
+Enza Home
+Mondi
+Çilek
+Koçtaş
+Tekzen
+Teknosa
+Vatan Bilgisayar
+MediaMarkt
+Casper
+Monster
+Reeder
+General Mobile
+Togg
+Otokar
+BMC
+Temsa
+Karsan
+Tofaş
+Aselsan
+Baykar
+Roketsan
+Havelsan
+Ziraat Bankası
+İş Bankası
+Garanti BBVA
+Akbank
+Yapı Kredi
+Halkbank
+VakıfBank
+Denizbank
+TEB
+QNB
+Enpara
+Kuveyt Türk
+Papara
+Opet
+Petrol Ofisi
+Aygaz
+İpragaz
+Tüpraş
+Çokokrem
+Albeni
+Halley
+Biskrem
+Burçak
+Puf
+Karam
+Tadelle
+Sarelle
+Damak
+Şölen
+Elvan
+Tadım
+Peyman
+Bifa
+Patos
+İçim
+Sek
+Muratbey
+Pastavilla
+Filiz
+Piyale
+Komili
+Yudum
+Orkide
+Sana
+Panda
+Golf
+Algida
+Magnum
+Çaykur
+Doğuş Çay
+Kurukahveci Mehmet Efendi
+Espressolab
+Duru
+Hacı Şakir
+Eyüp Sabri Tuncer
+Selpak
+Solo
+Familia
+Peros
+Bingo
+ABC
+Yumoş
+Molfix
+Prima
+Sleepy
+Orkid
+Flormar
+Golden Rose
+Farmasi
+Gratis
+Watsons
+Rossmann
+Taç
+English Home
+Madame Coco
+Özdilek
+Vivense
+Vitra
+Artema
+Eczacıbaşı
+Abdi İbrahim
+Lassa
+Petlas
+Adel
+Gıpta
+Keskin Color
+Yeni Rakı
+Efes
+Doluca
+Kavaklıdere
+Coca-Cola
+Pepsi
+Fanta
+Sprite
+Schweppes
+Fuse Tea
+Cappy
+Red Bull
+Tuborg
+Carlsberg
+Heineken
+Nestlé
+Danone
+Unilever
+Knorr
+Maggi
+Barilla
+Becel
+Lay's
+Doritos
+Ruffles
+Pringles
+Cheetos
+Ferrero
+Nutella
+Kinder
+Milka
+Lindt
+Toblerone
+Cadbury
+Twix
+Snickers
+Mars
+Bounty
+KitKat
+Oreo
+Haribo
+Heinz
+Kellogg's
+Lipton
+Nescafé
+Jacobs
+Tchibo
+Lavazza
+Nespresso
+Starbucks
+McDonald's
+Burger King
+KFC
+Popeyes
+Domino's
+Pizza Hut
+Little Caesars
+Subway
+Sbarro
+Arby's
+Dunkin'
+Apple
+Samsung
+Huawei
+Xiaomi
+Oppo
+Realme
+OnePlus
+Sony
+LG
+Philips
+Panasonic
+Toshiba
+Lenovo
+Asus
+Acer
+Dell
+HP
+Intel
+AMD
+Nvidia
+Microsoft
+Google
+Amazon
+Facebook
+Meta
+Instagram
+WhatsApp
+Twitter
+YouTube
+Netflix
+Spotify
+TikTok
+Snapchat
+Telegram
+Uber
+Airbnb
+PayPal
+Visa
+Mastercard
+Canon
+Nikon
+Casio
+Logitech
+JBL
+Bose
+Xbox
+PlayStation
+Nintendo
+Motorola
+Nokia
+BlackBerry
+IBM
+Oracle
+Adobe
+Cisco
+Siemens
+Bosch
+Electrolux
+Whirlpool
+Dyson
+Miele
+Braun
+Rowenta
+Tefal
+Kärcher
+BMW
+Mercedes-Benz
+Mercedes
+Audi
+Volkswagen
+Porsche
+Opel
+Ford
+Fiat
+Renault
+Peugeot
+Citroen
+Toyota
+Honda
+Nissan
+Mazda
+Hyundai
+Kia
+Skoda
+Seat
+Cupra
+Dacia
+Volvo
+Jeep
+Chevrolet
+Cadillac
+Ferrari
+Lamborghini
+Maserati
+Alfa Romeo
+Bugatti
+Bentley
+Rolls-Royce
+Jaguar
+Land Rover
+Mini
+Suzuki
+Subaru
+Mitsubishi
+Lexus
+Chery
+BYD
+MG
+Dodge
+Lancia
+Aston Martin
+McLaren
+Tesla
+Isuzu
+Iveco
+Scania
+Yamaha
+Ducati
+Harley-Davidson
+Kawasaki
+Vespa
+Michelin
+Pirelli
+Bridgestone
+Goodyear
+Continental
+Shell
+BP
+TotalEnergies
+Adidas
+Nike
+Puma
+Reebok
+New Balance
+Converse
+Vans
+Under Armour
+Skechers
+Asics
+Fila
+Lacoste
+Tommy Hilfiger
+Calvin Klein
+Ralph Lauren
+Levi's
+Diesel
+Guess
+Mango
+Zara
+H&M
+Bershka
+Pull&Bear
+Stradivarius
+Massimo Dutti
+Oysho
+Gucci
+Prada
+Louis Vuitton
+Chanel
+Dior
+Versace
+Armani
+Hermès
+Burberry
+Balenciaga
+Fendi
+Valentino
+Givenchy
+Dolce & Gabbana
+Rolex
+Omega
+Swatch
+Tissot
+Seiko
+Ray-Ban
+The North Face
+Columbia
+Timberland
+Crocs
+Benetton
+Superdry
+Uniqlo
+Primark
+Marks & Spencer
+Pierre Cardin
+Hugo Boss
+Swarovski
+Pandora
+IKEA
+Decathlon
+Carrefour
+Lidl
+Alibaba
+AliExpress
+eBay
+Shein
+Sephora
+Estée Lauder
+Lancôme
+Clinique
+Avon
+Oriflame
+L'Oréal
+Maybelline
+Garnier
+Nivea
+Dove
+Rexona
+Gillette
+Colgate
+Signal
+Elidor
+Head & Shoulders
+Pantene
+Pampers
+Omo
+Ariel
+Persil
+Fairy
+Finish
+Pril
+Domestos
+Cif
+Lego
+Barbie
+Mattel
+Hasbro
+Hot Wheels
+Faber-Castell
+Staedtler
+Bic
+Pelikan
+Stabilo
+Lufthansa
+Emirates
+Qatar Airways
+Ryanair
+Air France
+Airbus
+Boeing
+Marlboro
+Camel
+Winston
+Parliament
+HSBC
+ING

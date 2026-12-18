@@ -320,7 +320,16 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .tk-check .tk-dot { width: 8px; height: 24px; }
 .tk-check small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-dim); }
 .tk-check button { min-height: 44px; padding: 0.3rem 0.7rem; border: 1px dashed var(--tk-line-strong); border-radius: 9px; background: none; color: var(--tk-text); font-size: 1rem; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
-.tk-check .is-out { text-decoration: line-through; opacity: 0.5; }
+.tk-check .tk-said { display: block; }
+.tk-check .is-out .tk-said, .tk-check .tk-said.is-out { text-decoration: line-through; opacity: 0.5; }
+.tk-check button.is-out { border-style: dotted; }
+.tk-why { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: var(--tk-dim); white-space: normal !important; }
+.tk-why svg { flex: none; }
+.tk-why--ok { color: var(--tk-good) !important; }
+.tk-why--bad { color: var(--tk-bad) !important; }
+.tk-why--ask { color: #f2b544 !important; }
+.tk-spin { animation: tk-spin 1s linear infinite; }
+@keyframes tk-spin { to { transform: rotate(360deg); } }
 .tk-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 0.4rem; }
 .tk-letters button { height: 44px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.06); color: #8d8174; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
 .tk-letters button[aria-pressed='true'] { background: var(--tk-ivory); color: var(--tk-ivory-ink); box-shadow: 0 3px 0 var(--tk-ivory-edge); }

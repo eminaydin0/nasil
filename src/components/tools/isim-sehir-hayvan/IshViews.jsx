@@ -1,6 +1,7 @@
-import { Crown } from 'lucide-react';
+import { Check, Crown, HelpCircle, LoaderCircle, X } from 'lucide-react';
 import { leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { rejectKey, roundScores, seatName, startsWith } from '../../../lib/ishGame';
+import { answerState, roundScores, seatName } from '../../../lib/ishGame';
+import { STATUS, letterMatches } from '../../../lib/ishWords';
 import { tint } from '../ui/tint';
 import { formatClock } from '../party/useCountdown';
 
@@ -31,7 +32,7 @@ export function AnswerSheet({ table, values, onChange, onDone }) {
       }}
     >
       {table.categories.map((category, i) => {
-        const wrong = values[i]?.trim() && !startsWith(values[i], table.letter);
+        const wrong = values[i]?.trim() && !letterMatches(values[i], table.letter);
         return (
           <label key={category} className="tk-answer">
             <span>{category}</span>
@@ -57,8 +58,32 @@ export function AnswerSheet({ table, values, onChange, onDone }) {
   );
 }
 
-/** Cevapların karşılaştırması. onReject yalnızca masayı kuranda vardır. */
-export function CheckTable({ table, onReject }) {
+const VERDICT = {
+  [STATUS.valid]: { icon: Check, tone: 'ok', label: 'Geçerli' },
+  [STATUS.invalid]: { icon: X, tone: 'bad', label: 'Geçersiz' },
+  [STATUS.review]: { icon: HelpCircle, tone: 'ask', label: 'Hakem kararı' },
+  [STATUS.checking]: { icon: LoaderCircle, tone: 'wait', label: 'Kontrol ediliyor' },
+};
+
+/** Cevabın altındaki küçük karar satırı: neden geçti / geçmedi. */
+function Verdict({ state }) {
+  if (state.manual) {
+    return <small className={`tk-why tk-why--${state.counts ? 'ok' : 'bad'}`}>{state.counts ? 'Hakem kabul etti' : 'Hakem sildi'}</small>;
+  }
+  const check = state.check;
+  if (!check) return null;
+  const { icon: Icon, tone, label } = VERDICT[check.s];
+  const text = check.s === STATUS.valid && check.c ? check.c : check.r || label;
+  return (
+    <small className={`tk-why tk-why--${tone}`}>
+      <Icon size={13} aria-hidden className={check.s === STATUS.checking ? 'tk-spin' : undefined} />
+      <span>{text}</span>
+    </small>
+  );
+}
+
+/** Cevapların karşılaştırması. onToggle yalnızca masayı kuranda (hakem) vardır. */
+export function CheckTable({ table, onToggle }) {
   const scores = roundScores(table);
   return (
     <div className="tk-stack">
@@ -68,17 +93,28 @@ export function CheckTable({ table, onReject }) {
           <ul className="tk-check">
             {table.players.map((player, i) => {
               const answer = table.answers[player.id]?.[c];
-              const rejected = table.rejected.includes(rejectKey(player.id, c));
+              const state = answerState(table, player.id, c);
+              const out = answer && !state.counts ? 'is-out' : undefined;
               return (
                 <li key={player.id} style={tint(i)}>
                   <span className="tk-dot" aria-hidden />
                   <small>{seatName(player, i)}</small>
-                  {answer && onReject ? (
-                    <button type="button" className={rejected ? 'is-out' : undefined} onClick={() => onReject(player.id, c)} aria-pressed={rejected}>
-                      {answer}
+                  {answer && onToggle ? (
+                    <button
+                      type="button"
+                      className={out}
+                      onClick={() => onToggle(player.id, c)}
+                      aria-pressed={state.counts}
+                      aria-label={`${answer}: ${state.counts ? 'sayılıyor, silmek için dokun' : 'sayılmıyor, kabul etmek için dokun'}`}
+                    >
+                      <span className="tk-said">{answer}</span>
+                      <Verdict state={state} />
                     </button>
                   ) : (
-                    <span className={rejected ? 'is-out' : undefined}>{answer || '·'}</span>
+                    <span>
+                      <span className={`tk-said ${out || ''}`}>{answer || '·'}</span>
+                      {answer ? <Verdict state={state} /> : null}
+                    </span>
                   )}
                   <span className="tk-mini">{scores[player.id].points[c]}</span>
                 </li>

@@ -1,0 +1,98 @@
+Ak
+Al
+Altın
+Altın Sarısı
+Antrasit
+Asker Yeşili
+Bakır
+Bal Köpüğü
+Bal Rengi
+Bebek Mavisi
+Bej
+Beyaz
+Bordo
+Boz
+Bronz
+Buz Mavisi
+Camgöbeği
+Çağla Yeşili
+Çimen Yeşili
+Çivit Mavisi
+Deniz Mavisi
+Eflatun
+Ekru
+Ela
+Elma Yeşili
+Erguvani
+Fare Grisi
+Fıstık Yeşili
+Fildişi
+Füme
+Fuşya
+Gece Mavisi
+Gök Mavisi
+Gri
+Gülkurusu
+Gümüş
+Haki
+Hardal Sarısı
+İndigo
+Kahverengi
+Kan Kırmızısı
+Kanarya Sarısı
+Kara
+Karamel
+Kavuniçi
+Kehribar
+Kestane
+Kırık Beyaz
+Kırmızı
+Kızıl
+Kiremit Rengi
+Kobalt Mavisi
+Kot Mavisi
+Kraliyet Mavisi
+Krem
+Kumral
+Kurşuni
+Küf Yeşili
+Lacivert
+Lila
+Limon Sarısı
+Magenta
+Mavi
+Mercan
+Mor
+Mürdüm
+Nane Yeşili
+Nar Çiçeği
+Nefti
+Patlıcan Moru
+Pembe
+Petrol Mavisi
+Petrol Yeşili
+Platin
+Pudra
+Safran Sarısı
+Saks Mavisi
+Saman Sarısı
+Sarı
+Siyah
+Somon
+Su Yeşili
+Sütlü Kahve
+Şarabi
+Şeftali
+Şeker Pembe
+Taba
+Ten Rengi
+Toz Pembe
+Turkuaz
+Turuncu
+Vişneçürüğü
+Vizon
+Yavruağzı
+Yeşil
+Yosun Yeşili
+Zeytin Yeşili
+Zümrüt Yeşili

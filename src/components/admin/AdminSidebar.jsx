@@ -19,6 +19,7 @@ import {
   Smile,
   PanelLeftClose,
   PanelLeftOpen,
+  BookOpenCheck,
 } from 'lucide-react';
 
 const LOGO_URL = '/logo.webp';
@@ -45,6 +46,10 @@ const NAV_GROUPS = [
       { id: 'gameoftheday', label: 'Günün Oyunu', icon: Sparkles },
       { id: 'content', label: 'Site İçeriği', icon: FileText },
     ],
+  },
+  {
+    label: 'Oyun Araçları',
+    items: [{ id: 'words', label: 'Kelime Yönetimi', icon: BookOpenCheck }],
   },
   {
     label: 'Topluluk',

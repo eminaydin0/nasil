@@ -20,6 +20,8 @@ import NewsEngagementManager, {
 } from '../../components/admin/NewsEngagementManager';
 import FreeGamesManager from '../../components/admin/FreeGamesManager';
 import DealsManager from '../../components/admin/DealsManager';
+import WordManager from '../../components/admin/WordManager';
+import { clearWordAdminToken } from '../../lib/wordAdmin';
 import AdminDashboardTab from '../../components/admin/tabs/AdminDashboardTab';
 import AdminAnalyticsTab from '../../components/admin/tabs/AdminAnalyticsTab';
 import { supabase } from '../../lib/supabase';
@@ -288,6 +290,7 @@ function AdminPanel() {
     setIsAuthenticated(false);
     localStorage.removeItem('adminData');
     sessionStorage.removeItem('adminData');
+    clearWordAdminToken();
     trackAdminAction('logout', 'Admin panel logout');
     toast.success('Başarıyla çıkış yaptınız!');
   };
@@ -588,6 +591,7 @@ function AdminPanel() {
               )}
               {activeTab === 'free-games' && <FreeGamesManager />}
               {activeTab === 'deals' && <DealsManager />}
+              {activeTab === 'words' && <WordManager />}
               {activeTab === 'content' && <ContentManager />}
               {activeTab === 'contact' && (
                 <ContactManager onUnreadChange={handleContactUnreadChange} />

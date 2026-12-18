@@ -1,0 +1,134 @@
+Futbol
+Basketbol
+Voleybol
+Hentbol
+Tenis
+Masa Tenisi
+Badminton
+Squash
+Golf
+Beyzbol
+Softbol
+Kriket
+Ragbi
+Amerikan Futbolu
+Buz Hokeyi
+Çim Hokeyi
+Hokey
+Su Topu
+Plaj Voleybolu
+Futsal
+Salon Futbolu
+Plaj Futbolu
+Güreş
+Yağlı Güreş
+Serbest Güreş
+Grekoromen Güreş
+Karakucak
+Boks
+Kick Boks
+Muay Thai
+Karate
+Tekvando
+Taekwondo
+Judo
+Aikido
+Kendo
+Wushu
+Kung Fu
+Sumo
+Jiu Jitsu
+Karma Dövüş Sanatları
+Eskrim
+Okçuluk
+Atıcılık
+Cirit
+Binicilik
+Engel Atlama
+Polo
+At Yarışı
+Atletizm
+Maraton
+Koşu
+Sırıkla Atlama
+Yüksek Atlama
+Uzun Atlama
+Üç Adım Atlama
+Gülle Atma
+Disk Atma
+Cirit Atma
+Çekiç Atma
+Dekatlon
+Heptatlon
+Triatlon
+Modern Pentatlon
+Biatlon
+Yüzme
+Dalış
+Serbest Dalış
+Tüplü Dalış
+Artistik Yüzme
+Kürek
+Kano
+Rafting
+Yelken
+Sörf
+Rüzgar Sörfü
+Uçurtma Sörfü
+Su Kayağı
+Kayak
+Snowboard
+Kızak
+Bobsled
+Curling
+Körling
+Buz Pateni
+Artistik Patinaj
+Sürat Pateni
+Paten
+Kaykay
+Bisiklet
+Dağ Bisikleti
+BMX
+Motokros
+Formula 1
+Ralli
+Karting
+Jimnastik
+Artistik Jimnastik
+Ritmik Jimnastik
+Trampolin
+Halter
+Vücut Geliştirme
+Bilek Güreşi
+Dağcılık
+Tırmanış
+Spor Tırmanışı
+Paraşüt
+Yamaç Paraşütü
+Bowling
+Bilardo
+Bocce
+Dart
+Satranç
+Briç
+Oryantiring
+Pilates
+Yoga
+Aerobik
+Fitness
+Halat Çekme
+Kabaddi
+Lakros
+Korfbol
+Netbol
+Sepak Takra
+Floorball
+Padel
+Kökbörü
+Paintball
+Parkur
+Atlı Okçuluk
+Golbol
+Tekerlekli Sandalye Basketbolu
+Ampute Futbol

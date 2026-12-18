@@ -1,0 +1,208 @@
+Fırat
+Dicle
+Kızılırmak
+Yeşilırmak
+Sakarya
+Meriç
+Ergene
+Seyhan
+Ceyhan
+Göksu
+Asi
+Aras
+Çoruh
+Kura
+Büyük Menderes
+Küçük Menderes
+Gediz
+Bakırçay
+Susurluk
+Simav Çayı
+Filyos
+Bartın Çayı
+Murat Nehri
+Kelkit Çayı
+Zap Suyu
+Habur
+Munzur
+Dalaman Çayı
+Eşen Çayı
+Köprüçay
+Manavgat Çayı
+Berdan
+Porsuk Çayı
+Delice Irmağı
+Batman Çayı
+Botan Çayı
+Gökırmak
+Melen
+Zamantı
+Ankara Çayı
+Nil
+Amazon
+Tuna
+Volga
+Ren
+Mississippi
+Missouri
+Kongo Nehri
+Nijer Nehri
+Zambezi
+Yangtze
+Sarı Irmak
+Mekong
+Ganj
+İndus
+Brahmaputra
+Ob Nehri
+Yenisey
+Lena
+Amur
+Dinyeper
+Dinyester
+Don Nehri
+Elbe
+Oder
+Vistül
+Sen Nehri
+Loire
+Ron Nehri
+Tiber
+Po Nehri
+Thames
+Ural Nehri
+Amu Derya
+Siri Derya
+Orinoco
+Parana
+Rio Grande
+Colorado
+Yukon
+Ürdün Nehri
+Ağrı Dağı
+Küçük Ağrı Dağı
+Erciyes
+Uludağ
+Palandöken
+Süphan Dağı
+Nemrut Dağı
+Cilo Dağı
+Kaçkar Dağı
+Munzur Dağları
+Toros Dağları
+Kaz Dağları
+Bolu Dağı
+Ilgaz Dağı
+Köroğlu Dağları
+Hasan Dağı
+Karacadağ
+Aladağlar
+Bey Dağları
+Bozdağlar
+Murat Dağı
+Sultan Dağları
+Babadağ
+Honaz Dağı
+Spil Dağı
+Nur Dağları
+Amanos Dağları
+Kop Dağı
+Zigana Dağı
+Tendürek Dağı
+Bingöl Dağları
+Allahuekber Dağları
+Yıldız Dağları
+Istranca Dağları
+Ergan Dağı
+Dedegöl Dağı
+Erek Dağı
+Everest
+K2
+Annapurna
+Kilimanjaro
+Mont Blanc
+Elbruz
+Matterhorn
+Fuji Dağı
+Olimpos Dağı
+Aconcagua
+Denali
+Etna
+Vezüv
+Stromboli
+Krakatoa
+Demavend
+Sina Dağı
+Kazbek
+Kafkas Dağları
+Alpler
+Himalayalar
+And Dağları
+Kayalık Dağlar
+Pireneler
+Apeninler
+Karpatlar
+Balkan Dağları
+Ural Dağları
+Atlas Dağları
+Tanrı Dağları
+Altay Dağları
+Pamirler
+Hindukuş Dağları
+Zagros Dağları
+Appalaş Dağları
+Sierra Nevada
+Van Gölü
+Tuz Gölü
+Beyşehir Gölü
+Eğirdir Gölü
+İznik Gölü
+Sapanca Gölü
+Burdur Gölü
+Kuş Gölü
+Ulubat Gölü
+Bafa Gölü
+Akşehir Gölü
+Eber Gölü
+Salda Gölü
+Abant Gölü
+Yedigöller
+Uzungöl
+Çıldır Gölü
+Hazar Gölü
+Erçek Gölü
+Nemrut Gölü
+Acıgöl
+Köyceğiz Gölü
+Mogan Gölü
+Eymir Gölü
+Küçükçekmece Gölü
+Büyükçekmece Gölü
+Terkos Gölü
+Atatürk Barajı
+Keban Barajı
+Hazar Denizi
+Baykal Gölü
+Viktorya Gölü
+Tanganika Gölü
+Malavi Gölü
+Superior Gölü
+Michigan Gölü
+Huron Gölü
+Erie Gölü
+Ontario Gölü
+Titicaca Gölü
+Aral Gölü
+Balkaş Gölü
+Ladoga Gölü
+Cenevre Gölü
+Garda Gölü
+Como Gölü
+Ohri Gölü
+Lut Gölü
+Urmiye Gölü
+Sevan Gölü
+Issık Gölü
+Çad Gölü
+Loch Ness
+Konstanz Gölü

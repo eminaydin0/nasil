@@ -1,0 +1,427 @@
+Acıbadem Kurabiyesi
+Acılı Ezme
+Açma
+Adana Kebap
+Akçaabat Köftesi
+Akide Şekeri
+Ali Nazik
+Analı Kızlı
+Ankara Tava
+Antrikot
+Arabaşı
+Arnavut Ciğeri
+Ay Çöreği
+Ayran
+Ayran Aşı
+Ayva Tatlısı
+Aşure
+Ayvalık Tostu
+Babagannuş
+Badem Ezmesi
+Baklava
+Bal
+Balık Buğulama
+Balık Çorbası
+Balık Ekmek
+Bamya
+Barbunya
+Bazlama
+Beyran
+Beyti
+Bezelye Yemeği
+Biber Dolması
+Bici Bici
+Biftek
+Biryani
+Bisküvi
+Bonfile
+Borş
+Boyoz
+Boza
+Börek
+Bulgur Pilavı
+Burma Kadayıf
+Bülbül Yuvası
+Büryan
+Cacık
+Cağ Kebabı
+Cevizli Sucuk
+Cezerye
+Ciğer Kebabı
+Çerkez Tavuğu
+Çılbır
+Çiğ Börek
+Çiğ Köfte
+Çikolata
+Çin Böreği
+Çiroz
+Çoban Salatası
+Çorba
+Çökelek
+Çökertme Kebabı
+Çöp Şiş
+Çörek
+Dalyan Köfte
+Dilber Dudağı
+Dolma
+Domates Çorbası
+Dondurma
+Döner
+Dürüm
+Düğün Çorbası
+Ekler
+Ekmek
+Ekmek Kadayıfı
+Ekşili Köfte
+Elbasan Tava
+Elma Şekeri
+Erişte
+Et Sote
+Etli Bamya
+Etli Ekmek
+Etli Nohut
+Ezme
+Ezogelin Çorbası
+Falafel
+Fava
+Fellah Köftesi
+Firik Pilavı
+Fırın Sütlaç
+Fırında Makarna
+Fıstık Ezmesi
+Fıstıklı Kebap
+Fondü
+Gavurdağı Salatası
+Gevrek
+Gofret
+Gözleme
+Gulaş
+Güllaç
+Güveç
+Hamburger
+Hamsi Köftesi
+Hamsi Tava
+Hamsili Pilav
+Hanım Göbeği
+Haşlama
+Haydari
+Helva
+Hingel
+Hoşaf
+Höşmerim
+Humus
+Hurma Tatlısı
+Hünkar Beğendi
+Islak Hamburger
+Islak Kek
+Islama Köfte
+Islim Kebabı
+Ispanak Yemeği
+Ispanaklı Börek
+Izgara Balık
+Izgara Köfte
+Izgara Tavuk
+İç Pilav
+İçli Köfte
+İmambayıldı
+İncir Tatlısı
+İnegöl Köfte
+İrmik Helvası
+İrmik Tatlısı
+İskender
+İskender Kebap
+İşkembe Çorbası
+İzmir Köfte
+Jambon
+Jöle
+Kabak Çiçeği Dolması
+Kabak Dolması
+Kabak Tatlısı
+Kaburga Dolması
+Kadayıf
+Kadayıf Dolması
+Kadınbudu Köfte
+Kalamar Tava
+Kalburabastı
+Kapuska
+Karalahana Sarması
+Karides Güveç
+Karnıyarık
+Kaşar
+Katmer
+Kavurma
+Kayısı Tatlısı
+Kaygana
+Kaymak
+Kayseri Mantısı
+Kazandibi
+Kebap
+Kefir
+Kek
+Kelle Paça
+Kemalpaşa Tatlısı
+Keşkek
+Keşkül
+Kete
+Kıymalı Börek
+Kıymalı Pide
+Kısır
+Kiş
+Kokoreç
+Kol Böreği
+Komposto
+Kontrfile
+Köfte
+Köme
+Köri
+Krep
+Kruvasan
+Kumpir
+Kumru
+Kup Griye
+Kurabiye
+Kuru Fasulye
+Kuru Köfte
+Kuskus
+Kuymak
+Kuzu Kapama
+Kuzu İncik
+Kuzu Tandır
+Künefe
+Lahana Sarması
+Lahmacun
+Lakerda
+Laz Böreği
+Lazanya
+Lebeniye
+Lokma
+Lokum
+Lor
+Mahluta
+Makarna
+Mantar Çorbası
+Mantar Sote
+Mantı
+Menemen
+Mercimek Çorbası
+Mercimek Köftesi
+Mesir Macunu
+Mıhlama
+Mısır Çorbası
+Mısır Ekmeği
+Midye Dolma
+Midye Tava
+Mozaik Pasta
+Muhallebi
+Muhammara
+Mumbar Dolması
+Musakka
+Mücver
+Nevzine
+Nohut
+Nohutlu Pilav
+Omlet
+Orman Kebabı
+Oturtma
+Örgü Peyniri
+Özbek Pilavı
+Paça Çorbası
+Paçanga Böreği
+Paella
+Pamuk Şeker
+Pankek
+Pasta
+Pastırma
+Patates Kızartması
+Patates Köftesi
+Patates Püresi
+Patates Salatası
+Patlıcan Kebabı
+Patlıcan Kızartması
+Patlıcan Salatası
+Pazı Sarması
+Pekmez
+Pelmeni
+Perde Pilavı
+Pestil
+Peynir
+Peynir Helvası
+Peynirli Börek
+Pide
+Pilaki
+Pilav
+Pirinç Pilavı
+Pirzola
+Pişi
+Pişmaniye
+Piyaz
+Pizza
+Poğaça
+Profiterol
+Puding
+Ramen
+Reçel
+Revani
+Rizotto
+Rosto
+Rulo Pasta
+Rus Salatası
+Salep
+Sandviç
+Sarma
+Sebze Çorbası
+Sezar Salata
+Sigara Böreği
+Simit
+Simit Kebabı
+Sosisli
+Söğüş
+Spagetti
+Strogonof
+Su Böreği
+Su Muhallebisi
+Sucuk
+Sucuklu Yumurta
+Sufle
+Sulu Köfte
+Supangle
+Sushi
+Suşi
+Sütlaç
+Sütlü Nuriye
+Şakşuka
+Şalgam Suyu
+Şambali
+Şehriye Çorbası
+Şehriyeli Pilav
+Şekerpare
+Şırdan
+Şiş Kebap
+Şiş Köfte
+Şnitzel
+Şöbiyet
+Tahin
+Tahin Helvası
+Tahinli Çörek
+Tahinli Pide
+Talaş Böreği
+Tandır
+Tantuni
+Tarator
+Tarhana Çorbası
+Tart
+Tas Kebabı
+Taze Fasulye
+Tavuk Çorbası
+Tavuk Döner
+Tavuk Sote
+Tavuk Şiş
+Tavukgöğsü
+Tepsi Kebabı
+Tereyağı
+Testi Kebabı
+Tiramisu
+Tire Köfte
+Tirit
+Topik
+Tost
+Toyga Çorbası
+Trileçe
+Tulum Peyniri
+Tulumba Tatlısı
+Turşu
+Turta
+Tutmaç
+Türlü
+Un Çorbası
+Un Helvası
+Un Kurabiyesi
+Urfa Kebap
+Uskumru Dolması
+Üzümlü Kek
+Vezir Parmağı
+Yağlama
+Yalancı Dolma
+Yaprak Sarma
+Yaş Pasta
+Yayla Çorbası
+Yoğurt
+Yoğurtlu Kebap
+Yufka
+Yumurta
+Yuvalama
+Yüksük Çorbası
+Zerde
+Zeytin
+Zeytinyağlı Enginar
+Zeytinyağlı Fasulye
+Zeytinyağlı Pırasa
+Tarhana
+Ezogelin
+Mercimek Yemeği
+Fırın Makarna
+Patlıcan Musakka
+Ciğer Tava
+Kelle
+Ciğer
+Etli Kuru Fasulye
+Tavuk Haşlama
+Kuzu Şiş
+Kuzu Pirzola
+Kuzu Kavurma
+Et Kavurma
+Tavuk Kanat
+Tavuk Pirzola
+Izgara Somon
+Hamsi Buğulama
+Levrek Buğulama
+Kıymalı Ispanak
+Ispanak Kavurma
+Kabak Musakka
+Patlıcan Oturtma
+Zeytinyağlı Barbunya
+Zeytinyağlı Yaprak Sarma
+Zeytinyağlı Taze Fasulye
+Enginar Dolması
+Midye Pilaki
+Karnabahar Kızartması
+Kabak Mücveri
+Kaşarlı Pide
+Kaşarlı Tost
+Kıymalı Makarna
+Domatesli Pilav
+Tavuklu Pilav
+Etli Pilav
+Kuru Dolma
+Mısır Gevreği
+Tel Kadayıf
+Fıstıklı Baklava
+Cevizli Baklava
+Havuç Dilim Baklava
+Fıstıklı Kadayıf
+Kaymaklı Kadayıf
+Sakızlı Muhallebi
+Elmalı Turta
+Elmalı Kurabiye
+Tuzlu Kurabiye
+Havuçlu Kek
+Cevizli Kek
+Kakaolu Kek
+Limonlu Kek
+Çikolatalı Pasta
+Meyveli Pasta
+Kalem Böreği
+Puf Böreği
+Peynirli Pide
+Kuşbaşılı Pide
+Sucuklu Pide
+Yumurtalı Pide
+Karışık Pide
+Etli Pide
+Kayseri Yağlaması
+Tavuk Dürüm
+Et Dürüm
+Ciğer Dürüm
+Adana Dürüm
+Balık Köftesi
+Hamsi Pilavı

@@ -3,6 +3,7 @@
  * Masayı kuran telefon durumu tutar; misafirler cevap yollar.
  */
 import { SCORE_RULES, drawLetter, sanitizeState } from './isimSehirHayvan.js';
+import { STATUS, checkKey, foldWord, letterMatches, sanitizeChecks } from './ishWords.js';
 
 export const MAX_SEATS = 12;
 
@@ -31,9 +32,13 @@ export function sanitizeTable(raw, hostId) {
     round: Number(value.round) || 0,
     endsAt: Number(value.endsAt) || 0,
     answers,
-    rejected: Array.isArray(value.rejected) ? value.rejected.filter((k) => typeof k === 'string') : [],
+    rejected: keyList(value.rejected),
+    accepted: keyList(value.accepted),
+    checks: sanitizeChecks(value.checks),
   };
 }
+
+const keyList = (list) => (Array.isArray(list) ? list.filter((k) => typeof k === 'string').slice(0, 200) : []);
 
 export function cleanAnswers(list, count) {
   return Array.from({ length: count }, (_, i) => String(list?.[i] ?? '').replace(/\s+/g, ' ').trim().slice(0, 40));
@@ -80,6 +85,8 @@ export function nextLetter(table, now, rng = Math.random) {
     endsAt: now + table.duration * 1000,
     answers: {},
     rejected: [],
+    accepted: [],
+    checks: {},
   };
 }
 
@@ -90,19 +97,58 @@ export function submit(table, id, answers) {
 
 export const rejectKey = (id, c) => `${id}:${c}`;
 
+const without = (list, key) => list.filter((k) => k !== key);
+
 export function toggleReject(table, id, c) {
   const key = rejectKey(id, c);
   return {
     ...table,
-    rejected: table.rejected.includes(key) ? table.rejected.filter((k) => k !== key) : [...table.rejected, key],
+    rejected: table.rejected.includes(key) ? without(table.rejected, key) : [...table.rejected, key],
   };
 }
 
-/** { [oyuncuId]: { points: [kategori puanları], total } } — farklı 10, aynı 5, boş/yanlış 0 */
+/**
+ * Bir cevabın bu turdaki durumu.
+ * counts: puana girer mi; check: sunucu kararı; manual: masayı kuran değiştirdi mi; same: karşılaştırma anahtarı.
+ * Sunucu kararı yoksa (çevrimdışı, fonksiyon kurulmamış) eski kural geçer: harfe uyan her cevap sayılır.
+ */
+export function answerState(table, id, c) {
+  const answer = table.answers[id]?.[c];
+  const folded = foldWord(answer);
+  if (!folded) return { counts: false, empty: true, check: null, manual: false, same: '' };
+  const key = rejectKey(id, c);
+  const check = table.checks?.[checkKey(c, answer)] || null;
+  // Aynı kelimenin farklı yazılışları (Fırat / Fırat Nehri, Eşk / Eşek) doğru yazılışla karşılaştırılır
+  const same = check?.c ? foldWord(check.c) : folded;
+  if (table.rejected.includes(key)) return { counts: false, check, manual: true, same };
+  if (table.accepted?.includes(key)) return { counts: true, check, manual: true, same };
+  const counts = check ? check.s === STATUS.valid : letterMatches(answer, table.letter);
+  return { counts, check, manual: false, same };
+}
+
+/** Masayı kuranın kararı: sayılan cevabı düşürür, sayılmayanı (belirsiz, AI'ın reddettiği) kabul eder. Tekrar dokunmak geri alır. */
+export function toggleAnswer(table, id, c) {
+  const key = rejectKey(id, c);
+  const accepted = table.accepted || [];
+  if (table.rejected.includes(key)) return { ...table, rejected: without(table.rejected, key) };
+  if (accepted.includes(key)) return { ...table, accepted: without(accepted, key) };
+  return answerState(table, id, c).counts
+    ? { ...table, rejected: [...table.rejected, key] }
+    : { ...table, accepted: [...accepted, key] };
+}
+
+/** Sunucu kararlarını masaya işler (yalnız aynı turdaysa). */
+export function applyChecks(table, round, checks) {
+  if (table.round !== round || !['check', 'write'].includes(table.phase)) return table;
+  return { ...table, checks: { ...table.checks, ...checks } };
+}
+
+/** { [oyuncuId]: { points: [kategori puanları], total } } — farklı 10, aynı 5, boş/geçersiz 0.
+ *  Karşılaştırma normalize anahtarla: "Emin" ile "emın" aynı cevaptır. Geçersiz cevaplar karşılaştırmaya girmez. */
 export function roundScores(table) {
   const valid = (id, c) => {
-    const answer = table.answers[id]?.[c];
-    return answer && startsWith(answer, table.letter) && !table.rejected.includes(rejectKey(id, c)) ? lower(answer) : null;
+    const state = answerState(table, id, c);
+    return state.counts ? state.same : null;
   };
   const out = {};
   for (const { id } of table.players) {
@@ -120,9 +166,9 @@ export function roundScores(table) {
 export function closeRound(table, manual = null) {
   const auto = manual ? null : roundScores(table);
   const scores = Object.fromEntries(table.players.map((p, i) => [p.id, manual ? Number(manual[i]) || 0 : auto[p.id].total]));
-  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [] };
+  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [], accepted: [], checks: {} };
 }
 
 export function freshGame(table) {
-  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [] };
+  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {} };
 }
