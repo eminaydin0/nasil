@@ -7,7 +7,7 @@ import JoinRoom from '../ui/JoinRoom';
 import ChatDock from '../ui/ChatDock';
 import { useChat } from '../ui/useChat';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
-import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles, StopNews } from './IshViews';
+import { AnswerSheet, CheckTable, Leaderboard, LetterBar, RoundTable, StopNews, WinnerHero } from './IshViews';
 import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
 import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
@@ -126,8 +126,9 @@ export default function IshGuest({ code, onLeave }) {
   );
   const lost = status !== 'open' ? 'Bağlantı koptu, yeniden bağlanıyor…' : !hostOnline ? 'Masayı kuranın ekranı kapandı. Açınca oyun sürer.' : '';
 
+  const layout = { write: 'ish-write', check: 'ish-wide ish-check', lobby: 'tk-narrow' }[table.phase] || 'ish-wide';
   return (
-    <div className="tk-narrow tk-stack">
+    <div className={`${layout} tk-stack`}>
       {lost ? <p className="tk-note tk-note--bad">{lost}</p> : null}
       {table.phase === 'write' ? (
         <>
@@ -169,12 +170,14 @@ export default function IshGuest({ code, onLeave }) {
           {ready}
         </>
       ) : (
-        <>
-          {table.phase === 'over' ? <p className="tk-title">Oyun bitti</p> : null}
-          <ScoreTiles table={table} />
-          {ready}
-          <RoundTable table={table} />
-        </>
+        <div className="ish-split">
+          <div className="tk-stack ish-main">
+            {table.phase === 'over' ? <WinnerHero table={table} /> : null}
+            <Leaderboard table={table} me={id} />
+            <RoundTable table={table} />
+          </div>
+          <div className="tk-stack ish-side">{ready}</div>
+        </div>
       )}
       {table.phase !== 'write' ? (
         <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>

@@ -26,20 +26,24 @@ export function ReadyPanel({ table, me, needed, until, onReady, onForce, list = 
         </span>
       </div>
       {list ? null : <p className="tk-note">{waiting.length ? `Bekleniyor: ${waiting.join(', ')}` : 'Herkes hazır'}</p>}
-      <ul className="ish-ready-list" hidden={!list}>
+      <span className="ish-ready-meter" style={{ '--p': needed.length ? count / needed.length : 0 }} aria-hidden />
+      <ul className="ish-seats" hidden={!list}>
         {players.map((player, i) => {
           const on = ready.includes(player.id);
           const away = !needed.includes(player.id);
+          const name = seatName(player, i);
           return (
             <li key={player.id} className={`${on ? 'is-on' : ''}${away ? ' is-away' : ''}`} style={tint(i)}>
-              <span className="ish-avatar" aria-hidden>
-                {seatName(player, i).slice(0, 1).toLocaleUpperCase('tr')}
+              <span className="ish-seat">
+                {name.slice(0, 1).toLocaleUpperCase('tr')}
+                {on ? (
+                  <i className="ish-seat-tick">
+                    <Check size={12} strokeWidth={4} aria-hidden />
+                  </i>
+                ) : null}
               </span>
-              <span className="ish-ready-name">
-                {seatName(player, i)}
-                {player.id === me ? <small> · sen</small> : null}
-              </span>
-              <span className="ish-ready-mark">{on ? <Check size={16} strokeWidth={3} aria-label="hazır" /> : away ? 'bağlı değil' : 'bekleniyor'}</span>
+              <small>{player.id === me ? 'Sen' : name}</small>
+              <span className="sr-only">{on ? 'hazır' : away ? 'bağlı değil' : 'bekleniyor'}</span>
             </li>
           );
         })}

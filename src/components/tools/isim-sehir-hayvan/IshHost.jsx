@@ -14,7 +14,7 @@ import { useChat } from '../ui/useChat';
 import ShareSheet from '../ui/ShareSheet';
 import ScoreSheet from '../scorepad/ScoreSheet';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
-import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles, StopNews } from './IshViews';
+import { AnswerSheet, CheckTable, Leaderboard, LetterBar, RoundTable, StopNews, WinnerHero } from './IshViews';
 import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
 import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
@@ -217,94 +217,136 @@ export default function IshHost({ onPrint }) {
 
   if (phase === 'lobby') {
     return (
-      <div className="tk-narrow tk-stack tk-stack--lg">
-        <Segment
-          label="Nasıl oynanacak"
-          value={paper}
-          onChange={setPaper}
-          options={[
-            { value: false, label: 'Telefondan yazalım' },
-            { value: true, label: 'Kâğıda yazalım' },
-          ]}
-        />
-        <div className="tk-stack">
-          <ul className="tk-players">
-            {players.map((player, i) => (
-              <li key={player.id} style={tint(i)}>
-                <span className="tk-dot" aria-hidden />
-                {player.kind === 'host' ? (
-                  <input
-                    className="tk-input"
-                    value={player.name}
-                    maxLength={20}
-                    placeholder="Adını yaz"
-                    aria-label="Adın"
-                    autoComplete="off"
-                    onChange={(event) => setTable({ ...table, players: players.map((p) => (p.id === player.id ? { ...p, name: event.target.value } : p)) })}
-                  />
-                ) : (
-                  <>
-                    <span>{seatName(player, i)}</span>
-                    <button type="button" className="tk-iconbtn tk-iconbtn--bare" onClick={() => setTable(unseat(table, player.id))} aria-label={`${seatName(player, i)} çıkar`}>
-                      <X size={18} aria-hidden />
-                    </button>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-          {paper ? (
-            <form
-              className="tk-name"
-              onSubmit={(event) => {
-                event.preventDefault();
-                addLocal(draftName);
-              }}
-            >
-              <input className="tk-input" value={draftName} maxLength={20} onChange={(event) => setDraftName(event.target.value)} placeholder="Oyuncu ekle" aria-label="Oyuncu adı" autoComplete="off" />
-              <button type="submit" className="tk-iconbtn" aria-label="Ekle" disabled={!draftName.trim() || players.length >= MAX_SEATS}>
-                <Plus size={20} aria-hidden />
+      <div className="ish-wide ish-split">
+        <div className="tk-stack tk-stack--lg">
+          <Segment
+            label="Nasıl oynanacak"
+            value={paper}
+            onChange={setPaper}
+            options={[
+              { value: false, label: 'Telefondan yazalım' },
+              { value: true, label: 'Kâğıda yazalım' },
+            ]}
+          />
+          <div className="tk-stack">
+            <div className="ish-sect">
+              <span>Masadakiler</span>
+              <b>
+                {players.length}/{MAX_SEATS}
+              </b>
+            </div>
+            <ul className="tk-players ish-roster">
+              {players.map((player, i) => (
+                <li key={player.id} style={tint(i)}>
+                  <span className={`ish-avatar${player.kind === 'remote' && online.includes(player.id) ? ' is-online' : ''}`} aria-hidden>
+                    {(seatName(player, i) || '?').slice(0, 1).toLocaleUpperCase('tr')}
+                  </span>
+                  {player.kind === 'host' ? (
+                    <input
+                      className="tk-input"
+                      value={player.name}
+                      maxLength={20}
+                      placeholder="Adını yaz"
+                      aria-label="Adın"
+                      autoComplete="off"
+                      onChange={(event) => setTable({ ...table, players: players.map((p) => (p.id === player.id ? { ...p, name: event.target.value } : p)) })}
+                    />
+                  ) : (
+                    <>
+                      <span>
+                        {seatName(player, i)}
+                        <small className="ish-roster-tag">{player.kind === 'remote' ? (online.includes(player.id) ? 'telefonda · bağlı' : 'telefonda · bağlı değil') : 'bu telefonda'}</small>
+                      </span>
+                      <button type="button" className="tk-iconbtn tk-iconbtn--bare" onClick={() => setTable(unseat(table, player.id))} aria-label={`${seatName(player, i)} çıkar`}>
+                        <X size={18} aria-hidden />
+                      </button>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {paper ? (
+              <form
+                className="tk-name"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  addLocal(draftName);
+                }}
+              >
+                <input className="tk-input" value={draftName} maxLength={20} onChange={(event) => setDraftName(event.target.value)} placeholder="Oyuncu ekle" aria-label="Oyuncu adı" autoComplete="off" />
+                <button type="submit" className="tk-iconbtn" aria-label="Ekle" disabled={!draftName.trim() || players.length >= MAX_SEATS}>
+                  <Plus size={20} aria-hidden />
+                </button>
+              </form>
+            ) : table.room ? (
+              <button type="button" className="ish-room" onClick={openRoom} aria-label={`Oda kodu ${table.room}. Davet ekranını aç`}>
+                <span className="ish-room-label">
+                  <small>Oda kodu</small>
+                  Arkadaşlarını çağır
+                </span>
+                <span className="ish-room-code" aria-hidden>
+                  {table.room.split('').map((ch, n) => (
+                    <i key={n}>{ch}</i>
+                  ))}
+                </span>
+                <QrCode size={22} aria-hidden />
               </button>
-            </form>
+            ) : (
+              <button type="button" className="tk-btn" onClick={openRoom}>
+                <QrCode size={18} aria-hidden />
+                Arkadaşlarını çağır
+              </button>
+            )}
+            {paper ? <RosterChips exclude={players.map((p) => p.name)} onPick={addLocal} /> : null}
+          </div>
+        </div>
+        <div className="tk-stack tk-stack--lg ish-side">
+          <button type="button" className="ish-rules" onClick={() => setSheet('settings')}>
+            <span className="ish-sect">
+              <span>Oyun</span>
+              <span className="ish-rules-edit">
+                <Settings2 size={16} aria-hidden />
+                Değiştir
+              </span>
+            </span>
+            <span className="ish-rules-cats">
+              {table.categories.map((c) => (
+                <i key={c}>{c}</i>
+              ))}
+            </span>
+            <span className="ish-rules-meta">
+              <span>
+                <b>{table.duration}</b> sn tur
+              </span>
+              <span>
+                <b>{ALPHABET.length - table.excluded.length}</b> harf
+              </span>
+              <span>{paper ? 'Kâğıtta, elle puan' : 'Puan otomatik'}</span>
+            </span>
+          </button>
+          {readyMode ? (
+            <ReadyPanel
+              table={table}
+              me={hostId}
+              needed={needed}
+              until={startsAt}
+              list={false}
+              onReady={(on) => setTable(setReady(table, hostId, on, needed, Date.now()))}
+              onForce={() => {
+                unlockAudio();
+                setTable(startSoon(table, Date.now()));
+              }}
+            />
           ) : (
-            <button type="button" className="tk-btn" onClick={openRoom}>
-              <QrCode size={18} aria-hidden />
-              Arkadaşlarını çağır
+            <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => go()}>
+              Harfi çek, başla
             </button>
           )}
-          {paper ? <RosterChips exclude={players.map((p) => p.name)} onPick={addLocal} /> : null}
-        </div>
-        <button type="button" className="tk-panel tk-row tk-row--between" style={{ color: 'inherit', cursor: 'pointer', textAlign: 'left' }} onClick={() => setSheet('settings')}>
-          <span style={{ flex: 1 }}>
-            <strong>{table.categories.join(', ')}</strong>
-            <small className="tk-note" style={{ display: 'block' }}>
-              Tur {table.duration} saniye
-            </small>
-          </span>
-          <Settings2 size={19} aria-hidden />
-        </button>
-        {readyMode ? (
-          <ReadyPanel
-            table={table}
-            me={hostId}
-            needed={needed}
-            until={startsAt}
-            list={false}
-            onReady={(on) => setTable(setReady(table, hostId, on, needed, Date.now()))}
-            onForce={() => {
-              unlockAudio();
-              setTable(startSoon(table, Date.now()));
-            }}
-          />
-        ) : (
-          <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => go()}>
-            Harfi çek, başla
+          <button type="button" className="tk-link" onClick={() => onPrint(table.categories)}>
+            <Printer size={15} aria-hidden style={{ display: 'inline', marginRight: 4 }} />
+            Boş oyun kâğıdı yazdır
           </button>
-        )}
-        <button type="button" className="tk-link" onClick={() => onPrint(table.categories)}>
-          <Printer size={15} aria-hidden style={{ display: 'inline', marginRight: 4 }} />
-          Boş oyun kâğıdı yazdır
-        </button>
+        </div>
         {sheets}
       </div>
     );
@@ -312,7 +354,7 @@ export default function IshHost({ onPrint }) {
 
   if (phase === 'write') {
     return (
-      <div className="tk-narrow tk-stack">
+      <div className="ish-write tk-stack">
         <LetterBar
           letter={table.letter}
           left={timer.left}
@@ -321,7 +363,7 @@ export default function IshHost({ onPrint }) {
           count={paper ? 0 : table.categories.length}
           filled={table.categories.filter((_, i) => values[i]?.trim()).length}
         />
-        <StopNews table={table} />
+        <StopNews table={table} me={me?.id} />
         {paper ? (
           <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => finish('kagit')}>
             {table.stopBy ? 'Herkes bitirdi, kalemler bırakılsın' : 'Stop! Biri bitirdi'}
@@ -350,7 +392,7 @@ export default function IshHost({ onPrint }) {
     const step = table.reveal;
     const toggle = (id, c) => setTable(toggleAnswer(table, id, c));
     return (
-      <div className="tk-narrow tk-stack">
+      <div className="ish-wide ish-check tk-stack">
         {step < 0 ? (
           <AnswersIn table={table} waiting={words.waiting} offline={words.offline} host onStart={() => setTable(setReveal(table, 0))} />
         ) : (
@@ -377,51 +419,51 @@ export default function IshHost({ onPrint }) {
 
   const over = phase === 'over';
   return (
-    <div className="tk-stack" style={{ position: 'relative' }}>
+    <div className="ish-wide ish-split" style={{ position: 'relative' }}>
       {over ? <Confetti /> : null}
-      {over ? (
-        <p className="tk-news" role="status">
-          {winners.length ? `${winners.join(' ve ')} kazandı!` : 'Oyun bitti'}
-        </p>
-      ) : null}
-      <ScoreTiles table={table} />
-      {readyPanel}
-      <div className="tk-row">
-        {readyMode ? null : (
-          <button type="button" className="tk-btn tk-btn--main tk-btn--big" style={{ flex: '2 1 12rem' }} onClick={() => (over ? setTable(freshGame(table)) : go())}>
-            {over ? 'Yeni oyun' : 'Sıradaki harf'}
-          </button>
-        )}
-        <button type="button" className="tk-btn tk-btn--wa tk-btn--big tk-grow" onClick={() => setSheet('share')}>
-          <MessageCircle size={18} aria-hidden />
-          Gruba at
-        </button>
+      <div className="tk-stack ish-main">
+        {over ? <WinnerHero table={table} /> : null}
+        <Leaderboard table={table} me={hostId} />
+        <RoundTable table={table} />
       </div>
-      <RoundTable table={table} />
-      {over && readyMode && !startsAt ? (
-        <div className="tk-row tk-row--center">
-          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable(freshGame(table))}>
-            <Settings2 size={17} aria-hidden />
-            Ayarları değiştirip yeni oyun kur
-          </button>
-        </div>
-      ) : null}
-      {over ? null : (
-        <div className="tk-row tk-row--center">
-          {paper ? null : (
-            <button type="button" className="tk-btn tk-btn--quiet" onClick={openRoom}>
-              <QrCode size={17} aria-hidden />
-              {table.room ? `Oda ${table.room}` : 'Arkadaşlarını çağır'}
+      <div className="tk-stack ish-side">
+        {readyPanel}
+        <div className="tk-row">
+          {readyMode ? null : (
+            <button type="button" className="tk-btn tk-btn--main tk-btn--big" style={{ flex: '2 1 12rem' }} onClick={() => (over ? setTable(freshGame(table)) : go())}>
+              {over ? 'Yeni oyun' : 'Sıradaki harf'}
             </button>
           )}
-          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable(endGame(table))}>
-            Oyunu bitir
-          </button>
-          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setSheet('new')}>
-            Baştan başla
+          <button type="button" className="tk-btn tk-btn--wa tk-btn--big tk-grow" onClick={() => setSheet('share')}>
+            <MessageCircle size={18} aria-hidden />
+            Gruba at
           </button>
         </div>
-      )}
+        {over && readyMode && !startsAt ? (
+          <div className="tk-row tk-row--center">
+            <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable(freshGame(table))}>
+              <Settings2 size={17} aria-hidden />
+              Ayarları değiştirip yeni oyun kur
+            </button>
+          </div>
+        ) : null}
+        {over ? null : (
+          <div className="tk-row tk-row--center">
+            {paper ? null : (
+              <button type="button" className="tk-btn tk-btn--quiet" onClick={openRoom}>
+                <QrCode size={17} aria-hidden />
+                {table.room ? `Oda ${table.room}` : 'Arkadaşlarını çağır'}
+              </button>
+            )}
+            <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable(endGame(table))}>
+              Oyunu bitir
+            </button>
+            <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setSheet('new')}>
+              Baştan başla
+            </button>
+          </div>
+        )}
+      </div>
       {sheets}
     </div>
   );
