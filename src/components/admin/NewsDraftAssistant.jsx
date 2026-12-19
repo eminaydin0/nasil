@@ -3,6 +3,7 @@ import { Sparkles, Loader2, Link2, ChevronDown, AlertTriangle, X } from 'lucide-
 import toast from 'react-hot-toast';
 import { generateAiContent } from '../../lib/ai';
 import { NEWS_CATEGORIES } from '../../utils/newsContent';
+import { adminInput } from './adminUi';
 
 /**
  * "Kaynaktan taslak" — admin bir kaynak linki ya da metni verir, AI yalnız o kaynaktan
@@ -43,63 +44,63 @@ export function NewsDraftAssistant({ games = [], hasContent = false, onDraft }) 
   };
 
   return (
-    <section className="rounded-xl border border-violet-200 bg-violet-50/60">
+    <section className="rounded-lg border border-violet-200/80 bg-violet-50/50">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+        className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left"
         aria-expanded={open}
       >
-        <span className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white">
-            <Sparkles size={16} aria-hidden />
+        <span className="flex min-w-0 items-center gap-2.5">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-violet-600 text-white">
+            <Sparkles size={14} aria-hidden />
           </span>
-          <span>
-            <span className="block text-sm font-bold text-warm-900">Kaynaktan taslak oluştur</span>
-            <span className="block text-xs text-warm-600">
+          <span className="min-w-0">
+            <span className="block text-[13px] font-bold text-charcoal-900">AI ile kaynaktan taslak <span className="ml-1 rounded bg-violet-100 px-1 py-px text-[10px] font-bold uppercase tracking-wide text-violet-700">isteğe bağlı</span></span>
+            <span className="block text-xs text-warm-500">
               Kaynağı ver, AI yalnız ondan yazsın. Haber taslak kalır, sen kontrol edip yayınlarsın.
             </span>
           </span>
         </span>
-        <ChevronDown size={18} className={`shrink-0 text-warm-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+        <ChevronDown size={16} className={`shrink-0 text-warm-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
       </button>
 
       {open && (
-        <div className="space-y-3 border-t border-violet-200 px-4 pb-4 pt-3">
+        <div className="space-y-3 border-t border-violet-200/80 px-3 pb-3 pt-3">
           <div>
-            <label className="mb-1 block text-xs font-bold text-warm-700">Kaynak linki</label>
+            <label className="mb-1 block text-xs font-semibold text-warm-700">Kaynak linki</label>
             <div className="relative">
               <Link2 size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-warm-400" aria-hidden />
               <input
                 type="url"
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
-                className="w-full rounded-lg border border-warm-200 py-2 pl-9 pr-3 text-sm"
+                className={`${adminInput} pl-9`}
                 placeholder="https://… resmi duyuru, mağaza sayfası ya da yayıncı blogu"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-warm-700">
+            <label className="mb-1 block text-xs font-semibold text-warm-700">
               Kaynak metni <span className="font-normal text-warm-500">(link açılmazsa ya da daha güvenli olsun istersen yapıştır)</span>
             </label>
             <textarea
               value={sourceText}
               onChange={(e) => setSourceText(e.target.value)}
-              rows={5}
-              className="w-full rounded-lg border border-warm-200 px-3 py-2 text-sm"
+              rows={4}
+              className={adminInput}
               placeholder="Duyurunun metnini buraya yapıştır. En az birkaç paragraf olsun."
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-warm-700">Editör notu <span className="font-normal text-warm-500">(isteğe bağlı)</span></label>
+            <label className="mb-1 block text-xs font-semibold text-warm-700">Editör notu <span className="font-normal text-warm-500">(isteğe bağlı)</span></label>
             <input
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-lg border border-warm-200 px-3 py-2 text-sm"
+              className={adminInput}
               placeholder="Örn. Türkiye çıkış saatine ve Netflix şartına odaklan"
             />
           </div>
@@ -112,7 +113,7 @@ export function NewsDraftAssistant({ games = [], hasContent = false, onDraft }) 
               type="button"
               onClick={handleGenerate}
               disabled={!canSubmit || loading}
-              className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-violet-600 px-3 text-[13px] font-semibold text-white transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Sparkles size={15} aria-hidden />}
               {loading ? 'Taslak yazılıyor…' : 'Taslak oluştur'}
@@ -138,10 +139,10 @@ export function NewsDraftChecklist({ items = [], sourceUrl = '', onDismiss }) {
     });
 
   return (
-    <section className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
+    <section className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
       <div className="mb-2 flex items-start justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-bold text-amber-900">
-          <AlertTriangle size={16} aria-hidden />
+        <p className="flex items-center gap-2 text-[13px] font-bold text-amber-900">
+          <AlertTriangle size={14} aria-hidden />
           Yayından önce kontrol et ({checked.size}/{items.length})
         </p>
         <button type="button" onClick={onDismiss} className="text-amber-700 hover:text-amber-900" aria-label="Kontrol listesini kapat">
@@ -149,10 +150,10 @@ export function NewsDraftChecklist({ items = [], sourceUrl = '', onDismiss }) {
         </button>
       </div>
       {items.length > 0 ? (
-        <ul className="space-y-1.5">
+        <ul className="space-y-1">
           {items.map((item, index) => (
             <li key={index}>
-              <label className="flex cursor-pointer items-start gap-2 text-sm text-amber-900">
+              <label className="flex cursor-pointer items-start gap-2 text-[13px] text-amber-900">
                 <input type="checkbox" checked={checked.has(index)} onChange={() => toggle(index)} className="mt-0.5" />
                 <span className={checked.has(index) ? 'line-through opacity-60' : ''}>{item}</span>
               </label>
@@ -160,10 +161,10 @@ export function NewsDraftChecklist({ items = [], sourceUrl = '', onDismiss }) {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-amber-900">AI ek bir şüphe bildirmedi; yine de tarih ve isimleri kaynakla karşılaştır.</p>
+        <p className="text-[13px] text-amber-900">AI ek bir şüphe bildirmedi; yine de tarih ve isimleri kaynakla karşılaştır.</p>
       )}
       {sourceUrl && (
-        <p className="mt-2 text-xs text-amber-800">
+        <p className="mt-2 truncate text-xs text-amber-800">
           Kaynak:{' '}
           <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
             {sourceUrl}

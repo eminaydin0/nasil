@@ -180,7 +180,7 @@ export default function GameOfTheDayManager() {
               Satıra tıklayarak seçin, sonra kaydedin.
             </span>
           </div>
-          <div className="max-h-[560px] overflow-y-auto">
+          <div className="max-h-[360px] overflow-y-auto lg:max-h-[560px]">
             {filteredGames.length > 0 ? (
               <ul className="divide-y divide-warm-100">
                 {filteredGames.map((game) => {
@@ -307,7 +307,7 @@ export default function GameOfTheDayManager() {
                     value={customDescription}
                     onChange={(e) => setCustomDescription(e.target.value)}
                     placeholder="Oyunun orijinal açıklamasını ezmek için buraya yazın..."
-                    rows={3}
+                    rows={4}
                     className={`${adminInput} resize-y`}
                   />
                 </AdminField>

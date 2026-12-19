@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Save,
   Loader2,
@@ -7,11 +7,12 @@ import {
   Shield,
   Cookie,
   Megaphone,
+  ExternalLink,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
-import { TextField, Button } from '../ui';
-import { AdminToolbar, AdminFilterSelect } from './adminUi';
+import { Button, useConfirm } from '../ui';
+import { AdminCard, AdminBadge, AdminIconButton, AdminFormSection, AdminField, adminInput } from './adminUi';
 
 const CONTENT_SECTIONS = [
   { key: 'cultural_heritage', label: 'Kültürel Miras', hint: 'Hakkımızda & ana sayfa hikaye bloğu', icon: BookOpen },
@@ -51,7 +52,11 @@ const DEFAULTS = {
   },
 };
 
+const LEGAL_KEYS = ['kullanim_kosullari', 'gizlilik_politikasi', 'cerez_politikasi', 'reklam_verin'];
+
 function ContentManager() {
+  const confirm = useConfirm();
+  const formRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [activeSection, setActiveSection] = useState('cultural_heritage');
@@ -60,6 +65,8 @@ function ContentManager() {
     subtitle: '',
     content: '',
   });
+  const [original, setOriginal] = useState(null);
+  const [updatedAt, setUpdatedAt] = useState(null);
 
   const loadContent = useCallback(async () => {
     setLoading(true);
@@ -75,20 +82,28 @@ function ContentManager() {
       if (error) {
         if (error.code === 'PGRST116') {
           setContent(defaults);
+          setOriginal(defaults);
+          setUpdatedAt(null);
         } else {
           throw error;
         }
       } else {
-        setContent({
+        const next = {
           title: data.title || defaults.title,
           subtitle: data.subtitle || defaults.subtitle,
           content: data.content || defaults.content,
-        });
+        };
+        setContent(next);
+        setOriginal(next);
+        setUpdatedAt(data.updated_at || null);
       }
     } catch (error) {
       console.error('Error loading content:', error);
       toast.error('İçerik yüklenirken hata oluştu');
-      setContent(DEFAULTS[activeSection] || DEFAULTS.cultural_heritage);
+      const fallback = DEFAULTS[activeSection] || DEFAULTS.cultural_heritage;
+      setContent(fallback);
+      setOriginal(fallback);
+      setUpdatedAt(null);
     } finally {
       setLoading(false);
     }
@@ -98,24 +113,32 @@ function ContentManager() {
     loadContent();
   }, [loadContent]);
 
+  const dirty =
+    !loading &&
+    !!original &&
+    (content.title !== original.title || content.subtitle !== original.subtitle || content.content !== original.content);
+
   const handleSave = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     setSaving(true);
 
     try {
+      const now = new Date().toISOString();
       const { error } = await supabase.from('site_content').upsert(
         {
           section_key: activeSection,
           title: content.title,
           subtitle: content.subtitle,
           content: content.content,
-          updated_at: new Date().toISOString(),
+          updated_at: now,
         },
         { onConflict: 'section_key' },
       );
 
       if (error) throw error;
 
+      setOriginal(content);
+      setUpdatedAt(now);
       toast.success('İçerik kaydedildi — sayfa bir sonraki ziyaretçide güncel olur.');
     } catch (error) {
       console.error('Error saving content:', error);
@@ -125,98 +148,165 @@ function ContentManager() {
     }
   };
 
+  /** Kaydedilmemiş değişiklik varsa bölüm değiştirmeden önce sor */
+  const switchSection = async (key) => {
+    if (key === activeSection) return;
+    if (dirty) {
+      const ok = await confirm({
+        type: 'warning',
+        title: 'Kaydedilmemiş değişiklikler',
+        description: 'Bu bölümdeki değişiklikler kaybolacak. Yine de geçilsin mi?',
+        confirmText: 'Kaydetmeden geç',
+        cancelText: 'Vazgeç',
+      });
+      if (!ok) return;
+    }
+    setActiveSection(key);
+  };
+
   const meta = CONTENT_SECTIONS.find((s) => s.key === activeSection);
   const Icon = meta?.icon;
-  const legalSection = ['kullanim_kosullari', 'gizlilik_politikasi', 'cerez_politikasi', 'reklam_verin'].includes(
-    activeSection,
-  );
+  const legalSection = LEGAL_KEYS.includes(activeSection);
+  const pagePath = meta?.hint?.startsWith('/') ? meta.hint : null;
+
+  const body = content.content || '';
+  const paragraphCount = body.split(/\n\s*\n/).filter((p) => p.trim()).length;
+  const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0;
 
   return (
-    <div className="space-y-5">
-      <AdminToolbar
-        filters={
-          <AdminFilterSelect
-            value={activeSection}
-            onChange={(e) => setActiveSection(e.target.value)}
-            aria-label="İçerik bölümü"
-            className="min-w-[16rem]"
-          >
-            {CONTENT_SECTIONS.map(({ key, label }) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </AdminFilterSelect>
-        }
-      />
+    <div className="grid items-start gap-3 lg:grid-cols-[240px_minmax(0,1fr)]">
+      {/* Bölüm listesi */}
+      <AdminCard padding={false} className="lg:sticky lg:top-3">
+        <div className="border-b border-warm-200/70 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-warm-500">
+          Sayfa metinleri
+        </div>
+        <ul className="p-1">
+          {CONTENT_SECTIONS.map(({ key, label, hint, icon: ItemIcon }) => {
+            const on = key === activeSection;
+            return (
+              <li key={key}>
+                <button
+                  type="button"
+                  onClick={() => switchSection(key)}
+                  aria-current={on ? 'true' : undefined}
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left transition-colors ${
+                    on ? 'bg-orange-50 text-orange-800' : 'text-charcoal-900 hover:bg-warm-100/70'
+                  }`}
+                >
+                  <ItemIcon size={15} className={on ? 'text-orange-600' : 'text-warm-400'} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-semibold">{label}</span>
+                    <span className={`block truncate text-[11px] ${on ? 'text-orange-700/70' : 'text-warm-500'}`}>{hint}</span>
+                  </span>
+                  {on && dirty && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" title="Kaydedilmemiş değişiklik" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </AdminCard>
 
-      <div className="rounded-[1.5rem] border border-warm-200/80 bg-white shadow-soft-xl">
-        <div className="relative border-b border-warm-200/70 px-6 py-5 sm:px-8">
-          <div className="absolute inset-x-0 top-0 h-1 rounded-t-[calc(1.5rem-1px)] bg-gradient-to-r from-orange-400 via-orange-600 to-red-600" aria-hidden />
-          <div className="flex flex-wrap items-center gap-3">
-            {Icon && (
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-orange-500/15 ring-1 ring-orange-400/35">
-                <Icon className="text-orange-700" size={20} aria-hidden />
-              </div>
-            )}
-            <div>
-              <h3 className="font-display text-lg font-bold tracking-tight text-charcoal-900 sm:text-xl">
-                {meta?.label} düzenle
-              </h3>
-              <p className="text-xs font-semibold uppercase tracking-wide text-warm-500">{meta?.hint}</p>
-            </div>
+      {/* Düzenleyici */}
+      <AdminCard padding={false}>
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-warm-200/70 px-4 py-2.5">
+          {Icon && (
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-orange-50 text-orange-600">
+              <Icon size={16} aria-hidden />
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-sm font-bold text-charcoal-900">{meta?.label} düzenle</h3>
+            <p className="truncate text-xs text-warm-500">
+              {meta?.hint}
+              {updatedAt && ` · Son kayıt: ${new Date(updatedAt).toLocaleString('tr-TR')}`}
+            </p>
           </div>
+          {dirty && (
+            <AdminBadge tone="amber" dot>
+              Kaydedilmedi
+            </AdminBadge>
+          )}
+          {pagePath && <AdminIconButton icon={ExternalLink} label="Sayfayı aç" href={pagePath} />}
         </div>
 
-        <div className="p-5 sm:p-8">
-          {loading ? (
-            <div className="flex justify-center py-20">
-              <Loader2 className="animate-spin text-orange-600" size={36} aria-hidden />
+        {loading ? (
+          <div className="flex justify-center py-16">
+            <Loader2 className="animate-spin text-orange-500" size={24} aria-hidden />
+          </div>
+        ) : (
+          <form
+            ref={formRef}
+            onSubmit={handleSave}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                formRef.current?.requestSubmit();
+              }
+            }}
+          >
+            <div className="p-4">
+              <AdminFormSection title="Başlıklar">
+                <div className="grid gap-3 md:grid-cols-2">
+                  <AdminField label="Ana başlık" required>
+                    <input
+                      type="text"
+                      value={content.title}
+                      onChange={(e) => setContent({ ...content, title: e.target.value })}
+                      className={adminInput}
+                      required
+                    />
+                  </AdminField>
+                  <AdminField label="Alt başlık" hint={legalSection ? 'Örn: Son güncelleme: Ocak 2026' : undefined}>
+                    <input
+                      type="text"
+                      value={content.subtitle}
+                      onChange={(e) => setContent({ ...content, subtitle: e.target.value })}
+                      className={adminInput}
+                    />
+                  </AdminField>
+                </div>
+              </AdminFormSection>
+
+              <AdminFormSection
+                title="İçerik gövdesi"
+                description={
+                  legalSection
+                    ? 'Boş satırlar ile paragrafları ayırın; uzun yasal metinleri tek seferde yapıştırabilirsiniz.'
+                    : 'Paragraflar arasında boş satır bırakın.'
+                }
+              >
+                <textarea
+                  aria-label="İçerik gövdesi"
+                  rows={legalSection ? 18 : 8}
+                  value={content.content}
+                  onChange={(e) => setContent({ ...content, content: e.target.value })}
+                  className={`${adminInput} resize-y font-mono text-[13px] leading-relaxed`}
+                  required
+                />
+                <div className="flex gap-3 text-[11px] tabular-nums text-warm-500">
+                  <span>{paragraphCount} paragraf</span>
+                  <span>{wordCount.toLocaleString('tr-TR')} kelime</span>
+                  <span>{body.length.toLocaleString('tr-TR')} karakter</span>
+                </div>
+              </AdminFormSection>
             </div>
-          ) : (
-            <form onSubmit={handleSave} className="space-y-8">
-              <TextField
-                label="Ana başlık"
-                value={content.title}
-                onChange={(e) => setContent({ ...content, title: e.target.value })}
-                tone="subtle"
-                required
-              />
-              <TextField
-                label="Alt başlık"
-                value={content.subtitle}
-                onChange={(e) => setContent({ ...content, subtitle: e.target.value })}
-                tone="subtle"
-                hint={legalSection ? 'Örn: Son güncelleme: Ocak 2026' : undefined}
-                placeholder=""
-              />
 
-              <TextField
-                as="textarea"
-                label="İçerik gövdesi"
-                rows={legalSection ? 18 : 8}
-                value={content.content}
-                onChange={(e) => setContent({ ...content, content: e.target.value })}
-                tone="subtle"
-                inputClassName="font-mono text-[13px] leading-relaxed py-4"
-                required
-              />
-
-              {legalSection && (
-                <p className="-mt-2 text-[11px] font-medium uppercase tracking-wide text-warm-400">
-                  Boş satırlar ile paragrafları ayırın; uzun yasal metinleri tek seferde yapıştırabilirsiniz.
-                </p>
-              )}
-
-              <div className="flex flex-wrap justify-end gap-3 border-t border-warm-200/70 pt-6">
-                <Button type="submit" size="lg" loading={saving} iconRight={!saving ? Save : undefined}>
+            <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 rounded-b-[0.875rem] border-t border-warm-200/70 bg-[#faf9f7] px-4 py-2.5">
+              <span className="hidden text-xs text-warm-500 sm:inline">Ctrl/⌘ + Enter ile kaydet</span>
+              <div className="ml-auto flex gap-2">
+                {dirty && (
+                  <Button type="button" variant="ghost" size="md" onClick={() => setContent(original)}>
+                    Geri al
+                  </Button>
+                )}
+                <Button type="submit" variant="primary" size="md" loading={saving} iconLeft={!saving ? Save : undefined}>
                   {saving ? 'Kaydediliyor…' : 'Değişiklikleri yayınla'}
                 </Button>
               </div>
-            </form>
-          )}
-        </div>
-      </div>
+            </div>
+          </form>
+        )}
+      </AdminCard>
     </div>
   );
 }

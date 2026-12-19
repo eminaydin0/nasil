@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { AlertTriangle, Loader2 } from 'lucide-react';
 import {
   AnalyticsToolbar,
   AnalyticsOverviewSection,
@@ -20,27 +20,30 @@ export default function AdminAnalyticsTab({ games, stats }) {
   const { analytics, loading } = useAnalyticsData(games, timeRange);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <AnalyticsToolbar
         timeRange={timeRange}
         onTimeRangeChange={setTimeRange}
         activeSection={activeSection}
         onSectionChange={setActiveSection}
         analytics={analytics}
+        loading={loading}
       />
 
       {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 size={32} className="animate-spin text-orange-500" />
+        <div className="admin-card flex items-center justify-center gap-2 rounded-2xl border border-warm-200/70 bg-white py-16 text-[13px] text-warm-500">
+          <Loader2 size={18} className="animate-spin text-orange-500" />
+          Veriler yükleniyor…
         </div>
       ) : analytics.loadError ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-8 text-center text-sm text-rose-700">
+        <div className="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] text-rose-700">
+          <AlertTriangle size={16} className="shrink-0" />
           {analytics.loadError}
         </div>
       ) : (
         <>
           {activeSection === 'overview' && (
-            <AnalyticsOverviewSection analytics={analytics} stats={stats} />
+            <AnalyticsOverviewSection analytics={analytics} stats={stats} onNavigate={setActiveSection} />
           )}
           {activeSection === 'daily' && (
             <AnalyticsDailySection

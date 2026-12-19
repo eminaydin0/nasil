@@ -648,15 +648,13 @@ function ContactManager({ onUnreadChange }) {
         footer={
           viewerMessage ? (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                iconLeft={Trash2}
-                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+              <button
+                type="button"
                 onClick={() => deleteFromViewer()}
+                className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700"
               >
-                Sil
-              </Button>
+                <Trash2 size={14} aria-hidden /> Sil
+              </button>
               <Button
                 variant="secondary"
                 size="sm"

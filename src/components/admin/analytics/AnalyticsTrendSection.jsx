@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
-import { LineChart, TrendingUp, TrendingDown } from 'lucide-react';
-import Sparkline from '../charts/Sparkline';
+import { LineChart, Sigma, Gauge, Flame, TrendingUp } from 'lucide-react';
+import { AdminTableWrap, AdminPagination } from '../adminUi';
+import { usePagination } from '../usePagination';
 import { getTimeRangeLabel } from './constants';
+import { StatStrip, Panel, ShareBar, EmptyRow, SectionTitle } from './analyticsUi';
+import { fmt } from './format';
 
 function formatBucketLabel(date, timeRange) {
   if (!date) return '';
@@ -22,91 +25,92 @@ export default function AnalyticsTrendSection({ chartData, timeRange, comparison
   const maxBar = peak || 1;
 
   const trendDelta = comparison?.pageViews;
-  const TrendIcon = typeof trendDelta === 'number' && trendDelta < 0 ? TrendingDown : TrendingUp;
-  const trendColor =
-    typeof trendDelta === 'number' && trendDelta < 0 ? 'text-rose-600' : 'text-emerald-600';
+  const rows = useMemo(() => [...chartData].reverse(), [chartData]);
+  const pager = usePagination(rows, { resetKey: timeRange });
+
+  // Çok sayıda nokta varsa etiketleri seyrelt
+  const labelEvery = Math.max(1, Math.ceil(chartData.length / 16));
+
+  const strip = [
+    { label: 'Toplam', icon: Sigma, value: fmt(total), sub: getTimeRangeLabel(timeRange), spark: views },
+    { label: 'Ortalama', icon: Gauge, value: fmt(avg), sub: 'nokta başına' },
+    { label: 'En yoğun', icon: Flame, value: fmt(peak), tone: 'orange' },
+    {
+      label: 'Değişim',
+      icon: TrendingUp,
+      value:
+        typeof trendDelta === 'number' ? `${trendDelta > 0 ? '+' : ''}${trendDelta}%` : '—',
+      tone: typeof trendDelta === 'number' ? (trendDelta < 0 ? 'red' : 'green') : undefined,
+      sub: 'önceki döneme göre',
+    },
+  ];
 
   return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-4 shadow-soft">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-warm-500">Toplam</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal-900">
-            {total.toLocaleString('tr-TR')}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-4 shadow-soft">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-warm-500">Ortalama</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal-900">
-            {avg.toLocaleString('tr-TR')}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-4 shadow-soft">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-warm-500">En Yoğun</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-orange-600">
-            {peak.toLocaleString('tr-TR')}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-4 shadow-soft">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-warm-500">Değişim</p>
-          <p className={`mt-1 flex items-center gap-1 text-2xl font-bold tabular-nums ${trendColor}`}>
-            {typeof trendDelta === 'number' ? (
-              <>
-                <TrendIcon size={20} />
-                {trendDelta > 0 ? '+' : ''}
-                {trendDelta}%
-              </>
-            ) : (
-              '—'
-            )}
-          </p>
-        </div>
-      </div>
+    <div className="space-y-4">
+      <StatStrip items={strip} />
 
-      <div className="rounded-2xl border border-warm-200/60 bg-white p-5 shadow-soft sm:p-6">
-        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="flex items-center gap-2 text-base font-bold text-charcoal-900 sm:text-lg">
-              <LineChart size={18} className="text-orange-600" />
-              Ziyaret Trendi
-            </h3>
-            <p className="mt-0.5 text-xs text-warm-500">
-              {getTimeRangeLabel(timeRange)} içindeki sayfa görüntülenmeleri
-            </p>
-          </div>
-          {views.length > 1 && (
-            <div className="hidden h-12 w-40 sm:block">
-              <Sparkline data={views} stroke="#f97316" fill="#f9731633" height={48} width={160} />
-            </div>
-          )}
-        </div>
-
+      <Panel
+        title="Ziyaret trendi"
+        icon={LineChart}
+        description={`${getTimeRangeLabel(timeRange)} içindeki sayfa görüntülenmeleri`}
+      >
         {chartData.length > 0 ? (
-          <div className="flex items-end gap-1 overflow-x-auto pb-2 scroll-touch sm:gap-2">
-            {chartData.map((point, i) => (
-              <div
-                key={`${point.date}-${i}`}
-                className="flex min-w-[2.5rem] flex-1 flex-col items-center gap-2"
-              >
-                <span className="text-[10px] font-bold tabular-nums text-warm-600">
-                  {point.views > 0 ? point.views : ''}
-                </span>
-                <div
-                  className="w-full max-w-[3rem] rounded-t-md bg-gradient-to-t from-orange-500 to-orange-400 transition-all duration-500"
-                  style={{
-                    height: `${Math.max((point.views / maxBar) * 120, point.views > 0 ? 8 : 2)}px`,
-                  }}
-                  title={`${formatBucketLabel(point.date, timeRange)}: ${point.views}`}
-                />
-                <span className="max-w-[3.5rem] truncate text-[9px] font-medium text-warm-400">
-                  {formatBucketLabel(point.date, timeRange)}
-                </span>
-              </div>
-            ))}
+          <div className="flex items-end gap-0.5 overflow-x-auto scroll-touch sm:gap-1">
+            {chartData.map((point, i) => {
+              const label = formatBucketLabel(point.date, timeRange);
+              const isPeak = point.views === peak && peak > 0;
+              return (
+                <div key={`${point.date}-${i}`} className="group flex min-w-[1.25rem] flex-1 flex-col items-center gap-1">
+                  <span className="h-3 text-[10px] font-semibold tabular-nums text-warm-500 opacity-0 group-hover:opacity-100 sm:opacity-100">
+                    {chartData.length <= 31 && point.views > 0 ? point.views : ''}
+                  </span>
+                  <div className="flex h-32 w-full items-end justify-center">
+                    <div
+                      className={`w-full max-w-[2rem] rounded-t ${isPeak ? 'bg-orange-500' : 'bg-orange-300 group-hover:bg-orange-400'}`}
+                      style={{ height: `${Math.max((point.views / maxBar) * 100, point.views > 0 ? 4 : 1)}%` }}
+                      title={`${label}: ${point.views}`}
+                    />
+                  </div>
+                  <span className="h-3 max-w-[3.5rem] truncate text-[10px] text-warm-400">
+                    {i % labelEvery === 0 ? label : ''}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         ) : (
-          <p className="py-12 text-center text-sm text-warm-500">Henüz trend verisi yok</p>
+          <p className="py-10 text-center text-[13px] text-warm-500">Henüz trend verisi yok</p>
         )}
+      </Panel>
+
+      <div>
+        <SectionTitle title="Dönem detayları" description="Her zaman dilimi için görüntülenme, yeniden eskiye" />
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          <table>
+            <thead>
+              <tr>
+                <th>{timeRange === '24hours' ? 'Saat' : 'Tarih'}</th>
+                <th className="!text-right">Görüntülenme</th>
+                <th className="w-56">Yoğunluk</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pager.items.length ? (
+                pager.items.map((point, i) => (
+                  <tr key={`${point.date}-${i}`}>
+                    <td className="font-semibold">{formatBucketLabel(point.date, timeRange)}</td>
+                    <td className="text-right font-bold tabular-nums">{fmt(point.views)}</td>
+                    <td>
+                      <ShareBar value={point.views} max={maxBar} />
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <EmptyRow colSpan={3}>Henüz trend verisi yok</EmptyRow>
+              )}
+            </tbody>
+          </table>
+        </AdminTableWrap>
       </div>
     </div>
   );

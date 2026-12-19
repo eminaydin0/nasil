@@ -1,20 +1,23 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import {
-  MessageCircle,
-  Trash2,
-  ThumbsUp,
-  Loader2,
-  Inbox,
-  Smile,
-  ExternalLink,
-  Newspaper,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Trash2, ThumbsUp, Loader2, Inbox, Smile, ExternalLink, Newspaper } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useConfirm } from '../ui';
 import toast from 'react-hot-toast';
 import { NEWS_REACTIONS, aggregateReactionCounts } from '../../constants/newsEngagement';
-import { AdminToolbar, AdminFilterSelect } from './adminUi';
+import {
+  AdminToolbar,
+  AdminFilterSelect,
+  AdminSearchInput,
+  AdminTabs,
+  AdminTableWrap,
+  AdminPagination,
+  AdminEmpty,
+  AdminBadge,
+  AdminIconButton,
+  AdminBulkBar,
+  AdminBulkButton,
+} from './adminUi';
+import { usePagination } from './usePagination';
 
 const NEWS_COMMENTS_SEEN_KEY = 'adminNewsCommentsLastSeen';
 
@@ -66,6 +69,8 @@ const SORT_OPTIONS = [
   { value: 'most_likes', label: 'En beğenilen' },
 ];
 
+const CHECKBOX = 'h-4 w-4 cursor-pointer rounded border-warm-300 align-middle';
+
 function formatDate(dateStr) {
   if (!dateStr) return '—';
   return new Date(dateStr).toLocaleDateString('tr-TR', {
@@ -77,15 +82,22 @@ function formatDate(dateStr) {
   });
 }
 
+const lower = (v) => String(v || '').toLocaleLowerCase('tr-TR');
+
 function NewsEngagementManager({ onSeen }) {
   const confirm = useConfirm();
   const [activeView, setActiveView] = useState('comments');
   const [comments, setComments] = useState([]);
-  const [posts, setPosts] = useState([]);
   const [reactions, setReactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedPost, setSelectedPost] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
+  const [search, setSearch] = useState('');
+  const [expanded, setExpanded] = useState(() => new Set());
+  const [selected, setSelected] = useState(() => new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  // Sayfa açılmadan önceki "son görülme": bundan sonra gelen yorumlar "Yeni" etiketi alır
+  const [prevSeen] = useState(() => getNewsCommentsLastSeen());
 
   const loadData = useCallback(async ({ quiet = false } = {}) => {
     if (!quiet) setLoading(true);
@@ -108,7 +120,6 @@ function NewsEngagementManager({ onSeen }) {
 
       const postsMap = Object.fromEntries((postsRes.data || []).map((p) => [p.id, p]));
 
-      setPosts(postsRes.data || []);
       setComments(
         (commentsRes.data || []).map((c) => ({
           id: c.id,
@@ -187,10 +198,25 @@ function NewsEngagementManager({ onSeen }) {
     };
   }, [loadData, onSeen]);
 
+  // Filtre listesi: yalnız yorumu olan haberler, yorum sayısıyla
+  const postOptions = useMemo(() => {
+    const map = new Map();
+    comments.forEach((c) => {
+      const cur = map.get(c.postId) || { id: c.postId, title: c.postTitle, count: 0 };
+      cur.count += 1;
+      map.set(c.postId, cur);
+    });
+    return [...map.values()].sort((a, b) => b.count - a.count);
+  }, [comments]);
+
   const filteredComments = useMemo(() => {
     let list = [...comments];
     if (selectedPost !== 'all') {
       list = list.filter((c) => String(c.postId) === selectedPost);
+    }
+    const q = lower(search.trim());
+    if (q) {
+      list = list.filter((c) => lower(c.name).includes(q) || lower(c.content).includes(q) || lower(c.postTitle).includes(q));
     }
     switch (sortBy) {
       case 'oldest':
@@ -204,7 +230,24 @@ function NewsEngagementManager({ onSeen }) {
         list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
     return list;
-  }, [comments, selectedPost, sortBy]);
+  }, [comments, selectedPost, sortBy, search]);
+
+  const filteredReactions = useMemo(() => {
+    const q = lower(search.trim());
+    return q ? reactions.filter((r) => lower(r.postTitle).includes(q) || lower(r.postSlug).includes(q)) : reactions;
+  }, [reactions, search]);
+
+  const commentsPager = usePagination(filteredComments, { resetKey: `${search}|${selectedPost}|${sortBy}` });
+  const reactionsPager = usePagination(filteredReactions, { resetKey: search });
+
+  const isNew = useCallback(
+    (c) => {
+      const t = new Date(c.createdAt).getTime();
+      if (prevSeen) return t > new Date(prevSeen).getTime();
+      return Date.now() - t < 7 * 24 * 60 * 60 * 1000;
+    },
+    [prevSeen]
+  );
 
   const handleDelete = async (commentId) => {
     const ok = await confirm({
@@ -220,6 +263,11 @@ function NewsEngagementManager({ onSeen }) {
       const { error } = await supabase.from('news_comments').delete().eq('id', commentId);
       if (error) throw error;
       toast.success('Yorum silindi');
+      setSelected((prev) => {
+        const next = new Set(prev);
+        next.delete(commentId);
+        return next;
+      });
       loadData();
     } catch (err) {
       console.error(err);
@@ -227,44 +275,119 @@ function NewsEngagementManager({ onSeen }) {
     }
   };
 
+  const handleBulkDelete = async () => {
+    const ids = [...selected];
+    if (!ids.length) return;
+    const ok = await confirm({
+      type: 'danger',
+      title: 'Yorumları sil',
+      description: `${ids.length} yorum kalıcı olarak silinecek.`,
+      confirmText: 'Sil',
+      cancelText: 'Vazgeç',
+    });
+    if (!ok) return;
+    setBulkBusy(true);
+    try {
+      const { error } = await supabase.from('news_comments').delete().in('id', ids);
+      if (error) throw error;
+      toast.success(`${ids.length} yorum silindi`);
+      setSelected(new Set());
+      loadData();
+    } catch (err) {
+      console.error(err);
+      toast.error('Yorumlar silinemedi');
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const toggleSet = (setter) => (id, on) =>
+    setter((prev) => {
+      const next = new Set(prev);
+      if (on ?? !next.has(id)) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  const toggleRow = toggleSet(setSelected);
+  const toggleExpanded = toggleSet(setExpanded);
+
+  const pageIds = commentsPager.items.map((c) => c.id);
+  const allOnPage = pageIds.length > 0 && pageIds.every((id) => selected.has(id));
+  const someOnPage = pageIds.some((id) => selected.has(id));
+  const togglePage = (on) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      pageIds.forEach((id) => (on ? next.add(id) : next.delete(id)));
+      return next;
+    });
+
   const totalComments = comments.length;
   const totalReactions = reactions.reduce((s, r) => s + r.total, 0);
+  const isComments = activeView === 'comments';
+
+  const hasActiveFilters = Boolean(search) || (isComments && (selectedPost !== 'all' || sortBy !== 'newest'));
+  const clearFilters = () => {
+    setSearch('');
+    setSelectedPost('all');
+    setSortBy('newest');
+  };
+
+  const switchView = (view) => {
+    setActiveView(view);
+    setSearch('');
+  };
+
+  const noResults = (
+    <div className="py-10 text-center">
+      <p className="text-[13px] font-semibold text-charcoal-900">Aramaya uygun sonuç yok</p>
+      <button type="button" onClick={clearFilters} className="mt-1 text-xs font-semibold text-orange-600 hover:underline">
+        Filtreleri temizle
+      </button>
+    </div>
+  );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <AdminToolbar
+        search={
+          <AdminSearchInput
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={isComments ? 'Yorum, yazar veya haber ara…' : 'Haber başlığı ara…'}
+          />
+        }
         filters={
           <>
-            <AdminFilterSelect
+            <AdminTabs
               value={activeView}
-              onChange={(e) => setActiveView(e.target.value)}
-              aria-label="Görünüm"
-            >
-              <option value="comments">Yorumlar ({totalComments})</option>
-              <option value="reactions">Emoji reaksiyonları ({totalReactions})</option>
-            </AdminFilterSelect>
-            {activeView === 'comments' && (
+              onChange={switchView}
+              tabs={[
+                { id: 'comments', label: 'Yorumlar', count: totalComments },
+                { id: 'reactions', label: 'Reaksiyonlar', count: totalReactions },
+              ]}
+            />
+            {isComments && (
               <>
                 <AdminFilterSelect
                   value={selectedPost}
                   onChange={(e) => setSelectedPost(e.target.value)}
                   aria-label="Haber filtresi"
-                  className="min-w-[14rem]"
+                  className="sm:max-w-[16rem]"
                 >
                   <option value="all">Tüm haberler</option>
-                  {posts.map((p) => (
+                  {postOptions.map((p) => (
                     <option key={p.id} value={String(p.id)}>
-                      {p.title}
+                      {p.title} ({p.count})
                     </option>
                   ))}
                 </AdminFilterSelect>
                 <AdminFilterSelect
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
+                  value={sortBy === 'newest' ? 'all' : sortBy}
+                  onChange={(e) => setSortBy(e.target.value === 'all' ? 'newest' : e.target.value)}
                   aria-label="Sıralama"
                 >
                   {SORT_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>
+                    <option key={o.value} value={o.value === 'newest' ? 'all' : o.value}>
                       {o.label}
                     </option>
                   ))}
@@ -273,121 +396,206 @@ function NewsEngagementManager({ onSeen }) {
             )}
           </>
         }
+        onClear={clearFilters}
+        hasActiveFilters={hasActiveFilters}
+        resultCount={hasActiveFilters ? (isComments ? filteredComments.length : filteredReactions.length) : null}
       />
 
       {loading ? (
-        <div className="flex justify-center py-20">
-          <Loader2 className="animate-spin text-orange-500" size={32} />
+        <div className="flex justify-center py-16">
+          <Loader2 className="animate-spin text-orange-500" size={24} />
         </div>
-      ) : activeView === 'comments' ? (
-        <>
-          {filteredComments.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-warm-200 bg-white py-16 text-center">
-              <Inbox className="mx-auto mb-3 text-warm-300" size={40} />
-              <p className="font-semibold text-warm-700">Henüz haber yorumu yok</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {filteredComments.map((c) => (
-                <article
-                  key={c.id}
-                  className="rounded-xl border border-warm-200 bg-white p-4 shadow-sm"
-                >
-                  <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="font-bold text-warm-900">{c.name}</p>
-                      <p className="text-xs text-warm-500">{formatDate(c.createdAt)}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {c.likes > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
-                          <ThumbsUp size={12} />
-                          {c.likes}
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(c.id)}
-                        className="rounded-lg p-2 text-red-500 hover:bg-red-50"
-                        aria-label="Yorumu sil"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                  </div>
-                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-warm-700">
-                    {c.content}
-                  </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-md bg-orange-50 px-2 py-1 text-xs font-bold text-orange-800">
-                      <Newspaper size={12} />
-                      {c.postTitle}
-                    </span>
-                    {c.postSlug && c.isPublished && (
-                      <Link
-                        to={`/haberler/${c.postSlug}`}
-                        target="_blank"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-orange-600 hover:underline"
-                      >
-                        Haberi aç
-                        <ExternalLink size={12} />
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </>
-      ) : reactions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-warm-200 bg-white py-16 text-center">
-          <Smile className="mx-auto mb-3 text-warm-300" size={40} />
-          <p className="font-semibold text-warm-700">Henüz emoji reaksiyonu yok</p>
-        </div>
-      ) : (
-        <div className="overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-warm-100 bg-cream-50 text-xs font-bold uppercase tracking-wide text-warm-500">
+      ) : isComments ? (
+        comments.length === 0 ? (
+          <AdminEmpty icon={Inbox} title="Henüz haber yorumu yok" description="Okuyucular haberlere yorum yaptıkça burada listelenir." />
+        ) : (
+          <AdminTableWrap footer={<AdminPagination {...commentsPager} />}>
+            <table className="sm:min-w-[560px]">
+              <thead>
                 <tr>
-                  <th className="px-4 py-3">Haber</th>
-                  {NEWS_REACTIONS.map((r) => (
-                    <th key={r.emoji} className="px-2 py-3 text-center" title={r.label}>
-                      {r.emoji}
-                    </th>
-                  ))}
-                  <th className="px-4 py-3 text-right">Toplam</th>
+                  <th className="w-9 !pr-0">
+                    <input
+                      type="checkbox"
+                      checked={allOnPage}
+                      ref={(el) => {
+                        if (el) el.indeterminate = someOnPage && !allOnPage;
+                      }}
+                      onChange={(e) => togglePage(e.target.checked)}
+                      className={CHECKBOX}
+                      aria-label="Bu sayfadakileri seç"
+                      title="Bu sayfadakileri seç"
+                    />
+                  </th>
+                  <th>Yorum</th>
+                  <th className="hidden lg:table-cell">Haber</th>
+                  <th className="text-right">Beğeni</th>
+                  <th className="text-right">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-warm-100">
-                {reactions.map((row) => (
-                  <tr key={row.postId} className="hover:bg-cream-50/80">
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-warm-900 line-clamp-1">{row.postTitle}</p>
-                      {row.postSlug && row.isPublished && (
-                        <Link
-                          to={`/haberler/${row.postSlug}`}
-                          target="_blank"
-                          className="text-xs text-orange-600 hover:underline"
-                        >
-                          /haberler/{row.postSlug}
-                        </Link>
-                      )}
-                    </td>
-                    {NEWS_REACTIONS.map((r) => (
-                      <td key={r.emoji} className="px-2 py-3 text-center font-bold text-warm-700">
-                        {row.counts[r.emoji] || '—'}
-                      </td>
-                    ))}
-                    <td className="px-4 py-3 text-right font-black text-orange-600">
-                      {row.total}
-                    </td>
+              <tbody>
+                {commentsPager.items.length === 0 ? (
+                  <tr>
+                    <td colSpan={5}>{noResults}</td>
                   </tr>
-                ))}
+                ) : (
+                  commentsPager.items.map((c) => {
+                    const open = expanded.has(c.id);
+                    const long = (c.content || '').length > 160 || (c.content || '').includes('\n');
+                    const isSelected = selected.has(c.id);
+                    return (
+                      <tr key={c.id} data-selected={isSelected} className="align-top">
+                        <td className="!pr-0 !align-top">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={(e) => toggleRow(c.id, e.target.checked)}
+                            className={`${CHECKBOX} mt-0.5`}
+                            aria-label={`${c.name} yorumunu seç`}
+                          />
+                        </td>
+                        <td className="w-full max-w-0 !align-top">
+                          <div className="flex min-w-0 items-center gap-1.5 text-xs">
+                            {c.avatarUrl ? (
+                              <img src={c.avatarUrl} alt="" width="20" height="20" loading="lazy" className="h-5 w-5 shrink-0 rounded-full object-cover" />
+                            ) : (
+                              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warm-100 text-[10px] font-bold uppercase text-warm-600">
+                                {(c.name || '?').charAt(0)}
+                              </span>
+                            )}
+                            <span className="max-w-[12rem] shrink-0 truncate font-semibold text-charcoal-900">{c.name || 'Anonim'}</span>
+                            <span className="shrink-0 text-warm-400">·</span>
+                            <span className="min-w-0 truncate whitespace-nowrap text-warm-500">{formatDate(c.createdAt)}</span>
+                            {isNew(c) && (
+                              <AdminBadge tone="orange" className="shrink-0">
+                                Yeni
+                              </AdminBadge>
+                            )}
+                          </div>
+                          <p
+                            className={`mt-1 text-[13px] leading-relaxed text-warm-800 ${open ? 'whitespace-pre-wrap break-words' : 'line-clamp-2'}`}
+                          >
+                            {c.content}
+                          </p>
+                          {long && (
+                            <button
+                              type="button"
+                              onClick={() => toggleExpanded(c.id)}
+                              className="mt-0.5 text-xs font-semibold text-orange-600 hover:underline"
+                            >
+                              {open ? 'Daralt' : 'Tamamını göster'}
+                            </button>
+                          )}
+                          <p className="mt-1 flex min-w-0 items-center gap-1 text-xs text-warm-500 lg:hidden">
+                            <Newspaper size={11} className="shrink-0" />
+                            <span className="truncate">{c.postTitle}</span>
+                          </p>
+                        </td>
+                        <td className="hidden max-w-[16rem] !align-top lg:table-cell">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedPost(String(c.postId))}
+                            title="Bu haberin yorumlarını göster"
+                            className="block max-w-full truncate text-left text-xs font-semibold text-warm-700 hover:text-orange-600"
+                          >
+                            {c.postTitle}
+                          </button>
+                          {c.postSlug && !c.isPublished && <AdminBadge className="mt-1">Taslak</AdminBadge>}
+                        </td>
+                        <td className="whitespace-nowrap text-right !align-top tabular-nums">
+                          {c.likes > 0 ? (
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                              <ThumbsUp size={12} /> {c.likes}
+                            </span>
+                          ) : (
+                            <span className="text-xs text-warm-400">—</span>
+                          )}
+                        </td>
+                        <td className="!align-top">
+                          <div className="-my-1 flex justify-end gap-0.5">
+                            {c.postSlug && c.isPublished ? (
+                              <AdminIconButton icon={ExternalLink} label="Haberi aç" to={`/haberler/${c.postSlug}`} />
+                            ) : (
+                              <AdminIconButton icon={ExternalLink} label="Haber yayında değil" disabled />
+                            )}
+                            <AdminIconButton icon={Trash2} label="Yorumu sil" tone="danger" onClick={() => handleDelete(c.id)} />
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
-          </div>
-        </div>
+          </AdminTableWrap>
+        )
+      ) : reactions.length === 0 ? (
+        <AdminEmpty icon={Smile} title="Henüz emoji reaksiyonu yok" description="Okuyucular haberlere emoji bıraktıkça burada toplanır." />
+      ) : (
+        <AdminTableWrap footer={<AdminPagination {...reactionsPager} />}>
+          <table className="min-w-[640px]">
+            <thead>
+              <tr>
+                <th>Haber</th>
+                {NEWS_REACTIONS.map((r) => (
+                  <th key={r.emoji} className="w-14 !px-1 text-center" title={r.label}>
+                    <span className="text-sm normal-case">{r.emoji}</span>
+                  </th>
+                ))}
+                <th className="text-right">Toplam</th>
+                <th className="w-12" aria-label="İşlem" />
+              </tr>
+            </thead>
+            <tbody>
+              {reactionsPager.items.length === 0 ? (
+                <tr>
+                  <td colSpan={NEWS_REACTIONS.length + 3}>{noResults}</td>
+                </tr>
+              ) : (
+                reactionsPager.items.map((row) => (
+                  <tr key={row.postId}>
+                    <td className="w-full max-w-0">
+                      <p className="truncate font-semibold text-charcoal-900" title={row.postTitle}>
+                        {row.postTitle}
+                      </p>
+                      {row.postSlug && <p className="truncate text-xs text-warm-500">/haberler/{row.postSlug}</p>}
+                    </td>
+                    {NEWS_REACTIONS.map((r) => (
+                      <td key={r.emoji} className="!px-1 text-center tabular-nums">
+                        {row.counts[r.emoji] ? (
+                          <span className="font-semibold text-warm-800">{row.counts[r.emoji]}</span>
+                        ) : (
+                          <span className="text-warm-300">—</span>
+                        )}
+                      </td>
+                    ))}
+                    <td className="text-right">
+                      <AdminBadge tone="orange" className="tabular-nums">
+                        {row.total}
+                      </AdminBadge>
+                    </td>
+                    <td>
+                      <div className="flex justify-end">
+                        {row.postSlug && row.isPublished ? (
+                          <AdminIconButton icon={ExternalLink} label="Haberi aç" to={`/haberler/${row.postSlug}`} />
+                        ) : (
+                          <AdminIconButton icon={ExternalLink} label="Haber yayında değil" disabled />
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </AdminTableWrap>
+      )}
+
+      {isComments && (
+        <AdminBulkBar count={selected.size} onClear={() => setSelected(new Set())}>
+          <AdminBulkButton icon={Trash2} tone="danger" onClick={handleBulkDelete} disabled={bulkBusy}>
+            Sil
+          </AdminBulkButton>
+        </AdminBulkBar>
       )}
     </div>
   );

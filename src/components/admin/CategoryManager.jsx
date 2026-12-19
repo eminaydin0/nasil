@@ -1,22 +1,23 @@
 import { useState, useEffect, useMemo } from 'react';
-import {
-  Plus,
-  Pencil,
-  Trash2,
-  Loader2,
-  Eye,
-  EyeOff,
-  FolderTree,
-  Save,
-  Upload,
-  X,
-  Search,
-  Filter,
-} from 'lucide-react';
+import { Plus, Pencil, Trash2, Loader2, Eye, EyeOff, FolderTree, Upload, X, Search, Image as ImageIcon } from 'lucide-react';
 import { supabase, uploadCategoryImage, deleteGameImage } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 import { useConfirm, Modal, Button } from '../ui';
-import { AdminCard, AdminTableWrap, AdminSearchInput } from './adminUi';
+import {
+  AdminCard,
+  AdminTableWrap,
+  AdminSearchInput,
+  AdminToolbar,
+  AdminFilterSelect,
+  AdminPagination,
+  AdminBadge,
+  AdminIconButton,
+  AdminEmpty,
+  AdminFormSection,
+  AdminField,
+  adminInput,
+} from './adminUi';
+import { usePagination } from './usePagination';
 
 const COLOR_OPTIONS = [
   { value: 'red', label: 'Kırmızı', hex: '#ef4444' },
@@ -38,6 +39,10 @@ function getColorHex(value) {
   return COLOR_OPTIONS.find((c) => c.value === value)?.hex || '#9ca3af';
 }
 
+function getColorLabel(value) {
+  return COLOR_OPTIONS.find((c) => c.value === value)?.label || value || '—';
+}
+
 function CategoryManager() {
   const confirm = useConfirm();
   const [categories, setCategories] = useState([]);
@@ -50,6 +55,8 @@ function CategoryManager() {
   const [imagePreview, setImagePreview] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  // Form açıldığındaki hâli: değişiklik var mı (dirty) kontrolü için
+  const [initialForm, setInitialForm] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -152,13 +159,22 @@ function CategoryManager() {
       order_index: cat.order_index || 0,
       is_active: cat.is_active ?? true,
     });
+    setInitialForm({
+      name: cat.name,
+      description: cat.description || '',
+      image_url: cat.image_url || '',
+      color: cat.color || 'orange',
+      order_index: cat.order_index || 0,
+      is_active: cat.is_active ?? true,
+    });
     setImagePreview(cat.image_url || '');
     setEditingId(cat.id);
     setShowForm(true);
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
+    if (saving) return;
     if (!formData.name.trim()) {
       toast.error('Kategori adı zorunludur');
       return;
@@ -271,67 +287,68 @@ function CategoryManager() {
   }, [categories, search, statusFilter]);
 
   const openNewForm = () => {
-    setFormData({
+    const blank = {
       name: '',
       description: '',
       image_url: '',
       color: 'orange',
       order_index: categories.length + 1,
       is_active: true,
-    });
+    };
+    setFormData(blank);
+    setInitialForm(blank);
     setImagePreview('');
     setEditingId(null);
     setShowForm(true);
   };
 
+  const pager = usePagination(filtered, { resetKey: `${search}|${statusFilter}` });
+  const hasActiveFilters = Boolean(search) || statusFilter !== 'all';
+  const clearFilters = () => {
+    setSearch('');
+    setStatusFilter('all');
+  };
+  const dirty = showForm && initialForm != null && JSON.stringify(formData) !== JSON.stringify(initialForm);
+  const previewUrl = imagePreview || formData.image_url;
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center rounded-2xl border border-warm-200/70 bg-white p-20 shadow-soft">
-        <Loader2 className="h-8 w-8 animate-spin text-orange-500" />
-      </div>
+      <AdminCard className="flex items-center justify-center gap-2 py-10 text-[13px] text-warm-500">
+        <Loader2 className="h-4 w-4 animate-spin text-orange-500" /> Kategoriler yükleniyor…
+      </AdminCard>
     );
   }
 
   return (
-    <div className="space-y-5">
-      <AdminCard>
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          <div className="relative min-w-0 flex-1">
-            <Search
-              size={16}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-warm-400"
-            />
-            <AdminSearchInput
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Kategori adı veya açıklama ile ara..."
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-[10.5rem] flex-1 sm:flex-none">
-              <Filter
-                size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-warm-400"
-              />
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full appearance-none rounded-xl border border-warm-200 bg-cream-50 py-2.5 pl-9 pr-8 text-sm font-semibold text-charcoal-900 transition-colors focus:border-orange-400 focus:bg-white focus:outline-none"
-                aria-label="Durum filtresi"
-              >
-                <option value="all">Tüm durumlar</option>
-                <option value="active">Aktif ({activeCount})</option>
-                <option value="inactive">Pasif ({categories.length - activeCount})</option>
-              </select>
-            </div>
-
-            <Button type="button" variant="primary" size="md" iconLeft={Plus} onClick={openNewForm}>
-              Yeni Kategori
-            </Button>
-          </div>
-        </div>
-      </AdminCard>
+    <div className="space-y-3">
+      <AdminToolbar
+        search={
+          <AdminSearchInput
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Kategori adı veya açıklama ile ara…"
+          />
+        }
+        filters={
+          <AdminFilterSelect
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Durum filtresi"
+          >
+            <option value="all">Tüm durumlar ({categories.length})</option>
+            <option value="active">Aktif ({activeCount})</option>
+            <option value="inactive">Pasif ({categories.length - activeCount})</option>
+          </AdminFilterSelect>
+        }
+        onClear={clearFilters}
+        hasActiveFilters={hasActiveFilters}
+        resultCount={filtered.length}
+        actions={
+          <Button type="button" variant="primary" size="md" iconLeft={Plus} onClick={openNewForm}>
+            Yeni Kategori
+          </Button>
+        }
+      />
 
       <Modal
         open={showForm}
@@ -339,297 +356,274 @@ function CategoryManager() {
         title={editingId ? 'Kategoriyi Düzenle' : 'Yeni Kategori Ekle'}
         description="Kategori adı, renk ve sıralama sitede görünümü etkiler."
         icon={FolderTree}
-        size="lg"
+        size="xl"
+        closeOnOverlay={false}
+        dirty={dirty}
+        onSubmit={() => handleSubmit()}
+        footer={
+          <>
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              disabled={saving}
+              onClick={() => {
+                if (dirty && !window.confirm('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?')) return;
+                resetForm();
+              }}
+            >
+              İptal
+            </Button>
+            <Button type="submit" form="category-form" variant="primary" size="md" loading={saving} disabled={uploading}>
+              {editingId ? 'Güncelle' : 'Ekle'}
+            </Button>
+          </>
+        }
       >
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-warm-600">
-                Kategori Adı *
-              </label>
-              <input
-                type="text"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full rounded-xl border-2 border-warm-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 placeholder-warm-400 transition-all focus:border-orange-400 focus:outline-none"
-                placeholder="Örn: Kağıt Oyunları"
-                required
-              />
+        <form id="category-form" onSubmit={handleSubmit}>
+          <AdminFormSection title="Temel bilgiler">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_7rem]">
+              <AdminField label="Kategori adı" required>
+                <input
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className={adminInput}
+                  placeholder="Örn: Kağıt Oyunları"
+                  required
+                />
+              </AdminField>
+              <AdminField label="Sıra" hint="Küçük önce gelir">
+                <input
+                  type="number"
+                  min="1"
+                  value={formData.order_index}
+                  onChange={(e) => setFormData({ ...formData, order_index: parseInt(e.target.value) || 1 })}
+                  className={`${adminInput} tabular-nums`}
+                />
+              </AdminField>
             </div>
-            <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-warm-600">
-                Sıra
-              </label>
-              <input
-                type="number"
-                min="1"
-                value={formData.order_index}
-                onChange={(e) =>
-                  setFormData({ ...formData, order_index: parseInt(e.target.value) || 1 })
-                }
-                className="w-full rounded-xl border-2 border-warm-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 transition-all focus:border-orange-400 focus:outline-none"
-              />
-            </div>
-            <div className="md:col-span-2">
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-warm-600">
-                Açıklama
-              </label>
+            <AdminField label="Açıklama">
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 rows="2"
-                className="w-full resize-none rounded-xl border-2 border-warm-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 placeholder-warm-400 transition-all focus:border-orange-400 focus:outline-none"
+                className={`${adminInput} resize-y`}
                 placeholder="Kategori hakkında kısa açıklama"
               />
-            </div>
-            <div className="md:col-span-2">
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-warm-600">
-                Kategori görseli
-              </label>
-              <input
-                type="url"
-                value={formData.image_url}
-                onChange={(e) => {
-                  setFormData({ ...formData, image_url: e.target.value });
-                  setImagePreview(e.target.value);
-                }}
-                className="mb-2 w-full rounded-xl border-2 border-warm-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 placeholder-warm-400 transition-all focus:border-orange-400 focus:outline-none"
-                placeholder="URL yapıştır veya aşağıdan yükle"
-              />
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-warm-200 px-4 py-5 transition hover:border-orange-400">
-                {uploading ? (
-                  <Loader2 size={18} className="animate-spin text-orange-500" />
-                ) : (
-                  <Upload size={18} className="text-warm-400" />
-                )}
-                <span className="text-sm text-warm-600">
-                  {uploading ? 'Yükleniyor...' : 'Bilgisayardan fotoğraf yükle'}
-                </span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  disabled={uploading}
-                  onChange={handleImageUpload}
-                />
-              </label>
-              {(imagePreview || formData.image_url) && (
-                <div className="relative mt-3 inline-block">
-                  <img loading="lazy" width="64" height="64"
-                    src={imagePreview || formData.image_url}
-                    alt="Kategori önizleme"
-                    className="h-28 w-auto max-w-full rounded-xl border border-warm-200 object-cover"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleClearImage}
-                    className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1 text-white shadow"
-                    aria-label="Görseli kaldır"
-                  >
-                    <X size={14} />
-                  </button>
+            </AdminField>
+          </AdminFormSection>
+
+          <AdminFormSection title="Görünüm" description="Kart görseli ve rengi; görsel yoksa renk kullanılır.">
+            <div>
+              <span className="mb-1 block text-xs font-semibold text-warm-700">Kategori görseli</span>
+              <div className="flex items-start gap-3">
+                <div className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg border border-warm-200 bg-warm-50">
+                  {previewUrl ? (
+                    <img loading="lazy" width="64" height="64" src={previewUrl} alt="Kategori önizleme" className="h-full w-full object-cover" />
+                  ) : (
+                    <ImageIcon size={18} className="text-warm-300" />
+                  )}
                 </div>
-              )}
+                <div className="min-w-0 flex-1 space-y-2">
+                  <input
+                    type="url"
+                    value={formData.image_url}
+                    onChange={(e) => {
+                      setFormData({ ...formData, image_url: e.target.value });
+                      setImagePreview(e.target.value);
+                    }}
+                    className={adminInput}
+                    placeholder="URL yapıştır veya bilgisayardan yükle"
+                    aria-label="Kategori görseli adresi"
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label
+                      className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-warm-200 bg-white px-3 text-xs font-semibold text-warm-700 transition-colors hover:border-orange-300 hover:text-orange-700 ${
+                        uploading ? 'pointer-events-none opacity-60' : ''
+                      }`}
+                    >
+                      {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                      {uploading ? 'Yükleniyor...' : 'Bilgisayardan yükle'}
+                      <input type="file" accept="image/*" className="hidden" disabled={uploading} onChange={handleImageUpload} />
+                    </label>
+                    {previewUrl && (
+                      <button
+                        type="button"
+                        onClick={handleClearImage}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-warm-600 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                      >
+                        <X size={13} /> Görseli kaldır
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="md:col-span-2">
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-warm-600">
-                Renk
-              </label>
-              <div className="flex flex-wrap gap-2">
+
+            <div>
+              <span className="mb-1.5 block text-xs font-semibold text-warm-700">
+                Renk <span className="font-normal text-warm-500">· {getColorLabel(formData.color)}</span>
+              </span>
+              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Renk">
                 {COLOR_OPTIONS.map((c) => {
                   const isActive = formData.color === c.value;
                   return (
                     <button
                       key={c.value}
                       type="button"
+                      role="radio"
+                      aria-checked={isActive}
                       onClick={() => setFormData({ ...formData, color: c.value })}
-                      className={`group relative grid h-9 w-9 place-items-center rounded-xl shadow-soft transition-all duration-200 hover:-translate-y-0.5 ${
-                        isActive ? 'ring-2 ring-charcoal-900 ring-offset-2' : ''
+                      className={`grid h-7 w-7 place-items-center rounded-lg transition-shadow ${
+                        isActive ? 'ring-2 ring-charcoal-900 ring-offset-2' : 'ring-1 ring-inset ring-black/10 hover:ring-black/30'
                       }`}
                       style={{ backgroundColor: c.hex }}
                       title={c.label}
                     >
-                      {isActive && (
-                        <span className="text-xs font-bold text-white drop-shadow">✓</span>
-                      )}
+                      {isActive && <span className="text-[11px] font-bold text-white">✓</span>}
                     </button>
                   );
                 })}
               </div>
             </div>
-            <div className="md:col-span-2">
-              <label className="flex cursor-pointer items-center gap-2 select-none">
-                <input
-                  type="checkbox"
-                  checked={formData.is_active}
-                  onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
-                  className="h-4 w-4 cursor-pointer rounded border-warm-300 text-orange-500 focus:ring-orange-500/30"
-                />
-                <span className="text-sm font-semibold text-warm-700">Aktif (sitede görünsün)</span>
-              </label>
-            </div>
-          </div>
-          <div className="flex gap-2 border-t border-warm-100 pt-4">
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 px-5 py-2.5 text-sm font-bold text-white shadow-warm-glow transition-all hover:-translate-y-0.5 hover:shadow-warm-glow-lg disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {saving ? (
-                <Loader2 size={16} className="animate-spin" />
-              ) : (
-                <Save size={16} />
-              )}
-              {editingId ? 'Güncelle' : 'Ekle'}
-            </button>
-            <button
-              type="button"
-              onClick={resetForm}
-              className="rounded-xl border border-warm-200 bg-white px-4 py-2.5 text-sm font-semibold text-warm-700 transition-colors hover:bg-warm-100"
-            >
-              İptal
-            </button>
-          </div>
+
+            <label className="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-warm-200 px-3 py-2">
+              <span>
+                <span className="block text-[13px] font-semibold text-charcoal-900">Aktif</span>
+                <span className="block text-xs text-warm-500">Kapalıysa kategori sitede görünmez.</span>
+              </span>
+              <input
+                type="checkbox"
+                checked={formData.is_active}
+                onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
+                className="h-4 w-4 cursor-pointer rounded border-warm-300"
+              />
+            </label>
+          </AdminFormSection>
         </form>
       </Modal>
 
-      {/* Liste */}
-      <AdminTableWrap>
-        {categories.length === 0 ? (
-          <div className="p-16 text-center">
-            <FolderTree size={28} className="mx-auto mb-2 text-warm-400" />
-            <p className="text-sm font-semibold text-warm-700">Henüz kategori yok</p>
-            <p className="mt-1 text-xs text-warm-500">
-              &quot;Yeni Kategori&quot; butonu ile ilkini ekleyin.
-            </p>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="p-16 text-center">
-            <Search size={24} className="mx-auto mb-2 text-warm-400" />
-            <p className="text-sm font-semibold text-warm-700">Sonuç bulunamadı</p>
-            <p className="mt-1 text-xs text-warm-500">Arama veya filtreleri temizleyin.</p>
-          </div>
-        ) : (
-          <table>
-            <thead>
-              <tr>
-                <th className="w-16">Sıra</th>
-                <th>Kategori</th>
-                <th className="hidden sm:table-cell">Oyun</th>
-                <th className="hidden md:table-cell">Renk</th>
-                <th>Durum</th>
-                <th className="text-right">İşlem</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((cat) => {
-                const gameCount = gameCounts[cat.name] || 0;
-                const hex = getColorHex(cat.color);
-                return (
-                  <tr
-                    key={cat.id}
-                    className={`group ${!cat.is_active ? 'opacity-60' : ''}`}
-                  >
-                    <td className="px-4 py-3 text-sm font-bold text-warm-600">
-                      <span className="grid h-7 w-7 place-items-center rounded-md bg-warm-100 text-xs">
-                        {cat.order_index}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        {cat.image_url ? (
-                          <img loading="lazy" width="64" height="64"
-                            src={cat.image_url}
-                            alt=""
-                            className="h-9 w-9 shrink-0 rounded-xl object-cover"
-                          />
-                        ) : (
-                          <span
-                            className="h-9 w-9 shrink-0 rounded-xl"
-                            style={{ backgroundColor: hex, boxShadow: `0 4px 14px -4px ${hex}99` }}
-                          />
-                        )}
-                        <div className="min-w-0">
-                          <div className="font-bold text-charcoal-900">{cat.name}</div>
-                          {cat.description && (
-                            <div className="truncate text-xs text-warm-500 sm:max-w-md">
-                              {cat.description}
-                            </div>
+      {categories.length === 0 ? (
+        <AdminEmpty
+          icon={FolderTree}
+          title="Henüz kategori yok"
+          description="“Yeni Kategori” ile ilkini ekleyin."
+          action={
+            <Button type="button" variant="primary" size="sm" iconLeft={Plus} onClick={openNewForm}>
+              Yeni Kategori
+            </Button>
+          }
+        />
+      ) : (
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          {filtered.length === 0 ? (
+            <div className="flex flex-col items-center gap-1.5 py-10 text-center text-warm-500">
+              <Search size={20} className="text-warm-400" />
+              <p className="text-[13px] font-semibold text-charcoal-900">Sonuç bulunamadı</p>
+              <p className="text-xs">Arama veya filtreleri değiştirmeyi deneyin.</p>
+              <button type="button" onClick={clearFilters} className="mt-1 text-xs font-semibold text-orange-600 hover:text-orange-700">
+                Filtreleri temizle
+              </button>
+            </div>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  <th className="hidden w-14 sm:table-cell">Sıra</th>
+                  <th>Kategori</th>
+                  <th className="hidden sm:table-cell">
+                    <span className="flex justify-end">Oyun</span>
+                  </th>
+                  <th className="hidden md:table-cell">Renk</th>
+                  <th className="hidden sm:table-cell">Durum</th>
+                  <th className="w-28">
+                    <span className="flex justify-end">İşlem</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {pager.items.map((cat) => {
+                  const gameCount = gameCounts[cat.name] || 0;
+                  const hex = getColorHex(cat.color);
+                  return (
+                    <tr key={cat.id}>
+                      <td className="hidden text-xs font-semibold tabular-nums text-warm-500 sm:table-cell">{cat.order_index}</td>
+                      <td>
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          {cat.image_url ? (
+                            <img
+                              loading="lazy"
+                              width="36"
+                              height="36"
+                              src={cat.image_url}
+                              alt=""
+                              className={`h-9 w-9 shrink-0 rounded-md object-cover ring-1 ring-black/5 ${!cat.is_active ? 'opacity-50 grayscale' : ''}`}
+                            />
+                          ) : (
+                            <span
+                              className={`h-9 w-9 shrink-0 rounded-md ring-1 ring-inset ring-black/10 ${!cat.is_active ? 'opacity-50' : ''}`}
+                              style={{ backgroundColor: hex }}
+                            />
                           )}
-                          <div className="mt-0.5 text-[11px] font-semibold text-warm-500 sm:hidden">
-                            {gameCount} oyun
+                          <div className="min-w-0">
+                            <button
+                              type="button"
+                              onClick={() => handleEdit(cat)}
+                              className={`block max-w-[9.5rem] truncate text-left font-semibold hover:text-orange-600 sm:max-w-none ${cat.is_active ? 'text-charcoal-900' : 'text-warm-500'}`}
+                            >
+                              {cat.name}
+                            </button>
+                            {cat.description && (
+                              <div className="max-w-[9.5rem] truncate text-xs text-warm-500 sm:max-w-xs lg:max-w-md">{cat.description}</div>
+                            )}
+                            <div className="text-[11px] text-warm-500 sm:hidden">
+                              {gameCount} oyun · <span className="font-semibold">#{cat.order_index}</span>
+                              {!cat.is_active && <span className="font-semibold text-rose-600"> · Pasif</span>}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="hidden px-4 py-3 sm:table-cell">
-                      <span
-                        className={`inline-flex rounded-md px-2 py-0.5 text-xs font-bold ${
-                          gameCount > 0
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : 'bg-warm-100 text-warm-500'
-                        }`}
-                      >
-                        {gameCount}
-                      </span>
-                    </td>
-                    <td className="hidden px-4 py-3 md:table-cell">
-                      <span
-                        className="inline-block h-5 w-5 rounded-md border border-warm-300/60"
-                        style={{ backgroundColor: hex }}
-                        title={cat.color}
-                      />
-                    </td>
-                    <td className="px-4 py-3">
-                      {cat.is_active ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-                          <Eye size={11} /> Aktif
+                      </td>
+                      <td className="hidden text-right tabular-nums sm:table-cell">
+                        <span className={gameCount > 0 ? 'font-semibold text-charcoal-900' : 'text-warm-400'}>{gameCount}</span>
+                      </td>
+                      <td className="hidden md:table-cell">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-warm-600">
+                          <span className="h-3.5 w-3.5 rounded ring-1 ring-inset ring-black/10" style={{ backgroundColor: hex }} />
+                          {getColorLabel(cat.color)}
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-warm-200 px-2 py-0.5 text-[11px] font-bold text-warm-600">
-                          <EyeOff size={11} /> Pasif
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center gap-0.5">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleActive(cat)}
-                          className={`grid h-8 w-8 place-items-center rounded-lg transition-colors ${
-                            cat.is_active
-                              ? 'text-warm-500 hover:bg-warm-100 hover:text-warm-700'
-                              : 'text-emerald-600 hover:bg-emerald-50'
-                          }`}
-                          title={cat.is_active ? 'Pasifleştir' : 'Aktifleştir'}
-                        >
-                          {cat.is_active ? <EyeOff size={15} /> : <Eye size={15} />}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleEdit(cat)}
-                          className="grid h-8 w-8 place-items-center rounded-lg text-blue-600 transition-colors hover:bg-blue-50"
-                          title="Düzenle"
-                        >
-                          <Pencil size={15} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(cat)}
-                          className="grid h-8 w-8 place-items-center rounded-lg text-rose-600 transition-colors hover:bg-rose-50"
-                          title="Sil"
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-      </AdminTableWrap>
+                      </td>
+                      <td className="hidden sm:table-cell">
+                        {cat.is_active ? (
+                          <AdminBadge tone="green" dot>
+                            Aktif
+                          </AdminBadge>
+                        ) : (
+                          <AdminBadge tone="gray" dot>
+                            Pasif
+                          </AdminBadge>
+                        )}
+                      </td>
+                      <td>
+                        <div className="flex items-center justify-end gap-0.5">
+                          <AdminIconButton
+                            icon={cat.is_active ? EyeOff : Eye}
+                            label={cat.is_active ? 'Pasifleştir' : 'Aktifleştir'}
+                            tone={cat.is_active ? 'default' : 'success'}
+                            onClick={() => handleToggleActive(cat)}
+                          />
+                          <AdminIconButton icon={Pencil} label="Düzenle" tone="brand" onClick={() => handleEdit(cat)} />
+                          <AdminIconButton icon={Trash2} label="Sil" tone="danger" onClick={() => handleDelete(cat)} />
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </AdminTableWrap>
+      )}
     </div>
   );
 }

@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
+// Açık modallar yığını: iç içe modalda (ör. form + "silinsin mi?") Esc yalnız en üsttekini kapatır
+const openStack = [];
+
 const SIZES = {
   sm: 'max-w-sm',
   md: 'max-w-md',
@@ -59,7 +62,10 @@ function Modal({
   useEffect(() => {
     if (!open) return;
 
+    const token = {};
+    openStack.push(token);
     const onKey = (e) => {
+      if (openStack[openStack.length - 1] !== token) return;
       if (e.key === 'Escape') onCloseRef.current?.();
       else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && onSubmitRef.current) {
         e.preventDefault();
@@ -75,6 +81,7 @@ function Modal({
     return () => {
       clearTimeout(t);
       document.removeEventListener('keydown', onKey);
+      openStack.splice(openStack.indexOf(token), 1);
       document.body.style.overflow = prev;
     };
   }, [open]);

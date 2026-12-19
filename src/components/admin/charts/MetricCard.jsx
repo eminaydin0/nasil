@@ -1,49 +1,14 @@
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import Sparkline from './Sparkline';
 
+// Yalnız sparkline rengi için; kart her tonda sade beyazdır.
 const TONES = {
-  orange: {
-    bg: 'bg-gradient-to-br from-orange-50 to-amber-50',
-    iconBg: 'bg-gradient-to-br from-orange-500 to-red-500',
-    stroke: '#f97316',
-    fill: '#f9731633',
-    border: 'border-orange-100/60',
-  },
-  blue: {
-    bg: 'bg-gradient-to-br from-blue-50 to-cyan-50',
-    iconBg: 'bg-gradient-to-br from-blue-500 to-cyan-500',
-    stroke: '#3b82f6',
-    fill: '#3b82f633',
-    border: 'border-blue-100/60',
-  },
-  emerald: {
-    bg: 'bg-gradient-to-br from-emerald-50 to-teal-50',
-    iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-500',
-    stroke: '#10b981',
-    fill: '#10b98133',
-    border: 'border-emerald-100/60',
-  },
-  purple: {
-    bg: 'bg-gradient-to-br from-purple-50 to-fuchsia-50',
-    iconBg: 'bg-gradient-to-br from-purple-500 to-fuchsia-500',
-    stroke: '#a855f7',
-    fill: '#a855f733',
-    border: 'border-purple-100/60',
-  },
-  amber: {
-    bg: 'bg-gradient-to-br from-amber-50 to-yellow-50',
-    iconBg: 'bg-gradient-to-br from-amber-500 to-yellow-500',
-    stroke: '#f59e0b',
-    fill: '#f59e0b33',
-    border: 'border-amber-100/60',
-  },
-  rose: {
-    bg: 'bg-gradient-to-br from-rose-50 to-pink-50',
-    iconBg: 'bg-gradient-to-br from-rose-500 to-pink-500',
-    stroke: '#f43f5e',
-    fill: '#f43f5e33',
-    border: 'border-rose-100/60',
-  },
+  orange: { stroke: '#f97316', fill: '#f9731622' },
+  blue: { stroke: '#0ea5e9', fill: '#0ea5e922' },
+  emerald: { stroke: '#10b981', fill: '#10b98122' },
+  purple: { stroke: '#8b5cf6', fill: '#8b5cf622' },
+  amber: { stroke: '#f59e0b', fill: '#f59e0b22' },
+  rose: { stroke: '#f43f5e', fill: '#f43f5e22' },
 };
 
 function formatNumber(n) {
@@ -54,7 +19,7 @@ function formatNumber(n) {
 }
 
 /**
- * MetricCard - premium istatistik karti
+ * MetricCard - sade istatistik karti (admin)
  * props:
  *  icon, label, value, hint (opsiyonel alt yazi)
  *  delta: yuzde degisim sayisi (opsiyonel)
@@ -81,50 +46,36 @@ function MetricCard({
   if (typeof delta === 'number') {
     if (delta > 0) {
       DeltaIcon = TrendingUp;
-      deltaColor = 'text-emerald-700 bg-emerald-100';
+      deltaColor = 'text-emerald-700 bg-emerald-50';
     } else if (delta < 0) {
       DeltaIcon = TrendingDown;
-      deltaColor = 'text-rose-700 bg-rose-100';
+      deltaColor = 'text-rose-700 bg-rose-50';
     }
   }
 
   return (
-    <div
-      className={`group relative overflow-hidden rounded-2xl border ${t.border} ${t.bg} p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft-lg ${className}`}
-    >
-      <div className="relative z-10 flex items-start justify-between gap-3">
+    <div className={`admin-card rounded-2xl border border-warm-200/70 bg-white px-4 py-3 ${className}`}>
+      <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            {Icon && (
-              <span
-                className={`grid h-9 w-9 place-items-center rounded-xl text-white shadow-soft ${t.iconBg}`}
-              >
-                <Icon size={18} />
-              </span>
-            )}
-            <span className="text-[11px] font-bold uppercase tracking-wider text-warm-600">
-              {label}
-            </span>
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-warm-500">
+            {Icon && <Icon size={13} className="shrink-0 text-warm-400" />}
+            <span className="truncate">{label}</span>
           </div>
-          <div className="mt-3 text-3xl font-bold tracking-tight text-charcoal-900">
-            {display}
-          </div>
-          <div className="mt-1 flex items-center gap-2 text-xs">
+          <div className="mt-0.5 text-xl font-extrabold leading-tight tabular-nums text-charcoal-900">{display}</div>
+          <div className="mt-1 flex items-center gap-1.5 text-[11px]">
             {typeof delta === 'number' && (
-              <span
-                className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold ${deltaColor}`}
-              >
+              <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-semibold tabular-nums ${deltaColor}`}>
                 <DeltaIcon size={11} />
                 {delta > 0 ? '+' : ''}
                 {delta}%
               </span>
             )}
-            {hint && <span className="font-medium text-warm-500">{hint}</span>}
+            {hint && <span className="truncate text-warm-500">{hint}</span>}
           </div>
         </div>
         {spark && spark.length > 0 && (
-          <div className="hidden w-24 shrink-0 sm:block">
-            <Sparkline data={spark} stroke={t.stroke} fill={t.fill} height={48} width={96} />
+          <div className="hidden w-20 shrink-0 sm:block">
+            <Sparkline data={spark} stroke={t.stroke} fill={t.fill} height={32} width={80} showDot={false} strokeWidth={1.5} />
           </div>
         )}
       </div>

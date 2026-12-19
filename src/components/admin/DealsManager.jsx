@@ -1,9 +1,19 @@
-import { useState } from 'react';
-import { RefreshCw, Loader2, Tag, ExternalLink } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { RefreshCw, Loader2, Tag, ExternalLink, ArrowUpDown } from 'lucide-react';
 import { useDeals } from '../../hooks/useDeals';
 import { DEAL_STORES, formatUsd } from '../../lib/cheapShark';
 import { Button } from '../ui';
-import { AdminToolbar, AdminFilterSelect } from './adminUi';
+import {
+  AdminToolbar,
+  AdminFilterSelect,
+  AdminSearchInput,
+  AdminTableWrap,
+  AdminPagination,
+  AdminBadge,
+  AdminIconButton,
+  AdminEmpty,
+} from './adminUi';
+import { usePagination } from './usePagination';
 
 const SORT_OPTIONS = [
   { value: 'Deal Rating', label: 'Önerilen' },
@@ -12,50 +22,98 @@ const SORT_OPTIONS = [
   { value: 'Metacritic', label: 'En yüksek puan' },
 ];
 
+const SAVINGS_OPTIONS = [
+  { value: 'all', label: 'Tüm indirimler' },
+  { value: '50', label: '%50 ve üzeri' },
+  { value: '75', label: '%75 ve üzeri' },
+  { value: '90', label: '%90 ve üzeri' },
+  { value: 'free', label: 'Yalnız ücretsiz' },
+];
+
+const norm = (s) => (s || '').toLocaleLowerCase('tr-TR');
+
+function savingsTone(s) {
+  if (s >= 75) return 'red';
+  if (s >= 50) return 'orange';
+  return 'amber';
+}
+
 function DealsManager() {
   const [storeID, setStoreID] = useState('');
   const [sortBy, setSortBy] = useState('Deal Rating');
   const { deals, loading, error, refetch } = useDeals({ storeID, sortBy });
 
+  // İstemci tarafı süzgeçler (gelen liste üzerinde)
+  const [search, setSearch] = useState('');
+  const [minSavings, setMinSavings] = useState('all');
+
+  const filtered = useMemo(() => {
+    const q = norm(search.trim());
+    return deals.filter((d) => {
+      if (minSavings === 'free' && d.salePrice !== 0) return false;
+      if (minSavings !== 'all' && minSavings !== 'free' && !(d.savings >= Number(minSavings))) return false;
+      if (q && !norm(d.title).includes(q) && !norm(d.storeName).includes(q)) return false;
+      return true;
+    });
+  }, [deals, search, minSavings]);
+
+  const hasActiveFilters = search.trim() !== '' || minSavings !== 'all' || storeID !== '';
+  const pager = usePagination(filtered, { resetKey: `${search}|${minSavings}|${storeID}|${sortBy}` });
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <AdminToolbar
+        search={<AdminSearchInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Oyun veya mağaza ara…" />}
         filters={
           <>
-            <AdminFilterSelect
-              value={storeID}
-              onChange={(e) => setStoreID(e.target.value)}
-              aria-label="Mağaza filtresi"
-            >
+            <AdminFilterSelect value={storeID} onChange={(e) => setStoreID(e.target.value)} aria-label="Mağaza filtresi">
               {DEAL_STORES.map((store) => (
                 <option key={store.id || 'all'} value={store.id}>
-                  {store.label}
+                  {store.id ? store.label : 'Tüm mağazalar'}
                 </option>
               ))}
             </AdminFilterSelect>
-            <AdminFilterSelect
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              aria-label="Sıralama"
-            >
-              {SORT_OPTIONS.map((opt) => (
+            <AdminFilterSelect value={minSavings} onChange={(e) => setMinSavings(e.target.value)} aria-label="İndirim filtresi">
+              {SAVINGS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
                 </option>
               ))}
             </AdminFilterSelect>
+            <div className="relative min-w-[9rem] flex-1 sm:flex-none">
+              <ArrowUpDown size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-warm-400" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sıralama"
+                className="h-9 w-full appearance-none rounded-lg border border-warm-200 bg-white pl-8 pr-3 text-[13px] font-semibold text-charcoal-900 hover:border-warm-300 focus:outline-none"
+              >
+                {SORT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </>
         }
+        onClear={() => {
+          setSearch('');
+          setMinSavings('all');
+          setStoreID('');
+        }}
+        hasActiveFilters={hasActiveFilters}
+        resultCount={loading || error ? null : filtered.length}
         actions={
           <>
             <a
               href="/indirimler"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-warm-200 bg-cream-50 px-3.5 text-sm font-semibold text-warm-800 transition-colors hover:bg-warm-100"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-warm-200 bg-white px-3 text-[13px] font-semibold text-charcoal-900 transition-colors hover:bg-warm-50"
             >
               Sitede gör
-              <ExternalLink size={14} />
+              <ExternalLink size={13} />
             </a>
             <Button
               type="button"
@@ -73,87 +131,95 @@ function DealsManager() {
       />
 
       {loading ? (
-        <div className="flex justify-center py-20">
-          <Loader2 className="animate-spin text-orange-500" size={32} />
+        <div className="flex justify-center py-16">
+          <Loader2 className="animate-spin text-orange-500" size={24} />
         </div>
       ) : error ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] text-amber-900">
           İndirimler yüklenemedi: {error}
         </div>
       ) : deals.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-warm-200 bg-white py-16 text-center">
-          <Tag className="mx-auto mb-3 text-warm-300" size={40} />
-          <p className="font-semibold text-warm-700">Bu filtreye uygun indirim yok</p>
-        </div>
+        <AdminEmpty icon={Tag} title="Bu filtreye uygun indirim yok" />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-warm-100 bg-cream-50 text-xs font-bold uppercase tracking-wide text-warm-500">
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          <table className="min-w-[760px]">
+            <thead>
+              <tr>
+                <th>Oyun</th>
+                <th>Mağaza</th>
+                <th>İndirim</th>
+                <th>Fiyat</th>
+                <th>Puan</th>
+                <th className="text-right">Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pager.items.length === 0 && (
                 <tr>
-                  <th className="px-4 py-3">Oyun</th>
-                  <th className="px-4 py-3">Mağaza</th>
-                  <th className="px-4 py-3">İndirim</th>
-                  <th className="px-4 py-3">Fiyat</th>
-                  <th className="px-4 py-3">Puan</th>
-                  <th className="px-4 py-3 text-right">Link</th>
+                  <td colSpan={6} className="!py-10 text-center text-warm-500">
+                    Bu filtreye uygun indirim yok
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-warm-100">
-                {deals.map((deal) => (
-                  <tr key={deal.id} className="hover:bg-cream-50/80">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        {deal.image && (
-                          <img loading="lazy" width="64" height="64" src={deal.image} alt="" className="h-10 w-16 rounded object-cover" />
-                        )}
-                        <span className="line-clamp-2 font-semibold text-warm-900">{deal.title}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-warm-600">{deal.storeName}</td>
-                    <td className="px-4 py-3">
-                      {deal.savings > 0 ? (
-                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-700">
-                          -%{deal.savings}
-                        </span>
+              )}
+              {pager.items.map((deal) => (
+                <tr key={deal.id}>
+                  <td>
+                    <div className="flex min-w-0 items-center gap-3">
+                      {deal.image ? (
+                        <img
+                          loading="lazy"
+                          width="56"
+                          height="36"
+                          src={deal.image}
+                          alt=""
+                          onError={(e) => {
+                            e.currentTarget.style.visibility = 'hidden';
+                          }}
+                          className="h-9 w-14 shrink-0 rounded-md bg-warm-100 object-cover"
+                        />
                       ) : (
-                        <span className="text-warm-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="font-bold text-orange-600">
-                        {deal.salePrice === 0 ? 'Ücretsiz' : formatUsd(deal.salePrice)}
-                      </span>
-                      {deal.normalPrice > deal.salePrice && (
-                        <span className="ml-1.5 text-xs text-warm-400 line-through">
-                          {formatUsd(deal.normalPrice)}
+                        <span className="grid h-9 w-14 shrink-0 place-items-center rounded-md bg-warm-100 text-warm-400">
+                          <Tag size={14} />
                         </span>
                       )}
-                    </td>
-                    <td className="px-4 py-3 text-warm-600">
-                      {deal.metacritic != null
-                        ? `MC ${deal.metacritic}`
-                        : deal.steamRatingPercent != null
-                          ? `%${deal.steamRatingPercent} Steam`
-                          : '—'}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <a
-                        href={deal.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-orange-600 hover:underline"
-                      >
-                        Mağaza
-                        <ExternalLink size={14} />
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                      <span className="line-clamp-2 max-w-[360px] font-semibold text-charcoal-900">{deal.title}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <AdminBadge tone="gray">{deal.storeName}</AdminBadge>
+                  </td>
+                  <td>
+                    {deal.savings > 0 ? (
+                      <AdminBadge tone={savingsTone(deal.savings)}>-%{deal.savings}</AdminBadge>
+                    ) : (
+                      <span className="text-warm-400">—</span>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap">
+                    <span className="font-bold text-orange-600">
+                      {deal.salePrice === 0 ? 'Ücretsiz' : formatUsd(deal.salePrice)}
+                    </span>
+                    {deal.normalPrice > deal.salePrice && (
+                      <span className="ml-1.5 text-xs text-warm-400 line-through">{formatUsd(deal.normalPrice)}</span>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap text-xs text-warm-600">
+                    {deal.metacritic != null ? (
+                      <AdminBadge tone={deal.metacritic >= 75 ? 'green' : deal.metacritic >= 50 ? 'amber' : 'red'}>MC {deal.metacritic}</AdminBadge>
+                    ) : deal.steamRatingPercent != null ? (
+                      `%${deal.steamRatingPercent} Steam`
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                  <td className="text-right">
+                    {deal.url && <AdminIconButton icon={ExternalLink} label="Mağazada aç" tone="brand" href={deal.url} />}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </AdminTableWrap>
       )}
     </div>
   );

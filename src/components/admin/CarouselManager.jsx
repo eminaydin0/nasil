@@ -344,7 +344,7 @@ function CarouselManager({ games = [] }) {
         }
         filters={
           <AdminFilterSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Durum filtresi">
-            <option value="all">Tüm durumlar ({slides.length})</option>
+            <option value="all">Tüm durumlar</option>
             <option value="active">Aktif ({activeCount})</option>
             <option value="passive">Pasif ({slides.length - activeCount})</option>
           </AdminFilterSelect>

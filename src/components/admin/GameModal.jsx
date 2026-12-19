@@ -367,4 +367,428 @@ function GameModal({ game, categories = [], onSave, onClose }) {
     setFormData({ ...formData, faq: newFaq });
   };
 
-__JSX__
+  const isDigital = isDigitalGameCategory(formData.category);
+  const coverProblem = !formData.image || isStockImageUrl(formData.image) || isBundledGameImage(formData.image);
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={game ? 'Oyunu Düzenle' : 'Yeni Oyun Ekle'}
+      description={
+        game
+          ? `${game.name} · zorunlu alanlar * ile işaretli`
+          : 'Zorunlu alanları (*) doldurun; kaydettikten sonra sitede görünür.'
+      }
+      icon={Gamepad2}
+      size="2xl"
+      closeOnOverlay={false}
+      dirty={dirty}
+      onSubmit={() => {
+        if (!saving) formRef.current?.requestSubmit();
+      }}
+      footer={
+        <>
+          <Button type="button" variant="secondary" size="md" onClick={requestClose} disabled={saving}>
+            İptal
+          </Button>
+          <Button type="submit" form={FORM_ID} variant="primary" size="md" loading={saving} disabled={uploading}>
+            {game ? 'Güncelle' : 'Kaydet'}
+          </Button>
+        </>
+      }
+    >
+      <form id={FORM_ID} ref={formRef} onSubmit={handleSubmit}>
+        {/* 1) Temel bilgiler */}
+        <AdminFormSection title="Temel bilgiler" description="Oyunun adı, kategorisi ve kaç kişiyle oynandığı.">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <AdminField label="Oyun adı" required>
+              <input
+                type="text"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className={adminInput}
+                placeholder="Örn: Saklambaç"
+                required
+              />
+            </AdminField>
+
+            <AdminField label="Kategori" required hint="Yeni kategori, Kategoriler sayfasından eklenir.">
+              <select
+                value={formData.category}
+                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                className={adminInput}
+                required
+              >
+                {options.length > 0 ? (
+                  options.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))
+                ) : (
+                  <>
+                    <option value="Kağıt Oyunları">Kağıt Oyunları</option>
+                    <option value="Masa Oyunları">Masa Oyunları</option>
+                    <option value="Kutu Oyunları">Kutu Oyunları</option>
+                    <option value="Zeka Oyunları">Zeka Oyunları</option>
+                    <option value="Dış Mekan">Dış Mekan</option>
+                    <option value="İç Mekan">İç Mekan</option>
+                  </>
+                )}
+              </select>
+            </AdminField>
+
+            <AdminField label="Oyuncu sayısı" required>
+              <input
+                type="text"
+                value={formData.players}
+                onChange={(e) => setFormData({ ...formData, players: e.target.value })}
+                className={adminInput}
+                placeholder="Örn: 3+ kişi"
+                required
+              />
+            </AdminField>
+
+            <AdminField label="Zorluk" required>
+              <select
+                value={formData.difficulty}
+                onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
+                className={adminInput}
+                required
+              >
+                <option value="Kolay">Kolay</option>
+                <option value="Orta">Orta</option>
+                <option value="Zor">Zor</option>
+              </select>
+            </AdminField>
+          </div>
+        </AdminFormSection>
+
+        {/* 2) Görseller */}
+        <AdminFormSection title="Görseller" description="Kapak zorunlu; galeri isteğe bağlı. Dosya başına en fazla 5MB.">
+          <div>
+            <FieldLabel required>Ana görsel (kapak)</FieldLabel>
+            <div className="flex items-start gap-3">
+              <div className="grid h-[72px] w-24 shrink-0 place-items-center overflow-hidden rounded-lg border border-warm-200 bg-warm-50 sm:h-24 sm:w-36">
+                {imagePreview ? (
+                  <img
+                    src={imagePreview}
+                    alt="Kapak önizleme"
+                    width="144"
+                    height="96"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <ImageIcon size={22} className="text-warm-300" />
+                )}
+              </div>
+              <div className="min-w-0 flex-1 space-y-2">
+                <input
+                  type="url"
+                  value={formData.image}
+                  onChange={(e) => {
+                    setFormData({ ...formData, image: e.target.value });
+                    setImagePreview(e.target.value);
+                  }}
+                  className={adminInput}
+                  placeholder="https://… adresi yapıştır veya dosya yükle"
+                  aria-label="Kapak görseli adresi"
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <label
+                    className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-warm-200 bg-white px-3 text-xs font-semibold text-warm-700 transition-colors hover:border-orange-300 hover:text-orange-700 ${
+                      uploading ? 'pointer-events-none opacity-60' : ''
+                    }`}
+                  >
+                    {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                    {uploading ? 'Yükleniyor...' : 'Bilgisayardan yükle'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleMainImageUpload}
+                      className="hidden"
+                      disabled={uploading}
+                    />
+                  </label>
+                  {needsWebpReupload(formData.image) && (
+                    <button
+                      type="button"
+                      onClick={reconvertCover}
+                      disabled={converting || uploading}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:opacity-60"
+                    >
+                      {converting ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
+                      {converting ? 'Çevriliyor...' : 'Yeniden yükle ve webp’e çevir'}
+                    </button>
+                  )}
+                </div>
+                {coverProblem && (
+                  <p className="flex items-start gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700">
+                    <AlertTriangle size={13} className="mt-px shrink-0" />
+                    {!formData.image
+                      ? 'Kapak boş. Kaydetmeden önce kendi görselini yükle.'
+                      : 'Bu adres stok, ortak ya da sitede olmayan bir dosya. Ziyaretçi üretilen kapağı görür. Kendi görselini yükle.'}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <FieldLabel>
+              Galeri resimleri
+              <span className="ml-1.5 font-normal text-warm-500">
+                (isteğe bağlı{formData.gallery?.length ? ` · ${formData.gallery.length} resim` : ''})
+              </span>
+            </FieldLabel>
+            <div className="flex flex-wrap gap-2">
+              {(formData.gallery || []).map((imgUrl, index) => (
+                <div key={index} className="group relative">
+                  <img
+                    src={imgUrl}
+                    alt={`Galeri ${index + 1}`}
+                    width="96"
+                    height="72"
+                    loading="lazy"
+                    className="h-[72px] w-24 rounded-lg border border-warm-200 object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveGalleryImage(imgUrl, index)}
+                    title="Resmi sil"
+                    aria-label="Resmi sil"
+                    className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-md bg-charcoal-900/70 text-white transition-colors hover:bg-rose-600"
+                  >
+                    <X size={13} />
+                  </button>
+                </div>
+              ))}
+              <label
+                className={`flex h-[72px] w-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-warm-300 text-center text-[11px] font-semibold text-warm-500 transition-colors hover:border-orange-400 hover:text-orange-600 ${
+                  uploading ? 'pointer-events-none opacity-60' : ''
+                }`}
+              >
+                {uploading ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
+                {uploading ? 'Yükleniyor...' : 'Resim ekle'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleGalleryUpload}
+                  className="hidden"
+                  disabled={uploading}
+                />
+              </label>
+            </div>
+            <p className="mt-1 text-xs text-warm-500">Birden fazla resmi aynı anda seçebilirsin.</p>
+          </div>
+        </AdminFormSection>
+
+        {/* 3) Açıklama ve kurallar */}
+        <AdminFormSection title="Açıklama ve kurallar" description="Oyun sayfasında görünen metinler.">
+          <div className="flex flex-col gap-2 rounded-lg border border-violet-100 bg-violet-50/60 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-violet-800">
+              Oyun adını yazdıktan sonra AI ile açıklama, kurallar ve ipuçları önerebilirsin.
+            </p>
+            <AiAssistButton
+              task={AI_TASKS.GAME_CONTENT}
+              payload={{
+                name: formData.name,
+                category: formData.category,
+                players: formData.players,
+              }}
+              disabled={!formData.name?.trim()}
+              className="shrink-0 self-start sm:self-auto"
+              onResult={(data) => {
+                setFormData((prev) => ({
+                  ...prev,
+                  shortDescription: data.shortDescription || prev.shortDescription,
+                  description: data.description || prev.description,
+                  rules: Array.isArray(data.rules) && data.rules.length ? data.rules : prev.rules,
+                  tips: Array.isArray(data.tips) && data.tips.length ? data.tips : prev.tips,
+                }));
+              }}
+            />
+          </div>
+
+          <AdminField label="Kısa açıklama" required hint={`${(formData.shortDescription || '').length} karakter · kartlarda ve aramada görünür`}>
+            <input
+              type="text"
+              value={formData.shortDescription}
+              onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
+              className={adminInput}
+              required
+            />
+          </AdminField>
+
+          <AdminField label="Detaylı açıklama" required>
+            <textarea
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              className={`${adminInput} min-h-[96px] resize-y`}
+              rows="4"
+              required
+            />
+          </AdminField>
+
+          <div>
+            <FieldLabel required action={<AddRowButton onClick={addRule}>Kural ekle</AddRowButton>}>
+              {isDigital ? 'Nasıl oynanır' : 'Oyun kuralları'}
+            </FieldLabel>
+            <ol className="space-y-1.5">
+              {formData.rules.map((rule, index) => (
+                <li key={index} className="flex items-center gap-1.5">
+                  <span className="w-5 shrink-0 text-right text-xs font-semibold tabular-nums text-warm-400">{index + 1}.</span>
+                  <input
+                    type="text"
+                    value={rule}
+                    onChange={(e) => handleRuleChange(index, e.target.value)}
+                    className={adminInput}
+                    placeholder={`Kural ${index + 1}`}
+                    required
+                  />
+                  {formData.rules.length > 1 && <RemoveRowButton onClick={() => removeRule(index)} label="Kuralı sil" />}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <FieldLabel required action={<AddRowButton onClick={addTip}>İpucu ekle</AddRowButton>}>
+              İpuçları
+            </FieldLabel>
+            <ol className="space-y-1.5">
+              {formData.tips.map((tip, index) => (
+                <li key={index} className="flex items-center gap-1.5">
+                  <span className="w-5 shrink-0 text-right text-xs font-semibold tabular-nums text-warm-400">{index + 1}.</span>
+                  <input
+                    type="text"
+                    value={tip}
+                    onChange={(e) => handleTipChange(index, e.target.value)}
+                    className={adminInput}
+                    placeholder={`İpucu ${index + 1}`}
+                    required
+                  />
+                  {formData.tips.length > 1 && <RemoveRowButton onClick={() => removeTip(index)} label="İpucunu sil" />}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </AdminFormSection>
+
+        {/* 4) Dijital oyun bilgileri (yalnız dijital kategorilerde) */}
+        <GameModalDigitalFields
+          category={formData.category}
+          digitalInfo={formData.digitalInfo}
+          onChange={(digitalInfo) => setFormData({ ...formData, digitalInfo })}
+        />
+
+        {/* 5) SEO */}
+        <AdminFormSection
+          title="SEO zenginleştirmeleri"
+          description="Google zengin sonuçları için. Hepsi isteğe bağlı."
+        >
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <AdminField
+              label={
+                <span className="inline-flex items-center gap-1">
+                  <PlayCircle size={13} className="text-orange-500" /> Video URL (YouTube/Vimeo)
+                </span>
+              }
+              hint="Video carousel sonuçlarına girer (VideoObject schema)."
+            >
+              <input
+                type="url"
+                value={formData.videoUrl}
+                onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
+                className={adminInput}
+                placeholder="https://youtube.com/watch?v=..."
+              />
+            </AdminField>
+
+            <AdminField
+              label={
+                <span className="inline-flex items-center gap-1">
+                  <Clock size={13} className="text-orange-500" /> Tahmini oyun süresi (dakika)
+                </span>
+              }
+              hint="Boş bırakırsan rozet ve schema'da gösterilmez."
+            >
+              <input
+                type="number"
+                min="1"
+                max="600"
+                value={formData.playTimeMinutes}
+                onChange={(e) => setFormData({ ...formData, playTimeMinutes: e.target.value })}
+                className={adminInput}
+                placeholder="Örn: 45"
+              />
+            </AdminField>
+
+            {formData.videoUrl && (
+              <AdminField label="Video başlığı (opsiyonel)" className="sm:col-span-2">
+                <input
+                  type="text"
+                  value={formData.videoTitle}
+                  onChange={(e) => setFormData({ ...formData, videoTitle: e.target.value })}
+                  className={adminInput}
+                  placeholder="Boş bırakırsan oyun adından otomatik üretilir"
+                />
+              </AdminField>
+            )}
+          </div>
+
+          <div>
+            <FieldLabel action={<AddRowButton onClick={addFaq}>Soru ekle</AddRowButton>}>
+              <span className="inline-flex items-center gap-1">
+                <HelpCircle size={13} className="text-orange-500" /> Sık sorulan sorular (FAQ)
+                {formData.faq.length > 0 && <span className="font-normal text-warm-500">· {formData.faq.length}</span>}
+              </span>
+            </FieldLabel>
+            <p className="mb-2 text-xs text-warm-500">
+              FAQPage rich snippet'i için. Eklediğin sorular Google sonuçlarında öne çıkan kutucuk olarak görünebilir.
+            </p>
+            {formData.faq.length === 0 ? (
+              <p className="rounded-lg border border-dashed border-warm-200 px-3 py-3 text-center text-xs text-warm-400">
+                Henüz soru yok. "Soru ekle" ile başla.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {formData.faq.map((item, index) => (
+                  <div key={index} className="flex gap-2 rounded-lg border border-warm-200 bg-[#faf9f7] p-2">
+                    <span className="mt-2 w-5 shrink-0 text-right text-xs font-semibold tabular-nums text-warm-400">{index + 1}.</span>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <input
+                        type="text"
+                        value={item.question || ''}
+                        onChange={(e) => handleFaqChange(index, 'question', e.target.value)}
+                        className={adminInput}
+                        placeholder="Soru (örn: Bu oyunda kaç kart kullanılır?)"
+                        aria-label={`Soru ${index + 1}`}
+                      />
+                      <textarea
+                        value={item.answer || ''}
+                        onChange={(e) => handleFaqChange(index, 'answer', e.target.value)}
+                        className={`${adminInput} resize-y`}
+                        rows="2"
+                        placeholder="Cevap (kısa ve net olsun, Google için ideal)"
+                        aria-label={`Cevap ${index + 1}`}
+                      />
+                    </div>
+                    <RemoveRowButton onClick={() => removeFaq(index)} label="Bu soruyu sil" />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <GameSeoPreview formData={formData} />
+        </AdminFormSection>
+      </form>
+    </Modal>
+  );
+}
+
+export default GameModal;

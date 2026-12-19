@@ -7,6 +7,7 @@ import { useMemo } from 'react';
  *  size: cap (px)
  *  thickness: halka kalinligi
  *  centerLabel/centerValue: ortada gosterilecek bilgi
+ *  showLegend: alttaki renk listesini goster (default true)
  */
 function Donut({
   data = [],
@@ -15,6 +16,7 @@ function Donut({
   centerLabel = 'Toplam',
   centerValue,
   className = '',
+  showLegend = true,
 }) {
   const total = useMemo(() => data.reduce((s, d) => s + (d.value || 0), 0), [data]);
   const radius = (size - thickness) / 2;
@@ -50,7 +52,7 @@ function Donut({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#f5f5f4"
+            stroke="#f1eee9"
             strokeWidth={thickness}
           />
           {total > 0 &&
@@ -72,15 +74,18 @@ function Donut({
             ))}
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <div className="text-2xl font-bold tracking-tight text-charcoal-900">{display}</div>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-warm-500">
+          <div className={`${size < 140 ? 'text-base' : 'text-xl'} font-extrabold tabular-nums text-charcoal-900`}>
+            {display}
+          </div>
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-warm-500">
             {centerLabel}
           </div>
         </div>
       </div>
 
-      <div className="grid w-full gap-1.5 text-sm">
-        {data.map((d, i) => (
+      {showLegend && (
+        <div className="grid w-full gap-1 text-[13px]">
+          {data.map((d, i) => (
           <div key={i} className="flex items-center justify-between gap-3 text-warm-700">
             <div className="flex min-w-0 items-center gap-2">
               <span
@@ -96,8 +101,9 @@ function Donut({
               </span>
             </div>
           </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,18 +1,77 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../../lib/supabase';
-import {
-  Users,
-  RefreshCw,
-  Calendar,
-  Ban,
-  CheckCircle,
-  Loader2,
-  ShieldOff,
-  ShieldCheck,
-} from 'lucide-react';
+import { Users, RefreshCw, Ban, CheckCircle, Loader2, ArrowUpDown, ChevronDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useConfirm, Button } from '../ui';
-import { AdminToolbar, AdminSearchInput, AdminFilterSelect } from './adminUi';
+import {
+  AdminToolbar,
+  AdminSearchInput,
+  AdminFilterSelect,
+  AdminTableWrap,
+  AdminPagination,
+  AdminEmpty,
+  AdminBadge,
+  AdminIconButton,
+} from './adminUi';
+import { usePagination } from './usePagination';
+
+const GENDER_LABEL = { male: 'Erkek', female: 'Kadın', other: 'Diğer' };
+
+const SORTS = {
+  newest: (a, b) => new Date(b.created_at) - new Date(a.created_at),
+  oldest: (a, b) => new Date(a.created_at) - new Date(b.created_at),
+  name: (a, b) => (a.full_name || a.email || '').localeCompare(b.full_name || b.email || '', 'tr'),
+};
+
+/** Sıralama seçici — filtre gibi turuncu yanmaz, ama aynı ölçüde durur. */
+function SortSelect({ value, onChange, children }) {
+  return (
+    <div className="relative min-w-[9rem] flex-1 sm:flex-none">
+      <ArrowUpDown size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-warm-400" />
+      <select
+        value={value}
+        onChange={onChange}
+        aria-label="Sıralama"
+        className="h-9 w-full appearance-none rounded-lg border border-warm-200 bg-white pl-8 pr-7 text-[13px] font-semibold text-charcoal-900 transition-colors hover:border-warm-300 focus:outline-none"
+      >
+        {children}
+      </select>
+      <ChevronDown size={13} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-warm-400" />
+    </div>
+  );
+}
+
+function UserAvatar({ user }) {
+  if (user.avatar_url) {
+    return (
+      <img
+        width="28"
+        height="28"
+        src={user.avatar_url}
+        alt={user.full_name || ''}
+        loading="lazy"
+        className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-warm-200"
+      />
+    );
+  }
+  return (
+    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-orange-100 text-[11px] font-bold text-orange-700">
+      {(user.full_name?.[0] || user.email?.[0] || '?').toUpperCase()}
+    </span>
+  );
+}
+
+function StatusBadge({ banned }) {
+  return banned ? (
+    <AdminBadge tone="red" dot>
+      Engelli
+    </AdminBadge>
+  ) : (
+    <AdminBadge tone="green" dot>
+      Aktif
+    </AdminBadge>
+  );
+}
 
 function UserManager() {
   const confirm = useConfirm();
@@ -20,6 +79,8 @@ function UserManager() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState('all'); // all | active | banned
+  const [gender, setGender] = useState('all');
+  const [sortBy, setSortBy] = useState('newest');
 
   const loadUsers = async () => {
     setLoading(true);
@@ -78,20 +139,36 @@ function UserManager() {
   }, [users]);
 
   const filteredUsers = useMemo(() => {
-    const q = searchTerm.toLowerCase();
-    return users.filter((u) => {
+    const q = searchTerm.trim().toLocaleLowerCase('tr-TR');
+    const list = users.filter((u) => {
       if (filter === 'active' && u.is_banned) return false;
       if (filter === 'banned' && !u.is_banned) return false;
+      if (gender !== 'all') {
+        if (gender === 'none' ? GENDER_LABEL[u.gender] : u.gender !== gender) return false;
+      }
       if (!q) return true;
       return (
-        u.email?.toLowerCase().includes(q) ||
-        u.full_name?.toLowerCase().includes(q)
+        u.email?.toLocaleLowerCase('tr-TR').includes(q) ||
+        u.full_name?.toLocaleLowerCase('tr-TR').includes(q)
       );
     });
-  }, [users, searchTerm, filter]);
+    return [...list].sort(SORTS[sortBy] || SORTS.newest);
+  }, [users, searchTerm, filter, gender, sortBy]);
+
+  const pager = usePagination(filteredUsers, { resetKey: `${searchTerm}|${filter}|${gender}|${sortBy}` });
+
+  const hasActiveFilters = Boolean(searchTerm) || filter !== 'all' || gender !== 'all';
+  const clearFilters = () => {
+    setSearchTerm('');
+    setFilter('all');
+    setGender('all');
+  };
+
+  const fmtDate = (d) =>
+    new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <AdminToolbar
         search={
           <AdminSearchInput
@@ -101,217 +178,139 @@ function UserManager() {
           />
         }
         filters={
-          <AdminFilterSelect
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            aria-label="Kullanıcı durumu"
-          >
-            <option value="all">Tümü ({counts.total})</option>
-            <option value="active">Aktif ({counts.active})</option>
-            <option value="banned">Engelli ({counts.banned})</option>
-          </AdminFilterSelect>
+          <>
+            <AdminFilterSelect
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              aria-label="Kullanıcı durumu"
+            >
+              <option value="all">Tümü ({counts.total})</option>
+              <option value="active">Aktif ({counts.active})</option>
+              <option value="banned">Engelli ({counts.banned})</option>
+            </AdminFilterSelect>
+            <AdminFilterSelect value={gender} onChange={(e) => setGender(e.target.value)} aria-label="Cinsiyet">
+              <option value="all">Tüm cinsiyetler</option>
+              <option value="male">Erkek</option>
+              <option value="female">Kadın</option>
+              <option value="other">Diğer</option>
+              <option value="none">Belirtilmemiş</option>
+            </AdminFilterSelect>
+            <SortSelect value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <option value="newest">En yeni kayıt</option>
+              <option value="oldest">En eski kayıt</option>
+              <option value="name">İsim (A–Z)</option>
+            </SortSelect>
+          </>
         }
+        onClear={clearFilters}
+        hasActiveFilters={hasActiveFilters}
+        resultCount={loading ? null : filteredUsers.length}
         actions={
           <Button
             type="button"
             variant="secondary"
-            size="md"
+            size="sm"
             iconLeft={RefreshCw}
             onClick={loadUsers}
+            loading={loading}
           >
             Yenile
           </Button>
         }
       />
 
-      {loading ? (
-        <div className="flex items-center justify-center rounded-2xl border border-warm-200/60 bg-white p-20 shadow-soft">
-          <Loader2 size={28} className="animate-spin text-orange-500" />
+      {loading && users.length === 0 ? (
+        <div className="flex h-48 items-center justify-center rounded-2xl border border-warm-200/70 bg-white">
+          <Loader2 size={22} className="animate-spin text-orange-500" />
         </div>
       ) : filteredUsers.length === 0 ? (
-        <div className="rounded-2xl border border-warm-200/60 bg-white p-16 text-center shadow-soft">
-          <Users size={28} className="mx-auto mb-2 text-warm-400" />
-          <p className="text-sm font-semibold text-warm-700">Kullanıcı bulunamadı</p>
-        </div>
+        <AdminEmpty
+          icon={Users}
+          title="Kullanıcı bulunamadı"
+          description={hasActiveFilters ? 'Filtreleri değiştirip tekrar deneyin.' : undefined}
+          action={
+            hasActiveFilters ? (
+              <Button variant="secondary" size="sm" onClick={clearFilters}>
+                Filtreleri temizle
+              </Button>
+            ) : null
+          }
+        />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-warm-200/60 bg-white shadow-soft">
-          <div className="hidden overflow-x-auto md:block">
-            <table className="w-full">
-              <thead className="border-b border-warm-200 bg-cream-50">
-                <tr>
-                  <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-warm-600">
-                    Kullanıcı
-                  </th>
-                  <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-warm-600">
-                    Profil
-                  </th>
-                  <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-warm-600">
-                    Kayıt
-                  </th>
-                  <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-warm-600">
-                    Durum
-                  </th>
-                  <th className="px-4 py-3 text-right text-[11px] font-bold uppercase tracking-wider text-warm-600">
-                    İşlem
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredUsers.map((user) => (
-                  <tr
-                    key={user.id}
-                    className="border-b border-warm-100 transition-colors hover:bg-cream-50"
-                  >
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        {user.avatar_url ? (
-                          <img width="64" height="64"
-                            src={user.avatar_url}
-                            alt={user.full_name || ''}
-                            loading="lazy"
-                            className="h-10 w-10 rounded-full object-cover ring-2 ring-warm-200"
-                          />
-                        ) : (
-                          <div className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-orange-500 to-red-500 text-sm font-bold text-white shadow-soft">
-                            {(user.full_name?.[0] || user.email?.[0] || '?').toUpperCase()}
-                          </div>
-                        )}
-                        <div className="min-w-0">
-                          <div className="truncate text-sm font-semibold text-charcoal-900">
-                            {user.full_name || 'İsimsiz'}
-                          </div>
-                          <div className="truncate text-xs text-warm-500">{user.email}</div>
-                        </div>
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          {/* Masaüstü tablo */}
+          <table className="hidden md:table">
+            <thead>
+              <tr>
+                <th>Kullanıcı</th>
+                <th>Doğum yılı</th>
+                <th>Cinsiyet</th>
+                <th>Kayıt</th>
+                <th>Durum</th>
+                <th>
+                  <span className="block text-right">İşlem</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {pager.items.map((user) => (
+                <tr key={user.id}>
+                  <td className="max-w-[22rem]">
+                    <div className="flex items-center gap-2.5">
+                      <UserAvatar user={user} />
+                      <div className="min-w-0">
+                        <div className="truncate font-semibold text-charcoal-900">{user.full_name || 'İsimsiz'}</div>
+                        <div className="truncate text-[11px] text-warm-500">{user.email}</div>
                       </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-col gap-0.5 text-xs">
-                        <span className="inline-flex items-center gap-1 text-warm-700">
-                          <Calendar size={11} className="text-warm-400" />
-                          {user.birth_year || '—'}
-                        </span>
-                        <span className="text-warm-500">
-                          {user.gender === 'male'
-                            ? 'Erkek'
-                            : user.gender === 'female'
-                              ? 'Kadın'
-                              : user.gender === 'other'
-                                ? 'Diğer'
-                                : '—'}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-warm-600">
-                      {new Date(user.created_at).toLocaleDateString('tr-TR', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                      })}
-                    </td>
-                    <td className="px-4 py-3">
-                      {user.is_banned ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
-                          <ShieldOff size={11} />
-                          Engelli
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-                          <ShieldCheck size={11} />
-                          Aktif
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <button
-                        type="button"
+                    </div>
+                  </td>
+                  <td className="tabular-nums text-warm-700">{user.birth_year || '—'}</td>
+                  <td className="text-warm-700">{GENDER_LABEL[user.gender] || '—'}</td>
+                  <td className="whitespace-nowrap text-xs tabular-nums text-warm-600">{fmtDate(user.created_at)}</td>
+                  <td>
+                    <StatusBadge banned={user.is_banned} />
+                  </td>
+                  <td>
+                    <div className="flex justify-end">
+                      <AdminIconButton
+                        icon={user.is_banned ? CheckCircle : Ban}
+                        label={user.is_banned ? 'Engeli Aç' : 'Engelle'}
+                        tone={user.is_banned ? 'success' : 'danger'}
                         onClick={() => handleBanUser(user.id, user.is_banned)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                          user.is_banned
-                            ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                            : 'bg-rose-100 text-rose-700 hover:bg-rose-200'
-                        }`}
-                      >
-                        {user.is_banned ? (
-                          <>
-                            <CheckCircle size={12} />
-                            Engeli Aç
-                          </>
-                        ) : (
-                          <>
-                            <Ban size={12} />
-                            Engelle
-                          </>
-                        )}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      />
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-          {/* Mobil */}
-          <div className="space-y-2.5 p-3 md:hidden">
-            {filteredUsers.map((user) => (
-              <div
-                key={user.id}
-                className="rounded-xl border border-warm-200/60 bg-cream-50 p-3"
-              >
-                <div className="flex items-start gap-3">
-                  {user.avatar_url ? (
-                    <img width="64" height="64"
-                      src={user.avatar_url}
-                      alt={user.full_name || ''}
-                      loading="lazy"
-                      className="h-11 w-11 rounded-full object-cover ring-2 ring-warm-200"
-                    />
-                  ) : (
-                    <div className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-orange-500 to-red-500 text-sm font-bold text-white shadow-soft">
-                      {(user.full_name?.[0] || user.email?.[0] || '?').toUpperCase()}
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-bold text-charcoal-900">
+          {/* Mobil liste */}
+          <ul className="divide-y divide-warm-100 md:hidden">
+            {pager.items.map((user) => (
+              <li key={user.id} className="flex items-center gap-2.5 px-3 py-2">
+                <UserAvatar user={user} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate text-[13px] font-semibold text-charcoal-900">
                       {user.full_name || 'İsimsiz'}
-                    </div>
-                    <div className="truncate text-xs text-warm-500">{user.email}</div>
-                    <div className="mt-1.5 flex items-center gap-2 text-[11px]">
-                      {user.is_banned ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-1.5 py-0.5 font-bold text-rose-700">
-                          <ShieldOff size={10} />
-                          Engelli
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-700">
-                          <ShieldCheck size={10} />
-                          Aktif
-                        </span>
-                      )}
-                      <span className="text-warm-500">
-                        {new Date(user.created_at).toLocaleDateString('tr-TR')}
-                      </span>
-                    </div>
+                    </span>
+                    <StatusBadge banned={user.is_banned} />
+                  </div>
+                  <div className="truncate text-[11px] text-warm-500">
+                    {user.email} · {new Date(user.created_at).toLocaleDateString('tr-TR')}
                   </div>
                 </div>
-                <button
-                  type="button"
+                <AdminIconButton
+                  icon={user.is_banned ? CheckCircle : Ban}
+                  label={user.is_banned ? 'Engeli Aç' : 'Engelle'}
+                  tone={user.is_banned ? 'success' : 'danger'}
                   onClick={() => handleBanUser(user.id, user.is_banned)}
-                  className={`mt-2.5 w-full rounded-lg py-2 text-xs font-bold transition-colors ${
-                    user.is_banned
-                      ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                      : 'bg-rose-100 text-rose-700 hover:bg-rose-200'
-                  }`}
-                >
-                  {user.is_banned ? 'Engeli Aç' : 'Engelle'}
-                </button>
-              </div>
+                />
+              </li>
             ))}
-          </div>
-
-          <div className="border-t border-warm-200/60 bg-cream-50 px-5 py-3 text-xs font-semibold text-warm-600">
-            Toplam {filteredUsers.length} kullanıcı gösteriliyor
-          </div>
-        </div>
+          </ul>
+        </AdminTableWrap>
       )}
     </div>
   );
