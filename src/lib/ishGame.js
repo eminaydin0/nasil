@@ -39,6 +39,53 @@ export function sanitizeTable(raw, hostId) {
     checks: sanitizeChecks(value.checks),
     // Sonuç gösterimi: -1 "cevaplar alındı", 0..n-1 kategori kategori, n tur özeti
     reveal: Number.isInteger(value.reveal) ? Math.max(-1, Math.min(base.categories.length, value.reveal)) : -1,
+    // "Stop" diyen ilk kişi ve bitirenler: biri bitirince süre kısalır, herkes bitirince tur kapanır
+    stopBy: typeof value.stopBy === 'string' ? value.stopBy : null,
+    done: keyList(value.done).filter((id) => id === 'kagit' || players.some((p) => p.id === id)),
+    // Tur arası: "hazırım" diyenler; herkes hazırsa startsAt'te (masayı kuranın saati) yeni harf çekilir
+    ready: keyList(value.ready).filter((id) => players.some((p) => p.id === id)),
+    startsAt: phase === 'score' ? Number(value.startsAt) || 0 : 0,
+  };
+}
+
+/** Herkes hazır dedikten sonra yeni harfe kadar geçen süre. */
+export const START_DELAY = 5000;
+
+/**
+ * Tur arasında bir oyuncu hazır dedi (ya da vazgeçti). `needed` beklenen oyuncu kimlikleri:
+ * hepsi hazırsa 5 saniyelik geri sayım başlar. Geri sayım başladıktan sonra değişmez.
+ */
+export function setReady(table, id, on, needed, now) {
+  if (table.phase !== 'score' || table.startsAt || !table.players.some((p) => p.id === id)) return table;
+  const ready = on ? [...new Set([...table.ready, id])] : table.ready.filter((x) => x !== id);
+  const all = needed.length > 0 && needed.every((n) => ready.includes(n));
+  return { ...table, ready, startsAt: all ? now + START_DELAY : 0 };
+}
+
+/** Masayı kuran beklemeden geri sayımı başlatır. */
+export function startSoon(table, now) {
+  if (table.phase !== 'score' || table.startsAt) return table;
+  return { ...table, startsAt: now + START_DELAY };
+}
+
+/** Biri bitirince kalan süre en çok tur süresinin yarısı olur (90 sn'lik turda 45 sn). */
+export const rushSeconds = (duration) => Math.ceil(duration / 2);
+
+/**
+ * Bir oyuncu "Stop! Bitirdim" dedi. Tur hemen bitmez: kalan süre turun yarısından
+ * fazlaysa yarıya iner, diğerleri yazmaya devam eder. Telefondan oynayan herkes
+ * bitirdiyse tur kapanır. Kâğıt modunda id 'kagit' olur: ikinci basışta tur kapanır.
+ */
+export function callStop(table, id, now) {
+  if (table.phase !== 'write') return table;
+  if (id === 'kagit' && table.stopBy) return { ...table, phase: 'check' };
+  const done = table.done.includes(id) ? table.done : [...table.done, id];
+  if (id !== 'kagit' && table.players.every((p) => done.includes(p.id))) return { ...table, done, phase: 'check' };
+  return {
+    ...table,
+    done,
+    stopBy: table.stopBy || id,
+    endsAt: Math.min(table.endsAt || Infinity, now + rushSeconds(table.duration) * 1000),
   };
 }
 
@@ -98,11 +145,17 @@ export function nextLetter(table, now, rng = Math.random) {
     accepted: [],
     checks: {},
     reveal: -1,
+    stopBy: null,
+    done: [],
+    ready: [],
+    startsAt: 0,
   };
 }
 
 export function submit(table, id, answers) {
   if (!['write', 'check'].includes(table.phase) || !table.players.some((p) => p.id === id)) return table;
+  // Bitirdim diyen, tur sürerken cevabını değiştiremez
+  if (table.phase === 'write' && table.done.includes(id) && table.answers[id]) return table;
   return { ...table, answers: { ...table.answers, [id]: cleanAnswers(answers, table.categories.length) } };
 }
 
@@ -196,9 +249,9 @@ export function roundScores(table) {
 export function closeRound(table, manual = null) {
   const auto = manual ? null : roundScores(table);
   const scores = Object.fromEntries(table.players.map((p, i) => [p.id, manual ? Number(manual[i]) || 0 : auto[p.id].total]));
-  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1 };
+  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1, ready: [], startsAt: 0 };
 }
 
 export function freshGame(table) {
-  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1 };
+  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1, ready: [], startsAt: 0 };
 }

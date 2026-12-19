@@ -8,8 +8,9 @@ import JoinRoom from '../ui/JoinRoom';
 import ChatDock from '../ui/ChatDock';
 import { useChat } from '../ui/useChat';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
-import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles } from './IshViews';
+import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles, StopNews } from './IshViews';
 import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
+import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
 
 const SEAT_KEY = 'kuraline_ish_koltuk_v1';
@@ -22,6 +23,7 @@ export default function IshGuest({ code, onLeave }) {
     return seat?.code === code ? seat.name : '';
   });
   const [table, setTable] = useState(null);
+  const [startAt, setStartAt] = useState(0); // geri sayımın bittiği an, bu telefonun saatiyle
   const [values, setValues] = useDraft(table);
   const timer = useCountdown();
   const seated = table?.players.filter((p) => p.kind !== 'local') || [];
@@ -41,8 +43,10 @@ export default function IshGuest({ code, onLeave }) {
       if (chat.handle(msg) || msg.type !== 'state') return;
       const next = sanitizeTable(msg.table, '');
       if (next.phase !== 'write') timer.stop();
-      else if (next.round !== table?.round || table.phase !== 'write') timer.start(Math.max(1, Number(msg.left) || 1));
+      else if (next.round !== table?.round || table.phase !== 'write' || next.endsAt !== table.endsAt) timer.start(Math.max(1, Number(msg.left) || 1));
       setTable(next);
+      // Yalnız sayım başlarken ya da biterken güncellenir; her yayında kaymasın
+      setStartAt((prev) => (!next.startsAt ? 0 : prev || Date.now() + Math.max(0, Number(msg.startIn) || 0)));
     },
   });
   useWakeLock(Boolean(name));
@@ -127,7 +131,14 @@ export default function IshGuest({ code, onLeave }) {
             count={table.categories.length}
             filled={table.categories.filter((_, i) => values[i]?.trim()).length}
           />
-          <AnswerSheet table={table} values={values} onChange={setValues} onDone={() => send({ type: 'answers', id, round, answers: values, stop: true })} />
+          <StopNews table={table} me={id} />
+          <AnswerSheet
+            table={table}
+            values={values}
+            onChange={setValues}
+            done={table.done.includes(id)}
+            onDone={() => send({ type: 'answers', id, round, answers: values, stop: true })}
+          />
         </>
       ) : table.phase === 'check' ? (
         table.reveal < 0 ? (
@@ -160,8 +171,17 @@ export default function IshGuest({ code, onLeave }) {
         </>
       ) : (
         <>
-          <p className="tk-title">{table.phase === 'over' ? 'Oyun bitti' : 'Sıradaki harf bekleniyor'}</p>
+          {table.phase === 'over' ? <p className="tk-title">Oyun bitti</p> : null}
           <ScoreTiles table={table} />
+          {table.phase === 'score' ? (
+            <ReadyPanel
+              table={table}
+              me={id}
+              needed={table.players.filter((p) => p.kind !== 'remote' || online.includes(p.id)).map((p) => p.id)}
+              until={startAt}
+              onReady={(on) => send({ type: 'ready', id, round: table.round, on })}
+            />
+          ) : null}
           <RoundTable table={table} />
         </>
       )}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Plus, Printer, QrCode, Settings2, X } from 'lucide-react';
 import { ALPHABET, DEFAULT_CATEGORIES, DURATIONS, EXTRA_CATEGORIES, MAX_CATEGORIES, addCategory, leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { MAX_SEATS, closeRound, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
+import { MAX_SEATS, callStop, closeRound, setReady, startSoon, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
 import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet, Switch } from '../ui/kit';
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
@@ -14,8 +14,9 @@ import { useChat } from '../ui/useChat';
 import ShareSheet from '../ui/ShareSheet';
 import ScoreSheet from '../scorepad/ScoreSheet';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
-import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles } from './IshViews';
+import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles, StopNews } from './IshViews';
 import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
+import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
 import { useWordChecks } from './useWordChecks';
 
@@ -37,6 +38,8 @@ export default function IshHost({ onPrint }) {
 
   const stop = () => setTable((t) => (t.phase === 'write' ? { ...t, phase: 'check' } : t));
   const timer = useCountdown({ onFinish: stop });
+  // Bitirdim: süre yarıya iner, tur hemen kapanmaz
+  const finish = (id, answers) => setTable((t) => callStop(answers ? submit(t, id, answers) : t, id, Date.now()));
   useWakeLock(phase === 'write' || phase === 'check');
   const words = useWordChecks(table, setTable);
 
@@ -52,7 +55,14 @@ export default function IshHost({ onPrint }) {
     send: (message) => sendRef.current?.(message),
   });
 
-  const publish = (t) => ({ type: 'state', table: t, left: Math.max(0, Math.round((t.endsAt - Date.now()) / 1000)) });
+  const publish = (t) => ({
+    type: 'state',
+    table: t,
+    left: Math.max(0, Math.round((t.endsAt - Date.now()) / 1000)),
+    // Geri sayım misafirin saatine göre kalan milisaniyeyle gider
+    startIn: t.startsAt ? Math.max(0, t.startsAt - Date.now()) : 0,
+  });
+  const neededRef = useRef([]);
   const { status, online, send } = useRoom({
     kind: 'ish',
     code: paper ? null : table.room,
@@ -67,16 +77,30 @@ export default function IshHost({ onPrint }) {
       if (msg.type === 'answers' && msg.round === round) {
         setTable((t) => {
           const next = submit(t, msg.id, msg.answers);
-          return msg.stop && next.phase === 'write' ? { ...next, phase: 'check' } : next;
+          return msg.stop ? callStop(next, msg.id, Date.now()) : next;
         });
       }
+      if (msg.type === 'ready' && msg.round === round) setTable((t) => setReady(t, msg.id, Boolean(msg.on), neededRef.current, Date.now()));
       if (msg.type === 'leave') setTable((t) => unseat(t, msg.id));
     },
   });
 
+  // Tur arası hazır kontrolü: bağlı olan herkes (ve masayı kuran) hazır demeli
+  const needed = players.filter((p) => p.kind !== 'remote' || online.includes(p.id)).map((p) => p.id);
   useEffect(() => {
     sendRef.current = send;
-  }, [send]);
+    neededRef.current = needed;
+  });
+  const readyMode = !paper && remotes && phase === 'score';
+  const { startsAt } = table;
+  useEffect(() => {
+    if (phase !== 'score' || !startsAt) return undefined;
+    const timer = window.setTimeout(() => {
+      window.scrollTo({ top: 0 });
+      setTable((t) => (t.phase === 'score' && t.startsAt ? nextLetter(t, Date.now()) : t));
+    }, Math.max(0, startsAt - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [phase, startsAt, setTable]);
   const crowd = online.length;
   useEffect(() => {
     if (status === 'open') send(publish(table));
@@ -90,8 +114,8 @@ export default function IshHost({ onPrint }) {
       return;
     }
     startTimer(Math.max(1, Math.round((table.endsAt - Date.now()) / 1000)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- tur başına bir kez
-  }, [phase, round]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tur başına ve süre kısalınca bir kez
+  }, [phase, round, table.endsAt]);
 
   // Tur bitince kendi cevaplarını da masaya koyar
   const pending = phase === 'check' && !paper && me && !table.answers[me.id];
@@ -265,12 +289,13 @@ export default function IshHost({ onPrint }) {
           count={paper ? 0 : table.categories.length}
           filled={table.categories.filter((_, i) => values[i]?.trim()).length}
         />
+        <StopNews table={table} />
         {paper ? (
-          <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={stop}>
-            Stop! Biri bitirdi
+          <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => finish('kagit')}>
+            {table.stopBy ? 'Herkes bitirdi, kalemler bırakılsın' : 'Stop! Biri bitirdi'}
           </button>
         ) : (
-          <AnswerSheet table={table} values={values} onChange={setValues} onDone={stop} />
+          <AnswerSheet table={table} values={values} onChange={setValues} onDone={() => finish(me.id, values)} done={table.done.includes(me?.id)} />
         )}
         {dock}
       </div>
@@ -328,10 +353,25 @@ export default function IshHost({ onPrint }) {
         </p>
       ) : null}
       <ScoreTiles table={table} />
+      {readyMode ? (
+        <ReadyPanel
+          table={table}
+          me={hostId}
+          needed={needed}
+          until={startsAt}
+          onReady={(on) => setTable(setReady(table, hostId, on, needed, Date.now()))}
+          onForce={() => {
+            unlockAudio();
+            setTable(startSoon(table, Date.now()));
+          }}
+        />
+      ) : null}
       <div className="tk-row">
-        <button type="button" className="tk-btn tk-btn--main tk-btn--big" style={{ flex: '2 1 12rem' }} onClick={() => (over ? setTable(freshGame(table)) : go())}>
-          {over ? 'Yeni oyun' : 'Sıradaki harf'}
-        </button>
+        {readyMode ? null : (
+          <button type="button" className="tk-btn tk-btn--main tk-btn--big" style={{ flex: '2 1 12rem' }} onClick={() => (over ? setTable(freshGame(table)) : go())}>
+            {over ? 'Yeni oyun' : 'Sıradaki harf'}
+          </button>
+        )}
         <button type="button" className="tk-btn tk-btn--wa tk-btn--big tk-grow" onClick={() => setSheet('share')}>
           <MessageCircle size={18} aria-hidden />
           Gruba at

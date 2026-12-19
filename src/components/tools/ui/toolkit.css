@@ -511,3 +511,35 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
   .tk-floater { bottom: 30vh; animation: tk-float-still 2.8s linear forwards !important; }
 }
 @keyframes tk-float-still { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* — İsim Şehir: biri bitirdi, süre kısaldı — */
+.ish-stop { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.95rem; border-radius: 14px; border: 1px solid rgba(255, 107, 26, 0.55); background: linear-gradient(100deg, rgba(255, 107, 26, 0.22), rgba(255, 107, 26, 0.08)); color: #ffe2cf; animation: ish-stop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.ish-stop svg { flex: none; color: var(--tk-accent); animation: ish-wave 1.2s ease-in-out 2; transform-origin: 70% 90%; }
+.ish-stop div { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.ish-stop strong { font-size: 1.02rem; font-weight: 800; color: var(--tk-text); }
+.ish-stop span { font-size: 0.86rem; font-weight: 600; line-height: 1.35; }
+.tk-answer input[readonly] { opacity: 0.75; }
+@keyframes ish-stop-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes ish-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(12deg); } }
+
+/* — İsim Şehir: tur arası hazır kontrolü ve geri sayım — */
+.ish-ready { display: flex; flex-direction: column; gap: 0.7rem; padding: 1rem; border-radius: 18px; border: 1px solid var(--tk-line-strong); background: var(--tk-surface); animation: ish-up 0.35s ease-out; }
+.ish-ready-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.ish-ready-head strong { font-size: 1.08rem; font-weight: 800; }
+.ish-ready-head span { flex: none; color: var(--tk-dim); font-size: 0.9rem; font-weight: 700; }
+.ish-ready-head b { color: var(--tk-good); font-size: 1.1rem; }
+.ish-ready-list { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.ish-ready-list li { display: flex; align-items: center; gap: 0.6rem; min-height: 46px; padding: 0.3rem 0.7rem 0.3rem 0.35rem; border-radius: 13px; border: 1px solid var(--tk-line); background: rgba(0, 0, 0, 0.22); transition: border-color 0.2s, background 0.2s; }
+.ish-ready-list li.is-on { border-color: rgba(79, 191, 125, 0.55); background: rgba(79, 191, 125, 0.12); }
+.ish-ready-list li.is-away { opacity: 0.5; }
+.ish-ready-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.ish-ready-name small { color: var(--tk-dim); font-weight: 600; }
+.ish-ready-mark { flex: none; display: inline-flex; align-items: center; color: var(--tk-dim); font-size: 0.8rem; font-weight: 600; }
+.ish-ready-list li.is-on .ish-ready-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tk-good); color: #08210f; animation: ish-pop 0.3s ease-out; }
+.ish-ready-btn--on { background: rgba(79, 191, 125, 0.16); border-color: rgba(79, 191, 125, 0.6); color: #c9f2d8; }
+
+.ish-go { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.6rem 1rem 1.8rem; border-radius: 20px; border: 1px solid rgba(255, 107, 26, 0.5); background: radial-gradient(circle at 50% 60%, rgba(255, 107, 26, 0.25), var(--tk-surface) 70%); overflow: hidden; }
+.ish-go small { color: #ffd9c2; font-size: 0.92rem; font-weight: 700; }
+.ish-go-num { display: grid; place-items: center; width: 6.5rem; height: 7.2rem; border-radius: 18px; background: var(--tk-ivory); color: var(--tk-ivory-ink); box-shadow: inset 0 -6px 0 var(--tk-ivory-edge), 0 14px 32px rgba(0, 0, 0, 0.45); font-size: 4.6rem; font-weight: 900; line-height: 1; animation: ish-go-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.ish-go-ring { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: var(--tk-accent); transform-origin: left; transform: scaleX(var(--p)); transition: transform 1s linear; }
+@keyframes ish-go-pop { 0% { opacity: 0.2; transform: scale(1.6) rotate(-6deg); } 100% { opacity: 1; transform: none; } }

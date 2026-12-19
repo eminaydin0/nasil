@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { closeRound, nextLetter, roundScores, sanitizeTable, seat, startsWith, submit, toggleReject } from '../src/lib/ishGame.js';
+import { START_DELAY, callStop, closeRound, nextLetter, roundScores, sanitizeTable, seat, setReady, startSoon, startsWith, submit, toggleReject } from '../src/lib/ishGame.js';
 import { playerTotal } from '../src/lib/isimSehirHayvan.js';
 
 function table() {
@@ -63,4 +63,57 @@ test('sohbet varsayılan açık, kapatılınca kapalı kalır', () => {
   assert.equal(sanitizeTable({}, 'a').chat, true);
   assert.equal(sanitizeTable({ chat: false }, 'a').chat, false);
   assert.equal(sanitizeTable({ chat: 'x' }, 'a').chat, true);
+});
+
+test('biri bitirince tur kapanmaz, kalan süre turun yarısına iner', () => {
+  const t = table(); // 90 sn, endsAt = 1000 + 90000
+  const a = callStop(submit(t, 'b', ['İpek', 'İzmir']), 'b', 11000); // 80 sn kalmışken
+  assert.equal(a.phase, 'write');
+  assert.equal(a.stopBy, 'b');
+  assert.deepEqual(a.done, ['b']);
+  assert.equal(a.endsAt, 11000 + 45000);
+  // bitiren kâğıdını değiştiremez
+  assert.deepEqual(submit(a, 'b', ['x', 'y']).answers.b, a.answers.b);
+  // ikinci bitiren süreyi uzatmaz, az kaldıysa dokunmaz
+  const b = callStop(a, 'c', 50000);
+  assert.equal(b.endsAt, 56000);
+  assert.equal(b.stopBy, 'b');
+  // herkes bitirince tur kapanır
+  assert.equal(callStop(b, 'a', 51000).phase, 'check');
+});
+
+test('kâğıt modunda ilk basış süreyi kısaltır, ikincisi turu kapatır', () => {
+  const t = { ...table(), endsAt: 1000 + 90000 };
+  const a = callStop(t, 'kagit', 2000);
+  assert.equal(a.phase, 'write');
+  assert.equal(a.endsAt, 47000);
+  assert.equal(callStop(a, 'kagit', 3000).phase, 'check');
+  const next = nextLetter(a, 5000);
+  assert.equal(next.stopBy, null);
+  assert.deepEqual(next.done, []);
+});
+
+test('tur arası: herkes hazır deyince 5 saniye sonra başlar', () => {
+  let t = closeRound(submit(submit(submit(table(), 'a', ['İrem', '']), 'b', ['', '']), 'c', ['', '']));
+  assert.equal(t.phase, 'score');
+  const needed = ['a', 'b', 'c'];
+  t = setReady(t, 'b', true, needed, 100);
+  t = setReady(t, 'c', true, needed, 200);
+  assert.equal(t.startsAt, 0);
+  t = setReady(t, 'c', false, needed, 300); // vazgeçebilir
+  assert.deepEqual(t.ready, ['b']);
+  t = setReady(setReady(t, 'c', true, needed, 400), 'a', true, needed, 500);
+  assert.equal(t.startsAt, 500 + START_DELAY);
+  // sayım başladıktan sonra vazgeçmek işe yaramaz
+  assert.equal(setReady(t, 'a', false, needed, 600).startsAt, 500 + START_DELAY);
+  // bağlı olmayan beklenmez; masada olmayan sayılmaz
+  const u = setReady(setReady(closeRound(table()), 'zz', true, ['a'], 10), 'a', true, ['a'], 20);
+  assert.deepEqual(u.ready, ['a']);
+  assert.equal(u.startsAt, 20 + START_DELAY);
+  // yeni harf hazırları sıfırlar; masayı kuran beklemeden başlatabilir
+  const next = nextLetter(t, 6000);
+  assert.deepEqual(next.ready, []);
+  assert.equal(next.startsAt, 0);
+  assert.equal(startSoon(closeRound(table()), 1000).startsAt, 1000 + START_DELAY);
+  assert.equal(sanitizeTable({ ...next, startsAt: 99 }, 'a').startsAt, 0);
 });

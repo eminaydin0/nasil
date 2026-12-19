@@ -1,9 +1,10 @@
-import { Check, Crown, HelpCircle, LoaderCircle, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { Check, Crown, Hand, HelpCircle, LoaderCircle, X } from 'lucide-react';
 import { leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { answerState, roundScores, seatName } from '../../../lib/ishGame';
+import { answerState, roundScores, rushSeconds, seatName } from '../../../lib/ishGame';
 import { STATUS, letterMatches } from '../../../lib/ishWords';
 import { tint } from '../ui/tint';
-import { formatClock } from '../party/useCountdown';
+import { formatClock, playBeeps, vibrate } from '../party/useCountdown';
 
 /** Harf + süre. total verilirse altta süre çubuğu, count verilirse "4/6" doluluk sayacı. */
 export function LetterBar({ letter, left, note, total, filled = 0, count = 0 }) {
@@ -24,8 +25,38 @@ export function LetterBar({ letter, left, note, total, filled = 0, count = 0 }) 
   );
 }
 
-/** Cevap kâğıdı: her kategoriye bir satır. */
-export function AnswerSheet({ table, values, onChange, onDone }) {
+/** Biri "Stop" deyince üstte çıkan uyarı: kim bitirdi, süre ne kadar kaldı. */
+export function StopNews({ table, me }) {
+  const { stopBy, done, players, duration } = table;
+  useEffect(() => {
+    if (!stopBy || stopBy === me) return;
+    playBeeps([[988, 110], [740, 110], [988, 220]]);
+    vibrate([120, 60, 120]);
+  }, [stopBy, me]);
+  if (!stopBy) return null;
+  const name = (id) => {
+    const i = players.findIndex((p) => p.id === id);
+    return i < 0 ? '' : seatName(players[i], i);
+  };
+  const finished = done.filter((id) => id !== 'kagit').map(name).filter(Boolean);
+  const title =
+    stopBy === 'kagit' ? 'Biri bitirdi!' : stopBy === me ? 'Bitirdin!' : `${name(stopBy)} bitirdi!`;
+  return (
+    <div className="ish-stop" role="status">
+      <Hand size={22} aria-hidden />
+      <div>
+        <strong>{title}</strong>
+        <span>
+          Tur en çok {rushSeconds(duration)} saniyeye indi{stopBy === me ? ', diğerleri yazıyor.' : '. Acele et!'}
+          {finished.length > 1 ? ` Bitirenler: ${finished.join(', ')}.` : ''}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Cevap kâğıdı: her kategoriye bir satır. Bitirdim diyenin kâğıdı kilitlenir. */
+export function AnswerSheet({ table, values, onChange, onDone, done = false }) {
   const full = table.categories.every((_, i) => values[i]?.trim());
   const filled = table.categories.filter((_, i) => values[i]?.trim()).length;
   return (
@@ -36,7 +67,7 @@ export function AnswerSheet({ table, values, onChange, onDone }) {
         const inputs = [...event.currentTarget.querySelectorAll('input')];
         const empty = inputs.find((input) => !input.value.trim());
         if (empty) empty.focus();
-        else onDone();
+        else if (!done) onDone();
       }}
     >
       {table.categories.map((category, i) => {
@@ -54,15 +85,20 @@ export function AnswerSheet({ table, values, onChange, onDone }) {
               spellCheck={false}
               enterKeyHint={i === table.categories.length - 1 ? 'done' : 'next'}
               aria-invalid={Boolean(wrong)}
+              readOnly={done}
               onChange={(event) => onChange(table.categories.map((_, n) => (n === i ? event.target.value : values[n] || '')))}
             />
             {wrong ? <small className="tk-note tk-note--bad">{table.letter} ile başlamıyor</small> : null}
           </label>
         );
       })}
-      <button type="submit" className={`tk-btn tk-btn--big${full ? ' tk-btn--main' : ''}`}>
-        {full ? 'Stop! Bitirdim' : `Sonraki boşluk · ${filled}/${table.categories.length}`}
-      </button>
+      {done ? (
+        <p className="tk-note tk-note--center">Kâğıdın teslim edildi. Süre bitince sonuçlar açılır.</p>
+      ) : (
+        <button type="submit" className={`tk-btn tk-btn--big${full ? ' tk-btn--main' : ''}`}>
+          {full ? 'Stop! Bitirdim' : `Sonraki boşluk · ${filled}/${table.categories.length}`}
+        </button>
+      )}
     </form>
   );
 }
