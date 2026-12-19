@@ -420,7 +420,7 @@ export const TOOL_LANDING = {
     paragraphs: [
       'Biri harfi söyler, herkes o harfle başlayan bir isim, şehir, hayvan, bitki, eşya ve ülke yazar. İlk bitiren “stop” der, kalemler bırakılır. Bu sayfa harfi tarafsız çeker, süreyi tutar, cevapları toplar ve puanı hesaplar.',
       '“Telefondan yazalım” seçiliyken herkes kendi telefonuna yazar. “Arkadaşlarını çağır” karekod ve oda kodu verir; okutan adını yazıp masaya oturur. Harf çekilince cevap kâğıdı bütün telefonlarda aynı anda açılır. Bütün boşlukları dolduran “Stop! Bitirdim” der, süre herkeste durur, cevaplar yan yana gelir.',
-      'Puanlama klasik kurala göredir: kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5, boş ya da yanlış harfle başlayan cevap 0 puan. Sayfa bunu kendisi hesaplar ama “öyle bir şehir yok” demez. İtiraz gelirse masayı kuran cevaba dokunur, o puan silinir. Toplamlar her harften sonra tabloya işlenir, skor WhatsApp grubuna atılır.',
+      'Puanlamada mahalle kuralı geçerli: kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5 puan. Aynı yazanların kaybettiği 5’ler farklı yazana gider; boş ya da yanlış bırakanın 10’u doğru yazanlara bölünür. Üç kişide iki kişi Ankara, biri Adana yazdıysa Ankaracılar 5, Adanacı 20 alır. Sayfa puanı kendisi hesaplar, uydurma kelimeleri de ayıklar. İtiraz gelirse masayı kuran cevaba dokunur, karar değişir. Toplamlar her harften sonra tabloya işlenir, skor WhatsApp grubuna atılır.',
       '“Kâğıda yazalım” seçilirse sayfa yalnızca harfi çeker, süreyi tutar ve sizin verdiğiniz puanları toplar. Boş oyun kâğıdı A4 yatay yazdırılır. Başlıklar ayarlardan değişir: meslek, ünlü, yemek, renk gibi öneriler var, kendi başlığını da yazarsın, en çok on tane. Ğ ve J kapalı gelir, çünkü bu harflerle kelime bulmak çok zordur. Çıkan harf bir daha çıkmaz. Tur süresi 60 ile 180 saniye arasındadır.',
     ],
     steps: [
@@ -437,7 +437,7 @@ export const TOOL_LANDING = {
       {
         question: 'İsim şehir hayvanda puanlama nasıl yapılır?',
         answer:
-          'Kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5, boş ya da yanlış cevap 0 puan alır. Her kategori ayrı puanlanır.',
+          'Kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5 puan alır. Aynı yazanların kaybettiği 5\'ler farklı yazana, boş ya da yanlış bırakanın 10\'u doğru yazanlara bölünür. Her kategori ayrı puanlanır.',
       },
       {
         question: 'Online, arkadaşlarla oynanır mı?',

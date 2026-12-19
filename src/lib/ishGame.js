@@ -25,6 +25,8 @@ export function sanitizeTable(raw, hostId) {
     duration: base.duration,
     rounds: base.rounds,
     paper: Boolean(value.paper),
+    // Oda sohbeti ve emoji tepkileri; masayı kuran kapatabilir
+    chat: value.chat !== false,
     room: typeof value.room === 'string' ? value.room : null,
     players: players.length ? players : [{ id: hostId, name: '', kind: 'host' }],
     phase: (phase === 'write' || phase === 'check') && !letter ? 'lobby' : phase,
@@ -35,7 +37,15 @@ export function sanitizeTable(raw, hostId) {
     rejected: keyList(value.rejected),
     accepted: keyList(value.accepted),
     checks: sanitizeChecks(value.checks),
+    // Sonuç gösterimi: -1 "cevaplar alındı", 0..n-1 kategori kategori, n tur özeti
+    reveal: Number.isInteger(value.reveal) ? Math.max(-1, Math.min(base.categories.length, value.reveal)) : -1,
   };
+}
+
+/** Sonuç gösteriminde adım: yalnız kontrol aşamasında, sınırlar içinde. */
+export function setReveal(table, step) {
+  if (table.phase !== 'check') return table;
+  return { ...table, reveal: Math.max(-1, Math.min(table.categories.length, step)) };
 }
 
 const keyList = (list) => (Array.isArray(list) ? list.filter((k) => typeof k === 'string').slice(0, 200) : []);
@@ -87,6 +97,7 @@ export function nextLetter(table, now, rng = Math.random) {
     rejected: [],
     accepted: [],
     checks: {},
+    reveal: -1,
   };
 }
 
@@ -143,22 +154,41 @@ export function applyChecks(table, round, checks) {
   return { ...table, checks: { ...table.checks, ...checks } };
 }
 
-/** { [oyuncuId]: { points: [kategori puanları], total } } — farklı 10, aynı 5, boş/geçersiz 0.
- *  Karşılaştırma normalize anahtarla: "Emin" ile "emın" aynı cevaptır. Geçersiz cevaplar karşılaştırmaya girmez. */
+/** { [oyuncuId]: { points: [kategori puanları], total } } — Kuraline kuralı, her kategori ayrı:
+ *  1. Farklı (tek) cevap 10, başkasıyla aynı cevap 5, boş/geçersiz 0.
+ *  2. Aynı yazanların kaybettiği 5'ler, farklı yazanlara eşit bölünür (farklı yazan yoksa kimseye gitmez).
+ *  3. Boş ya da geçersiz bırakanın 10'u, doğru yazan herkese eşit bölünür.
+ *  Ör. Ankara / Ankara / Adana → 5, 5, 20 · Ankara / boş / boş → 30, 0, 0 · Ankara / Adana / boş → 15, 15, 0
+ *  Bölüşümde küsurat yuvarlanır. Karşılaştırma normalize anahtarla: "Emin" ile "emın" aynı cevaptır. */
 export function roundScores(table) {
-  const valid = (id, c) => {
-    const state = answerState(table, id, c);
-    return state.counts ? state.same : null;
-  };
-  const out = {};
-  for (const { id } of table.players) {
-    const points = table.categories.map((_, c) => {
-      const mine = valid(id, c);
-      if (!mine) return SCORE_RULES.empty;
-      return table.players.some((p) => p.id !== id && valid(p.id, c) === mine) ? SCORE_RULES.shared : SCORE_RULES.unique;
-    });
-    out[id] = { points, total: points.reduce((a, b) => a + b, 0) };
-  }
+  const { players } = table;
+  // kinds: unique | shared | empty | invalid — gösterimde "Tek / Aynı / Boş / Geçersiz" etiketi
+  const out = Object.fromEntries(players.map(({ id }) => [id, { points: [], kinds: [], total: 0 }]));
+  table.categories.forEach((_, c) => {
+    const key = {};
+    const seen = {};
+    const blank = {};
+    for (const { id } of players) {
+      const state = answerState(table, id, c);
+      blank[id] = Boolean(state.empty);
+      key[id] = state.counts ? state.same : null;
+      if (key[id]) seen[key[id]] = (seen[key[id]] || 0) + 1;
+    }
+    const writers = players.filter((p) => key[p.id]);
+    const unique = writers.filter((p) => seen[key[p.id]] === 1).length;
+    const shared = writers.length - unique;
+    const empty = players.length - writers.length;
+    const fromShared = unique ? (shared * (SCORE_RULES.unique - SCORE_RULES.shared)) / unique : 0;
+    const fromEmpty = writers.length ? (empty * SCORE_RULES.unique) / writers.length : 0;
+    for (const { id } of players) {
+      const points = !key[id]
+        ? SCORE_RULES.empty
+        : (seen[key[id]] === 1 ? SCORE_RULES.unique + fromShared : SCORE_RULES.shared) + fromEmpty;
+      out[id].points.push(Math.round(points));
+      out[id].kinds.push(!key[id] ? (blank[id] ? 'empty' : 'invalid') : seen[key[id]] === 1 ? 'unique' : 'shared');
+    }
+  });
+  for (const id of Object.keys(out)) out[id].total = out[id].points.reduce((a, b) => a + b, 0);
   return out;
 }
 
@@ -166,9 +196,9 @@ export function roundScores(table) {
 export function closeRound(table, manual = null) {
   const auto = manual ? null : roundScores(table);
   const scores = Object.fromEntries(table.players.map((p, i) => [p.id, manual ? Number(manual[i]) || 0 : auto[p.id].total]));
-  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [], accepted: [], checks: {} };
+  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1 };
 }
 
 export function freshGame(table) {
-  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {} };
+  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1 };
 }

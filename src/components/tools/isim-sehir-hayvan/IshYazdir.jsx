@@ -46,7 +46,7 @@ function PaperSheet({ categories, rows, variant }) {
           </tr>
         </tfoot>
       </table>
-      <p className="ish-sheet-foot">Farklı cevap 10 · aynı cevap 5 · boş 0 — kuraline.xyz/araclar/isim-sehir-hayvan</p>
+      <p className="ish-sheet-foot">Farklı 10 · aynı 5 · aynıların kaybettiği 5'ler farklı yazana · boşun 10'u yazanlara — kuraline.xyz/araclar/isim-sehir-hayvan</p>
     </div>
   );
 }

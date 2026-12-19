@@ -19,7 +19,7 @@ export const MAX_PLAYERS = 12;
 
 export const DURATIONS = [60, 90, 120, 180];
 
-/** Cevap puanı: farklı cevap 10, başkasıyla aynı 5, boş 0. */
+/** Temel puanlar: farklı cevap 10, başkasıyla aynı 5, boş 0. Bölüşüm kuralı ishGame.js roundScores'ta. */
 export const SCORE_RULES = { unique: 10, shared: 5, empty: 0 };
 
 export function availableLetters(excluded = DEFAULT_EXCLUDED) {

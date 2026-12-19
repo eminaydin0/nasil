@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Plus, Printer, QrCode, Settings2, X } from 'lucide-react';
 import { ALPHABET, DEFAULT_CATEGORIES, DURATIONS, EXTRA_CATEGORIES, MAX_CATEGORIES, addCategory, leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { MAX_SEATS, closeRound, freshGame, nextLetter, sanitizeTable, seat, seatName, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
-import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet } from '../ui/kit';
+import { MAX_SEATS, closeRound, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
+import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet, Switch } from '../ui/kit';
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
 import { loadRoster, rememberNames } from '../ui/roster';
 import { deviceId, newRoomCode, useRoom } from '../ui/room';
 import { ISH_KEY } from '../ui/saved';
 import RoomInvite from '../ui/RoomInvite';
+import ChatDock from '../ui/ChatDock';
+import { useChat } from '../ui/useChat';
 import ShareSheet from '../ui/ShareSheet';
 import ScoreSheet from '../scorepad/ScoreSheet';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
 import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles } from './IshViews';
+import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
 import { useDraft } from './useDraft';
 import { useWordChecks } from './useWordChecks';
 
@@ -37,13 +40,25 @@ export default function IshHost({ onPrint }) {
   useWakeLock(phase === 'write' || phase === 'check');
   const words = useWordChecks(table, setTable);
 
+  // Sohbet: odada telefondan katılan biri varsa açılır, cevap yazılırken yazı kilitli
+  const remotes = players.some((p) => p.kind === 'remote');
+  const people = Object.fromEntries(players.filter((p) => p.kind !== 'local').map((p) => [p.id, { name: seatName(p, players.indexOf(p)), color: players.indexOf(p) }]));
+  const sendRef = useRef(null);
+  const chat = useChat({
+    me: hostId,
+    people,
+    enabled: !paper && Boolean(table.room) && table.chat && remotes,
+    locked: phase === 'write',
+    send: (message) => sendRef.current?.(message),
+  });
+
   const publish = (t) => ({ type: 'state', table: t, left: Math.max(0, Math.round((t.endsAt - Date.now()) / 1000)) });
   const { status, online, send } = useRoom({
     kind: 'ish',
     code: paper ? null : table.room,
     id: hostId,
     onMessage: (msg) => {
-      if (typeof msg.id !== 'string') return;
+      if (typeof msg.id !== 'string' || chat.handle(msg)) return;
       if (msg.type === 'hello') {
         setTable((t) => seat(t, { id: msg.id, name: msg.name, kind: 'remote' }));
         send(publish(table));
@@ -59,6 +74,9 @@ export default function IshHost({ onPrint }) {
     },
   });
 
+  useEffect(() => {
+    sendRef.current = send;
+  }, [send]);
   const crowd = online.length;
   useEffect(() => {
     if (status === 'open') send(publish(table));
@@ -80,6 +98,15 @@ export default function IshHost({ onPrint }) {
   useEffect(() => {
     if (pending) setTable((t) => submit(t, me.id, values));
   }, [pending, me, values, setTable]);
+
+  // Herkesin cevabı geldi ve kelimeler kontrol edildiyse sonuçlar kendiliğinden açılır
+  const allIn = phase === 'check' && players.every((p) => table.answers[p.id]);
+  const autoReveal = allIn && !paper && table.reveal === -1 && !words.waiting;
+  useEffect(() => {
+    if (!autoReveal) return undefined;
+    const timer = window.setTimeout(() => setTable((t) => (t.reveal === -1 ? setReveal(t, 0) : t)), 1800);
+    return () => window.clearTimeout(timer);
+  }, [autoReveal, setTable]);
 
   const go = () => {
     unlockAudio();
@@ -105,8 +132,10 @@ export default function IshHost({ onPrint }) {
     .sort((a, b) => b.total - a.total);
   const winners = ranked.filter((p) => lead.includes(p.id)).map((p) => p.name);
 
+  const dock = <ChatDock chat={chat} />;
   const sheets = (
     <>
+      {dock}
       {sheet === 'invite' && table.room ? (
         <Sheet title="Telefonundan katılsınlar" onClose={() => setSheet(null)}>
           <RoomInvite code={table.room} path={PATH} game="İsim Şehir" />
@@ -228,7 +257,14 @@ export default function IshHost({ onPrint }) {
   if (phase === 'write') {
     return (
       <div className="tk-narrow tk-stack">
-        <LetterBar letter={table.letter} left={timer.left} note={paper ? 'Herkes kâğıdına yazsın' : `${round}. harf`} />
+        <LetterBar
+          letter={table.letter}
+          left={timer.left}
+          total={table.duration}
+          note={paper ? 'Herkes kâğıdına yazsın' : `${round}. harf`}
+          count={paper ? 0 : table.categories.length}
+          filled={table.categories.filter((_, i) => values[i]?.trim()).length}
+        />
         {paper ? (
           <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={stop}>
             Stop! Biri bitirdi
@@ -236,33 +272,45 @@ export default function IshHost({ onPrint }) {
         ) : (
           <AnswerSheet table={table} values={values} onChange={setValues} onDone={stop} />
         )}
+        {dock}
+      </div>
+    );
+  }
+
+  if (phase === 'check' && paper) {
+    return (
+      <div className="tk-narrow tk-stack">
+        <LetterBar letter={table.letter} left={0} note="Süre bitti, cevapları okuyun" />
+        <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => setSheet('score')}>
+          Puanları yaz
+        </button>
+        {sheets}
       </div>
     );
   }
 
   if (phase === 'check') {
+    const step = table.reveal;
+    const toggle = (id, c) => setTable(toggleAnswer(table, id, c));
     return (
       <div className="tk-narrow tk-stack">
-        <LetterBar letter={table.letter} left={0} note={paper ? 'Süre bitti, cevapları okuyun' : 'Hakem sensin: cevaba dokun, kararı değiştir'} />
-        {paper ? (
-          <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => setSheet('score')}>
-            Puanları yaz
-          </button>
+        {step < 0 ? (
+          <AnswersIn table={table} waiting={words.waiting} offline={words.offline} host onStart={() => setTable(setReveal(table, 0))} />
         ) : (
           <>
-            <CheckTable table={table} onToggle={(id, c) => setTable(toggleAnswer(table, id, c))} />
-            {words.waiting ? (
-              <p className="tk-note tk-note--center" role="status">
-                {words.waiting} cevap kontrol ediliyor… Beklemezsen bunlar 0 sayılır; dokunarak kabul edebilirsin.
-              </p>
-            ) : words.offline ? (
-              <p className="tk-note tk-note--center" role="status">
-                Kelime kontrolüne ulaşılamadı. Harfe uyan cevaplar sayılıyor, yanlışlara dokunarak sil.
-              </p>
+            {step < table.categories.length ? <CategoryReveal table={table} step={step} onToggle={toggle} /> : <RoundSummary table={table} />}
+            <p className="tk-note tk-note--center">
+              {words.waiting
+                ? `${words.waiting} cevap hâlâ kontrol ediliyor; beklemezsen 0 sayılır, dokunarak kabul edebilirsin.`
+                : 'Hakem sensin: itiraz varsa cevaba dokun, karar ve puan değişir.'}
+            </p>
+            <RevealNav table={table} step={step} host onStep={(next) => setTable(setReveal(table, next))} onFinish={() => setTable(closeRound(table))} />
+            {step >= table.categories.length ? (
+              <details className="ish-all">
+                <summary>Bütün cevapları gör</summary>
+                <CheckTable table={table} onToggle={toggle} />
+              </details>
             ) : null}
-            <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => setTable(closeRound(table))}>
-              Puanları tabloya yaz
-            </button>
           </>
         )}
         {sheets}
@@ -286,7 +334,7 @@ export default function IshHost({ onPrint }) {
         </button>
         <button type="button" className="tk-btn tk-btn--wa tk-btn--big tk-grow" onClick={() => setSheet('share')}>
           <MessageCircle size={18} aria-hidden />
-          Skoru gruba at
+          Gruba at
         </button>
       </div>
       <RoundTable table={table} />
@@ -369,6 +417,12 @@ function Settings({ table, onChange, onClose, onPrint }) {
           <span className="tk-label">Tur süresi</span>
           <Segment label="Tur süresi" value={duration} onChange={(next) => onChange({ ...table, duration: next })} options={DURATIONS.map((n) => ({ value: n, label: `${n} sn` }))} />
         </div>
+        {table.paper ? null : (
+          <div>
+            <Switch label="Odada sohbet ve emoji tepkileri" checked={table.chat} onChange={(next) => onChange({ ...table, chat: next })} />
+            <p className="tk-note">Cevaplar yazılırken yazı kapalı, tepkiler açık. Mesajlar hiçbir yerde saklanmaz.</p>
+          </div>
+        )}
         <div>
           <span className="tk-label">Çıkabilecek harfler</span>
           <div className="tk-letters">

@@ -294,27 +294,27 @@ const withChecks = (t, list) => ({
   checks: Object.fromEntries(list.map(([c, answer, status, canonical]) => [checkKey(c, answer), toCheck({ status, answer, canonical, reason: '' })])),
 });
 
-test('Emin / emın aynı cevap: ikisi de 5 alır', () => {
+test('Emin / emın aynı cevap sayılır (5) + boşun payı', () => {
   let t = submit(submit(table(), 'a', ['Emin', '']), 'b', ['emın', '']);
   t = withChecks(t, [[0, 'Emin', 'valid']]);
   assert.equal(checkKey(0, 'Emin'), checkKey(0, 'emın'));
   const s = roundScores(t);
-  assert.deepEqual([s.a.points[0], s.b.points[0]], [5, 5]);
+  assert.deepEqual([s.a.points[0], s.b.points[0]], [10, 10]);
 });
 
-test('Kedi / Köpek farklı cevap: 10 ve 10', () => {
+test('Kedi / Köpek farklı cevap: 10\'ar + boşun 10\'u bölünür', () => {
   let t = submit(submit(table('K', ['Hayvan']), 'a', ['Kedi']), 'b', ['KÖPEK']);
   t = withChecks(t, [[0, 'Kedi', 'valid'], [0, 'Köpek', 'valid']]);
   const s = roundScores(t);
-  assert.deepEqual([s.a.total, s.b.total, s.c.total], [10, 10, 0]);
+  assert.deepEqual([s.a.total, s.b.total, s.c.total], [15, 15, 0]);
 });
 
-test('geçersiz cevap puan almaz ve karşılaştırmaya girmez', () => {
+test('geçersiz cevap puan almaz, karşılaştırmaya girmez, 10\'u doğru yazana gider', () => {
   let t = submit(submit(table('E', ['Hayvan']), 'a', ['Eşek']), 'b', ['Epldlljs']);
   t = submit(t, 'c', ['Epldlljs']);
   t = withChecks(t, [[0, 'Eşek', 'valid'], [0, 'Epldlljs', 'invalid']]);
   const s = roundScores(t);
-  assert.deepEqual([s.a.total, s.b.total, s.c.total], [10, 0, 0]);
+  assert.deepEqual([s.a.total, s.b.total, s.c.total], [30, 0, 0]);
 });
 
 test('farklı yazılan aynı kelime doğru yazılışla karşılaştırılır (Fırat / Fırat Nehri)', () => {
@@ -322,11 +322,11 @@ test('farklı yazılan aynı kelime doğru yazılışla karşılaştırılır (F
   t = withChecks(t, [[0, 'Fırat', 'valid'], [0, 'Fırat Nehri', 'valid', 'Fırat']]);
   assert.equal(serverKey('Nehir / Dağ', 'Fırat'), serverKey('Nehir / Dağ', 'Fırat Nehri'));
   const s = roundScores(t);
-  assert.deepEqual([s.a.total, s.b.total], [5, 5]);
+  assert.deepEqual([s.a.total, s.b.total], [10, 10]);
   // Sunucu ikisini tek sonuçta döndürür (doğru yazılış "Fırat"); her oyuncunun kaydı kendi cevabına göre kurulur
   const shared = { status: 'valid', canonical: 'Fırat', reason: '' };
   const both = { ...t, checks: { [checkKey(0, 'Fırat')]: toCheck({ ...shared, answer: 'Fırat' }), [checkKey(0, 'Fırat Nehri')]: toCheck({ ...shared, answer: 'Fırat Nehri' }) } };
-  assert.deepEqual([roundScores(both).a.total, roundScores(both).b.total], [5, 5]);
+  assert.deepEqual([roundScores(both).a.total, roundScores(both).b.total], [10, 10]);
 });
 
 test('belirsiz cevap varsayılan 0; hakem kabul edince sayılır, geçerliyi silebilir', () => {
@@ -335,17 +335,52 @@ test('belirsiz cevap varsayılan 0; hakem kabul edince sayılır, geçerliyi sil
   assert.equal(roundScores(t).a.total, 0);
   t = toggleAnswer(t, 'a', 0);
   assert.equal(answerState(t, 'a', 0).manual, true);
-  assert.equal(roundScores(t).a.total, 10);
+  assert.equal(roundScores(t).a.total, 15);
   t = toggleAnswer(t, 'b', 0);
   assert.equal(roundScores(t).b.total, 0);
   t = toggleAnswer(toggleAnswer(t, 'a', 0), 'b', 0);
-  assert.deepEqual([roundScores(t).a.total, roundScores(t).b.total], [0, 10]);
+  assert.deepEqual([roundScores(t).a.total, roundScores(t).b.total], [0, 30]);
 });
 
 test('kontrol edilmeyen cevap (sunucuya ulaşılamadı) eski kurala döner: harfe uyan sayılır', () => {
   const t = submit(submit(table('E', ['Hayvan']), 'a', ['Eşek']), 'b', ['Ankara']);
   const s = roundScores(t);
-  assert.deepEqual([s.a.total, s.b.total], [10, 0]);
+  assert.deepEqual([s.a.total, s.b.total], [30, 0]);
+});
+
+// ─── Kuraline kuralı: aynıların kaybettiği 5'ler farklı yazana, boşun 10'u yazanlara ───
+
+const cities = (list) => {
+  // Sunucu kararı gibi: A ile başlayan geçerli, diğerleri geçersiz
+  const valid = [...new Set(list.filter(Boolean))].map((w) => [0, w, w.startsWith('A') ? 'valid' : 'invalid']);
+  let t = table('A', ['Şehir']);
+  ['a', 'b', 'c'].forEach((id, i) => {
+    t = submit(t, id, [list[i] || '']);
+  });
+  const s = roundScores(withChecks(t, valid));
+  return [s.a.total, s.b.total, s.c.total];
+};
+
+test('kural: iki kişi aynı, biri farklı → aynılar 5, farklı yazan 10 + 5 + 5', () => {
+  assert.deepEqual(cities(['Ankara', 'Ankara', 'Adana']), [5, 5, 20]);
+});
+
+test('kural: tek kişi yazdı → kendi 10\'u + iki boşun 10\'u', () => {
+  assert.deepEqual(cities(['Ankara', '', '']), [30, 0, 0]);
+});
+
+test('kural: boşun 10\'u doğru yazanlara eşit bölünür', () => {
+  assert.deepEqual(cities(['Ankara', 'Adana', '']), [15, 15, 0]);
+  assert.deepEqual(cities(['Ankara', 'Ankara', '']), [10, 10, 0]);
+});
+
+test('kural: herkes aynıysa herkes 5, kimse yazmadıysa herkes 0', () => {
+  assert.deepEqual(cities(['Ankara', 'Ankara', 'Ankara']), [5, 5, 5]);
+  assert.deepEqual(cities(['', '', '']), [0, 0, 0]);
+});
+
+test('kural: yanlış harfle yazan boş sayılır, puanı doğru yazana gider', () => {
+  assert.deepEqual(cities(['Ankara', 'Bursa', '']), [30, 0, 0]);
 });
 
 test('eş zamanlı oyuncular: cevapların geliş sırası puanı değiştirmez', () => {
@@ -358,7 +393,7 @@ test('eş zamanlı oyuncular: cevapların geliş sırası puanı değiştirmez',
     return roundScores(withChecks(t, checks));
   });
   for (const r of results) assert.deepEqual(r, results[0]);
-  assert.deepEqual([results[0].a.total, results[0].b.total, results[0].c.total], [10, 15, 15]);
+  assert.deepEqual([results[0].a.total, results[0].b.total, results[0].c.total], [10, 25, 25]);
 });
 
 test('tur kapanınca kararlar temizlenir, kayıttan bozuk karar gelmez', () => {

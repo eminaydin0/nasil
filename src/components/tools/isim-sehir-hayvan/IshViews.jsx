@@ -5,14 +5,21 @@ import { STATUS, letterMatches } from '../../../lib/ishWords';
 import { tint } from '../ui/tint';
 import { formatClock } from '../party/useCountdown';
 
-export function LetterBar({ letter, left, note }) {
+/** Harf + süre. total verilirse altta süre çubuğu, count verilirse "4/6" doluluk sayacı. */
+export function LetterBar({ letter, left, note, total, filled = 0, count = 0 }) {
   return (
     <div className={`tk-letterbar${left > 0 && left <= 10 ? ' is-urgent' : ''}`}>
       <span className="tk-tile">{letter}</span>
-      <div>
+      <div className="ish-lb-main">
         <strong role="timer">{formatClock(left)}</strong>
         <small>{note}</small>
       </div>
+      {count ? (
+        <span className={`ish-lb-count${filled === count ? ' is-full' : ''}`} aria-label={`${count} boşluğun ${filled} tanesi dolu`}>
+          <b>{filled}</b>/{count}
+        </span>
+      ) : null}
+      {total ? <span className="ish-lb-time" style={{ '--p': Math.max(0, Math.min(1, left / total)) }} aria-hidden /> : null}
     </div>
   );
 }
@@ -20,6 +27,7 @@ export function LetterBar({ letter, left, note }) {
 /** Cevap kâğıdı: her kategoriye bir satır. */
 export function AnswerSheet({ table, values, onChange, onDone }) {
   const full = table.categories.every((_, i) => values[i]?.trim());
+  const filled = table.categories.filter((_, i) => values[i]?.trim()).length;
   return (
     <form
       className="tk-stack"
@@ -34,12 +42,13 @@ export function AnswerSheet({ table, values, onChange, onDone }) {
       {table.categories.map((category, i) => {
         const wrong = values[i]?.trim() && !letterMatches(values[i], table.letter);
         return (
-          <label key={category} className="tk-answer">
+          <label key={category} className={`tk-answer${values[i]?.trim() && !wrong ? ' is-filled' : ''}`}>
             <span>{category}</span>
             <input
               className="tk-input"
               value={values[i] || ''}
               maxLength={40}
+              placeholder={`${table.letter}…`}
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -52,7 +61,7 @@ export function AnswerSheet({ table, values, onChange, onDone }) {
         );
       })}
       <button type="submit" className={`tk-btn tk-btn--big${full ? ' tk-btn--main' : ''}`}>
-        {full ? 'Stop! Bitirdim' : 'Sonraki boşluk'}
+        {full ? 'Stop! Bitirdim' : `Sonraki boşluk · ${filled}/${table.categories.length}`}
       </button>
     </form>
   );
@@ -66,7 +75,7 @@ const VERDICT = {
 };
 
 /** Cevabın altındaki küçük karar satırı: neden geçti / geçmedi. */
-function Verdict({ state }) {
+export function Verdict({ state }) {
   if (state.manual) {
     return <small className={`tk-why tk-why--${state.counts ? 'ok' : 'bad'}`}>{state.counts ? 'Hakem kabul etti' : 'Hakem sildi'}</small>;
   }
@@ -87,6 +96,9 @@ export function CheckTable({ table, onToggle }) {
   const scores = roundScores(table);
   return (
     <div className="tk-stack">
+      <p className="tk-note tk-note--center">
+        Farklı cevap 10, aynı cevap 5. Aynı yazanların kaybettiği 5'ler farklı yazana, boş ya da yanlış bırakanın 10'u doğru yazanlara bölünür.
+      </p>
       {table.categories.map((category, c) => (
         <section key={category} className="tk-panel">
           <p className="tk-label">{category}</p>
@@ -129,13 +141,17 @@ export function CheckTable({ table, onToggle }) {
 
 export function ScoreTiles({ table }) {
   const lead = leaders(table.rounds, table.players);
+  const last = table.rounds.length ? table.rounds[table.rounds.length - 1].scores : null;
   return (
     <div className="tk-scores">
       {table.players.map((player, i) => (
-        <div key={player.id} className={`tk-tile tk-score${lead.includes(player.id) ? ' tk-score--lead' : ''}`} style={tint(i)}>
+        <div key={player.id} className={`tk-tile tk-score ish-score${lead.includes(player.id) ? ' tk-score--lead' : ''}`} style={{ ...tint(i), '--i': i }}>
           <span className="tk-score-name">{seatName(player, i)}</span>
           <span className="tk-score-total">{playerTotal(table.rounds, player.id)}</span>
-          <span className="tk-score-sub">{lead.includes(player.id) ? <Crown size={16} aria-label="Önde" /> : null}</span>
+          <span className="tk-score-sub">
+            {lead.includes(player.id) ? <Crown size={16} aria-label="Önde" /> : null}
+            {last ? <span className="ish-last">+{last[player.id] ?? 0} son tur</span> : null}
+          </span>
         </div>
       ))}
     </div>

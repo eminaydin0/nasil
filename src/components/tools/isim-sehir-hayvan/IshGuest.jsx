@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { sanitizeTable, seatName } from '../../../lib/ishGame';
 import { useWakeLock } from '../ui/hooks';
 import { deviceId, useRoom } from '../ui/room';
 import { tint } from '../ui/tint';
 import { readStored, writeStored } from '../ui/storage';
 import JoinRoom from '../ui/JoinRoom';
+import ChatDock from '../ui/ChatDock';
+import { useChat } from '../ui/useChat';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
 import { AnswerSheet, CheckTable, LetterBar, RoundTable, ScoreTiles } from './IshViews';
+import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
 import { useDraft } from './useDraft';
 
 const SEAT_KEY = 'kuraline_ish_koltuk_v1';
@@ -21,12 +24,21 @@ export default function IshGuest({ code, onLeave }) {
   const [table, setTable] = useState(null);
   const [values, setValues] = useDraft(table);
   const timer = useCountdown();
+  const seated = table?.players.filter((p) => p.kind !== 'local') || [];
+  const sendRef = useRef(null);
+  const chat = useChat({
+    me: id,
+    people: Object.fromEntries(seated.map((p) => [p.id, { name: seatName(p, table.players.indexOf(p)), color: table.players.indexOf(p) }])),
+    enabled: Boolean(table?.chat) && seated.some((p) => p.id === id),
+    locked: table?.phase === 'write',
+    send: (message) => sendRef.current?.(message),
+  });
   const { status, online, send } = useRoom({
     kind: 'ish',
     code: name ? code : null,
     id,
     onMessage: (msg) => {
-      if (msg.type !== 'state') return;
+      if (chat.handle(msg) || msg.type !== 'state') return;
       const next = sanitizeTable(msg.table, '');
       if (next.phase !== 'write') timer.stop();
       else if (next.round !== table?.round || table.phase !== 'write') timer.start(Math.max(1, Number(msg.left) || 1));
@@ -34,6 +46,9 @@ export default function IshGuest({ code, onLeave }) {
     },
   });
   useWakeLock(Boolean(name));
+  useEffect(() => {
+    sendRef.current = send;
+  }, [send]);
 
   const me = table?.players.find((p) => p.id === id);
   const hostOnline = online.some((key) => key.startsWith('ev-'));
@@ -104,14 +119,31 @@ export default function IshGuest({ code, onLeave }) {
       {lost ? <p className="tk-note tk-note--bad">{lost}</p> : null}
       {table.phase === 'write' ? (
         <>
-          <LetterBar letter={table.letter} left={timer.left} note={`${table.round}. harf`} />
+          <LetterBar
+            letter={table.letter}
+            left={timer.left}
+            total={table.duration}
+            note={`${table.round}. harf`}
+            count={table.categories.length}
+            filled={table.categories.filter((_, i) => values[i]?.trim()).length}
+          />
           <AnswerSheet table={table} values={values} onChange={setValues} onDone={() => send({ type: 'answers', id, round, answers: values, stop: true })} />
         </>
       ) : table.phase === 'check' ? (
-        <>
-          <LetterBar letter={table.letter} left={0} note="Cevaplar karşılaştırılıyor" />
-          <CheckTable table={table} />
-        </>
+        table.reveal < 0 ? (
+          <AnswersIn table={table} waiting={0} />
+        ) : (
+          <>
+            {table.reveal < table.categories.length ? <CategoryReveal table={table} step={table.reveal} /> : <RoundSummary table={table} />}
+            <RevealNav table={table} step={table.reveal} />
+            {table.reveal >= table.categories.length ? (
+              <details className="ish-all">
+                <summary>Bütün cevapları gör</summary>
+                <CheckTable table={table} />
+              </details>
+            ) : null}
+          </>
+        )
       ) : table.phase === 'lobby' ? (
         <>
           <p className="tk-title">Masadasın. Harf çekilince cevap kâğıdın açılır.</p>
@@ -138,6 +170,7 @@ export default function IshGuest({ code, onLeave }) {
           Masadan kalk
         </button>
       ) : null}
+      <ChatDock chat={chat} />
     </div>
   );
 }
