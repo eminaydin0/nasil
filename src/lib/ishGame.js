@@ -42,11 +42,23 @@ export function sanitizeTable(raw, hostId) {
     // "Stop" diyen ilk kişi ve bitirenler: biri bitirince süre kısalır, herkes bitirince tur kapanır
     stopBy: typeof value.stopBy === 'string' ? value.stopBy : null,
     done: keyList(value.done).filter((id) => id === 'kagit' || players.some((p) => p.id === id)),
-    // Tur arası: "hazırım" diyenler; herkes hazırsa startsAt'te (masayı kuranın saati) yeni harf çekilir
+    // İlk harften önce ve tur arası: "hazırım" diyenler; herkes hazırsa startsAt'te (masayı kuranın saati) yeni harf çekilir
     ready: keyList(value.ready).filter((id) => players.some((p) => p.id === id)),
-    startsAt: phase === 'score' ? Number(value.startsAt) || 0 : 0,
+    startsAt: ['lobby', 'score', 'over'].includes(phase) ? Number(value.startsAt) || 0 : 0,
   };
 }
+
+/** Hazır beklenen aşamalar: oyun başı (lobi), iki tur arası ve oyun sonu (yeni oyun). */
+export const waitsReady = (table) => ['lobby', 'score', 'over'].includes(table.phase);
+
+/** Hazır sayımı bitti: oyun sonundaysa puanlar sıfırlanıp yeni oyunun ilk harfi çekilir. */
+export function startNext(table, now) {
+  if (!waitsReady(table) || !table.startsAt) return table;
+  return nextLetter(table.phase === 'over' ? freshGame(table) : table, now);
+}
+
+/** Oyunu erkenden bitirir; başlamış bir hazır sayımı varsa iptal olur. */
+export const endGame = (table) => ({ ...table, phase: 'over', ready: [], startsAt: 0 });
 
 /** Herkes hazır dedikten sonra yeni harfe kadar geçen süre. */
 export const START_DELAY = 5000;
@@ -56,7 +68,7 @@ export const START_DELAY = 5000;
  * hepsi hazırsa 5 saniyelik geri sayım başlar. Geri sayım başladıktan sonra değişmez.
  */
 export function setReady(table, id, on, needed, now) {
-  if (table.phase !== 'score' || table.startsAt || !table.players.some((p) => p.id === id)) return table;
+  if (!waitsReady(table) || table.startsAt || !table.players.some((p) => p.id === id)) return table;
   const ready = on ? [...new Set([...table.ready, id])] : table.ready.filter((x) => x !== id);
   const all = needed.length > 0 && needed.every((n) => ready.includes(n));
   return { ...table, ready, startsAt: all ? now + START_DELAY : 0 };
@@ -64,7 +76,7 @@ export function setReady(table, id, on, needed, now) {
 
 /** Masayı kuran beklemeden geri sayımı başlatır. */
 export function startSoon(table, now) {
-  if (table.phase !== 'score' || table.startsAt) return table;
+  if (!waitsReady(table) || table.startsAt) return table;
   return { ...table, startsAt: now + START_DELAY };
 }
 

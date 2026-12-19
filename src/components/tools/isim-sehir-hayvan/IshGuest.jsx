@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { sanitizeTable, seatName } from '../../../lib/ishGame';
 import { useWakeLock } from '../ui/hooks';
 import { deviceId, useRoom } from '../ui/room';
-import { tint } from '../ui/tint';
 import { readStored, writeStored } from '../ui/storage';
 import JoinRoom from '../ui/JoinRoom';
 import ChatDock from '../ui/ChatDock';
@@ -116,6 +115,15 @@ export default function IshGuest({ code, onLeave }) {
     );
   }
 
+  const ready = (
+    <ReadyPanel
+      table={table}
+      me={id}
+      needed={table.players.filter((p) => p.kind !== 'remote' || online.includes(p.id)).map((p) => p.id)}
+      until={startAt}
+      onReady={(on) => send({ type: 'ready', id, round: table.round, on })}
+    />
+  );
   const lost = status !== 'open' ? 'Bağlantı koptu, yeniden bağlanıyor…' : !hostOnline ? 'Masayı kuranın ekranı kapandı. Açınca oyun sürer.' : '';
 
   return (
@@ -157,31 +165,14 @@ export default function IshGuest({ code, onLeave }) {
         )
       ) : table.phase === 'lobby' ? (
         <>
-          <p className="tk-title">Masadasın. Harf çekilince cevap kâğıdın açılır.</p>
-          <ul className="tk-players">
-            {table.players.map((player, i) => (
-              <li key={player.id} style={tint(i)}>
-                <span className="tk-dot" aria-hidden />
-                <span>
-                  {seatName(player, i)} {player.id === id ? <small>· sen</small> : null}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <p className="tk-title">Masadasın. Herkes hazır deyince harf çekilir.</p>
+          {ready}
         </>
       ) : (
         <>
           {table.phase === 'over' ? <p className="tk-title">Oyun bitti</p> : null}
           <ScoreTiles table={table} />
-          {table.phase === 'score' ? (
-            <ReadyPanel
-              table={table}
-              me={id}
-              needed={table.players.filter((p) => p.kind !== 'remote' || online.includes(p.id)).map((p) => p.id)}
-              until={startAt}
-              onReady={(on) => send({ type: 'ready', id, round: table.round, on })}
-            />
-          ) : null}
+          {ready}
           <RoundTable table={table} />
         </>
       )}

@@ -9,22 +9,24 @@ import { playBeeps, unlockAudio, vibrate } from '../party/useCountdown';
  * @param until   geri sayımın bittiği an (bu telefonun saatiyle); 0 ise sayım yok
  * @param needed  beklenen oyuncular (bağlı olanlar)
  */
-export function ReadyPanel({ table, me, needed, until, onReady, onForce }) {
+export function ReadyPanel({ table, me, needed, until, onReady, onForce, list = true }) {
   const { players, ready } = table;
   const mine = ready.includes(me);
   const count = needed.filter((id) => ready.includes(id)).length;
 
-  if (until) return <StartCountdown until={until} letterNo={table.round + 1} />;
+  if (until) return <StartCountdown until={until} label={table.phase === 'over' ? 'Herkes hazır · yeni oyun başlıyor' : `Herkes hazır · ${table.rounds.length + 1}. harf geliyor`} />;
+  const waiting = players.filter((p) => needed.includes(p.id) && !ready.includes(p.id)).map((p) => seatName(p, players.indexOf(p)));
 
   return (
     <section className="ish-ready" aria-label="Sıradaki harfe hazırlık">
       <div className="ish-ready-head">
-        <strong>Sıradaki harfe hazır mısın?</strong>
+        <strong>{{ lobby: 'Oyuna hazır mısın?', over: 'Yeni oyuna hazır mısın?' }[table.phase] || 'Sıradaki harfe hazır mısın?'}</strong>
         <span>
           <b>{count}</b>/{needed.length} hazır
         </span>
       </div>
-      <ul className="ish-ready-list">
+      {list ? null : <p className="tk-note">{waiting.length ? `Bekleniyor: ${waiting.join(', ')}` : 'Herkes hazır'}</p>}
+      <ul className="ish-ready-list" hidden={!list}>
         {players.map((player, i) => {
           const on = ready.includes(player.id);
           const away = !needed.includes(player.id);
@@ -71,7 +73,7 @@ export function ReadyPanel({ table, me, needed, until, onReady, onForce }) {
   );
 }
 
-function StartCountdown({ until, letterNo }) {
+function StartCountdown({ until, label }) {
   const [left, setLeft] = useState(() => Math.max(0, Math.ceil((until - Date.now()) / 1000)));
   useEffect(() => {
     const tick = () => setLeft(Math.max(0, Math.ceil((until - Date.now()) / 1000)));
@@ -87,7 +89,7 @@ function StartCountdown({ until, letterNo }) {
   }, [left]);
   return (
     <section className="ish-go" role="status" aria-live="assertive">
-      <small>Herkes hazır · {letterNo}. harf geliyor</small>
+      <small>{label}</small>
       <span key={left} className="ish-go-num">
         {left || '!'}
       </span>

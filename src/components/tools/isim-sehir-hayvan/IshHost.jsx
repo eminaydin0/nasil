@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Plus, Printer, QrCode, Settings2, X } from 'lucide-react';
 import { ALPHABET, DEFAULT_CATEGORIES, DURATIONS, EXTRA_CATEGORIES, MAX_CATEGORIES, addCategory, leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { MAX_SEATS, callStop, closeRound, setReady, startSoon, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
+import { MAX_SEATS, callStop, closeRound, endGame, setReady, startNext, startSoon, waitsReady, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
 import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet, Switch } from '../ui/kit';
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
@@ -91,16 +91,33 @@ export default function IshHost({ onPrint }) {
     sendRef.current = send;
     neededRef.current = needed;
   });
-  const readyMode = !paper && remotes && phase === 'score';
+  const readyMode = !paper && remotes && waitsReady(table);
   const { startsAt } = table;
   useEffect(() => {
-    if (phase !== 'score' || !startsAt) return undefined;
+    if (!waitsReady({ phase }) || !startsAt) return undefined;
     const timer = window.setTimeout(() => {
       window.scrollTo({ top: 0 });
-      setTable((t) => (t.phase === 'score' && t.startsAt ? nextLetter(t, Date.now()) : t));
+      setTable((t) => {
+        if (!waitsReady(t) || !t.startsAt) return t;
+        if (t.phase === 'lobby') rememberNames(t.players.filter((p) => p.kind !== 'remote').map((p) => p.name));
+        return startNext(t, Date.now());
+      });
     }, Math.max(0, startsAt - Date.now()));
     return () => window.clearTimeout(timer);
   }, [phase, startsAt, setTable]);
+  const readyPanel = readyMode ? (
+    <ReadyPanel
+      table={table}
+      me={hostId}
+      needed={needed}
+      until={startsAt}
+      onReady={(on) => setTable(setReady(table, hostId, on, needed, Date.now()))}
+      onForce={() => {
+        unlockAudio();
+        setTable(startSoon(table, Date.now()));
+      }}
+    />
+  ) : null;
   const crowd = online.length;
   useEffect(() => {
     if (status === 'open') send(publish(table));
@@ -266,9 +283,24 @@ export default function IshHost({ onPrint }) {
           </span>
           <Settings2 size={19} aria-hidden />
         </button>
-        <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => go()}>
-          Harfi çek, başla
-        </button>
+        {readyMode ? (
+          <ReadyPanel
+            table={table}
+            me={hostId}
+            needed={needed}
+            until={startsAt}
+            list={false}
+            onReady={(on) => setTable(setReady(table, hostId, on, needed, Date.now()))}
+            onForce={() => {
+              unlockAudio();
+              setTable(startSoon(table, Date.now()));
+            }}
+          />
+        ) : (
+          <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={() => go()}>
+            Harfi çek, başla
+          </button>
+        )}
         <button type="button" className="tk-link" onClick={() => onPrint(table.categories)}>
           <Printer size={15} aria-hidden style={{ display: 'inline', marginRight: 4 }} />
           Boş oyun kâğıdı yazdır
@@ -353,19 +385,7 @@ export default function IshHost({ onPrint }) {
         </p>
       ) : null}
       <ScoreTiles table={table} />
-      {readyMode ? (
-        <ReadyPanel
-          table={table}
-          me={hostId}
-          needed={needed}
-          until={startsAt}
-          onReady={(on) => setTable(setReady(table, hostId, on, needed, Date.now()))}
-          onForce={() => {
-            unlockAudio();
-            setTable(startSoon(table, Date.now()));
-          }}
-        />
-      ) : null}
+      {readyPanel}
       <div className="tk-row">
         {readyMode ? null : (
           <button type="button" className="tk-btn tk-btn--main tk-btn--big" style={{ flex: '2 1 12rem' }} onClick={() => (over ? setTable(freshGame(table)) : go())}>
@@ -378,6 +398,14 @@ export default function IshHost({ onPrint }) {
         </button>
       </div>
       <RoundTable table={table} />
+      {over && readyMode && !startsAt ? (
+        <div className="tk-row tk-row--center">
+          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable(freshGame(table))}>
+            <Settings2 size={17} aria-hidden />
+            Ayarları değiştirip yeni oyun kur
+          </button>
+        </div>
+      ) : null}
       {over ? null : (
         <div className="tk-row tk-row--center">
           {paper ? null : (
@@ -386,7 +414,7 @@ export default function IshHost({ onPrint }) {
               {table.room ? `Oda ${table.room}` : 'Arkadaşlarını çağır'}
             </button>
           )}
-          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable({ ...table, phase: 'over' })}>
+          <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setTable(endGame(table))}>
             Oyunu bitir
           </button>
           <button type="button" className="tk-btn tk-btn--quiet" onClick={() => setSheet('new')}>

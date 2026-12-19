@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { START_DELAY, callStop, closeRound, nextLetter, roundScores, sanitizeTable, seat, setReady, startSoon, startsWith, submit, toggleReject } from '../src/lib/ishGame.js';
+import { START_DELAY, callStop, closeRound, endGame, nextLetter, startNext, roundScores, sanitizeTable, seat, setReady, startSoon, startsWith, submit, toggleReject } from '../src/lib/ishGame.js';
 import { playerTotal } from '../src/lib/isimSehirHayvan.js';
 
 function table() {
@@ -116,4 +116,34 @@ test('tur arası: herkes hazır deyince 5 saniye sonra başlar', () => {
   assert.equal(next.startsAt, 0);
   assert.equal(startSoon(closeRound(table()), 1000).startsAt, 1000 + START_DELAY);
   assert.equal(sanitizeTable({ ...next, startsAt: 99 }, 'a').startsAt, 0);
+});
+
+test('ilk harften önce de herkes hazır demeli', () => {
+  let t = seat(sanitizeTable({ categories: ['İsim'] }, 'a'), { id: 'b', name: 'Ece', kind: 'remote' });
+  assert.equal(t.phase, 'lobby');
+  t = setReady(t, 'a', true, ['a', 'b'], 100);
+  assert.equal(t.startsAt, 0);
+  t = setReady(t, 'b', true, ['a', 'b'], 200);
+  assert.equal(t.startsAt, 200 + START_DELAY);
+  assert.equal(sanitizeTable(t, 'a').startsAt, 200 + START_DELAY);
+  const next = nextLetter(t, 6000);
+  assert.equal(next.phase, 'write');
+  assert.deepEqual(next.ready, []);
+});
+
+test('oyun bitince herkes hazır derse puanlar sıfırlanır, yeni oyunun ilk harfi gelir', () => {
+  let t = endGame(closeRound(submit(table(), 'a', ['İrem', 'İzmir'])));
+  assert.equal(t.phase, 'over');
+  assert.equal(t.rounds.length, 1);
+  for (const id of ['a', 'b', 'c']) t = setReady(t, id, true, ['a', 'b', 'c'], 100);
+  assert.equal(t.startsAt, 100 + START_DELAY);
+  const next = startNext(t, 6000);
+  assert.equal(next.phase, 'write');
+  assert.deepEqual(next.rounds, []);
+  assert.deepEqual(next.used, [next.letter]);
+  assert.equal(next.players.length, 3);
+  // sayım varken oyunu bitirmek sayımı iptal eder
+  const counting = startSoon(closeRound(table()), 0);
+  assert.equal(endGame(counting).startsAt, 0);
+  assert.equal(startNext(endGame(counting), 1).phase, 'over');
 });
