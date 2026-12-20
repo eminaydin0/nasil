@@ -139,11 +139,11 @@ export const TOOL_PAGE_SEO = {
       'tombala, online tombala, tombala torbası, tombala kartı, tombala kartı yazdır, tombala kartı pdf, tombala sayı çekme, yılbaşı tombala, dijital tombala, tombala oyna',
   },
   'isim-sehir-hayvan': {
-    title: 'İsim Şehir Hayvan Online — Harf Çek, Süre Tut, Kâğıt Yazdır',
+    title: 'İsim Şehir Hayvan Online Oyna — Arkadaşlarla, İndirmeden',
     description:
-      'İsim şehir hayvan online oyna: harfi çek, herkes telefonundan yazsın, puan kendiliğinden hesaplansın. Boş kâğıt da yazdırılır. Ücretsiz, kayıt yok.',
+      'İsim şehir hayvan online oyna: bağlantıyı gruba at, 12 kişiye kadar herkes telefonundan yazsın, puan kendiliğinden hesaplansın. İndirme yok, üyelik yok.',
     keywords:
-      'isim şehir hayvan, isim şehir hayvan online, isim şehir hayvan harf çekme, isim şehir hayvan kağıdı, isim şehir hayvan tablosu pdf, isim şehir hayvan yazdır, rastgele harf, isim şehir oyunu',
+      'isim şehir hayvan, isim şehir hayvan online, isim şehir oyna, isim şehir hayvan arkadaşlarla online, online isim şehir, isim şehir hayvan oyunu, isim şehir hayvan puanlama, isim şehir hayvan kağıdı, isim şehir hayvan yazdır, isim şehir hayvan harf çekme, yılbaşı oyunları',
   },
   'sessiz-sinema': {
     title: 'Sessiz Sinema Kelime Üretici — Film, Dizi, Kitap, Şarkı',

@@ -35,7 +35,7 @@ export const SITE_TOOLS = [
     id: 'isim-sehir-hayvan',
     title: 'İsim Şehir Hayvan',
     job: 'Harfi çek, cevapları telefondan yazın',
-    description: 'Rastgele harf, geri sayım, telefondan cevap yazma, otomatik puan ve yazdırılabilir kâğıt.',
+    description: 'Arkadaşlarınla online oyna: 12 kişiye kadar telefondan cevap, otomatik puan, gecenin cevabı ve yazdırılabilir kâğıt.',
     icon: MapPinned,
     link: '/araclar/isim-sehir-hayvan',
     badge: 'Yeni',

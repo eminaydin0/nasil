@@ -29,6 +29,8 @@ import {
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
+import { buildToolJsonLd, buildToolLandingHtml } from '../src/lib/toolServerHtml.js';
+import { getIshAnswerRoutes } from '../src/lib/ishAnswersHtml.js';
 import { buildGamesListHtml, buildHomeNewsHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
 import { GAME_PAGE_SELECT, NEWS_PAGE_SELECT, injectPageData } from '../src/lib/pageData.js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
@@ -483,14 +485,20 @@ async function main() {
     const path = r.path === '' ? '/' : r.path;
     const title = r.title || SITE_CONFIG.name;
     const description = r.description || DEFAULT_META.description;
+    // Araç sayfaları: kullanım metni, SSS ve şemalar JS'siz HTML'de de olsun (Yandex, Bing, ilk tarama)
+    const tool = path.startsWith('/araclar/');
     return {
       ...r,
       path,
+      structuredData: r.structuredData || (tool ? buildToolJsonLd(path) : undefined),
       bodyHtml:
         r.bodyHtml ||
-        `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(description)}</p><nav><a href="/oyunlar">Oyunlar</a> · <a href="/haberler">Haberler</a> · <a href="/ucretsiz-oyunlar">Bedava Oyunlar</a> · <a href="/indirimler">İndirimler</a> · <a href="/araclar">Araçlar</a></nav>`,
+        `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(description)}</p>${tool ? buildToolLandingHtml(path) : ''}<nav><a href="/oyunlar">Oyunlar</a> · <a href="/haberler">Haberler</a> · <a href="/ucretsiz-oyunlar">Bedava Oyunlar</a> · <a href="/indirimler">İndirimler</a> · <a href="/araclar">Araçlar</a></nav>`,
     };
   });
+
+  // İsim Şehir cevap sayfaları: veri koddan gelir, DB'ye bağlı değil
+  staticRoutes.push(...getIshAnswerRoutes());
 
   const [{ routes: dynamicRoutes, listHtml }, heroHead] = await Promise.all([fetchDynamicRoutes(), fetchHeroHead()]);
   staticRoutes.forEach((route) => {

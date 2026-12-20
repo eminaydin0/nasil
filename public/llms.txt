@@ -28,7 +28,8 @@ Kategori sayfaları hâlâ geliştirme aşamasında olduğundan değişebilir. K
 - [Karar çarkı](https://kuraline.xyz/araclar/karar-carki): Seçenekler arasında çark çevirir.
 - [Kura çekme](https://kuraline.xyz/araclar/kura-cek): İsim listesinden rastgele kazanan seçer.
 - [Tombala](https://kuraline.xyz/araclar/tombala): Yazıcısız tombala: kart dağıtımı, sayı çekme, çinko takibi, telefondan telefona oda. Kart yazdırma da var.
-- [İsim Şehir Hayvan](https://kuraline.xyz/araclar/isim-sehir-hayvan): Rastgele harf, süre, telefondan cevap yazma, otomatik puan ve yazdırılabilir kâğıt.
+- [İsim Şehir Hayvan Online](https://kuraline.xyz/araclar/isim-sehir-hayvan): Tarayıcıda, indirmeden ve üyeliksiz online isim şehir hayvan. Bağlantı ya da karekodla 12 kişiye kadar herkes kendi telefonundan katılır. Rastgele harf, süre, Stop, sözlük ve yapay zekâyla kelime kontrolü, otomatik puan (tek cevap 10, aynı 5), 😂 ile gecenin cevabı, yazdırılabilir A4 kâğıt.
+- [İsim Şehir Hayvan Cevapları](https://kuraline.xyz/araclar/isim-sehir-hayvan/cevaplar): Harf harf (A'dan Z'ye, Ğ hariç) isim, şehir (il, ilçe, dünya), hayvan, bitki, eşya, ülke, meslek, yemek, ünlü, marka, renk, spor ve nehir/dağ listeleri. Adres örneği: /araclar/isim-sehir-hayvan/cevaplar/a; Ç=ch, Ş=sh, Ö=oe, Ü=ue, I=noktasiz-i, İ=i.
 - [Sessiz Sinema kelime üretici](https://kuraline.xyz/araclar/sessiz-sinema): Film, dizi, kitap, şarkı kartları; süre ve takım puanı.
 - [Zar at](https://kuraline.xyz/araclar/zar-at): Birden altıya kadar zar.
 - [Skor tablosu](https://kuraline.xyz/araclar/skor-tablosu): Oyundan bağımsız puan tablosu.

@@ -132,7 +132,7 @@ const TOOL_TITLES = {
   'karar-carki': 'Karar Çarkı Online - Ücretsiz Şans Çarkı',
   'kura-cek': 'Kura Çekme Online - Ücretsiz İsim Çekilişi',
   tombala: 'Online Tombala Oyna - Kart Dağıt ya da Yazdır',
-  'isim-sehir-hayvan': 'İsim Şehir Hayvan Online Oyna - Harf, Kâğıt',
+  'isim-sehir-hayvan': 'İsim Şehir Hayvan Online Oyna - Arkadaşlarla',
   'sessiz-sinema': 'Sessiz Sinema Kelime Üretici - Film, Dizi, Kitap',
   'zar-at': 'Zar At Online - Ücretsiz Zar Simülatörü',
   'skor-tablosu': 'Skor Tablosu Online - Ücretsiz Puan Takibi',

@@ -416,47 +416,70 @@ export const TOOL_LANDING = {
   },
 
   'isim-sehir-hayvan': {
-    h2: 'İsim şehir hayvan nasıl oynanır?',
+    h2: 'İsim şehir hayvan online nasıl oynanır?',
     paragraphs: [
-      'Biri harfi söyler, herkes o harfle başlayan bir isim, şehir, hayvan, bitki, eşya ve ülke yazar. İlk bitiren “stop” der, diğerlerine kısa bir son süre kalır. Bu sayfa harfi tarafsız çeker, süreyi tutar, cevapları toplar ve puanı hesaplar.',
-      '“Telefondan yazalım” seçiliyken herkes kendi telefonuna yazar. “Arkadaşlarını çağır” karekod ve oda kodu verir; okutan adını yazıp masaya oturur. Harf çekilince cevap kâğıdı bütün telefonlarda aynı anda açılır. Bütün boşlukları dolduran “Stop! Bitirdim” der; tur hemen bitmez, kalan süre turun yarısına iner (90 saniyelik turda en çok 45 saniye). Herkes bitirirse ya da süre dolarsa cevaplar yan yana gelir.',
-      'Puanlamada mahalle kuralı geçerli: kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5 puan. Aynı yazanların kaybettiği 5’ler farklı yazana gider; boş ya da yanlış bırakanın 10’u doğru yazanlara bölünür. Üç kişide iki kişi Ankara, biri Adana yazdıysa Ankaracılar 5, Adanacı 20 alır. Sayfa puanı kendisi hesaplar, uydurma kelimeleri de ayıklar. İtiraz gelirse masayı kuran cevaba dokunur, karar değişir. Toplamlar her harften sonra tabloya işlenir, skor WhatsApp grubuna atılır.',
-      '“Kâğıda yazalım” seçilirse sayfa yalnızca harfi çeker, süreyi tutar ve sizin verdiğiniz puanları toplar. Boş oyun kâğıdı A4 yatay yazdırılır. Başlıklar ayarlardan değişir: meslek, ünlü, yemek, renk gibi öneriler var, kendi başlığını da yazarsın, en çok on tane. Ğ ve J kapalı gelir, çünkü bu harflerle kelime bulmak çok zordur. Çıkan harf bir daha çıkmaz. Tur süresi 60 ile 180 saniye arasındadır.',
+      'İsim şehir hayvan, harf çekilince herkesin o harfle başlayan bir isim, şehir, hayvan, bitki, eşya ve ülke yazdığı klasik kelime oyunudur. Bu sayfada online oynanır: uygulama indirmek de üye olmak da gerekmez. Masayı kuran bağlantıyı WhatsApp grubuna atar ya da karekodu gösterir. 12 kişiye kadar herkes kendi telefonundan katılır. Aynı salonda da oynanır, ayrı şehirlerden de.',
+      'Harf rastgele çekilir ve aynı oyunda tekrar gelmez. Ğ ile J kapalı başlar. Cevap kâğıdı bütün telefonlarda aynı anda açılır. Bütün boşlukları dolduran “Stop! Bitirdim” der. Tur hemen bitmez, diğerlerinin kalan süresi yarıya iner. Tur süresi 60, 90, 120 ya da 180 saniye seçilir.',
+      'Puanı sayfa mahalle kuralıyla hesaplar. Kimsenin yazmadığı cevap 10, başkasıyla aynı cevap 5 puan alır. Boş ya da yanlış bırakanın 10 puanı doğru yazanlara bölünür. İki kişi Ankara, biri Adana yazdıysa Adana yazan 20 alır. Cevaplar sözlükle ve yapay zekâyla kontrol edilir, uydurma kelime puan almaz. İtiraz olursa hakem masayı kurandır: cevaba dokunur, karar değişir.',
+      'Sonuçlar kategori kategori açılır. Güldüren cevaba 😂 basılır. En çok güldüren cevap gecenin cevabı olur ve skorla birlikte gruba atılır. Başlıklar değiştirilebilir: meslek, ünlü, yemek, marka, film ya da kendi yazdığın bir başlık, en çok on tane. Kâğıtla oynamak isteyen boş oyun kâğıdını A4 yazdırır. Yılbaşı gecesi, bayram sofrası ve sınıf etkinliği için uygundur.',
     ],
     steps: [
-      'Arkadaşlarını karekodla çağır ya da kâğıdı seç.',
-      'Harfi çek, süre başlasın, cevapları yazın.',
-      'Stop de, puanlar kendiliğinden hesaplansın.',
+      'Masayı kur, bağlantıyı gruba at ya da karekodu göster.',
+      'Harf çekilsin, herkes kendi telefonuna yazsın.',
+      'Stop de, puanı sayfa hesaplasın, gecenin cevabını seçin.',
     ],
     related: [
+      { to: '/araclar/isim-sehir-hayvan/cevaplar', label: 'Harf harf isim şehir hayvan cevapları' },
+      { to: '/oyun/adam-asmaca', label: 'Adam Asmaca nasıl oynanır' },
+      { to: '/oyun/tabu', label: 'Tabu kuralları' },
       { to: '/oyun/sessiz-sinema', label: 'Sessiz Sinema kuralları' },
-      { to: '/oyun/tabu', label: 'Tabu nasıl oynanır' },
       { to: '/araclar/tombala', label: 'Yılbaşı tombalası' },
     ],
     faqs: [
       {
-        question: 'İsim şehir hayvanda puanlama nasıl yapılır?',
+        question: 'İsim şehir hayvan online nasıl oynanır?',
         answer:
-          'Kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5 puan alır. Aynı yazanların kaybettiği 5\'ler farklı yazana, boş ya da yanlış bırakanın 10\'u doğru yazanlara bölünür. Her kategori ayrı puanlanır.',
+          'Masayı kuran “Arkadaşlarını çağır”a basar, bağlantıyı WhatsApp grubuna atar ya da karekodu gösterir. Katılan adını yazıp masaya oturur. Harf çekilince herkes cevabını kendi telefonuna yazar, süre bitince puan kendiliğinden hesaplanır.',
       },
       {
-        question: 'Online, arkadaşlarla oynanır mı?',
+        question: 'Uygulama indirmem ya da üye olmam gerekir mi?',
         answer:
-          'Evet. Masayı kuran karekodu ya da bağlantıyı paylaşır, herkes kendi telefonundan yazar. Aynı odada olmanız gerekmez, internet yeter.',
+          'Hayır. Oyun tarayıcıda açılır, iPhone ve Android telefonlarda, tablette ve bilgisayarda çalışır. Hesap açılmaz, ücret alınmaz.',
+      },
+      {
+        question: 'Kaç kişiyle oynanır? Farklı şehirlerden oynanır mı?',
+        answer:
+          'Bir masaya 12 kişi oturur. Herkesin internete bağlı olması yeter, aynı yerde olmanız gerekmez. Görüntülü konuşmada ya da ayrı şehirlerden oynayabilirsiniz.',
+      },
+      {
+        question: 'İsim şehir hayvanda puanlama nasıl yapılır?',
+        answer:
+          'Her kategori ayrı puanlanır. Kimsenin yazmadığı cevap 10, başka biriyle aynı cevap 5 puan alır. Aynı yazanların kaybettiği 5’ler farklı yazana, boş ya da yanlış bırakanın 10’u doğru yazanlara eşit bölünür.',
+      },
+      {
+        question: 'Uydurma ya da yanlış kelimeler nasıl ayıklanır?',
+        answer:
+          'Her cevap Türkçe kelime ve yer adı listelerinden, gerekirse yapay zekâyla kontrol edilir. Harfe uymayan ya da gerçek olmayan cevap puan almaz. Karar masayı kuranın elindedir: cevaba dokunursa kabul eder ya da siler.',
+      },
+      {
+        question: 'Hangi kategoriler var, kendi kategorimi ekleyebilir miyim?',
+        answer:
+          'İsim, şehir, hayvan, bitki, eşya ve ülke hazır gelir. Ayarlardan meslek, ünlü, yemek, renk, marka, film, spor, nehir ya da dağ eklenir. Kendi başlığını da yazabilirsin. Bir oyunda en çok on kategori olur.',
       },
       {
         question: 'Hangi harfler çıkmaz?',
         answer:
-          'Ğ ile kelime başlamadığı, J ile de çok az kelime olduğu için ikisi varsayılan olarak kapalıdır. Ayarlardan istediğin harfi açıp kapatabilirsin.',
+          'Ğ ile kelime başlamadığı, J ile de çok az kelime olduğu için ikisi varsayılan olarak kapalıdır. Ayarlardan istediğin harfi açıp kapatabilirsin. Çıkan harf aynı oyunda bir daha gelmez.',
+      },
+      {
+        question: 'Gecenin cevabı nedir?',
+        answer:
+          'Sonuçlar açılırken herkes başkasının cevabına 😂 basabilir. Her turun en çok güldüren cevabı saklanır, oyun sonunda en çok güldüren cevap kazananın yanında gecenin cevabı olarak çıkar ve paylaşım görseline eklenir.',
       },
       {
         question: 'İsim şehir hayvan kâğıdını nasıl yazdırırım?',
         answer:
-          '“Boş oyun kâğıdı yazdır”a bas, satır ve kişi sayısını seç. Kâğıt, seçtiğin başlıklarla A4 yatay çıkar, PDF olarak da kaydedilir.',
-      },
-      {
-        question: 'Ücretsiz mi?',
-        answer: 'Evet. Tarayıcıda çalışır, hesap açılmaz. Oyun bu cihazda saklanır.',
+          '“Kâğıda yazalım”ı seçip “Boş oyun kâğıdı yazdır”a bas, satır ve kişi sayısını seç. Kâğıt seçtiğin başlıklarla A4 yatay çıkar, PDF olarak da kaydedilir. Bu modda sayfa harfi çeker, süreyi tutar ve puanları toplar.',
       },
     ],
   },

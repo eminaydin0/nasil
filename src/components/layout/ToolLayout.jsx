@@ -14,8 +14,9 @@ import { TOOL_LANDING } from '../../constants/toolLandingCopy';
  * Uzun anlatım ve SSS kapalı başlıklar altında durur; metin HTML'de kaldığı için arama motoru okur.
  *
  * flush: aracın kendi tam genişlik arayüzü var (halı saha).
+ * extra: adımlardan sonra, akraba araçlardan önce gösterilen araca özel bölüm.
  */
-export default function ToolLayout({ slug, title, description, flush = false, children }) {
+export default function ToolLayout({ slug, title, description, flush = false, extra = null, children }) {
   const url = `/araclar/${slug}`;
   const landing = TOOL_LANDING[slug];
   const stageRef = useRef(null);
@@ -130,6 +131,7 @@ export default function ToolLayout({ slug, title, description, flush = false, ch
         ) : null}
 
         <div className="tk-below">
+          {extra}
           <section>
             <h2>Aynı masada işine yarar</h2>
             <div className="tk-next">

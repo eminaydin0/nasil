@@ -59,6 +59,7 @@ const DecisionWheelPage = lazy(() => import('./pages/Tools/DecisionWheelPage'));
 const KuraCekPage = lazy(() => import('./pages/Tools/KuraCekPage'));
 const TombalaPage = lazy(() => import('./pages/Tools/TombalaPage'));
 const IsimSehirHayvanPage = lazy(() => import('./pages/Tools/IsimSehirHayvanPage'));
+const IshAnswersPage = lazy(() => import('./pages/Tools/IshAnswersPage'));
 const SessizSinemaPage = lazy(() => import('./pages/Tools/SessizSinemaPage'));
 const Okey101ScorePage = lazy(() => import('./pages/GameDetail/Okey101ScorePage'));
 const NewsPage = lazy(() => import('./pages/News'));
@@ -171,6 +172,8 @@ function App() {
                           <Route path="/araclar/kura-cek" element={<KuraCekPage />} />
                           <Route path="/araclar/tombala" element={<TombalaPage />} />
                           <Route path="/araclar/isim-sehir-hayvan" element={<IsimSehirHayvanPage />} />
+                          <Route path="/araclar/isim-sehir-hayvan/cevaplar" element={<IshAnswersPage />} />
+                          <Route path="/araclar/isim-sehir-hayvan/cevaplar/:harf" element={<IshAnswersPage />} />
                           <Route path="/araclar/sessiz-sinema" element={<SessizSinemaPage />} />
                           <Route path="/araclar/zar-at" element={<DicePage />} />
                           <Route path="/araclar/skor-tablosu" element={<ScoreBoardPage />} />

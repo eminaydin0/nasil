@@ -13,6 +13,7 @@ import {
   SITEMAP_BASE_URL,
 } from '../src/constants/sitemapRoutes.js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
+import { answerPagePaths } from '../src/lib/ishAnswers.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { categoryPath } from '../src/utils/categorySlug.js';
 import { gameDescription, gameTitle } from '../src/lib/seoMeta.js';
@@ -73,9 +74,10 @@ function latestLastmod(values) {
 }
 
 function toolEntries(toolPages) {
-  return toolPages.map((page) =>
+  // İsim Şehir harf harf cevap sayfaları araç sitemap'inde
+  return [...toolPages.map((page) => page.path), ...answerPagePaths()].map((path) =>
     urlEntry({
-      loc: buildSitemapLoc(page.path),
+      loc: buildSitemapLoc(path),
       lastmod: TOOL_SITEMAP_LASTMOD,
     })
   );

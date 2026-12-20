@@ -867,6 +867,7 @@ Alaplı
 Gökçebey
 Kilimli
 Kozlu
+# --- Yurt dışı: KKTC ve dünya şehirleri (bu satırdan sonrası cevap sayfalarında "Dünyadan şehirler" olur) ---
 Lefkoşa
 Girne
 Gazimağusa
