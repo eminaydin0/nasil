@@ -41,7 +41,7 @@ export const SITE_TOOLS = [
     badge: 'Yeni',
     color: 'amber',
     category: 'party',
-    photo: '/media/tools/isim-sehir-hayvan.jpg?v=2',
+    photo: '/media/tools/isim-sehir-hayvan.jpg?v=3',
   },
   {
     id: 'sessiz-sinema',
