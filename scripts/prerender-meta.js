@@ -2,6 +2,7 @@
  * Build sonrası tüm public sayfalar için route-bazlı HTML meta enjekte eder.
  * Statik sayfalar + Supabase'den oyun, haber, kategori, karşılaştırma rotaları.
  */
+import { getToolsForGame } from '../src/constants/gameTools.js';
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -295,6 +296,12 @@ function buildGameBody(game) {
   }
   parts.push(listBlock('Nasıl Oynanır — Kurallar', game.rules, 12));
   parts.push(listBlock('İpuçları', game.tips, 8));
+
+  // Oyunla ilgili araç ve liste sayfaları (GameHeader'daki kartlarla aynı)
+  const tools = getToolsForGame(game);
+  if (tools.length) {
+    parts.push(`<ul>${tools.map((t) => `<li><a href="${t.link}">${escapeHtml(t.label)}</a></li>`).join('')}</ul>`);
+  }
 
   // Sayfadaki ve şemadaki SSS ile aynı liste (admin + otomatik, "kaç kişiyle oynanır" dahil)
   const faq = buildGameFaqs(game).slice(0, 8);

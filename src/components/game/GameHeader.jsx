@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, Image as ImageIcon, ChevronLeft, ChevronRight, X, ZoomIn, Wrench, ArrowUpRight } from 'lucide-react';
 import SocialShare from './SocialShare';
-import { getToolForGame } from '../../constants/gameTools';
+import { getToolsForGame } from '../../constants/gameTools';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 import { coverSrc } from '../../lib/coverImage';
 
@@ -52,7 +52,7 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
     thumbnailScrollRef.current?.scrollBy({ left: direction * 160, behavior: 'smooth' });
   };
 
-  const relatedTool = getToolForGame(game);
+  const relatedTools = getToolsForGame(game);
 
   return (
     <header className="gd-hero">
@@ -71,20 +71,22 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
         <h1 className="gd-hero-title">{game.name} Nasıl Oynanır?</h1>
         {answer ? <p className="game-answer gd-hero-lede">{answer}</p> : null}
 
-        {relatedTool && (
+        {relatedTools.length > 0 && (
           <div className="gd-hero-actions">
-            <Link to={relatedTool.link} className="gd-tool-cta">
-              <span className="gd-tool-cta-icon" aria-hidden="true">
-                <Wrench size={20} />
-              </span>
-              <span className="gd-tool-cta-body">
-                <strong>{relatedTool.label}</strong>
-                <span>Bu oyun için özel araç</span>
-              </span>
-              <span className="gd-tool-cta-arrow" aria-hidden="true">
-                <ArrowUpRight size={18} />
-              </span>
-            </Link>
+            {relatedTools.map((tool) => (
+              <Link key={tool.link} to={tool.link} className="gd-tool-cta">
+                <span className="gd-tool-cta-icon" aria-hidden="true">
+                  <Wrench size={20} />
+                </span>
+                <span className="gd-tool-cta-body">
+                  <strong>{tool.label}</strong>
+                  <span>{tool.note}</span>
+                </span>
+                <span className="gd-tool-cta-arrow" aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </span>
+              </Link>
+            ))}
           </div>
         )}
       </div>

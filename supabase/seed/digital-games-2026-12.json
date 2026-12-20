@@ -1,0 +1,3679 @@
+[
+ {
+  "slug": "red-dead-redemption-2",
+  "name": "Red Dead Redemption 2",
+  "category": "PC Oyunları",
+  "players": "Tek oyunculu + Red Dead Online",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/red-dead-redemption-2-steam.jpg",
+  "short_description": "1899 Amerika'sında kanun kaçağı Arthur Morgan'ın hikâyesi. Açık dünyada avlanın, soygun yapın, çetenizi ayakta tutun.",
+  "description": "Red Dead Redemption 2, Rockstar Games'in Vahşi Batı'nın son yıllarında geçen açık dünya aksiyon-macera oyunudur. Van der Linde çetesinin üyesi Arthur Morgan olarak ana görevleri takip eder, avlanır, kampı geçindirir ve verdiğiniz kararlarla onur seviyenizi belirlersiniz. Oyun, Red Dead Online adlı çevrimiçi modu da içerir.",
+  "rules": [
+   "Hikâye, haritadaki sarı görev işaretlerine giderek ilerler; görev aralarında dünyayı serbestçe gezebilirsiniz.",
+   "Sağlık, dayanıklılık ve Dead Eye için ayrı çekirdekler vardır; yemek yiyerek, uyuyarak ve tonik içerek doldurulur.",
+   "Dead Eye zamanı yavaşlatır; hedefleri işaretleyip art arda isabetli atış yapmanızı sağlar.",
+   "Atınızı besleyip tımar ettikçe bağ seviyesi yükselir; yüksek bağ, atın daha uzaktan gelmesini ve daha az ürkmesini sağlar.",
+   "Suç işlerseniz tanıklar ihbar eder ve başınıza ödül konur; ödülü postanelerde ödeyerek kapatabilirsiniz.",
+   "Kampa para, yiyecek ve malzeme bağışlayarak çadır, cephane ve hızlı seyahat gibi geliştirmeleri açarsınız."
+  ],
+  "tips": [
+   "Hayvanları temiz öldürmek için doğru silahı seçin; kusursuz post, en iyi çanta ve kıyafetlerin malzemesidir.",
+   "Silahlarınızı düzenli yağlayın; kirli silah daha az hasar verir ve daha yavaş ateş eder.",
+   "Suç işlemeden önce bandana takın; tanınmanız zorlaşır.",
+   "Kamptaki Pearson'a kusursuz post götürerek çanta kapasitesini erkenden büyütün.",
+   "Hikâyede aceleniz yoksa yan görevleri ve yabancı karşılaşmalarını kaçırmayın; bazıları yalnızca belirli bölümlerde açıktır."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Red Dead Redemption 2 kaç saatte biter?",
+    "answer": "Yalnızca ana hikâye yaklaşık 50 saat sürer. Yan görevler, avcılık ve keşifle birlikte bu süre rahatlıkla 80–100 saati geçer."
+   },
+   {
+    "question": "Red Dead Redemption 2 arkadaşlarla oynanır mı?",
+    "answer": "Hikâye modu tek oyunculudur. Arkadaşlarla oynamak için oyunla birlikte gelen Red Dead Online modunda ekip (posse) kurabilirsiniz."
+   },
+   {
+    "question": "Red Dead Redemption 2 Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, Red Dead Redemption 2 için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "Red Dead Redemption 2 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-2500K / AMD FX-6300 işlemci, 8 GB RAM, Nvidia GeForce GTX 770 2GB / AMD Radeon R9 280 3GB ekran kartı. Yaklaşık 150 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 4",
+    "Xbox One"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1174180/"
+    },
+    {
+     "label": "Epic Games",
+     "url": "https://store.epicgames.com/tr/p/red-dead-redemption-2"
+    }
+   ],
+   "fileSize": "~150 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 - 64-bit",
+     "cpu": "Intel Core i5-2500K / AMD FX-6300",
+     "ram": "8 GB",
+     "gpu": "Nvidia GeForce GTX 770 2GB / AMD Radeon R9 280 3GB",
+     "storage": "150 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 - 64-bit",
+     "cpu": "Intel Core i7-4770K / AMD Ryzen 5 1500X",
+     "ram": "12 GB",
+     "gpu": "Nvidia GeForce GTX 1060 6GB / AMD Radeon RX 480 4GB",
+     "storage": "150 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "the-witcher-3",
+  "name": "The Witcher 3: Wild Hunt",
+  "category": "PC Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/the-witcher-3-steam.jpg",
+  "short_description": "Canavar avcısı Geralt ile Ciri'nin izini sürün. Seçimleriniz hikâyenin sonunu değiştirir.",
+  "description": "The Witcher 3: Wild Hunt, CD Projekt Red'in açık dünya rol yapma oyunudur. Rivialı Geralt olarak evlatlığınız Ciri'yi ararken canavar kontratları alır, iksir hazırlar ve işaretlerle (büyülerle) savaşırsınız. Verdiğiniz kararlar hem yan hikâyeleri hem de oyunun sonunu etkiler.",
+  "rules": [
+   "Geralt iki kılıç taşır: çelik kılıç insanlara ve hayvanlara, gümüş kılıç canavarlara karşı kullanılır.",
+   "Beş işaret vardır: Aard (itme), Igni (ateş), Yrden (tuzak), Quen (kalkan) ve Axii (zihin kontrolü).",
+   "Witcher duyularıyla izleri takip eder, kontratlardaki canavarın türünü bulursunuz.",
+   "İksir, yağ ve bombalar simya menüsünden bir kez üretilir; meditasyon yapınca alkolle otomatik yenilenir.",
+   "Görevlerin önerilen seviyesi vardır; seviyenizin çok üstündeki düşmanlar kırmızı kafatasıyla gösterilir.",
+   "Diyalog seçimlerinin bir kısmı süreli ve geri alınamaz; sonuçları saatler sonra ortaya çıkabilir."
+  ],
+  "tips": [
+   "Zor dövüşlerden önce bestiary'ye bakın; doğru yağ ve işaret hasarı ciddi biçimde artırır.",
+   "Quen kalkanını her dövüş öncesi açık tutmak, özellikle yüksek zorlukta hayat kurtarır.",
+   "Ekipman tamir setlerini yanınızda taşıyın; yıpranmış kılıç daha az hasar verir.",
+   "Witcher okul zırhı şemalarını (Griffin, Cat, Bear, Wolf) erkenden toplayın; uzun süre idare eder.",
+   "Gwent kartlarını baştan itibaren toplayın; bazı kartlar kaçırılınca bir daha alınamaz."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "The Witcher 3 kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 50 saat sürer. Hearts of Stone ve Blood and Wine ek paketleriyle ve yan görevlerle birlikte 100 saati aşabilir."
+   },
+   {
+    "question": "The Witcher 3'ü oynamak için önceki oyunları bilmek gerekir mi?",
+    "answer": "Gerekmez. Oyun kendi başına anlaşılır bir hikâye anlatır; önceki oyunlara ve kitaplara göndermeler vardır ama olayları takip etmek için şart değildir."
+   },
+   {
+    "question": "The Witcher 3: Wild Hunt Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "The Witcher 3: Wild Hunt sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Core i5-8400 / Ryzen 5 2600 işlemci, 12 GB RAM, GeForce GTX 1660 / Radeon RX 5500 XT 8GB / Arc A580 ekran kartı. Yaklaşık 60 GB SSD boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/292030/"
+    },
+    {
+     "label": "GOG",
+     "url": "https://www.gog.com/game/the_witcher_3_wild_hunt"
+    }
+   ],
+   "fileSize": "~60 GB",
+   "requirements": {
+    "minimum": {
+     "os": "64-bit Windows 11",
+     "cpu": "Core i5-8400 / Ryzen 5 2600",
+     "ram": "12 GB",
+     "gpu": "GeForce GTX 1660 / Radeon RX 5500 XT 8GB / Arc A580",
+     "storage": "60 GB SSD",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "64-bit Windows 11",
+     "cpu": "Intel Core i7 8700K / AMD Ryzen 5 3600X",
+     "ram": "16 GB",
+     "gpu": "RTX 2060 Super / AMD Radeon RX 6600 XT / Intel Arc B580",
+     "storage": "60 GB SSD",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "euro-truck-simulator-2",
+  "name": "Euro Truck Simulator 2",
+  "category": "PC Oyunları",
+  "players": "Tek oyunculu + Convoy (8 kişiye kadar)",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/euro-truck-simulator-2-steam.jpg",
+  "short_description": "Avrupa yollarında tır sürün, yük taşıyın ve kendi nakliye şirketinizi kurun.",
+  "description": "Euro Truck Simulator 2, SCS Software'in tır simülasyonudur. Önce başka firmaların tırlarıyla hazır işler alır, para biriktirip kendi tırınızı, ardından garaj ve şoför alarak şirketinizi büyütürsünüz. Convoy moduyla arkadaşlarınızla aynı yollarda sürebilirsiniz.",
+  "rules": [
+   "Başlangıçta 'Hazır İşler'den görev alırsınız; tır ve yakıt masrafı işverene aittir.",
+   "Yeterli parayı biriktirince ya da banka kredisi çekerek kendi tırınızı alır, yük pazarından daha kârlı işlere geçersiniz.",
+   "Yükü zamanında ve hasarsız teslim etmek kazancı belirler; gecikme ve hasar ücretten düşer.",
+   "Hız sınırı, kırmızı ışık ve far gibi trafik kurallarını çiğnerseniz ceza kesilir.",
+   "Şoförün dinlenme ihtiyacı vardır; yorgunluk uyarısı çıkınca dinlenme alanında uyumanız gerekir.",
+   "Seviye atladıkça yetenek puanı kazanır; uzun mesafe, değerli yük, kırılabilir yük ve ADR (tehlikeli madde) gibi alanları açarsınız."
+  ],
+  "tips": [
+   "İlk tırınızı almak için hazır işlerle biraz para biriktirin; krediyi en başta çekmek günlük taksit yükü getirir.",
+   "Yetenek puanlarını önce uzun mesafeye verin; kilometre başı kazanç en hızlı böyle artar.",
+   "Garajınızı büyütüp şoför işe alın; siz sürmezken de gelir getirirler.",
+   "Dorseyi park ederken dış kamerayı kullanın; zor park seçeneği ek deneyim puanı kazandırır.",
+   "Hız sabitleyiciyi sınırın birkaç kilometre altına ayarlayın; radar cezalarından kurtulursunuz."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Euro Truck Simulator 2'de Türkiye haritası var mı?",
+    "answer": "Ana oyunda yok. 'Road to the Black Sea' ek paketi İstanbul, Edirne ve Tekirdağ gibi Trakya şehirlerini ekler. Türkiye'nin geri kalanı için oyuncular ProMods gibi harita modlarını kullanır."
+   },
+   {
+    "question": "Euro Truck Simulator 2 arkadaşlarla nasıl oynanır?",
+    "answer": "Oyunun kendi Convoy modunda 8 kişiye kadar özel oturum kurabilirsiniz. Daha kalabalık sunucular için ücretsiz TruckersMP modu tercih edilir."
+   },
+   {
+    "question": "Euro Truck Simulator 2 Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Euro Truck Simulator 2 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-6400 or AMD Ryzen 3 1200 or similar işlemci, 8 GB RAM, NVIDIA GeForce GTX 660 or AMD Radeon RX 460 or Intel HD 630 (2GB VRAM) ekran kartı. Yaklaşık 25 GB (Euro Truck Simulator 2 base game) boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PC (Linux)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/227300/"
+    }
+   ],
+   "fileSize": "~25 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel Core i5-6400 or AMD Ryzen 3 1200 or similar",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 660 or AMD Radeon RX 460 or Intel HD 630 (2GB VRAM)",
+     "storage": "25 GB (Euro Truck Simulator 2 base game)",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel Core i5-9600 or AMD Ryzen 5 3600 or similar",
+     "ram": "12 GB",
+     "gpu": "NVIDIA GeForce GTX 1660 or AMD Radeon RX 590 (2GB VRAM)",
+     "storage": "25 GB (Euro Truck Simulator 2 base game)",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "rocket-league",
+  "name": "Rocket League",
+  "category": "PC Oyunları",
+  "players": "1v1, 2v2, 3v3 çevrimiçi",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/rocket-league-steam.jpg",
+  "short_description": "Roket motorlu arabalarla futbol. Topu rakip kaleye sokun, beş dakikada maçı alın.",
+  "description": "Rocket League, Psyonix'in arabalarla oynanan futbol oyunudur. Takımlar dev bir topu rakip kaleye sokmaya çalışır; arabalar zıplayabilir, duvara tırmanabilir ve boost ile havada uçabilir. Oyun ücretsizdir ve PC'de Epic Games Store üzerinden indirilir.",
+  "rules": [
+   "Maçlar 5 dakika sürer; süre bittiğinde en çok gol atan takım kazanır.",
+   "Beraberlikte uzatmaya gidilir ve ilk golü atan takım maçı alır.",
+   "Her gol sonrası ve maç başında oyun santra vuruşuyla (kickoff) başlar.",
+   "Sahadaki küçük pedler 12, büyük pedler 100 boost verir; boost hızlanmak ve uçmak için kullanılır.",
+   "Süpersonik hıza ulaşıp rakibe çarparsanız onu patlatırsınız; rakip birkaç saniye sonra yeniden doğar.",
+   "Standart mod 3'e 3'tür; 1v1, 2v2 ve Hoops, Rumble gibi ekstra modlar da vardır."
+  ],
+  "tips": [
+   "Herkes topa koşmasın; biri hücumdayken diğeri geride beklesin (rotasyon).",
+   "Ayarlardan 'top kamerası'nı açık tutun, top sürerken kapatmayı öğrenin.",
+   "Serbest antrenmanda havadan vuruş ve çift zıplama çalışın; sıralamada en hızlı gelişme buradan gelir.",
+   "Santrada takım arkadaşınızla kimin gideceğini hızlı sohbetle belirtin.",
+   "Boost'unuz bitince küçük pedlerin üzerinden geçerek dönün; büyük pedi beklemek sizi oyundan düşürür."
+  ],
+  "play_time_minutes": 5,
+  "faq": [
+   {
+    "question": "Rocket League ücretsiz mi?",
+    "answer": "Evet. Rocket League 2020'den beri ücretsiz oynanıyor. PC'de Epic Games Store'dan, konsollarda kendi mağazalarından indirilir."
+   },
+   {
+    "question": "Rocket League'de farklı platformlar birlikte oynayabilir mi?",
+    "answer": "Evet, oyun çapraz platform destekler. PC, PlayStation, Xbox ve Nintendo Switch oyuncuları aynı maça girebilir ve Epic arkadaş listesiyle parti kurabilir."
+   },
+   {
+    "question": "Rocket League Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Rocket League sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: 2.5 GHz Dual core işlemci, 4 GB RAM, NVIDIA GeForce 760, AMD Radeon R7 270X, or better ekran kartı. Yaklaşık 20 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch"
+   ],
+   "downloads": [
+    {
+     "label": "Epic Games",
+     "url": "https://store.epicgames.com/tr/p/rocket-league"
+    }
+   ],
+   "fileSize": "~20 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 7 (64 bit) or Newer (64 bit) Windows OS",
+     "cpu": "2.5 GHz Dual core",
+     "ram": "4 GB",
+     "gpu": "NVIDIA GeForce 760, AMD Radeon R7 270X, or better",
+     "storage": "20 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 7 (64 bit) or Newer (64 bit) Windows OS",
+     "cpu": "3.0+ GHz Quad core",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 1060, AMD Radeon RX 470, or better",
+     "storage": "20 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "pubg-battlegrounds",
+  "name": "PUBG: Battlegrounds",
+  "category": "PC Oyunları",
+  "players": "100 oyuncu (tek, ikili, dörtlü)",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/pubg-battlegrounds-steam.jpg",
+  "short_description": "100 kişi adaya iner, daralan alanda hayatta kalan son oyuncu ya da takım kazanır.",
+  "description": "PUBG: Battlegrounds, battle royale türünü yaygınlaştıran nişancı oyunudur. Uçaktan paraşütle atlar, binalardan silah ve zırh toplar, daralan mavi alanın içinde kalarak rakipleri elersiniz. Oyun ücretsizdir; tek, ikili ya da dört kişilik takımla oynanır.",
+  "rules": [
+   "Maç başında uçaktan istediğiniz noktada atlarsınız; yere silahsız inersiniz.",
+   "Silah, cephane, kask, yelek ve sağlık malzemeleri binalardan toplanır; kask ve yelek 1–3 seviyedir.",
+   "Mavi alan belirli aralıklarla daralır; beyaz dairenin dışında kalan sürekli hasar alır.",
+   "Takım modlarında canı biten oyuncu yere düşer; takım arkadaşı süre dolmadan kaldırabilir.",
+   "Uçaktan atılan ikmal sandıkları yalnızca orada bulunan güçlü silahları içerir.",
+   "Hayatta kalan son oyuncu ya da takım maçı kazanır."
+  ],
+  "tips": [
+   "İlk maçlarda kalabalık şehirler yerine sakin bölgelere inin; ekipman toplayıp oyunu öğrenirsiniz.",
+   "Kulaklık kullanın; ayak sesi ve silah sesinin yönü en önemli bilgidir.",
+   "Açık arazide koşmak yerine ağaç, kaya ve tepeleri siper alarak ilerleyin.",
+   "Alan daralırken son ana kalmayın; araçla erken girip iyi bir mevzi tutun.",
+   "Silah geri tepmesini antrenman modunda çalışın; her silahın deseni farklıdır."
+  ],
+  "play_time_minutes": 30,
+  "faq": [
+   {
+    "question": "PUBG: Battlegrounds ücretsiz mi?",
+    "answer": "Evet. Oyun Ocak 2022'den beri PC ve konsollarda ücretsiz. Dereceli mod gibi bazı özellikler için ücretli Battlegrounds Plus yükseltmesi gerekir."
+   },
+   {
+    "question": "PUBG PC ile PUBG Mobile aynı oyun mu?",
+    "answer": "Hayır. Kuralları benzer olsa da ayrı oyunlardır; hesaplar, eşyalar ve sunucular ortak değildir. PC oyuncuları mobil oyuncularla eşleşmez."
+   },
+   {
+    "question": "PUBG: Battlegrounds Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "PUBG: Battlegrounds sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-4430 / AMD FX-6300 işlemci, 8 GB RAM, NVIDIA GeForce GTX 960 2GB / AMD Radeon R7 370 2GB ekran kartı. Yaklaşık 40 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/578080/"
+    }
+   ],
+   "fileSize": "~40 GB",
+   "requirements": {
+    "minimum": {
+     "os": "64-bit Windows 10",
+     "cpu": "Intel Core i5-4430 / AMD FX-6300",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 960 2GB / AMD Radeon R7 370 2GB",
+     "storage": "40 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "64-bit Windows 10",
+     "cpu": "Intel Core i5-6600K / AMD Ryzen 5 1600",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 1060 3GB / AMD Radeon RX 580 4GB",
+     "storage": "50 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "apex-legends",
+  "name": "Apex Legends",
+  "category": "PC Oyunları",
+  "players": "60 oyuncu (3 kişilik takımlar)",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/apex-legends-steam.jpg",
+  "short_description": "Yetenekli efsanelerle oynanan hızlı battle royale. Üç kişilik takımınızla son kalan olun.",
+  "description": "Apex Legends, Respawn Entertainment'ın ücretsiz battle royale oyunudur. Her oyuncu kendine özgü yetenekleri olan bir efsane seçer ve üç kişilik takımıyla haritaya iner. Hızlı hareket, işaretleme (ping) sistemi ve ölen arkadaşı oyuna geri getirebilme oyunun ayırt edici yanlarıdır.",
+  "rules": [
+   "Maç öncesi her oyuncu farklı bir efsane seçer; her efsanenin pasif, taktik ve ulti yeteneği vardır.",
+   "Takım, atlama lideriyle birlikte gemiden iner ve yerden silah, zırh, cephane toplar.",
+   "Halka daraldıkça dışarıda kalanlar hasar alır; son kalan takım kazanır.",
+   "Yere düşen oyuncu kaldırılabilir; ölürse bayrağı alınıp yeniden doğma noktasında oyuna döndürülür.",
+   "Zırh, verdiğiniz hasarla seviye atlar (evo zırh).",
+   "Ping tuşuyla düşman, eşya ve gidilecek yer mikrofonsuz işaretlenebilir."
+  ],
+  "tips": [
+   "Takımdan ayrılmayın; Apex'te tek başına girilen çatışmaların çoğu kaybedilir.",
+   "Kayma ve tırmanmayı kullanın; yokuş aşağı kayarak koşmaktan hızlı gidersiniz.",
+   "Çatışma sonrası önce zırhınızı değiştirin ya da doldurun, sonra ganimete bakın.",
+   "Atış poligonunda birkaç silahın geri tepmesini öğrenin ve onlara sadık kalın.",
+   "Silah sesi başka takımları çeker; uzayan çatışmalarda üçüncü takımın gelmesini bekleyin."
+  ],
+  "play_time_minutes": 20,
+  "faq": [
+   {
+    "question": "Apex Legends ücretsiz mi?",
+    "answer": "Evet, oyun ücretsiz. Yeni efsaneler oyun içi parayla ya da ücretli parayla açılır; kozmetikler ve savaş bileti isteğe bağlıdır."
+   },
+   {
+    "question": "Apex Legends tek başına oynanabilir mi?",
+    "answer": "Evet. Tek başına sıraya girdiğinizde oyun sizi iki oyuncuyla eşleştirir. İkili mod da vardır; tekli mod ise yalnızca dönemsel etkinliklerde açılır."
+   },
+   {
+    "question": "Apex Legends Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, Apex Legends için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "Apex Legends sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: AMD FX 4350 or Equivalent, Intel Core i3 6300 or Equivalent işlemci, 6 GB RAM, AMD Radeon HD 7790 (2 GB), NVIDIA GeForce GTX 950 ekran kartı. Yaklaşık 75 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1172470/"
+    },
+    {
+     "label": "Resmi site",
+     "url": "https://www.ea.com/tr-tr/games/apex-legends"
+    }
+   ],
+   "fileSize": "~75 GB",
+   "requirements": {
+    "minimum": {
+     "os": "64-bit Windows 10",
+     "cpu": "AMD FX 4350 or Equivalent, Intel Core i3 6300 or Equivalent",
+     "ram": "6 GB",
+     "gpu": "AMD Radeon HD 7790 (2 GB), NVIDIA GeForce GTX 950",
+     "storage": "75 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "64-bit Windows 10",
+     "cpu": "Ryzen 5 CPU or Equivalent",
+     "ram": "8 GB",
+     "gpu": "AMD Radeon R9 290, NVIDIA GeForce GTX 970",
+     "storage": "75 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "dota-2",
+  "name": "Dota 2",
+  "category": "PC Oyunları",
+  "players": "5v5 çevrimiçi",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/dota-2-steam.jpg",
+  "short_description": "Beşe beş strateji savaşı. Kahramanını seç, koridorları it, rakibin Ancient'ını yık.",
+  "description": "Dota 2, Valve'ın ücretsiz MOBA oyunudur. İki takım beşer kahramanla üç koridorlu haritada karşılaşır; amaç rakip üssün ortasındaki Ancient yapısını yıkmaktır. Tüm kahramanlar baştan açıktır, ancak öğrenmesi en zor rekabetçi oyunlardan biri sayılır.",
+  "rules": [
+   "Her oyuncu maç başında bir kahraman seçer; aynı kahraman bir maçta yalnızca bir kez seçilebilir.",
+   "Minyonlar (creep) düzenli aralıklarla üç koridordan çıkar; son vuruşu yapan oyuncu altın kazanır.",
+   "Kendi minyonunuzu son anda öldürerek (deny) rakibin altın ve deneyim kazanmasını engelleyebilirsiniz.",
+   "Altınla eşya alınır, deneyimle seviye atlanır ve yetenekler geliştirilir.",
+   "Kuleler sırayla yıkılmadan rakip üsse girilemez; üsteki kışlalar yıkılınca minyonlarınız güçlenir.",
+   "Rakibin Ancient'ını yıkan takım maçı kazanır."
+  ],
+  "tips": [
+   "Önce birkaç kolay kahramanla başlayın: Wraith King, Sniper, Lion ve Crystal Maiden yeni başlayanlar için uygundur.",
+   "İlk hedefiniz son vuruş olsun; altın farkı maçın gidişatını belirler.",
+   "Gözcü (ward) koymak yalnızca destek oyuncusunun işi değildir; harita görüşü herkese kazandırır.",
+   "Ölmemek öldürmekten değerlidir; öldüğünüzde hem altın kaybeder hem rakibi zenginleştirirsiniz.",
+   "Roshan'ı kesen takım, taşıyanı bir kez dirilten Aegis'i alır; önemli takım savaşlarından önce değerlendirin."
+  ],
+  "play_time_minutes": 40,
+  "faq": [
+   {
+    "question": "Dota 2 ücretsiz mi?",
+    "answer": "Evet. Oyun tamamen ücretsizdir ve tüm kahramanlar baştan açıktır. Satın alınan içerikler yalnızca görünümle ilgilidir."
+   },
+   {
+    "question": "Dota 2 mi League of Legends mı daha zor?",
+    "answer": "Genel kanı Dota 2'nin daha zor öğrenildiği yönündedir. Deny, kurye, geri satın alma (buyback) ve daha karmaşık eşya sistemi gibi ek mekanikleri vardır."
+   },
+   {
+    "question": "Dota 2 Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Dota 2 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Dual core from Intel or AMD at 2.8 GHz işlemci, 4 GB RAM, NVIDIA GeForce 8600/9600GT, ATI/AMD Radeon HD2600/3600 ekran kartı. Yaklaşık 60 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PC (Linux)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/570/"
+    }
+   ],
+   "fileSize": "~60 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 7 or newer",
+     "cpu": "Dual core from Intel or AMD at 2.8 GHz",
+     "ram": "4 GB",
+     "gpu": "NVIDIA GeForce 8600/9600GT, ATI/AMD Radeon HD2600/3600",
+     "storage": "60 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "",
+     "cpu": "",
+     "ram": "",
+     "gpu": "",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "rust",
+  "name": "Rust",
+  "category": "PC Oyunları",
+  "players": "Çok oyunculu sunucular",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/rust-steam.jpg",
+  "short_description": "Elinizde bir taşla başlayın; kaynak toplayın, üs kurun ve diğer oyunculara karşı hayatta kalın.",
+  "description": "Rust, Facepunch Studios'un çok oyunculu hayatta kalma oyunudur. Kumsalda yalnızca bir taş ve meşaleyle doğar, odun ve taş toplayarak alet, silah ve üs yaparsınız. Asıl tehdit diğer oyunculardır: üsler basılabilir, eşyalarınız çalınabilir.",
+  "rules": [
+   "Açlık, susuzluk, soğuk ve radyasyon sağlığınızı etkiler; yiyecek, su ve kıyafetle dengelenir.",
+   "Ağaç ve kayalara vurarak odun, taş ve maden toplarsınız; bunlarla alet ve yapı parçası üretirsiniz.",
+   "Üssünüze Alet Dolabı (Tool Cupboard) koymak inşa yetkisini size verir; içine malzeme koymazsanız üs zamanla çürür.",
+   "Uyku tulumu ya da yatak, öldüğünüzde yeniden doğacağınız noktayı belirler.",
+   "Hurda (scrap) toplayarak tezgâhlarda yeni eşyaların planlarını açarsınız.",
+   "Sunucular belirli aralıklarla sıfırlanır (wipe); harita ve üsler silinir, herkes baştan başlar."
+  ],
+  "tips": [
+   "İlk işiniz küçük bir üs, kilitli kapı ve uyku tulumu olsun; ganimeti üzerinizde taşımayın.",
+   "Üssünüzü kalabalık anıtların ve yolların hemen yanına kurmayın.",
+   "Kapıya anahtarlı kilit yerine şifreli kilit takın; ölünce anahtarınız alınabilir.",
+   "Yeni başlıyorsanız düşük nüfuslu ya da başlangıç dostu sunucularda oyunu öğrenin.",
+   "Yalnız oynuyorsanız geceleri toplayın; meşale yakmadan dolaşmak sizi daha az görünür kılar."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Rust tek başına oynanır mı?",
+    "answer": "Oynanır ama zordur. Büyük gruplara karşı yalnız oyuncu dezavantajlıdır; bu yüzden tekli/ikili/üçlü sınırı olan sunucular tercih edilir."
+   },
+   {
+    "question": "Rust'ta wipe nedir?",
+    "answer": "Sunucunun sıfırlanmasıdır. Harita ve tüm üsler silinir; bazı sıfırlamalarda öğrenilmiş planlar da gider. Resmî sunucular ayda bir zorunlu güncellemeyle sıfırlanır."
+   },
+   {
+    "question": "Rust Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var."
+   },
+   {
+    "question": "Rust sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: AMD Ryzen 5 1400 or Intel Core i5-6600 işlemci, 12 GB RAM, AMD Radeon RX 470, NVIDIA GeForce GTX 1060, Intel Arc A580 ekran kartı. Yaklaşık 45 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/252490/"
+    }
+   ],
+   "fileSize": "~45 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 11 64bit",
+     "cpu": "AMD Ryzen 5 1400 or Intel Core i5-6600",
+     "ram": "12 GB",
+     "gpu": "AMD Radeon RX 470, NVIDIA GeForce GTX 1060, Intel Arc A580",
+     "storage": "45 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 11 64bit",
+     "cpu": "AMD Ryzen 7 3700X or Intel Core i7-6700K",
+     "ram": "16 GB",
+     "gpu": "AMD Radeon RX 6600XT, NVIDIA GeForce RTX 3060, Intel Arc B580",
+     "storage": "45 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "among-us",
+  "name": "Among Us",
+  "category": "PC Oyunları",
+  "players": "4–15 oyuncu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/among-us-steam.jpg",
+  "short_description": "Uzay gemisinde görevlerinizi yapın ve aranızdaki sahtekârı bulun. Ya da sahtekâr sizsiniz.",
+  "description": "Among Us, Innersloth'un çevrimiçi sosyal çıkarım oyunudur. Oyuncuların çoğu mürettebattır ve gemideki görevleri bitirmeye çalışır; aralarındaki bir ya da birkaç sahtekâr ise fark edilmeden herkesi öldürmeye uğraşır. Toplantılarda tartışılır ve oylamayla şüpheli gemiden atılır.",
+  "rules": [
+   "Oyun başında roller gizlice dağıtılır: mürettebat ya da sahtekâr (impostor).",
+   "Mürettebat haritadaki mini görevleri tamamlar; tüm görevler biterse mürettebat kazanır.",
+   "Sahtekârlar oyuncuları öldürür, sabotaj yapar ve havalandırmalardan geçerek hızlı yer değiştirir.",
+   "Ceset bulan oyuncu rapor eder ya da acil toplantı düğmesine basar; toplantıda herkes tartışır ve oy verir.",
+   "En çok oyu alan oyuncu atılır; eşitlikte ya da 'oyu geç' çoğunluktaysa kimse atılmaz.",
+   "Tüm sahtekârlar atılırsa mürettebat, sahtekâr sayısı mürettebata eşitlenirse sahtekârlar kazanır."
+  ],
+  "tips": [
+   "Mürettebatken görsel görevleri (tarama, çöp boşaltma) başkalarının önünde yapın; masumiyetinizi kanıtlar.",
+   "Kimin nerede, kiminle olduğunu aklınızda tutun; toplantıda en değerli bilgi budur.",
+   "Sahtekârken görev yapıyormuş gibi durun ve görev çubuğunun dolmadığı anlara dikkat edin.",
+   "Tek başınıza ıssız odalara girmeyin; ikili ya da üçlü gezmek öldürülmeyi zorlaştırır.",
+   "Kanıtsız suçlamalarda hemen oy vermeyin; yanlış atılan her kişi sahtekârın işini kolaylaştırır."
+  ],
+  "play_time_minutes": 10,
+  "faq": [
+   {
+    "question": "Among Us kaç kişiyle oynanır?",
+    "answer": "4 ile 15 oyuncu arasında oynanır. En dengeli maçlar genellikle 8–10 kişi ve 2 sahtekârla olur."
+   },
+   {
+    "question": "Among Us telefonda ücretsiz mi?",
+    "answer": "Evet, Android ve iOS sürümü ücretsizdir ve reklam içerir. PC ve konsol sürümleri ücretlidir; tüm platformlar birlikte oynayabilir."
+   },
+   {
+    "question": "Among Us Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, Among Us için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "Among Us sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: INTEL i3-4330 işlemci, 1 GB RAM, INTEL HD Graphics 4600 ekran kartı."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "Android",
+    "iOS",
+    "Nintendo Switch",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/945360/"
+    },
+    {
+     "label": "Google Play",
+     "url": "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia"
+    },
+    {
+     "label": "App Store",
+     "url": "https://apps.apple.com/app/among-us/id1351168404"
+    }
+   ],
+   "fileSize": "",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 x32bit",
+     "cpu": "INTEL i3-4330",
+     "ram": "1 GB",
+     "gpu": "INTEL HD Graphics 4600",
+     "storage": "",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 x64bit",
+     "cpu": "INTEL i3-4330",
+     "ram": "4 GB",
+     "gpu": "Nvidia GTX 650",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "phasmophobia",
+  "name": "Phasmophobia",
+  "category": "PC Oyunları",
+  "players": "1–4 oyuncu (co-op)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/phasmophobia-steam.jpg",
+  "short_description": "Arkadaşlarınızla perili evlere girin, kanıt toplayın ve hayaletin türünü bulun.",
+  "description": "Phasmophobia, Kinetic Games'in dört kişiye kadar oynanan psikolojik korku oyunudur. Paranormal araştırmacı olarak perili mekânlara girer, cihazlarla kanıt toplar ve hayaletin türünü defterden belirlersiniz. Oyun mikrofonunuzu dinler; hayalet konuşmanıza tepki verebilir.",
+  "rules": [
+   "Minibüsten ekipmanı alıp binaya girer, önce hayaletin bulunduğu odayı ararsınız.",
+   "Her hayalet türü üç kanıt bırakır: EMF 5, ruh kutusu, hayalet yazısı, morötesi izler, donma sıcaklığı, hayalet küresi ve D.O.T.S.",
+   "Bulduğunuz kanıtları deftere işaretleyerek türü elersiniz; doğru tahmin ana ödülü getirir.",
+   "Karanlıkta kalmak ve olaylara tanık olmak akıl sağlığınızı düşürür; düşük akıl sağlığı avı tetikler.",
+   "Av sırasında ışıklar titrer ve çıkış kapısı kilitlenir; saklanmanız ve ses çıkarmamanız gerekir.",
+   "Fotoğraf çekmek ve yan görevleri tamamlamak ek para ve deneyim kazandırır."
+  ],
+  "tips": [
+   "Hayalet odasını bulmak için termometre en hızlı araçtır; en soğuk oda genellikle hayaletin odasıdır.",
+   "Av başladığında telsizle ya da sesli konuşmayın; hayalet mikrofon sesinizi duyar.",
+   "Haç, yakınında başlayacak avı engeller; hayalet odasına erkenden yerleştirin.",
+   "Bir kişi minibüste kalıp kameraları ve akıl sağlığı ekranını izlesin.",
+   "Tütsü yakmak av sırasında hayaleti kısa süre durdurur; kaçış için yanınızda taşıyın."
+  ],
+  "play_time_minutes": 20,
+  "faq": [
+   {
+    "question": "Phasmophobia tek başına oynanır mı?",
+    "answer": "Evet, tek kişilik oturum açabilirsiniz. Ancak oyun dört kişilik ekipler düşünülerek tasarlanmıştır; tek başına hem daha zor hem daha gergindir."
+   },
+   {
+    "question": "Phasmophobia için VR gerekli mi?",
+    "answer": "Hayır. Oyun normal ekranda klavye-fare ya da kontrolcüyle oynanır; VR desteği isteğe bağlıdır ve VR'siz oyuncularla aynı oturuma girilebilir."
+   },
+   {
+    "question": "Phasmophobia Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Phasmophobia sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-4590 / AMD Ryzen 5 2600 işlemci, 8 GB RAM, NVIDIA GTX 970 / AMD Radeon R9 390 ekran kartı. Yaklaşık 21 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "Xbox Series X|S"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/739630/"
+    }
+   ],
+   "fileSize": "~21 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64Bit",
+     "cpu": "Intel Core i5-4590 / AMD Ryzen 5 2600",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GTX 970 / AMD Radeon R9 390",
+     "storage": "21 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 64Bit",
+     "cpu": "Intel Core i5-10600 / AMD Ryzen 5 3600",
+     "ram": "8 GB",
+     "gpu": "NVIDIA RTX 2060 / AMD Radeon RX 5700",
+     "storage": "21 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "lethal-company",
+  "name": "Lethal Company",
+  "category": "PC Oyunları",
+  "players": "1–4 oyuncu (co-op)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/lethal-company-steam.jpg",
+  "short_description": "Terk edilmiş uydularda hurda toplayın, şirketin kotasını tutturun ve canavarlara yakalanmayın.",
+  "description": "Lethal Company, Zeekerss'in geliştirdiği dört kişilik co-op korku oyunudur. Şirket adına terk edilmiş endüstriyel uydulara iner, içerideki hurdaları toplayıp satarak üç günde bir yükselen kâr kotasını tutturmaya çalışırsınız. Yakın mesafe sesli sohbet, oyunun hem korkusunun hem komedisinin kaynağıdır.",
+  "rules": [
+   "Her kota için üç gününüz vardır; gemideki terminalden bir uydu seçip inersiniz.",
+   "Tesisin içindeki hurdaları toplayıp gemiye taşırsınız; her eşyanın bir değeri ve ağırlığı vardır.",
+   "Gün ilerledikçe daha çok canavar ortaya çıkar; gece yarısı gemi kendiliğinden kalkar ve geride kalan ölür.",
+   "Tüm ekip ölürse gemide biriken hurdaların hepsi kaybolur.",
+   "Toplanan hurda, Şirket binasına gidilerek satılır; kota tutmazsa ekip uzaya atılır ve oyun sıfırlanır.",
+   "Kazanılan parayla terminalden fener, telsiz, kürek gibi ekipmanlar alınır."
+  ],
+  "tips": [
+   "Bir kişi gemide kalıp monitörden ekibi izlesin; kapıları açabilir, taretleri kapatabilir ve telsizle yol tarif edebilir.",
+   "Her canavarın kuralı farklıdır: yaylı kafaya (Coil-Head) bakmayı bırakmayın, gözsüz köpeklerin yanında ses çıkarmayın.",
+   "Ağır eşyalar sizi yavaşlatır; değerli ama hafif hurdaları önce çıkarın.",
+   "Hava durumu olan uydular daha tehlikelidir; ilk günlerde açık havalı uyduları seçin.",
+   "Satış oranı günden güne değişir; kotanın son gününde oran en yüksektir, mümkünse o gün satın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Lethal Company kaç kişilik?",
+    "answer": "Oyun resmî olarak 4 kişiye kadar destekler. Daha kalabalık oynamak isteyenler topluluk modlarını kullanır."
+   },
+   {
+    "question": "Lethal Company konsolda var mı?",
+    "answer": "Hayır, oyun yalnızca PC'de Steam üzerinden oynanabiliyor."
+   },
+   {
+    "question": "Lethal Company Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, Lethal Company için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "Lethal Company sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-7400 CPU @ 3.00GHz ; Shader Model 5 işlemci, NVIDIA GForce GTX 1050 ekran kartı. Yaklaşık 4 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1966720/"
+    }
+   ],
+   "fileSize": "~4 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10",
+     "cpu": "Intel Core i5-7400 CPU @ 3.00GHz ; Shader Model 5",
+     "ram": "",
+     "gpu": "NVIDIA GForce GTX 1050",
+     "storage": "4 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "",
+     "cpu": "",
+     "ram": "",
+     "gpu": "",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "sons-of-the-forest",
+  "name": "Sons of the Forest",
+  "category": "PC Oyunları",
+  "players": "1–8 oyuncu (co-op)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/sons-of-the-forest-steam.jpg",
+  "short_description": "Yamyamlarla dolu bir adada mahsur kaldınız. İnşa edin, üretin ve mağaraların sırrını çözün.",
+  "description": "Sons of the Forest, Endnight Games'in The Forest'ın devamı olan açık dünya hayatta kalma-korku oyunudur. Kayıp bir milyarderi ararken helikopteriniz düşer; barınak kurar, avlanır ve yamyamlarla mutantlara karşı savunma yaparsınız. Hikâye, adadaki mağara ve sığınakları keşfederek ilerler.",
+  "rules": [
+   "Açlık, susuzluk, uyku ve soğuk takip edilir; mevsimler değişir ve kışın yiyecek bulmak zorlaşır.",
+   "Ağaç kesip kütükleri tek tek yerleştirerek serbest biçimde yapı kurarsınız; rehber kitapta hazır planlar da vardır.",
+   "Yardımcınız Kelvin'e not defteriyle odun toplama, balık tutma ya da inşa etme gibi emirler verebilirsiniz.",
+   "GPS cihazındaki işaretler mağaralara ve önemli eşyalara götürür.",
+   "Hikâyede ilerlemek için oksijen tüpü, halat tabancası ve kürek gibi anahtar eşyaları sırayla bulmanız gerekir.",
+   "Yamyamlar üssünüzü gözetler ve zamanla daha büyük gruplarla saldırır."
+  ],
+  "tips": [
+   "İlk gün su kenarına basit bir barınak ve ateş kurun; kayıt için barınak gerekir.",
+   "Kelvin'i odun ve çubuk toplamaya gönderin; inşa süresini yarıya indirir.",
+   "Üssün çevresine savunma duvarı ve tuzak kurun; saldırılar günler geçtikçe şiddetlenir.",
+   "Mağaralara girmeden önce bol fener pili, yiyecek ve ilaç alın.",
+   "Kışa girmeden et kurutun ve stok yapın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Sons of the Forest kaç kişiyle oynanır?",
+    "answer": "Tek başınıza ya da 8 kişiye kadar çevrimiçi co-op olarak oynayabilirsiniz."
+   },
+   {
+    "question": "Sons of the Forest oynamak için The Forest'ı bitirmek gerekir mi?",
+    "answer": "Gerekmez. Hikâyeler bağlantılıdır ve ilk oyunu bilenler göndermeleri yakalar, ancak oyun tek başına anlaşılır."
+   },
+   {
+    "question": "Sons of the Forest Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Sons of the Forest sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: INTEL CORE I5-8400 or AMD RYZEN 3 3300X işlemci, 12 GB RAM, NVIDIA GeForce GTX 1060 3GB or AMD Radeon RX 570 4GB ekran kartı. Yaklaşık 20 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1326470/"
+    }
+   ],
+   "fileSize": "~20 GB",
+   "requirements": {
+    "minimum": {
+     "os": "64-bit Windows 10",
+     "cpu": "INTEL CORE I5-8400 or AMD RYZEN 3 3300X",
+     "ram": "12 GB",
+     "gpu": "NVIDIA GeForce GTX 1060 3GB or AMD Radeon RX 570 4GB",
+     "storage": "20 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "64-bit Windows 10",
+     "cpu": "INTEL CORE I7-8700K or AMD RYZEN 5 3600X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce 1080Ti or AMD Radeon RX 5700 XT",
+     "storage": "20 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "stardew-valley",
+  "name": "Stardew Valley",
+  "category": "PC Oyunları",
+  "players": "1–4 oyuncu (PC’de 8’e kadar)",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/stardew-valley-steam.jpg",
+  "short_description": "Dedenizden kalan çiftliği canlandırın: ekin ekin, hayvan besleyin, kasabalılarla dost olun.",
+  "description": "Stardew Valley, tek kişilik geliştirici ConcernedApe'in çiftlik ve yaşam simülasyonudur. Pelican Kasabası'ndaki bakımsız çiftliğinizi ekip biçerek, hayvan yetiştirerek, madene inerek ve balık tutarak büyütürsünüz. Kasabalılarla arkadaşlık kurabilir, evlenebilir ve oyunu arkadaşlarınızla co-op oynayabilirsiniz.",
+  "rules": [
+   "Yıl dört mevsimden, her mevsim 28 günden oluşur; her ekin yalnızca kendi mevsiminde yetişir.",
+   "Her işlem enerji harcar; enerji bitince bayılırsınız. Yemek yiyerek ve uyuyarak yenilenir.",
+   "Gün sabah 6'da başlar; gece 2'ye kadar yatmazsanız bayılır ve para kaybedersiniz.",
+   "Ürünleri sandığa koyarak ya da dükkânlara götürerek satarsınız; para ertesi sabah hesabınıza geçer.",
+   "Toplum Merkezi'ndeki paketleri tamamlamak kasabaya sera, otobüs ve maden arabası gibi yenilikler getirir.",
+   "Kasabalılara sevdikleri hediyeleri vererek dostluk kalbi kazanırsınız."
+  ],
+  "tips": [
+   "İlk baharda yaban havucunun yanına patates ve karnabahar ekin; Yumurta Festivali'nde çilek tohumu alın, erken dönemin en kârlı ürünüdür.",
+   "Sulama fıskiyelerini erkenden üretin; her sabah sulama derdinden kurtulursunuz.",
+   "Her mevsim birkaç üründen birer tane saklayın; Toplum Merkezi paketleri için gerekir.",
+   "Yağmurlu günlerde sulama gerekmez; madene inmek ya da balık tutmak için kullanın.",
+   "Televizyondaki hava durumu ve şans programına her sabah bakın; şanslı günlerde madende daha iyi eşya çıkar."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Stardew Valley arkadaşlarla oynanır mı?",
+    "answer": "Evet. Aynı çiftlikte 4 kişiye kadar co-op oynanır; PC sürümünde bu sayı 8'e çıkar. Konsollarda bölünmüş ekranla aynı cihazda da oynanabilir."
+   },
+   {
+    "question": "Stardew Valley'in sonu var mı?",
+    "answer": "Belirli bir bitiş yoktur. Üçüncü yılın başında dedeniz çiftliği değerlendirir, ancak oyun bundan sonra da süresiz devam eder."
+   },
+   {
+    "question": "Stardew Valley Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Stardew Valley sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: 2 Ghz işlemci, 2 GB RAM, 256 mb video memory, shader model 3.0+ ekran kartı. Yaklaşık 500 MB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PC (Linux)",
+    "PlayStation 4",
+    "Xbox One",
+    "Nintendo Switch",
+    "Android",
+    "iOS"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/413150/"
+    },
+    {
+     "label": "GOG",
+     "url": "https://www.gog.com/game/stardew_valley"
+    }
+   ],
+   "fileSize": "~500 MB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows Vista or greater",
+     "cpu": "2 Ghz",
+     "ram": "2 GB",
+     "gpu": "256 mb video memory, shader model 3.0+",
+     "storage": "500 MB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "",
+     "cpu": "",
+     "ram": "",
+     "gpu": "",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "terraria",
+  "name": "Terraria",
+  "category": "PC Oyunları",
+  "players": "1–8 oyuncu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/terraria-steam.jpg",
+  "short_description": "İki boyutlu dev bir dünyada kazın, inşa edin ve onlarca boss ile savaşın.",
+  "description": "Terraria, Re-Logic'in iki boyutlu sandbox macera oyunudur. Rastgele üretilen dünyada maden kazar, ekipman üretir, ev kurar ve giderek güçlenen boss'larla savaşırsınız. İnşa serbestliği kadar savaş ve keşif de ön plandadır.",
+  "rules": [
+   "Dünya her yeni oyunda rastgele oluşturulur; yüzey, yeraltı, mağaralar ve cehennem katmanlarından oluşur.",
+   "Kazma ile blokları kırar, topladığınız madenlerden tezgâhta ve örste ekipman üretirsiniz.",
+   "Uygun büyüklükte, kapısı, ışığı, masası ve sandalyesi olan odalar yaparsanız NPC'ler taşınır ve eşya satar.",
+   "Can kristalleri azami canı, düşen yıldızlar azami manayı artırır.",
+   "Boss'lar belirli eşyalarla çağrılır ya da koşullar oluşunca kendiliğinden gelir.",
+   "Wall of Flesh yenildiğinde dünya 'Hardmode'a geçer: yeni madenler, düşmanlar ve boss'lar açılır."
+  ],
+  "tips": [
+   "İlk gece çıkmadan kapalı bir barınak yapın; geceleri zombiler ve uçan gözler saldırır.",
+   "Rehber NPC'ye elinizdeki malzemeyi gösterirseniz ondan neler üretilebileceğini söyler.",
+   "Boss'lardan önce düz ve uzun bir platform alanı kurun; hareket alanı dövüşü çok kolaylaştırır.",
+   "Hardmode'a geçmeden önce evlerinizin çevresini kazarak Corruption/Crimson yayılmasına karşı önlem alın.",
+   "Kanca (grappling hook) erken alınacak en önemli araçlardan biridir."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Terraria Minecraft'a benziyor mu?",
+    "answer": "Kazma ve inşa etme yönüyle benzer, ancak Terraria iki boyutludur ve savaşa, boss'lara, ekipman geliştirmeye çok daha fazla ağırlık verir."
+   },
+   {
+    "question": "Terraria'nın son boss'u kim?",
+    "answer": "Oyunun son boss'u Moon Lord'dur. Ona ulaşmak için Hardmode boss'larını ve Ay Olayları'nı (Lunar Events) geçmeniz gerekir."
+   },
+   {
+    "question": "Terraria Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, Terraria için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "Terraria sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: 2.0 Ghz işlemci, 2.5 GB RAM."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PC (Linux)",
+    "PlayStation 4",
+    "Xbox One",
+    "Nintendo Switch",
+    "Android",
+    "iOS"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/105600/"
+    },
+    {
+     "label": "GOG",
+     "url": "https://www.gog.com/game/terraria"
+    }
+   ],
+   "fileSize": "",
+   "requirements": {
+    "minimum": {
+     "os": "",
+     "cpu": "2.0 Ghz",
+     "ram": "2.5 GB",
+     "gpu": "",
+     "storage": "",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "",
+     "cpu": "Dual Core 3.0 Ghz",
+     "ram": "4 GB",
+     "gpu": "",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "baldurs-gate-3",
+  "name": "Baldur's Gate 3",
+  "category": "PC Oyunları",
+  "players": "1–4 oyuncu (co-op)",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/baldurs-gate-3-steam.jpg",
+  "short_description": "Zar atın, ekibinizi kurun ve her kararın sonucunu yaşayın. D&D kurallarıyla sıra tabanlı dev bir RPG.",
+  "description": "Baldur's Gate 3, Larian Studios'un Dungeons & Dragons 5. sürüm kurallarına dayanan rol yapma oyunudur. Beynine parazit yerleştirilmiş bir karakter olarak dört kişilik ekibinizle çare ararsınız. Savaşlar sıra tabanlıdır; diyaloglar ve pek çok eylem 20 yüzlü zarla sonuçlanır.",
+  "rules": [
+   "Karakterinizi ırk, sınıf ve geçmiş seçerek yaratır ya da hazır 'origin' karakterlerden birini seçersiniz.",
+   "Savaşta her karakterin sırası gelince bir aksiyon, bir bonus aksiyon ve hareket hakkı vardır.",
+   "İkna, kilit açma ve tuzak fark etme gibi eylemler d20 zarıyla çözülür; yetenek puanlarınız zara eklenir.",
+   "Büyü hakları ve çoğu yetenek sınırlıdır; kısa dinlenme bir kısmını, kampta uzun dinlenme hepsini yeniler.",
+   "Ekipte aynı anda dört karakter bulunur; diğer yoldaşlar kampta bekler.",
+   "Oyun üç perdeden oluşur; bir perdeden diğerine geçince geride kalan bazı görevler kapanır."
+  ],
+  "tips": [
+   "Savaştan önce yüksek zemini tutun; yukarıdan yapılan menzilli saldırılar daha isabetlidir.",
+   "Sık sık hızlı kayıt alın; bir zar oyunun gidişatını tamamen değiştirebilir.",
+   "Uzun dinlenmeden çekinmeyin; pek çok hikâye sahnesi ve yoldaş diyaloğu kampta tetiklenir.",
+   "Çevreyi kullanın: düşmanı uçurumdan itmek, yağ birikintisini tutuşturmak çoğu büyüden etkilidir.",
+   "Yeni bölgeye geçmeden önce oyunun uyarısını dikkate alın ve yarım kalan görevleri tamamlayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Baldur's Gate 3 kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 70–75 saat sürer. Yan görevler ve yoldaş hikâyeleriyle 100 saati aşmak olağandır."
+   },
+   {
+    "question": "Baldur's Gate 3 için D&D ya da önceki oyunları bilmek şart mı?",
+    "answer": "Hayır. Oyun kuralları adım adım öğretir ve hikâye önceki oyunlardan yaklaşık yüz yıl sonra geçtiği için tek başına anlaşılır."
+   },
+   {
+    "question": "Baldur's Gate 3 Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Baldur's Gate 3 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel I5 4690 / AMD FX 8350 / Snapdragon X Elite işlemci, 8 GB RAM, Nvidia GTX 970 / RX 480 / Intel Arc A380 / Qualcomm Adreno X1 (4GB+ of VRAM) ekran kartı. Yaklaşık 150 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PlayStation 5",
+    "Xbox Series X|S"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1086940/"
+    },
+    {
+     "label": "GOG",
+     "url": "https://www.gog.com/game/baldurs_gate_iii"
+    }
+   ],
+   "fileSize": "~150 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel I5 4690 / AMD FX 8350 / Snapdragon X Elite",
+     "ram": "8 GB",
+     "gpu": "Nvidia GTX 970 / RX 480 / Intel Arc A380 / Qualcomm Adreno X1 (4GB+ of VRAM)",
+     "storage": "150 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel i7 8700K / AMD r5 3600",
+     "ram": "16 GB",
+     "gpu": "Nvidia 2060 Super / RX 5700 XT / Intel Arc A580 (8GB+ of VRAM)",
+     "storage": "150 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "forza-horizon-5",
+  "name": "Forza Horizon 5",
+  "category": "PC Oyunları",
+  "players": "Tek oyunculu + çevrimiçi",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/forza-horizon-5-steam.jpg",
+  "short_description": "Meksika'da açık dünya yarış festivali. Yüzlerce arabayla yarışın, keşfedin, drift atın.",
+  "description": "Forza Horizon 5, Playground Games'in Meksika'da geçen açık dünya yarış oyunudur. Horizon Festivali'ne katılır; asfalt, toprak ve arazi yarışlarıyla yeni etkinlikler açar, yüzlerce lisanslı arabayı toplayıp modifiye edersiniz. Simülasyondan çok erişilebilir, eğlence odaklı bir sürüş sunar.",
+  "rules": [
+   "Yarışlar ve etkinlikler başarı puanı kazandırır; puan biriktikçe yeni festival alanları ve hikâye bölümleri açılır.",
+   "Arabalar D'den X'e kadar performans sınıflarına ayrılır; yarışlar sınıfa göre eşleşir.",
+   "Kazanılan kredilerle araba ve ev alınır; çarkıfelek çevirmeleri rastgele araba, kredi ve kıyafet verir.",
+   "Hata yaptığınızda geri sarma özelliğiyle birkaç saniye geriye dönebilirsiniz.",
+   "Her hafta mevsim değişir ve Festival Listesi'nde yeni görevlerle ödül arabaları gelir.",
+   "Çevrimiçinde konvoy kurarak arkadaşlarınızla serbest dolaşabilir ya da yarışlara girebilirsiniz."
+  ],
+  "tips": [
+   "Zorluk ayarlarında sürüş yardımlarını kapattıkça kazanılan kredi bonusu artar.",
+   "Yetenek puanlarını her arabanın kendi yetenek ağacında harcayın; bazı arabalar bedava çarkıfelek verir.",
+   "Haritadaki hızlı seyahat tabelalarını kırın; hızlı seyahat ücreti düşer.",
+   "Modifiye bilmiyorsanız başka oyuncuların hazır ayarlarını (tune) indirip kullanın.",
+   "Haftalık Festival Listesi'ni kaçırmayın; nadir arabaların çoğu yalnızca oradan alınır."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Forza Horizon 5 PlayStation'da var mı?",
+    "answer": "Evet. Oyun 2025'te PlayStation 5'e de çıktı; PC ve Xbox sürümleriyle birlikte çapraz platform oynanabiliyor."
+   },
+   {
+    "question": "Forza Horizon 5 direksiyon setiyle oynanır mı?",
+    "answer": "Evet, direksiyon setlerini destekler. Yine de oyun kontrolcüye göre tasarlanmıştır ve çoğu oyuncu kontrolcüyle daha rahat eder."
+   },
+   {
+    "question": "Forza Horizon 5 Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Forza Horizon 5 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel i5-4460 or AMD Ryzen 3 1200 işlemci, 8 GB RAM, NVidia GTX 970, AMD RX 470, OR Intel Arc A380 ekran kartı. Yaklaşık 110 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "Xbox Series X|S",
+    "Xbox One",
+    "PlayStation 5"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1551360/"
+    },
+    {
+     "label": "Microsoft Store",
+     "url": "https://www.xbox.com/tr-TR/games/store/forza-horizon-5/9nkx70bbcdrn"
+    }
+   ],
+   "fileSize": "~110 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 version 18362.0 or higher",
+     "cpu": "Intel i5-4460 or AMD Ryzen 3 1200",
+     "ram": "8 GB",
+     "gpu": "NVidia GTX 970, AMD RX 470, OR Intel Arc A380",
+     "storage": "110 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 version 18362.0 or higher",
+     "cpu": "Intel i5-8400 or AMD Ryzen 5 1500X",
+     "ram": "16 GB",
+     "gpu": "NVidia GTX 1070, AMD RX 590, OR Intel Arc A750",
+     "storage": "110 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "age-of-empires-2",
+  "name": "Age of Empires II: Definitive Edition",
+  "category": "PC Oyunları",
+  "players": "1–8 oyuncu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/age-of-empires-2-steam.jpg",
+  "short_description": "Köylülerle başla, çağ atla, ordunu kur. Orta Çağ'ın efsane strateji oyunu yenilenmiş hâliyle.",
+  "description": "Age of Empires II: Definitive Edition, 1999'un klasik gerçek zamanlı strateji oyununun yenilenmiş sürümüdür. Bir uygarlık seçer, köylülerle kaynak toplar, dört çağ boyunca gelişir ve rakiplerinizi askerî ya da ekonomik yoldan yenersiniz. Türkler dahil onlarca uygarlık ve tarihî seferler içerir.",
+  "rules": [
+   "Dört kaynak vardır: yiyecek, odun, altın ve taş. Köylüler bunları toplayıp ilgili binalara taşır.",
+   "Oyun Karanlık Çağ'da başlar; Feodal, Kale ve İmparatorluk çağlarına Şehir Merkezi'nden geçilir.",
+   "Ev yaparak nüfus sınırını artırırsınız; standart oyunda azami nüfus 200'dür.",
+   "Her birliğin güçlü ve zayıf olduğu karşılıklar vardır: mızrakçı süvariyi, okçu piyadeyi, süvari okçuyu ezer.",
+   "Her uygarlığın kendine özgü birliği, teknolojileri ve bonusları bulunur.",
+   "Standart oyunda rakibi yok ederek, Harika (Wonder) inşa edip koruyarak ya da tüm kutsal emanetleri toplayarak kazanılır."
+  ],
+  "tips": [
+   "Şehir Merkezi hiç boş durmasın; oyunun büyük bölümünde sürekli köylü üretin.",
+   "İlk dakikalarda keşif atınızla koyunları, yaban domuzlarını ve rakibin yerini bulun.",
+   "Kaynak biriktirmeyin; elinizde duran kaynak kaybedilmiş zamandır.",
+   "Kısayol tuşlarını öğrenin; fareyle bina aramak yerine tuşla üretim yapmak hızınızı ikiye katlar.",
+   "Yeni başlayanlar için 'Savaş Sanatı' eğitim görevleri temel açılışları adım adım öğretir."
+  ],
+  "play_time_minutes": 40,
+  "faq": [
+   {
+    "question": "Age of Empires 2'de Türkler nasıl bir uygarlık?",
+    "answer": "Türkler barut birliklerinde güçlüdür; özel birlikleri Yeniçeri'dir, barut birliklerini daha hızlı üretir ve barut teknolojilerini yarı fiyatına araştırırlar. Buna karşılık kargıcı (Pikeman) gibi bazı temel geliştirmeleri yoktur."
+   },
+   {
+    "question": "Age of Empires 2 konsolda oynanır mı?",
+    "answer": "Evet. Definitive Edition Xbox ve PlayStation 5'te kontrolcüye uyarlanmış arayüzle oynanabiliyor; klavye-fare de desteklenir."
+   },
+   {
+    "question": "Age of Empires II: Definitive Edition Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Age of Empires II: Definitive Edition sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core 2 Duo or AMD Athlon 64x2 5600+ işlemci, 4 GB RAM, NVIDIA GeForce GT 420 or ATI Radeon HD 6850 or Intel HD Graphics 4000 or better with 2 GB VRAM ekran kartı. Yaklaşık 15 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "Xbox Series X|S",
+    "Xbox One",
+    "PlayStation 5"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/813780/"
+    },
+    {
+     "label": "Microsoft Store",
+     "url": "https://www.xbox.com/tr-TR/games/store/age-of-empires-ii-definitive-edition/9njdd0jgpp2q"
+    }
+   ],
+   "fileSize": "~15 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64bit",
+     "cpu": "Intel Core 2 Duo or AMD Athlon 64x2 5600+",
+     "ram": "4 GB",
+     "gpu": "NVIDIA GeForce GT 420 or ATI Radeon HD 6850 or Intel HD Graphics 4000 or better with 2 GB VRAM",
+     "storage": "15 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 64bit",
+     "cpu": "2.4 Ghz i5 or greater or AMD equivalent",
+     "ram": "8 GB",
+     "gpu": "Nvidia GTX 650 or AMD HD 5850 or better",
+     "storage": "15 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "mount-and-blade-2-bannerlord",
+  "name": "Mount & Blade II: Bannerlord",
+  "category": "PC Oyunları",
+  "players": "Tek oyunculu + çevrimiçi",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/mount-and-blade-2-bannerlord-steam.jpg",
+  "short_description": "Calradia'da sıfırdan başlayın: ordu toplayın, kale kuşatın ve kendi krallığınızı kurun.",
+  "description": "Mount & Blade II: Bannerlord, Ankara merkezli TaleWorlds Entertainment'ın Orta Çağ temalı aksiyon-RPG ve strateji oyunudur. Calradia haritasında birkaç adamla başlar, ticaret, paralı askerlik ya da fetihle klanınızı büyütürsünüz. Yüzlerce askerin çarpıştığı meydan savaşlarında bizzat dövüşür ve ordunuza komuta edersiniz.",
+  "rules": [
+   "Karakter yaratırken kültür ve geçmiş seçersiniz; bunlar başlangıç yeteneklerini ve bonuslarını belirler.",
+   "Köylerden asker toplar, savaşlarda deneyim kazandıkça onları üst sınıflara yükseltirsiniz.",
+   "Yakın dövüşte saldırı ve savunma dört yönlüdür; farenin hareket yönü vuruşun yönünü belirler.",
+   "Yetenekler kullandıkça gelişir: ata bindikçe binicilik, ticaret yaptıkça ticaret artar.",
+   "Klan seviyesi yükseldikçe bir krallığa paralı asker ya da vasal olarak katılabilir, sonunda kendi krallığınızı kurabilirsiniz.",
+   "Askerlere maaş ve yiyecek gerekir; para ya da erzak biterse moral düşer ve askerler firar eder."
+  ],
+  "tips": [
+   "İlk saatlerde turnuvalara katılın ve haydut avlayın; hem para hem ün kazandırır.",
+   "Erkenden bir atölye ya da kervan kurun; düzenli gelir ordunuzu ayakta tutar.",
+   "Savaşta piyadeyi kalkan duvarı düzenine alıp okçuları arkaya yerleştirmek çoğu çarpışmayı kazandırır.",
+   "Yoldaşlarınıza doktor, izci ve levazımcı gibi roller atayın.",
+   "Tek başınıza krallık kurmak için acele etmeyin; önce bir krallıkta vasal olup toprak ve güç toplayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Bannerlord Türk yapımı mı?",
+    "answer": "Evet. Oyunu Ankara merkezli TaleWorlds Entertainment geliştirdi ve oyun Türkçe dil desteğiyle geliyor."
+   },
+   {
+    "question": "Bannerlord'da arkadaşlarla sefer (co-op campaign) oynanır mı?",
+    "answer": "Resmî olarak hayır. Sefer modu tek oyunculudur; çok oyunculu kısım Skirmish, Captain ve Siege gibi ayrı savaş modlarından oluşur."
+   },
+   {
+    "question": "Mount & Blade II: Bannerlord Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Mount & Blade II: Bannerlord sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i3-8100 / AMD Ryzen 3 1200 / Snapdragon X Elite işlemci, 6 GB RAM, Intel UHD Graphics 630 / NVIDIA GeForce GTX 660 2GB / AMD Radeon HD 7850 2GB ekran kartı. Yaklaşık 60 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/261550/"
+    },
+    {
+     "label": "GOG",
+     "url": "https://www.gog.com/game/mount_blade_ii_bannerlord"
+    }
+   ],
+   "fileSize": "~60 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 7 (64-bit only)",
+     "cpu": "Intel Core i3-8100 / AMD Ryzen 3 1200 / Snapdragon X Elite",
+     "ram": "6 GB",
+     "gpu": "Intel UHD Graphics 630 / NVIDIA GeForce GTX 660 2GB / AMD Radeon HD 7850 2GB",
+     "storage": "60 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 (64-bit only)",
+     "cpu": "Intel Core i5-9600K / AMD Ryzen 5 3600X",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 1060 3GB / AMD Radeon RX 580",
+     "storage": "60 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "hearts-of-iron-4",
+  "name": "Hearts of Iron IV",
+  "category": "PC Oyunları",
+  "players": "1–32 oyuncu",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/hearts-of-iron-4-steam.jpg",
+  "short_description": "1936'dan itibaren istediğiniz ülkeyi yönetin ve İkinci Dünya Savaşı'nın gidişatını değiştirin.",
+  "description": "Hearts of Iron IV, Paradox'un İkinci Dünya Savaşı'nı konu alan büyük strateji oyunudur. 1936 ya da 1939'da dünyadaki herhangi bir ülkenin başına geçer; sanayiyi, araştırmayı, diplomasiyi ve cepheleri aynı anda yönetirsiniz. Tarihe sadık kalabilir ya da tamamen farklı bir senaryo yazabilirsiniz.",
+  "rules": [
+   "Oyun duraklatılabilen gerçek zamanlı ilerler; hızı kendiniz ayarlarsınız.",
+   "Ulusal odak ağacı ülkenizin siyasi, sanayi ve askerî yönünü belirler; her odak belirli bir sürede tamamlanır.",
+   "Sivil fabrikalar inşaat ve ticaret, askerî fabrikalar silah ve araç üretimi içindir.",
+   "Tümen şablonlarını kendiniz tasarlar, birlikleri eğitip ordulara ve generallere bağlarsınız.",
+   "Cephe hattı çizip saldırı planı vererek orduları yönetirsiniz; ikmal ve hava üstünlüğü sonucu doğrudan etkiler.",
+   "Ülkeler zafer puanı taşıyan şehirlerini kaybedince teslim olur; savaş sonunda barış konferansıyla topraklar paylaşılır."
+  ],
+  "tips": [
+   "İlk oyununuzu oyunun önerdiği gibi İtalya ile oynayın; savaşa erken girer ve mekanikleri sırayla öğretir.",
+   "İlk iki yıl sivil fabrikaya, ardından askerî fabrikaya yatırım yapmak yaygın ve güvenli açılıştır.",
+   "Piyade ekipmanı ve topçu üretimini asla durdurmayın; ekipmansız tümen savaşamaz.",
+   "Kuşatma (çevirme) harekâtı yapın; ikmali kesilen birlikler çok kolay yok edilir.",
+   "Hava üstünlüğü olmayan bölgede saldırıya geçmeyin."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Hearts of Iron IV'te Türkiye oynanabilir mi?",
+    "answer": "Evet. Türkiye 1936'da seçilebilir; 'Battle for the Bosporus' ek paketi Türkiye'ye özel ayrıntılı bir ulusal odak ağacı ekler."
+   },
+   {
+    "question": "Hearts of Iron IV öğrenmesi zor mu?",
+    "answer": "Evet, ilk saatler karmaşık gelir. Eğitim bölümünü oynayıp ilk denemeyi kolay zorlukta yapmak önerilir; temel döngü oturduktan sonra oyun açılır."
+   },
+   {
+    "question": "Hearts of Iron IV Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, Hearts of Iron IV için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "Hearts of Iron IV sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5 750 | AMD FX 4300 işlemci, 4 GB RAM, Nvidia GeForce GTX 470 (1.28GB) | AMD HD 5850 (1GB) | Intel Iris Xe G7 (Tiger Lake) | AMD Radeon RX Vega 11 ekran kartı. Yaklaşık 2 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PC (Linux)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/394360/"
+    }
+   ],
+   "fileSize": "~2 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 Home 64 Bit",
+     "cpu": "Intel Core i5 750 | AMD FX 4300",
+     "ram": "4 GB",
+     "gpu": "Nvidia GeForce GTX 470 (1.28GB) | AMD HD 5850 (1GB) | Intel Iris Xe G7 (Tiger Lake) | AMD Radeon RX Vega 11",
+     "storage": "2 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 Home 64 bit",
+     "cpu": "Intel Core i5 2500K | AMD Ryzen 3 2200G",
+     "ram": "6 GB",
+     "gpu": "Nvidia GeForce GTX 570 (1.28GB) | AMD Radeon HD 7970 (3GB) | Intel Iris Xe G7 (Tiger Lake)",
+     "storage": "2 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "palworld",
+  "name": "Palworld",
+  "category": "PC Oyunları",
+  "players": "1–4 co-op, sunucuda 32 oyuncu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/palworld-steam.jpg",
+  "short_description": "Pal adlı yaratıkları yakalayın, üssünüzde çalıştırın ve açık dünyada hayatta kalın.",
+  "description": "Palworld, Pocketpair'in yaratık toplama ile hayatta kalma ve üretimi birleştiren açık dünya oyunudur. Pal adı verilen yaratıkları yakalar, onlarla savaşır, binek olarak kullanır ve üssünüzde madencilik, tarım, üretim gibi işlerde çalıştırırsınız.",
+  "rules": [
+   "Pal'ları canlarını azaltıp Pal Küresi atarak yakalarsınız; can düştükçe yakalama şansı artar.",
+   "Seviye atladıkça teknoloji puanı kazanır, yeni eşya ve yapıların tariflerini açarsınız.",
+   "Üsse yerleştirdiğiniz Pal'lar yeteneklerine göre odun keser, maden çıkarır, ekin sular ya da üretim yapar.",
+   "Pal'ların açlık ve akıl sağlığı değerleri vardır; yem kutusu, yatak ve kaplıca ile bakılırlar.",
+   "Yanınızda aynı anda beş Pal taşırsınız; biri sizinle birlikte savaşır.",
+   "Kulelerdeki boss'lar ve haritadaki alfa Pal'lar ilerlemenin ana hedefleridir."
+  ],
+  "tips": [
+   "Aynı türden art arda yakalamak bonus deneyim verir; erken seviyeleri böyle hızlı geçersiniz.",
+   "Üssü maden ve odun kaynağının yakınına kurun; Pal'lar kendiliğinden toplamaya başlar.",
+   "Farklı iş yeteneklerine sahip Pal'ları dengeli yerleştirin: taşıma, sulama, ateş yakma, madencilik.",
+   "Uçan ya da hızlı koşan bir binek Pal'ı erkenden edinin; harita çok büyüktür.",
+   "Soğuk ve sıcak bölgelere girmeden önce uygun kıyafeti üretin."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Palworld tek başına oynanır mı?",
+    "answer": "Evet. Tek başınıza çevrimdışı oynayabilir, isterseniz dünyanızı 4 kişilik co-op'a açabilirsiniz. Özel sunucularda 32 oyuncuya kadar çıkılır."
+   },
+   {
+    "question": "Palworld hangi platformlarda var?",
+    "answer": "Oyun PC'de (Steam ve Microsoft Store), Xbox konsollarında ve PlayStation 5'te oynanabiliyor."
+   },
+   {
+    "question": "Palworld Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Palworld sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-9400F işlemci, 16 GB RAM, GeForce GTX 1660 ekran kartı. Yaklaşık 40 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "Xbox Series X|S",
+    "PlayStation 5"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1623730/"
+    },
+    {
+     "label": "Microsoft Store",
+     "url": "https://www.xbox.com/tr-TR/games/store/palworld/9nkv34xdw014"
+    }
+   ],
+   "fileSize": "~40 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 (64-Bit)",
+     "cpu": "Intel Core i5-9400F",
+     "ram": "16 GB",
+     "gpu": "GeForce GTX 1660",
+     "storage": "40 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 11 (64-Bit)",
+     "cpu": "Intel Core i5-12400 / AMD Ryzen 5 5600X",
+     "ram": "32 GB",
+     "gpu": "GeForce RTX 3060 Ti / Radeon RX 6700 XT",
+     "storage": "40 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "repo",
+  "name": "R.E.P.O.",
+  "category": "PC Oyunları",
+  "players": "1–6 oyuncu (co-op)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/repo-steam.jpg",
+  "short_description": "Arkadaşlarınızla perili mekânlardan değerli eşyaları kırmadan çıkarın. Fizik tabanlı co-op korku.",
+  "description": "R.E.P.O., semiwork'ün altı kişiye kadar oynanan co-op korku oyunudur. Küçük robotlar olarak terk edilmiş mekânlara girer, değerli eşyaları fizik tabanlı tutma sistemiyle taşıyıp çıkarma noktasına götürürsünüz. Eşyalar çarptıkça değer kaybeder; canavarlar ise sesinizi ve hareketinizi takip eder.",
+  "rules": [
+   "Her bölümde bir ya da daha fazla çıkarma noktası vardır; ekranda yazan para hedefine ulaşacak kadar eşya götürmeniz gerekir.",
+   "Eşyalar tutma ışınıyla kaldırılır; ağır eşyaları birkaç kişi birlikte taşır.",
+   "Eşya duvara çarpar ya da düşerse değeri azalır, tamamen kırılabilir.",
+   "Taşıma arabası (C.A.R.T.) birden çok eşyayı güvenle götürmenizi sağlar.",
+   "Ölen oyuncunun kafası yerde kalır; çıkarma noktasına götürülürse oyuncu geri döner.",
+   "Bölüm bitince servis istasyonunda kazandığınız parayla geliştirme, silah ve sağlık paketi alırsınız."
+  ],
+  "tips": [
+   "Kırılgan ve pahalı eşyaları elde taşımak yerine arabaya koyun ve arabayı yavaş sürün.",
+   "Canavar yaklaşınca masa altı gibi yerlere çömelip saklanın; çoğu canavar sizi görmezse geçip gider.",
+   "Sesli sohbet yakın mesafelidir ve canavarlar sesi duyar; tehlikede sessiz kalın.",
+   "Ağır eşyaları dar kapılardan geçirirken biri önden, biri arkadan tutsun.",
+   "İlk geliştirmeleri güç ve dayanıklılığa verin; taşıma ve kaçış kolaylaşır."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "R.E.P.O. kaç kişilik?",
+    "answer": "Oyun 6 kişiye kadar çevrimiçi co-op destekler; tek başına da oynanabilir, ancak ağır eşyalar yüzünden ekiple çok daha rahattır."
+   },
+   {
+    "question": "R.E.P.O. Lethal Company'ye benziyor mu?",
+    "answer": "Temel fikir benzer: ekipçe eşya topla, kotayı tuttur, canavarlardan kaç. R.E.P.O.'nun farkı fizik tabanlı taşımadır; eşyalar hasar gördükçe değer kaybeder."
+   },
+   {
+    "question": "R.E.P.O. Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "R.E.P.O. sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Core i5 6600 işlemci, 8 GB RAM, GTX 970 ekran kartı. Yaklaşık 1 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/3241660/"
+    }
+   ],
+   "fileSize": "~1 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10",
+     "cpu": "Core i5 6600",
+     "ram": "8 GB",
+     "gpu": "GTX 970",
+     "storage": "1 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 11",
+     "cpu": "Intel Core i7 8700",
+     "ram": "8 GB",
+     "gpu": "GTX 1070",
+     "storage": "1 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "peak",
+  "name": "PEAK",
+  "category": "PC Oyunları",
+  "players": "1–4 oyuncu (co-op)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/peak-steam.jpg",
+  "short_description": "Gizemli bir adaya düşen izciler olarak arkadaşlarınızla dağın zirvesine tırmanın.",
+  "description": "PEAK, Aggro Crab ve Landfall'un birlikte geliştirdiği co-op tırmanış oyunudur. Uçağı adaya düşen izciler olarak kurtulmanın tek yolu dağın zirvesine ulaşmaktır. Dayanıklılığınızı yönetir, bulduğunuz yiyecek ve ekipmanı paylaşır, birbirinizi yukarı çekerek bölgeleri sırayla aşarsınız.",
+  "rules": [
+   "Tırmanmak dayanıklılık harcar; çubuk bitince tutunamaz ve düşersiniz.",
+   "Açlık, yaralanma, zehir, soğuk ve taşıdığınız yük dayanıklılık çubuğunun bir kısmını kapatır.",
+   "Valizlerden ve doğadan yiyecek, ip, kazık ve ilk yardım malzemesi toplarsınız.",
+   "Yukarıdaki oyuncu elini uzatarak arkadaşını çekebilir; ip ve kazıklar zor geçişleri kolaylaştırır.",
+   "Her bölgenin sonunda kamp ateşi vardır; ateşi yakıp devam etmek için ekibin orada toplanması gerekir.",
+   "Dağ, kıyıdan zirveye uzanan farklı bölgelerden oluşur ve harita her gün değişir."
+  ],
+  "tips": [
+   "Tanımadığınız meyve ve mantarları yemeyin; bazıları zehirlidir ve dayanıklılığınızı kilitler.",
+   "Tırmanmadan önce rotayı aşağıdan inceleyin; dinlenebileceğiniz çıkıntıları belirleyin.",
+   "Ağır eşyaları ekip içinde paylaştırın; aşırı yük dayanıklılığı düşürür.",
+   "İp ve kazıkları en zor duvarlar için saklayın.",
+   "Ekipten kopmayın; düşen ya da bayılan arkadaşı kaldırmak için birinin yakında olması gerekir."
+  ],
+  "play_time_minutes": 60,
+  "faq": [
+   {
+    "question": "PEAK kaç kişiyle oynanır?",
+    "answer": "1–4 oyuncuyla oynanır. Tek başına da tırmanılabilir, ancak oyun birbirini çekip kaldıran dört kişilik ekipler için tasarlanmıştır."
+   },
+   {
+    "question": "PEAK'te harita her seferinde aynı mı?",
+    "answer": "Hayır. Ada her gün yenilenir; aynı gün içinde herkes aynı haritayı oynar, ertesi gün rotalar ve eşya yerleri değişir."
+   },
+   {
+    "question": "PEAK Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "PEAK sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5 @ 2.5 GHz or equivalent işlemci, 8 GB RAM, GTX 1060 or RX 6600 XT ekran kartı. Yaklaşık 16 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/3527290/"
+    }
+   ],
+   "fileSize": "~16 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Win 10",
+     "cpu": "Intel Core i5 @ 2.5 GHz or equivalent",
+     "ram": "8 GB",
+     "gpu": "GTX 1060 or RX 6600 XT",
+     "storage": "16 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Win 11",
+     "cpu": "Intel Core i5 @ 3.0 GHz or AMD Ryzen 5 or equivalent",
+     "ram": "16 GB",
+     "gpu": "RTX 2060 or RX 7600xt or equivalent",
+     "storage": "16 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "marvel-rivals",
+  "name": "Marvel Rivals",
+  "category": "PC Oyunları",
+  "players": "6v6 çevrimiçi",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/marvel-rivals-steam.jpg",
+  "short_description": "Marvel kahramanlarıyla 6'ya 6 takım savaşı. Rolünü seç, takım yeteneklerini birleştir.",
+  "description": "Marvel Rivals, NetEase'in ücretsiz, üçüncü şahıs kamerayla oynanan kahraman nişancı oyunudur. Altışar kişilik iki takım, Marvel karakterleriyle hedef odaklı modlarda karşılaşır. Bazı kahraman ikilileri aynı takımdayken özel ortak yetenekler kazanır ve haritaların bir bölümü yıkılabilir.",
+  "rules": [
+   "Kahramanlar üç role ayrılır: Vanguard (tank), Duelist (hasar) ve Strategist (destek).",
+   "Her kahramanın birkaç yeteneği ve zamanla dolan bir ulti yeteneği vardır; maç içinde kahraman değiştirilebilir.",
+   "Convoy modunda bir takım aracı hedefe iter, diğeri durdurmaya çalışır.",
+   "Domination modunda tek bir nokta ele geçirilip tutulur; maç üç raunt üzerinden oynanır.",
+   "Convergence modunda önce bir nokta ele geçirilir, ardından araç itilir.",
+   "Belirli kahramanlar birlikte seçildiğinde Team-Up bonus yetenekleri açılır."
+  ],
+  "tips": [
+   "Takımda en az bir tank ve iki destek olmasına dikkat edin; altı hasar kahramanıyla kazanmak zordur.",
+   "Ulti yeteneklerini takımla aynı anda kullanın; tek tek harcanan ultiler kolay karşılanır.",
+   "Hedefe oynayın; skor tablosundaki öldürme sayısı maçı kazandırmaz.",
+   "Rakibin desteklerini önce indirin; iyileştirme durmadan tankları düşüremezsiniz.",
+   "Her rolden en az bir kahramanı öğrenin; takımın ihtiyacına göre geçiş yapabilirsiniz."
+  ],
+  "play_time_minutes": 15,
+  "faq": [
+   {
+    "question": "Marvel Rivals ücretsiz mi?",
+    "answer": "Evet. Oyun ücretsizdir ve tüm kahramanlar baştan açıktır; ücretli içerikler kostüm gibi kozmetiklerdir."
+   },
+   {
+    "question": "Marvel Rivals'ta PC ve konsol oyuncuları birlikte oynar mı?",
+    "answer": "Hızlı maçlarda ve özel oyunlarda çapraz platform oynanabilir. Dereceli modda PC ve konsol oyuncuları ayrı eşleşir."
+   },
+   {
+    "question": "Marvel Rivals Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Marvel Rivals sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i5-6600K or AMD Ryzen 5 1600X işlemci, 16 GB RAM, NVIDIA GeForce GTX 1060 / AMD RX 580 / Intel Arc A380 ekran kartı. Yaklaşık 70 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "Xbox Series X|S"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2767030/"
+    }
+   ],
+   "fileSize": "~70 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit (1909 or newer)",
+     "cpu": "Intel Core i5-6600K or AMD Ryzen 5 1600X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 1060 / AMD RX 580 / Intel Arc A380",
+     "storage": "70 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit (1909 or newer)",
+     "cpu": "Intel Core i5-10400 or AMD Ryzen 5 5600X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce RTX 2060 (Super) / AMD RX 5700-XT / Intel Arc A750",
+     "storage": "70 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "dead-by-daylight",
+  "name": "Dead by Daylight",
+  "category": "PC Oyunları",
+  "players": "4v1 çevrimiçi",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/dead-by-daylight-steam.jpg",
+  "short_description": "Dört kurban jeneratörleri tamir edip kaçmaya çalışır, bir katil hepsini avlar.",
+  "description": "Dead by Daylight, Behaviour Interactive'in asimetrik çok oyunculu korku oyunudur. Bir oyuncu katili, dört oyuncu kurbanları yönetir. Kurbanlar jeneratörleri çalıştırıp çıkış kapılarını açmaya, katil ise onları yakalayıp kancalara asmaya çalışır. Pek çok ünlü korku filmi karakteri oyunda yer alır.",
+  "rules": [
+   "Kurbanlar haritadaki yedi jeneratörden beşini tamir etmelidir; ardından çıkış kapılarına elektrik gelir.",
+   "Tamir sırasında çıkan beceri kontrolünü kaçırırsanız jeneratör patlar ve katil yerinizi görür.",
+   "Katil kurbanı iki vuruşta yere düşürür, taşıyıp kancaya asar.",
+   "Kancadaki oyuncu arkadaşları tarafından kurtarılabilir; üçüncü kez asılan oyuncu elenir.",
+   "Kurbanlar paletleri devirerek katili sersemletebilir, pencerelerden atlayarak mesafe açabilir.",
+   "Son kalan kurban için gizli bir kaçış kapağı (hatch) açılır."
+  ],
+  "tips": [
+   "Katil sizi kovalarken koşup iz bırakmak yerine palet ve pencerelerin etrafında dönerek zaman kazanın.",
+   "Kovalanmıyorsanız jeneratör tamir edin; maçı kazandıran şey tamir hızıdır.",
+   "Kancadaki arkadaşı katil hemen yanındayken kurtarmayın.",
+   "Kalp atışı sesi katilin yaklaştığını gösterir; ses yükselince tamiri bırakıp saklanın.",
+   "Katil oynarken tek bir kurbanı uzun süre kovalamayın; jeneratörlere baskı yapın."
+  ],
+  "play_time_minutes": 10,
+  "faq": [
+   {
+    "question": "Dead by Daylight arkadaşlarla oynanır mı?",
+    "answer": "Evet. Dört arkadaş birlikte kurban takımı olarak sıraya girebilir ya da özel maçta biri katil olur. Oyun platformlar arası oynanabilir."
+   },
+   {
+    "question": "Dead by Daylight'ta katil mi kurban mı daha kolay?",
+    "answer": "Yeni başlayanlar için kurban oynamak daha rahattır; sorumluluk dörde bölünür. Katil tek başınadır ve haritayı, dört oyuncuyu aynı anda takip etmesi gerekir."
+   },
+   {
+    "question": "Dead by Daylight Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Dead by Daylight sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: Intel Core i3-4170 or AMD FX-8120 işlemci, 8 GB RAM, DX11 Compatible GeForce GTX 460 1GB or AMD HD 6850 1GB ekran kartı. Yaklaşık 50 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/381210/"
+    },
+    {
+     "label": "Epic Games",
+     "url": "https://store.epicgames.com/tr/p/dead-by-daylight"
+    }
+   ],
+   "fileSize": "~50 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit Operating System",
+     "cpu": "Intel Core i3-4170 or AMD FX-8120",
+     "ram": "8 GB",
+     "gpu": "DX11 Compatible GeForce GTX 460 1GB or AMD HD 6850 1GB",
+     "storage": "50 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit Operating System",
+     "cpu": "Intel Core i3-4170 or AMD FX-8300 or higher",
+     "ram": "8 GB",
+     "gpu": "DX11 Compatible GeForce 760 or AMD HD 8800 or higher with 4GB of RAM",
+     "storage": "50 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "the-sims-4",
+  "name": "The Sims 4",
+  "category": "PC Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/the-sims-4-steam.jpg",
+  "short_description": "Sim'lerinizi yaratın, evlerini kurun ve hayatlarını dilediğiniz gibi yönetin.",
+  "description": "The Sims 4, Maxis'in yaşam simülasyonudur. Sim adlı karakterleri görünüş ve kişilik özellikleriyle yaratır, evlerini inşa eder ve kariyerlerini, ilişkilerini, günlük hayatlarını yönetirsiniz. Ana oyun ücretsizdir; ek paketler yeni meslekler, şehirler ve eşyalar getirir.",
+  "rules": [
+   "Sim Yarat ekranında görünüş, kişilik özellikleri ve bir yaşam hedefi seçersiniz.",
+   "İnşa modunda evi oda oda kurar, eşyaları Simoleon adlı parayla satın alırsınız.",
+   "Sim'lerin altı ihtiyacı vardır: açlık, enerji, hijyen, tuvalet, eğlence ve sosyallik.",
+   "İhtiyaçlar ve olaylar ruh hâlini belirler; ruh hâli işteki ve becerilerdeki başarıyı etkiler.",
+   "Sim'ler işe girer, terfi alır, beceri geliştirir, evlenir, çocuk sahibi olur ve yaşlanır.",
+   "Belirli bir kazanma koşulu yoktur; hedefleri kendiniz koyarsınız."
+  ],
+  "tips": [
+   "Hile konsolu Ctrl+Shift+C ile açılır; 'motherlode' yazınca haneye 50.000 Simoleon eklenir.",
+   "İlk evde küçük başlayın; pahalı yatak ve buzdolabı ihtiyaçları daha hızlı doldurur.",
+   "İşe gitmeden önce işin istediği ruh hâline girin; terfiler çok daha hızlı gelir.",
+   "Galeri'den başka oyuncuların hazır ev ve Sim'lerini ücretsiz indirebilirsiniz.",
+   "Oyunu sık sık farklı adla kaydedin; kalabalık ve modlu kayıtlar bozulabiliyor."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "The Sims 4 ücretsiz mi?",
+    "answer": "Evet, ana oyun Ekim 2022'den beri ücretsiz. Genişleme, oyun ve eşya paketleri ayrıca satılır."
+   },
+   {
+    "question": "The Sims 4 çok oyunculu mu?",
+    "answer": "Hayır, resmî olarak tek oyunculudur. Diğer oyuncularla etkileşim, Galeri üzerinden ev ve Sim paylaşmakla sınırlıdır."
+   },
+   {
+    "question": "The Sims 4 Türkçe mi?",
+    "answer": "Hayır. Steam mağaza sayfasında Türkçe, The Sims 4 için desteklenen diller arasında yer almıyor."
+   },
+   {
+    "question": "The Sims 4 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre minimum gereksinimler: 3.3 GHz Intel Core i3-3220 (2 cores, 4 threads), AMD Ryzen 3 1200 3.1 GHz (4 cores) or better işlemci, 4 GB RAM, 128 MB of Video RAM and support for Pixel Shader 3.0. Supported Video Cards: NVIDIA GeForce 6600 or better, ATI Radeon X1300 or better, Intel GMA X4500 or better ekran kartı. Yaklaşık 26 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PC (Windows)",
+    "PC (Mac)",
+    "PlayStation 4",
+    "Xbox One"
+   ],
+   "downloads": [
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1222670/"
+    },
+    {
+     "label": "Epic Games",
+     "url": "https://store.epicgames.com/tr/p/the-sims-4"
+    },
+    {
+     "label": "Resmi site",
+     "url": "https://www.ea.com/tr-tr/games/the-sims/the-sims-4"
+    }
+   ],
+   "fileSize": "~26 GB",
+   "requirements": {
+    "minimum": {
+     "os": "64 Bit Required. Windows 10",
+     "cpu": "3.3 GHz Intel Core i3-3220 (2 cores, 4 threads), AMD Ryzen 3 1200 3.1 GHz (4 cores) or better",
+     "ram": "4 GB",
+     "gpu": "128 MB of Video RAM and support for Pixel Shader 3.0. Supported Video Cards: NVIDIA GeForce 6600 or better, ATI Radeon X1300 or better, Intel GMA X4500 or better",
+     "storage": "26 GB",
+     "notes": ""
+    },
+    "recommended": {
+     "os": "64 Bit Windows 10",
+     "cpu": "Intel core i5 (4 cores), AMD Ryzen 5 or better",
+     "ram": "8 GB",
+     "gpu": "1 GB of Video RAM, NVIDIA GTX 650, AMD Radeon HD 7750, or better",
+     "storage": "51 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "god-of-war",
+  "name": "God of War",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/god-of-war-steam.jpg",
+  "short_description": "Kratos ve oğlu Atreus'un İskandinav diyarlarındaki yolculuğu. Leviathan Baltası'yla tanrılara ve canavarlara karşı savaşın.",
+  "description": "God of War (2018), Santa Monica Studio'nun seriyi Yunan mitolojisinden İskandinav mitolojisine taşıyan aksiyon-macera oyunudur. Kratos, oğlu Atreus'la birlikte eşinin küllerini diyarların en yüksek zirvesine götürmeye çalışır. Omuz üstü kamera, ağır vuruşlu dövüş sistemi ve baba-oğul hikâyesiyle öne çıkar.",
+  "rules": [
+   "Ana silahınız Leviathan Baltası'dır; fırlatılabilir ve tek tuşla elinize geri çağrılır.",
+   "Kalkanla tam zamanında blok yaparsanız saldırıyı savuşturur ve düşmanı açık bırakırsınız.",
+   "Atreus'a ok attırarak düşmanları sersemletir ve dikkatlerini dağıtırsınız.",
+   "Hafif ve ağır rünik saldırılar güçlü özel vuruşlardır; kullanıldıktan sonra bekleme süresine girer.",
+   "Öfke çubuğu dolunca Spartalı Öfkesi'ni açarak kısa süre çıplak elle yıkıcı saldırılar yaparsınız.",
+   "Zırh ve silahlar, cüce demirciler Brok ve Sindri'nin dükkânlarında gümüş ve malzemeyle geliştirilir."
+  ],
+  "tips": [
+   "Sersemleme çubuğu dolan düşmana R3 ile bitirici vuruş yapın; o sırada hasar almazsınız.",
+   "Sarı halkalı saldırılar savuşturulabilir, kırmızı halkalılar yalnızca kaçınılarak atlatılır.",
+   "Baltayı bir düşmana saplayıp dondurun, diğerleriyle yumruklarınızla dövüşün.",
+   "Dokuzlar Gölü'ndeki yan görevleri atlamayın; en iyi zırh ve geliştirmeler oradan gelir.",
+   "Valkyrie dövüşleri isteğe bağlıdır ve oyunun en zor karşılaşmalarıdır; hikâye sonuna saklayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "God of War (2018) kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 20 saat sürer. Yan görevler, Valkyrie'ler ve ek diyarlarla 35–50 saate çıkar."
+   },
+   {
+    "question": "God of War'ı oynamak için eski oyunları bilmek gerekir mi?",
+    "answer": "Gerekmez. 2018 oyunu yeni bir başlangıçtır ve Kratos'un geçmişi gerektiği kadar anlatılır. Devamı God of War Ragnarök'tür; ondan önce bu oyunu oynamanız önerilir."
+   },
+   {
+    "question": "God of War Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "God of War sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel i5-2500k (4 core 3.3 GHz) or AMD Ryzen 3 1200 (4 core 3.1 GHz) işlemci, 8 GB RAM, NVIDIA GTX 960 (4 GB) or AMD R9 290X (4 GB) ekran kartı. Yaklaşık 70 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/God%20of%20War"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1593500/"
+    }
+   ],
+   "fileSize": "~70 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10",
+     "cpu": "Intel i5-2500k (4 core 3.3 GHz) or AMD Ryzen 3 1200 (4 core 3.1 GHz)",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GTX 960 (4 GB) or AMD R9 290X (4 GB)",
+     "storage": "70 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10",
+     "cpu": "Intel i5-6600k (4 core 3.5 GHz) or AMD Ryzen 5 2400 G (4 core 3.6 GHz)",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GTX 1060 (6 GB) or AMD RX 570 (4 GB)",
+     "storage": "70 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "ghost-of-tsushima",
+  "name": "Ghost of Tsushima",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu + Legends (2–4 co-op)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/ghost-of-tsushima-steam.jpg",
+  "short_description": "1274'te Moğol istilasına uğrayan Tsushima Adası'nda samuray Jin Sakai olarak direnişi başlatın.",
+  "description": "Ghost of Tsushima, Sucker Punch'ın feodal Japonya'da geçen açık dünya aksiyon oyunudur. Samuray Jin Sakai, adasını Moğollardan kurtarmak için onurlu samuray yolu ile gizlilikle savaşan 'Hayalet' yolu arasında gidip gelir. Director's Cut sürümü Iki Adası ek hikâyesini ve çevrimiçi co-op modu Legends'ı içerir.",
+  "rules": [
+   "Kılıç dövüşü dört duruşa dayanır: Taş kılıçlılara, Su kalkanlılara, Rüzgâr mızraklılara, Ay iri düşmanlara karşı etkilidir.",
+   "Tam zamanında blok yapmak savuşturma, tam zamanında kaçınmak karşı saldırı fırsatı verir.",
+   "Kararlılık (resolve) puanları öldürme ve savuşturmayla dolar; can yenilemek ve özel teknikler için harcanır.",
+   "Düşman grubuna meydan okuyarak düello başlatabilir, doğru anda tuşu bırakarak tek vuruşta öldürebilirsiniz.",
+   "Gizlilikte çatılardan, uzun otlardan ve kunai, duman bombası gibi Hayalet araçlarından yararlanırsınız.",
+   "Yön bulmak için harita işareti yerine rüzgâr kullanılır; dokunmatik yüzeyi yukarı kaydırınca rüzgâr hedefe doğru eser."
+  ],
+  "tips": [
+   "Tilki inlerini ve Inari tapınaklarını takip edin; tılsım yuvalarını artırır.",
+   "Kaplıcalar azami canı, bambu kesme noktaları kararlılığı yükseltir.",
+   "Duruşları açmak için Moğol liderlerini önce gizlice gözlemleyin, sonra öldürün.",
+   "Okçuları önce indirin; yakın dövüş sırasında en çok onlar can yakar.",
+   "Altın kuşları ve tilkileri izleyin; sizi gizli bölgelere ve koleksiyon eşyalarına götürür."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Ghost of Tsushima kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 25 saat sürer. Yan hikâyeler ve Iki Adası ile birlikte 45–60 saat arasındadır."
+   },
+   {
+    "question": "Ghost of Tsushima'da çok oyunculu mod var mı?",
+    "answer": "Evet. Ücretsiz gelen Legends modunda 2 kişilik hikâye görevleri ile 4 kişilik hayatta kalma ve baskın görevleri çevrimiçi oynanır."
+   },
+   {
+    "question": "Ghost of Tsushima Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Ghost of Tsushima sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i3-7100 or AMD Ryzen 3 1200 işlemci, 8 GB RAM, NVIDIA GeForce GTX 960 or AMD Radeon RX 5500 XT ekran kartı. Yaklaşık 75 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Ghost%20of%20Tsushima"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2215430/"
+    }
+   ],
+   "fileSize": "~75 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10",
+     "cpu": "Intel Core i3-7100 or AMD Ryzen 3 1200",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 960 or AMD Radeon RX 5500 XT",
+     "storage": "75 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10",
+     "cpu": "Intel Core i5-8600 or AMD Ryzen 5 3600",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce RTX 2060 or AMD Radeon RX 5600 XT",
+     "storage": "75 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "the-last-of-us-part-1",
+  "name": "The Last of Us Part I",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/the-last-of-us-part-1-steam.jpg",
+  "short_description": "Salgın sonrası Amerika'da Joel ve Ellie'nin yolculuğu. Kıt kaynaklarla hayatta kalın.",
+  "description": "The Last of Us Part I, Naughty Dog'un 2013 tarihli oyununun PlayStation 5 için baştan yapılmış sürümüdür. Kaçakçı Joel, bağışıklığı olan 14 yaşındaki Ellie'yi ülkenin öbür ucuna götürmek zorundadır. Gizlilik, kısıtlı cephane ve üretim sistemi üzerine kurulu bir hayatta kalma-aksiyon oyunudur; Left Behind ek bölümü de pakete dahildir.",
+  "rules": [
+   "Cephane ve malzeme azdır; çoğu karşılaşma gizlilikle ya da kaçarak da geçilebilir.",
+   "Dinleme modu, duvarların ardındaki düşmanların yerini seslerinden gösterir.",
+   "Bulduğunuz parçalardan sağlık çantası, molotof, bıçak (shiv) ve çivili bomba üretirsiniz; üretim gerçek zamanlıdır.",
+   "Clicker'lar kördür ve sesle avlanır; yakalarlarsa bıçağınız yoksa tek hamlede öldürürler.",
+   "Tuğla ve şişe atarak düşmanların dikkatini dağıtır ya da onları sersemletirsiniz.",
+   "Haplarla Joel'in yeteneklerini, bulduğunuz parçalarla tezgâhlarda silahları geliştirirsiniz."
+  ],
+  "tips": [
+   "Tuğla, şişeden daha kullanışlıdır; yakın dövüşte birkaç kez vurulabilir.",
+   "Her odayı arayın; çekmece ve dolaplardaki malzeme bir sonraki çatışmayı belirler.",
+   "Clicker'ların yanından çömelerek ve çok yavaş geçin; koşmak ve çarpmak sizi ele verir.",
+   "Bıçakları kilitli kapılar için saklayın; arkalarında bol malzeme olur.",
+   "İnsan düşmanlar kuşatmaya çalışır; aynı siperde uzun süre kalmayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "The Last of Us Part I kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 15 saat sürer. Left Behind ek bölümü 2–3 saat daha ekler."
+   },
+   {
+    "question": "The Last of Us Part I ile Remastered arasındaki fark ne?",
+    "answer": "Remastered, PS3 oyununun PS4'e uyarlanmış hâlidir. Part I ise PS5 için sıfırdan yapılmıştır: grafikler, animasyonlar, yapay zekâ ve erişilebilirlik seçenekleri yenilenmiştir. Hikâye aynıdır; Factions çok oyunculu modu Part I'de yoktur."
+   },
+   {
+    "question": "The Last of Us Part I Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var ve Steam, Türkçe seslendirmeyi de listeliyor."
+   },
+   {
+    "question": "The Last of Us Part I sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: AMD Ryzen 5 1500X, Intel Core i7-4770K işlemci, 16 GB RAM, AMD Radeon RX 470 (4 GB), AMD Radeon RX 6500 XT (4 GB), NVIDIA GeForce GTX 970 (4 GB), NVIDIA GeForce GTX 1050 Ti (4 GB) ekran kartı. Yaklaşık 100 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/The%20Last%20of%20Us%20Part%20I"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1888930/"
+    }
+   ],
+   "fileSize": "~100 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 (Version 1909 or Newer)",
+     "cpu": "AMD Ryzen 5 1500X, Intel Core i7-4770K",
+     "ram": "16 GB",
+     "gpu": "AMD Radeon RX 470 (4 GB), AMD Radeon RX 6500 XT (4 GB), NVIDIA GeForce GTX 970 (4 GB), NVIDIA GeForce GTX 1050 Ti (4 GB)",
+     "storage": "100 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 (Version 1909 or Newer)",
+     "cpu": "AMD Ryzen 5 3600X, Intel Core i7-8700",
+     "ram": "16 GB",
+     "gpu": "AMD Radeon RX 5700 XT (8 GB), AMD Radeon RX 6600 XT (8 GB), NVIDIA GeForce RTX 2070 SUPER (8 GB), NVIDIA GeForce RTX 3060 (8 GB)",
+     "storage": "100 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "uncharted-4",
+  "name": "Uncharted 4: A Thief's End",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/uncharted-4-steam.jpg",
+  "short_description": "Nathan Drake'in son macerası. Korsan Henry Avery'nin kayıp hazinesinin peşine düşün.",
+  "description": "Uncharted 4: A Thief's End, Naughty Dog'un sinematik aksiyon-macera serisinin Nathan Drake hikâyesini kapatan oyunudur. Emekliye ayrılan Nathan, öldü sandığı ağabeyi Sam'in dönüşüyle korsan kolonisi Libertalia'yı aramaya çıkar. PS5 ve PC'de, The Lost Legacy ile birlikte 'Legacy of Thieves Collection' adıyla satılır.",
+  "rules": [
+   "Oyun tırmanma, bulmaca ve siper alarak çatışma bölümleri arasında geçiş yapar.",
+   "Kancalı ipi belirli noktalara atarak sallanır, tırmanır ve çatışmada yer değiştirirsiniz.",
+   "Uzun otlarda saklanarak düşmanları işaretleyebilir ve sessizce etkisiz hâle getirebilirsiniz.",
+   "Aynı anda bir uzun silah, bir tabanca ve el bombası taşırsınız; cephane düşmanlardan toplanır.",
+   "Can çubuğu yoktur; hasar alınca ekran solar, siperde bekleyince düzelir.",
+   "Bazı bölümlerde ciple geniş alanlarda serbestçe dolaşır, vinçle engelleri aşarsınız."
+  ],
+  "tips": [
+   "Fark edildiğinizde görüş hattından çıkıp saklanın; düşmanlar izinizi kaybeder ve gizliliğe dönebilirsiniz.",
+   "Çatışmada aynı siperde kalmayın; düşmanlar el bombasıyla sizi çıkarır.",
+   "İpte sallanırken ateş edebilir, yukarıdan düşmanın üzerine atlayabilirsiniz.",
+   "Hazineler parlayarak belli olur; tırmanış rotalarının dışındaki köşelere bakın.",
+   "Hikâye için oynuyorsanız 'Kâşif' zorluğu çatışmaları kolaylaştırır."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Uncharted 4 kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 15 saat sürer. Koleksiyondaki The Lost Legacy ise 7–8 saatlik ayrı bir maceradır."
+   },
+   {
+    "question": "Uncharted 4'ü oynamak için ilk üç oyunu oynamak gerekir mi?",
+    "answer": "Şart değil; hikâye kendi içinde anlaşılır. Ancak karakterlerin geçmişine yapılan göndermeler önceki oyunları bilenler için daha anlamlıdır."
+   },
+   {
+    "question": "Uncharted 4: A Thief's End Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var ve Steam, Türkçe seslendirmeyi de listeliyor."
+   },
+   {
+    "question": "Uncharted 4: A Thief's End sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel i5-4430, AMD Ryzen 3 1200 işlemci, 8 GB RAM, NVIDIA GTX 960 (4 GB), AMD R9 290X (4 GB) ekran kartı. Yaklaşık 126 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Uncharted%204"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1659420/"
+    }
+   ],
+   "fileSize": "~126 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel i5-4430, AMD Ryzen 3 1200",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GTX 960 (4 GB), AMD R9 290X (4 GB)",
+     "storage": "126 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel i7-4770, AMD Ryzen 5 1500X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GTX 1060 (6 GB), AMD RX 570 (4 GB)",
+     "storage": "126 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "marvels-spider-man",
+  "name": "Marvel's Spider-Man Remastered",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/marvels-spider-man-steam.jpg",
+  "short_description": "New York'ta ağ atarak süzülün. Peter Parker olarak şehrin suçlularıyla ve süper kötüleriyle yüzleşin.",
+  "description": "Marvel's Spider-Man, Insomniac Games'in açık dünya süper kahraman oyunudur. Sekiz yıldır Örümcek Adam olan Peter Parker, Manhattan'ı Mister Negative ve diğer düşmanlardan korurken özel hayatını da ayakta tutmaya çalışır. Remastered sürümü geliştirilmiş grafiklerle birlikte 'The City That Never Sleeps' ek hikâyelerini içerir.",
+  "rules": [
+   "Şehirde R2 ile ağ atıp bırakarak süzülürsünüz; bırakma zamanı hızınızı ve yüksekliğinizi belirler.",
+   "Dövüşte vuruş, kaçınma ve ağ atma temel hamlelerdir; başınızın üstündeki örümcek hissi uyarısı kaçınma zamanını gösterir.",
+   "Kombolar odak çubuğunu doldurur; odak can yenilemek ya da tek hamlelik bitirici vuruş için harcanır.",
+   "Ağ bombası, elektrikli ağ gibi araçlar kalabalık grupları kontrol etmenizi sağlar.",
+   "Bazı görevlerde gizlilik gerekir; düşmanları yüksekten ağla sessizce asabilirsiniz.",
+   "Suç olayları, kuleler ve koleksiyon eşyaları jeton kazandırır; jetonlarla kostüm, araç ve geliştirme açılır."
+  ],
+  "tips": [
+   "Önce polis kulelerini açın; haritadaki tüm etkinlikleri gösterir.",
+   "Havada dövüşmek daha güvenlidir; düşmanı havaya kaldırıp orada kombo yapın.",
+   "Silahlı ve roketli düşmanları önce etkisiz hâle getirin.",
+   "Kostüm güçleri kostümden bağımsızdır; açtığınız gücü istediğiniz kostümle kullanabilirsiniz.",
+   "Süzülürken dalış yapıp tam yere yaklaşırken ağ atmak en yüksek hızı verir."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Marvel's Spider-Man kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 17 saat sürer. Yan görevler ve ek hikâyelerle 35 saat civarına çıkar."
+   },
+   {
+    "question": "Marvel's Spider-Man serisi hangi sırayla oynanır?",
+    "answer": "Önce Marvel's Spider-Man, ardından Spider-Man: Miles Morales, son olarak Marvel's Spider-Man 2 oynanır. Hikâye bu sırayla devam eder."
+   },
+   {
+    "question": "Marvel's Spider-Man Remastered Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Marvel's Spider-Man Remastered PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Marvel's Spider-Man Remastered sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i3-4160, 3.6 GHz or AMD equivalent işlemci, 8 GB RAM, NVIDIA GTX 950 or AMD Radeon RX 470 ekran kartı. Yaklaşık 75 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Marvel%27s%20Spider-Man%20Remastered"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1817070/"
+    }
+   ],
+   "fileSize": "~75 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel Core i3-4160, 3.6 GHz or AMD equivalent",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GTX 950 or AMD Radeon RX 470",
+     "storage": "75 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel Core i5-4670, 3.4 Ghz or AMD Ryzen5 1600, 3.2 Ghz",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GTX 1060 6GB or AMD Radeon RX 580 8GB",
+     "storage": "75 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "spider-man-miles-morales",
+  "name": "Marvel's Spider-Man: Miles Morales",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/spider-man-miles-morales-steam.jpg",
+  "short_description": "Karlı Harlem'de yeni Örümcek Adam Miles Morales. Venom gücü ve görünmezlikle şehri koruyun.",
+  "description": "Marvel's Spider-Man: Miles Morales, ilk oyunun ardından geçen daha kısa ve yoğun bir devam hikâyesidir. Peter şehir dışındayken New York'u genç Miles korur. Miles'ın biyoelektrik Venom saldırıları ve kısa süreli görünmezlik yeteneği dövüşü ve gizliliği ilk oyundan ayırır.",
+  "rules": [
+   "Ağla süzülme ve temel dövüş ilk oyunla aynıdır; Miles'a özgü havada numara hareketleri eklenmiştir.",
+   "Vuruş ve kaçınmalar Venom çubuğunu doldurur; dolan çubukla Venom Yumruğu gibi güçlü elektrik saldırıları yapılır.",
+   "Venom çubuğu ayrıca can yenilemek için harcanabilir.",
+   "Kamuflaj kısa süreliğine görünmez olmanızı sağlar; gizlilik bölümlerinde ve dövüşten çıkmak için kullanılır.",
+   "Şehirdeki suçlar ve yardım istekleri telefon uygulaması üzerinden seçilebilir.",
+   "Görevler ve etkinlikler jeton kazandırır; jetonlarla kostüm ve araç geliştirmeleri açılır."
+  ],
+  "tips": [
+   "Kalkanlı düşmanlara Venom saldırısı kullanın; kalkanı tek hamlede devre dışı bırakır.",
+   "Yakalandığınızda kamuflajı açıp uzaklaşın; düşmanlar sizi kaybedince yeniden gizliliğe dönersiniz.",
+   "Peter'ın antrenman görevlerini erkenden yapın; kullanışlı yeni hareketler açar.",
+   "Venom çubuğu hem saldırı hem can içindir; canınız doluyken saldırıya harcayın, zor anlarda bir bölümünü iyileşmeye saklayın.",
+   "Oyunu bitirince Yeni Oyun+ ile kalan yetenek ve kostümleri açabilirsiniz."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Spider-Man: Miles Morales kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 8 saat sürer. Yan içeriklerle 12–15 saatte tamamlanır."
+   },
+   {
+    "question": "Miles Morales'i oynamadan önce ilk oyunu oynamak gerekir mi?",
+    "answer": "Önerilir. Oyun başında kısa bir özet verilir, ancak karakterler ve olaylar doğrudan ilk oyunun devamıdır."
+   },
+   {
+    "question": "Marvel's Spider-Man: Miles Morales Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Marvel's Spider-Man: Miles Morales PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Marvel's Spider-Man: Miles Morales sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i3-4160, 3.6 GHz or AMD equivalent işlemci, 8 GB RAM, NVIDIA GTX 950 or AMD Radeon RX 470 ekran kartı. Yaklaşık 75 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Spider-Man%20Miles%20Morales"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1817190/"
+    }
+   ],
+   "fileSize": "~75 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit 1909",
+     "cpu": "Intel Core i3-4160, 3.6 GHz or AMD equivalent",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GTX 950 or AMD Radeon RX 470",
+     "storage": "75 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit 1909",
+     "cpu": "Intel Core i5-4670, 3.4 Ghz or AMD Ryzen 5 1600, 3.2 Ghz",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GTX 1060 6GB or AMD Radeon RX 580 8GB",
+     "storage": "75 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "horizon-zero-dawn",
+  "name": "Horizon Zero Dawn",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/horizon-zero-dawn-steam.jpg",
+  "short_description": "Makinelerin hükmettiği bir gelecekte avcı Aloy olarak geçmişinizin ve dünyanın sırrını çözün.",
+  "description": "Horizon Zero Dawn, Guerrilla Games'in açık dünya aksiyon-RPG oyunudur. Uygarlığın çöküşünden yüzyıllar sonra, kabilesinden dışlanmış avcı Aloy hayvan biçimli makinelerle dolu bir dünyada kökenini arar. Remastered sürümü PS5 ve PC için yenilenmiş grafikler sunar ve The Frozen Wilds ek paketini içerir.",
+  "rules": [
+   "Focus cihazıyla makineleri tarar, zayıf noktalarını ve hangi elemente dayanıksız olduklarını görürsünüz.",
+   "Makinelerin parçaları oklarla koparılabilir; kopan silahlar alınıp onlara karşı kullanılabilir.",
+   "Ateş, buz, elektrik gibi element okları ve tuzak teli, ip fırlatıcı gibi silahlar farklı taktikler sunar.",
+   "Uzun otlarda saklanarak makineleri sessizce etkisiz hâle getirebilir ya da ele geçirebilirsiniz.",
+   "Cauldron adlı tesisleri tamamladıkça daha güçlü makineleri ele geçirip binek ya da müttefik yapabilirsiniz.",
+   "Tallneck'lere tırmanmak haritanın o bölgesini açar."
+  ],
+  "tips": [
+   "Her yeni makineyi önce tarayın; yanlış yere atılan oklar neredeyse hiç hasar vermez.",
+   "Kaynak çantalarını erkenden büyütün; ok üretimi için sürekli odun ve metal gerekir.",
+   "Büyük makineleri ip fırlatıcıyla yere bağlayıp zayıf noktalarına nişan alın.",
+   "Kaçınma takla hareketi en önemli savunmanızdır; zırha güvenmeyin.",
+   "Güç hücrelerini toplayın; oyunun en iyi zırhını açar."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Horizon Zero Dawn kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 22 saat sürer. Yan görevler ve The Frozen Wilds ile 45–60 saate çıkar."
+   },
+   {
+    "question": "Horizon Zero Dawn mı Forbidden West mi önce oynanmalı?",
+    "answer": "Önce Zero Dawn oynanmalı. Forbidden West hikâyeye doğrudan devam eder ve ilk oyunun sonundaki olayları bildiğinizi varsayar."
+   },
+   {
+    "question": "Horizon Zero Dawn Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Horizon Zero Dawn PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Horizon Zero Dawn sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i3-8100 or AMD Ryzen 3 1300X işlemci, 16 GB RAM, NVIDIA GeForce GTX 1650 4GB or AMD Radeon RX 5500 XT 4GB ekran kartı. Yaklaşık 135 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Horizon%20Zero%20Dawn%20Remastered"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2561580/"
+    }
+   ],
+   "fileSize": "~135 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit (version 1909 or higher)",
+     "cpu": "Intel Core i3-8100 or AMD Ryzen 3 1300X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 1650 4GB or AMD Radeon RX 5500 XT 4GB",
+     "storage": "135 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit (version 1909 or higher)",
+     "cpu": "Intel Core i5-8600 or AMD Ryzen 5 3600",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce RTX 3060 or AMD Radeon RX 5700",
+     "storage": "135 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "horizon-forbidden-west",
+  "name": "Horizon Forbidden West",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/horizon-forbidden-west-steam.jpg",
+  "short_description": "Aloy, dünyayı yok eden salgının kaynağını bulmak için Yasak Batı'ya gidiyor. Yeni makineler, yeni kabileler.",
+  "description": "Horizon Forbidden West, Horizon Zero Dawn'ın devamıdır. Aloy, gezegeni kurutan gizemli bozulmayı durdurmak için tehlikeli batı topraklarına yolculuk eder. Su altı keşfi, planör, yeni silah türleri ve daha derin bir yetenek sistemi getirir. Complete Edition, Burning Shores ek hikâyesini içerir.",
+  "rules": [
+   "Tarama, zayıf nokta ve element sistemi ilk oyundaki gibidir; makine çeşitliliği belirgin biçimde artmıştır.",
+   "Çekme kancasıyla (Pullcaster) yüksek noktalara tırmanır ve nesneleri çekersiniz; Kalkan Kanat planörüyle yüksekten süzülürsünüz.",
+   "Yetenek ağacı altı dala ayrılır; her dalın sonunda Yiğitlik Dalgası adlı güçlü özel yetenekler bulunur.",
+   "Silah ve zırhlar tezgâhlarda makine parçalarıyla geliştirilir; bazı parçalar yalnızca makine ölmeden koparılırsa düşer.",
+   "Yakın dövüş komboları, düşmanın üzerinde yüklü bir zayıf nokta oluşturur; oraya ok atmak büyük hasar verir.",
+   "Tallneck'ler haritayı açar, Cauldron'lar yeni makine ele geçirme kodları verir."
+  ],
+  "tips": [
+   "İhtiyacınız olan parçayı 'iş oluştur' ile işaretleyin; oyun sizi o parçayı düşüren makineye yönlendirir.",
+   "Efsanevi silahları geliştirmek çok parça ister; önce mor (çok nadir) silahlara yatırım yapın.",
+   "Makinenin koparılabilir parçalarını öldürmeden önce düşürün.",
+   "Kamp ateşleri arasında hızlı seyahat ücretsizdir.",
+   "Arena ve dövüş çukurları zorlayıcıdır; ana hikâyede ilerledikten sonra dönün."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Horizon Forbidden West kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 30 saat sürer. Yan görevler ve Burning Shores ile 60–90 saate çıkabilir."
+   },
+   {
+    "question": "Burning Shores PS4'te oynanır mı?",
+    "answer": "Hayır. Burning Shores ek paketi yalnızca PlayStation 5 ve PC'de oynanabilir; ana oyun PS4'te de mevcuttur."
+   },
+   {
+    "question": "Horizon Forbidden West Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Horizon Forbidden West sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i3-8100 or AMD Ryzen 3 1300X işlemci, 16 GB RAM, NVIDIA GeForce GTX 1650 4GB or AMD Radeon RX 5500XT 4GB ekran kartı. Yaklaşık 150 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Horizon%20Forbidden%20West"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2420110/"
+    }
+   ],
+   "fileSize": "~150 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit (version 1909 or higher)",
+     "cpu": "Intel Core i3-8100 or AMD Ryzen 3 1300X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 1650 4GB or AMD Radeon RX 5500XT 4GB",
+     "storage": "150 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit (version 1909 or higher)",
+     "cpu": "Intel Core i5-8600 or AMD Ryzen 5 3600",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce RTX 3060 or AMD Radeon RX 5700",
+     "storage": "150 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "days-gone",
+  "name": "Days Gone",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/days-gone-steam.jpg",
+  "short_description": "Salgın sonrası Oregon'da motosikletinizle hayatta kalın. Yüzlerce Freaker'dan oluşan sürülerle yüzleşin.",
+  "description": "Days Gone, Bend Studio'nun açık dünya hayatta kalma-aksiyon oyunudur. Eski motosiklet çetesi üyesi Deacon St. John, insanları 'Freaker'lara dönüştüren salgından iki yıl sonra Oregon'da ödül avcılığı yaparak yaşar. Motosikletin bakımı ve aynı anda yüzlerce düşmanın saldırdığı sürüler oyunun alametifarikasıdır.",
+  "rules": [
+   "Motosikletiniz hem ulaşım hem kayıt noktasıdır; yakıtı biter ve hasar alır, benzin ve hurdayla bakımını yaparsınız.",
+   "Kamplara görev yaparak ve ödül (Freaker kulağı) teslim ederek güven ve kredi kazanırsınız.",
+   "Güven seviyesi yükseldikçe o kampta daha iyi silahlar ve motosiklet parçaları satın alınabilir.",
+   "NERO kontrol noktalarındaki enjektörler can, dayanıklılık ya da odak değerinizi kalıcı artırır.",
+   "Freaker yuvalarını molotofla yakmak o bölgede hızlı seyahati açar.",
+   "Sürüler gündüz mağaralarda uyur, gece dolaşır; yok etmek için tuzak, patlayıcı ve bol cephane gerekir."
+  ],
+  "tips": [
+   "Benzin bidonu gördüğünüz her yerde depoyu doldurun; çekici kamyonlar ve benzin istasyonlarında her zaman bulunur.",
+   "İlk enjektörleri dayanıklılığa verin; sürüden kaçarken en çok ona ihtiyaç duyarsınız.",
+   "Sürülere saldırmadan önce çevreye tuzak kurun, patlayıcı varilleri ve dar geçitleri belirleyin.",
+   "Susturucu takın; silah sesi çevredeki bütün Freaker'ları çeker.",
+   "Motosikletin deposunu ve motorunu erkenden geliştirin."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Days Gone kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 35 saat sürer. Sürüleri ve yan görevleri de tamamlamak 60 saati bulur."
+   },
+   {
+    "question": "Days Gone'ın devam oyunu var mı?",
+    "answer": "Hayır, devam oyunu yapılmadı. 2025'te oyunun PlayStation 5 için yenilenmiş sürümü Days Gone Remastered çıktı."
+   },
+   {
+    "question": "Days Gone Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Days Gone sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-2500K@3.3GHz or AMD FX 6300@3.5GHz işlemci, 8 GB RAM, Nvidia GeForce GTX 780 (3 GB) or AMD Radeon R9 290 (4 GB) ekran kartı. Yaklaşık 70 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Days%20Gone"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1259420/"
+    }
+   ],
+   "fileSize": "~70 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bits",
+     "cpu": "Intel Core i5-2500K@3.3GHz or AMD FX 6300@3.5GHz",
+     "ram": "8 GB",
+     "gpu": "Nvidia GeForce GTX 780 (3 GB) or AMD Radeon R9 290 (4 GB)",
+     "storage": "70 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bits",
+     "cpu": "Intel Core i7-4770K@3.5GHz or Ryzen 5 1500X@3.5GHz",
+     "ram": "16 GB",
+     "gpu": "Nvidia GeForce GTX 1060 (6 GB) or AMD Radeon RX 580 (8 GB)",
+     "storage": "70 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "detroit-become-human",
+  "name": "Detroit: Become Human",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/detroit-become-human-steam.jpg",
+  "short_description": "2038 Detroit'inde üç androidin kaderi sizin seçimlerinize bağlı. Her karar hikâyeyi dallandırır.",
+  "description": "Detroit: Become Human, Quantic Dream'in etkileşimli dram oyunudur. Android dedektif Connor, bir çocuğu korumak için kaçan Kara ve android ayaklanmasının lideri Markus'u sırayla yönetirsiniz. Seçimleriniz ve hızlı tuş sahnelerindeki başarınız hikâyeyi onlarca farklı yöne götürür; ana karakterler kalıcı olarak ölebilir.",
+  "rules": [
+   "Oyun bölümlerden oluşur ve üç karakter arasında sırayla geçiş yapar.",
+   "Çevreyi inceleyerek ipucu toplar, diyaloglarda süreli seçimler yaparsınız.",
+   "Aksiyon sahneleri ekranda beliren tuşlara zamanında basılarak oynanır; hata yapmak sahnenin sonucunu değiştirir.",
+   "Her bölümün sonunda akış şeması, yaptığınız seçimleri ve açılmamış dalları gösterir.",
+   "Bir karakter ölürse oyun bitmez; hikâye onsuz devam eder.",
+   "Karakterler arası ilişkiler ve kamuoyunun androidlere bakışı seçimlerinize göre değişir ve sonu etkiler."
+  ],
+  "tips": [
+   "İlk oynayışta bölümleri baştan almayın; hatalarınızla yaşamak hikâyeyi daha etkileyici kılar.",
+   "Sahnelerde acele etmeyin; bulduğunuz her ipucu yeni diyalog seçenekleri açar.",
+   "Connor ile olay yerlerini eksiksiz inceleyin; sorgu ve kovalamacaların sonucu buna bağlıdır.",
+   "Hank ile ilişkinize dikkat edin; Connor'ın hikâyesinin yönünü belirler.",
+   "Bitirdikten sonra akış şemasından istediğiniz bölüme dönüp farklı dalları deneyebilirsiniz."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Detroit: Become Human kaç saatte biter?",
+    "answer": "Tek oynayış 10–12 saat sürer. Farklı sonları görmek için bölümleri yeniden oynamak süreyi iki-üç katına çıkarır."
+   },
+   {
+    "question": "Detroit: Become Human'da kaç farklı son var?",
+    "answer": "Tek bir sayı vermek zor; her karakterin birden çok sonu vardır ve bunların birleşimi onlarca farklı bitiş oluşturur. Üç karakterin de hayatta kalması ya da hepsinin ölmesi mümkündür."
+   },
+   {
+    "question": "Detroit: Become Human Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Detroit: Become Human sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-2300 @ 2.8 GHz or AMD Ryzen 3 1200 @ 3.1GHz or AMD FX-8350 @ 4.2GHz işlemci, 8 GB RAM, Nvidia GeForce GTX 780 or AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required) ekran kartı. Yaklaşık 55 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Detroit%20Become%20Human"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1222140/"
+    }
+   ],
+   "fileSize": "~55 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 (64 bit)",
+     "cpu": "Intel Core i5-2300 @ 2.8 GHz or AMD Ryzen 3 1200 @ 3.1GHz or AMD FX-8350 @ 4.2GHz",
+     "ram": "8 GB",
+     "gpu": "Nvidia GeForce GTX 780 or AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required)",
+     "storage": "55 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 (64 bit)",
+     "cpu": "Intel Core i5-6600 @ 3.3 GHz or AMD Ryzen 3 1300 X @ 3.4 GHz",
+     "ram": "12 GB",
+     "gpu": "Nvidia GeForce GTX 1060 or AMD Radeon RX 580 with 4GB VRAM minimum (Support of Vulkan 1.1 required)",
+     "storage": "55 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "it-takes-two",
+  "name": "It Takes Two",
+  "category": "Konsol Oyunları",
+  "players": "2 oyuncu (co-op zorunlu)",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/it-takes-two-steam.jpg",
+  "short_description": "Yalnızca iki kişiyle oynanan co-op macera. Oyuncak bebeğe dönüşen Cody ve May'i birlikte kurtarın.",
+  "description": "It Takes Two, Hazelight Studios'un yalnızca iki oyuncuyla oynanabilen co-op platform-macera oyunudur. Boşanmak üzere olan Cody ve May, kızlarının yaptığı bebeklere dönüşür ve eski hâllerine dönmek için iş birliği yapmak zorunda kalır. Her bölüm iki oyuncuya farklı yetenekler verir; 2021'de Yılın Oyunu seçilmiştir.",
+  "rules": [
+   "Oyun tek başına oynanamaz; aynı konsolda bölünmüş ekranla ya da çevrimiçi iki kişi gerekir.",
+   "Bir oyuncu Cody'yi, diğeri May'i yönetir; her bölümde ikisine birbirini tamamlayan farklı araçlar verilir.",
+   "Bulmacalar ve boss dövüşleri, iki oyuncunun yeteneklerini aynı anda kullanmasını gerektirir.",
+   "Ölen oyuncu, diğeri hayattaysa kısa sürede geri döner; ikisi birden ölürse son kontrol noktasına dönülür.",
+   "Bölümlere serpiştirilmiş mini oyunlarda iki oyuncu birbirine karşı yarışır.",
+   "Friend's Pass sayesinde oyuna sahip tek kişi, arkadaşını ücretsiz davet edebilir."
+  ],
+  "tips": [
+   "Sürekli konuşun; bulmacaların çoğu zamanlama ve iş bölümü ister.",
+   "Takıldığınızda birbirinizin aracına bakın; çözüm genellikle iki yeteneğin birleşimindedir.",
+   "Karakterler arasında bölüm başlarında değişebilirsiniz; ikinci oynayışta rolleri değiştirin.",
+   "Etrafı kurcalayın; pek çok etkileşimli nesne ve gizli mini oyun ana yolun dışındadır.",
+   "Çevrimiçi oynarken bölünmüş ekran yine korunur; arkadaşınızın ekranını izleyerek yardım edebilirsiniz."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "It Takes Two tek kişi oynanır mı?",
+    "answer": "Hayır. Oyun baştan sona iki oyuncu için tasarlanmıştır; yapay zekâ ortağı yoktur."
+   },
+   {
+    "question": "It Takes Two için iki kişinin de oyunu satın alması gerekir mi?",
+    "answer": "Hayır. Bir kişi satın alır, diğeri ücretsiz Friend's Pass sürümünü indirerek çevrimiçi katılır. Aynı konsolda oynuyorsanız tek kopya ve iki kontrolcü yeterlidir."
+   },
+   {
+    "question": "It Takes Two Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, It Takes Two PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "It Takes Two sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i3-2100T or AMD FX 6100 işlemci, 8 GB RAM, Nvidia GeForce GTX 660 or AMD R7 260x ekran kartı. Yaklaşık 50 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/It%20Takes%20Two"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1426210/"
+    }
+   ],
+   "fileSize": "~50 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 8.1 64-bit or Windows 10 64-bit",
+     "cpu": "Intel Core i3-2100T or AMD FX 6100",
+     "ram": "8 GB",
+     "gpu": "Nvidia GeForce GTX 660 or AMD R7 260x",
+     "storage": "50 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 8.1 64-bit or Windows 10 64-bit",
+     "cpu": "Intel Core i5 3570K or AMD Ryzen 3 1300x",
+     "ram": "16 GB",
+     "gpu": "Nvidia GeForce GTX 980 or AMD R9 290X",
+     "storage": "50 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "a-way-out",
+  "name": "A Way Out",
+  "category": "Konsol Oyunları",
+  "players": "2 oyuncu (co-op zorunlu)",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/a-way-out-steam.jpg",
+  "short_description": "İki mahkûm, tek kaçış planı. Leo ve Vincent'ı bir arkadaşınızla bölünmüş ekranda yönetin.",
+  "description": "A Way Out, Hazelight Studios'un yalnızca iki kişiyle oynanan co-op macera oyunudur. 1970'lerde aynı hapishaneye düşen Leo ve Vincent birlikte kaçmayı ve ortak düşmanlarından intikam almayı planlar. Ekran çoğu zaman ikiye bölünmüştür; oyuncular aynı anda farklı işler yaparak hikâyeyi ilerletir.",
+  "rules": [
+   "Oyun tek başına oynanamaz; aynı cihazda ya da çevrimiçi iki oyuncu gerekir.",
+   "Başta bir oyuncu Leo'yu, diğeri Vincent'ı seçer; karakter oyun boyunca değişmez.",
+   "Görevlerin çoğu eşzamanlı iş birliği ister: biri gardiyanı oyalarken diğeri alet çalar, biri sırtını duvara verirken diğeri tırmanır.",
+   "Bazı sahnelerde durumun Leo'nun sert ya da Vincent'ın sakin yöntemiyle çözüleceğine birlikte karar verirsiniz.",
+   "Gizlilik, kovalamaca, araç sürme ve silahlı çatışma bölümleri arasında geçilir.",
+   "Aralara serpiştirilmiş mini oyunlarda (dart, at nalı, bilek güreşi) birbirinizle yarışabilirsiniz."
+  ],
+  "tips": [
+   "Diğer oyuncunun ekranını da izleyin; sahneler aynı anda ilerler ve ipuçları orada olabilir.",
+   "Çevredeki karakterlerle konuşun; iki karakter aynı kişiye farklı tepkiler verir.",
+   "Birlikte basılması gereken tuşlarda sesli sayın; zamanlama uyumsuzluğu en sık takılma nedenidir.",
+   "Sonu kimseden öğrenmeden oynayın; oyunun en güçlü yanı finalidir.",
+   "Tek oturumda ya da iki akşamda bitecek uzunluktadır; aynı kişiyle baştan sona oynayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "A Way Out kaç saatte biter?",
+    "answer": "Yaklaşık 6 saatte biter."
+   },
+   {
+    "question": "A Way Out için iki kopya gerekir mi?",
+    "answer": "Hayır. Oyuna sahip olan kişi arkadaşını ücretsiz deneme sürümü üzerinden davet edebilir; aynı konsolda oynamak için tek kopya yeterlidir."
+   },
+   {
+    "question": "A Way Out Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, A Way Out PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "A Way Out sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel core i3-2100T @ 2.5GHz/AMD FX 6100, or better işlemci, 8 GB RAM, NVIDIA GeForce GTX 650Ti 2GB, AMD Radeon HD 7750 2GB ekran kartı. Yaklaşık 25 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 4",
+    "Xbox One",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/A%20Way%20Out"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1222700/"
+    }
+   ],
+   "fileSize": "~25 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 7 64-bit, 8.1 64-bit or Windows 10 64-bit",
+     "cpu": "Intel core i3-2100T @ 2.5GHz/AMD FX 6100, or better",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 650Ti 2GB, AMD Radeon HD 7750 2GB",
+     "storage": "25 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 7 64-bit, 8.1 64-bit or Windows 10 64-bit",
+     "cpu": "Intel Core i5 3570K; AMD Ryzen 3 1300x or equivalent",
+     "ram": "16 GB",
+     "gpu": "Nvidia GTX 960; AMD R9 290 or equivalent",
+     "storage": "25 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "hogwarts-legacy",
+  "name": "Hogwarts Legacy",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/hogwarts-legacy-steam.jpg",
+  "short_description": "1800'lerin Hogwarts'ında kendi büyücünüzü yaratın, binanızı seçin ve açık dünyayı süpürgeyle keşfedin.",
+  "description": "Hogwarts Legacy, Avalanche Software'in Büyücülük Dünyası'nda geçen açık dünya aksiyon-RPG oyunudur. 1890'larda okula beşinci sınıftan başlayan, kadim büyüyü görebilen bir öğrenciyi yönetirsiniz. Derslere girer, büyü öğrenir, Hogwarts'ı, Hogsmeade'i ve çevredeki vadileri keşfedersiniz.",
+  "rules": [
+   "Karakterinizi yaratır ve dört binadan birine yerleşirsiniz: Gryffindor, Slytherin, Ravenclaw ya da Hufflepuff.",
+   "Büyüler derslerde ve öğretmen görevlerinde öğrenilir; dört büyü aynı anda kısayola atanır.",
+   "Düşman kalkanları renklidir; kalkanı kırmak için aynı renkteki büyü türünü kullanmanız gerekir.",
+   "Protego ile tam zamanında savunma yapıp ardından Stupefy ile karşılık verirsiniz.",
+   "Revelio büyüsü çevredeki gizli nesneleri, sandıkları ve bulmaca ipuçlarını gösterir.",
+   "İhtiyaç Odası'nda iksir hazırlar, bitki yetiştirir, ekipmanınızı geliştirir ve kurtardığınız yaratıklara bakarsınız."
+  ],
+  "tips": [
+   "Merlin Sınavları'nı çözün; ekipman envanterinizin kapasitesini artırır.",
+   "Revelio'yu sürekli kullanın; koleksiyon eşyalarının çoğu onsuz görünmez.",
+   "Uçuç Alevleri'ni açtıkça hızlı seyahat noktaları çoğalır; yeni bölgeye girince önce onları bulun.",
+   "Yetenek puanları sınırlıdır; önce büyü geliştirmelerine ve temel yeteneklere yatırım yapın.",
+   "Kilit açma büyüsü Alohomora'yı ana hikâyede ilerleyerek alırsınız; kilitli kapılar için baştan uğraşmayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Hogwarts Legacy kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 25–30 saat sürer. Yan görevler ve koleksiyonlarla 60 saati aşar."
+   },
+   {
+    "question": "Hogwarts Legacy'de çok oyunculu ya da Quidditch var mı?",
+    "answer": "Hayır. Oyun tamamen tek oyunculudur ve Quidditch maçı içermez; süpürgeyle serbest uçuş ve zamana karşı yarışlar vardır."
+   },
+   {
+    "question": "Hogwarts Legacy Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Hogwarts Legacy PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Hogwarts Legacy sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-6600 (3.3Ghz) or AMD Ryzen 5 1400 (3.2Ghz) işlemci, 16 GB RAM, NVIDIA GeForce GTX 960 4GB or AMD Radeon RX 470 4GB ekran kartı. Yaklaşık 85 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Hogwarts%20Legacy"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/990080/"
+    }
+   ],
+   "fileSize": "~85 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "64-bit Windows 10",
+     "cpu": "Intel Core i5-6600 (3.3Ghz) or AMD Ryzen 5 1400 (3.2Ghz)",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 960 4GB or AMD Radeon RX 470 4GB",
+     "storage": "85 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "64-bit Windows 10",
+     "cpu": "Intel Core i7-8700 (3.2Ghz) or AMD Ryzen 5 3600 (3.6 Ghz)",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce 1080 Ti or AMD Radeon RX 5700 XT or INTEL Arc A770",
+     "storage": "85 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "resident-evil-4",
+  "name": "Resident Evil 4",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/resident-evil-4-steam.jpg",
+  "short_description": "Leon S. Kennedy, başkanın kaçırılan kızını İspanya'da ıssız bir köyde arıyor. Hayatta kalma korkunun yeniden yapımı.",
+  "description": "Resident Evil 4 (2023), Capcom'un 2005 tarihli klasiğinin baştan yapılmış sürümüdür. Ajan Leon S. Kennedy, başkanın kızı Ashley'yi kurtarmak için bir tarikatın ele geçirdiği İspanyol köyüne gider. Omuz üstü nişan, kısıtlı cephane ve envanter yönetimi üzerine kurulu bir aksiyon-korku oyunudur.",
+  "rules": [
+   "Cephane ve iyileştirme sınırlıdır; düşmanı bacağından ya da başından vurup sersemletince tekmeyle cephane tasarrufu yaparsınız.",
+   "Bıçakla saldırıları savuşturabilir ve yakalandığınızda kurtulabilirsiniz; bıçak yıprandıkça kırılır ve tamir gerekir.",
+   "Eşyalar çanta ızgarasına sığdırılarak taşınır; çanta Tüccar'dan büyütülür.",
+   "Tüccar'da silah alıp satar, silahları geliştirir ve topladığınız hazineleri paraya çevirirsiniz.",
+   "Yeşil ot can doldurur, kırmızıyla karışınca etkisi artar; sarı ot azami canı yükseltir.",
+   "Ashley yanınızdayken ona 'yakın dur' ya da 'uzak dur' komutu verirsiniz; kaçırılırsa oyun biter."
+  ],
+  "tips": [
+   "Hazinelere mücevher takıp öyle satın; birleşik hâlde çok daha değerlidir.",
+   "Tüccar'ın isteklerini tamamlayarak spinel toplayın; özel eşyalarla takas edilir.",
+   "Av tüfeği kalabalıkları dağıtmak içindir; cephanesini sıkıştığınız anlara saklayın.",
+   "Bıçağı her Tüccar ziyaretinde tamir ettirin.",
+   "Kalabalık çatışmalarda dar bir geçide çekilin; düşmanlar tek tek gelmek zorunda kalır."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Resident Evil 4 Remake kaç saatte biter?",
+    "answer": "İlk oynayış yaklaşık 16 saat sürer. Separate Ways ek hikâyesi 4–5 saat daha ekler."
+   },
+   {
+    "question": "Resident Evil 4'ü oynamak için önceki oyunları bilmek gerekir mi?",
+    "answer": "Hayır. Hikâye büyük ölçüde bağımsızdır; Leon'un Resident Evil 2'deki geçmişine kısa göndermeler vardır ama olayları anlamak için gerekmez."
+   },
+   {
+    "question": "Resident Evil 4 Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Resident Evil 4 PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Resident Evil 4 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: AMD Ryzen 3 1200 / Intel Core i5-7500 işlemci, 8 GB RAM, AMD Radeon RX 560 with 4GB VRAM / NVIDIA GeForce GTX 1050 Ti with 4GB VRAM ekran kartı."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Resident%20Evil%204"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2050650/"
+    }
+   ],
+   "fileSize": "~60 GB",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 (64 bit)",
+     "cpu": "AMD Ryzen 3 1200 / Intel Core i5-7500",
+     "ram": "8 GB",
+     "gpu": "AMD Radeon RX 560 with 4GB VRAM / NVIDIA GeForce GTX 1050 Ti with 4GB VRAM",
+     "storage": "",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 (64 bit)/Windows 11 (64 bit)",
+     "cpu": "AMD Ryzen 5 3600 / Intel Core i7 8700",
+     "ram": "16 GB",
+     "gpu": "AMD Radeon RX 5700 / NVIDIA GeForce GTX 1070",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "mortal-kombat-11",
+  "name": "Mortal Kombat 11",
+  "category": "Konsol Oyunları",
+  "players": "1–2 oyuncu (yerel ve çevrimiçi)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/mortal-kombat-11-steam.jpg",
+  "short_description": "Efsane dövüş serisi. Kombo yapın, rakibi bitirin ve Fatality ile maçı noktalayın.",
+  "description": "Mortal Kombat 11, NetherRealm Studios'un bire bir dövüş oyunudur. Scorpion, Sub-Zero, Liu Kang gibi serinin bilinen karakterleriyle iki rauntu ilk kazanan maçı alır. Sinematik hikâye modu, değişen görevli kuleler ve çevrimiçi dereceli maçlar içerir.",
+  "rules": [
+   "Dört saldırı tuşu vardır: ön yumruk, arka yumruk, ön tekme ve arka tekme. Blok ayrı bir tuştur.",
+   "Maçlar raunt usulüdür; iki raunt kazanan maçı alır.",
+   "Saldırı ve savunma için ayrı çubuklar vardır; özel hareketleri güçlendirmek ve kaçış hamleleri için harcanır.",
+   "Canınız yüzde 30'un altına düşünce Fatal Blow açılır; isabet ederse maç başına yalnızca bir kez kullanılabilir.",
+   "Belirli koşullarda yapılan vuruşlar Krushing Blow'a dönüşür ve ekstra hasar verir.",
+   "Son rauntu kazanınca 'Finish Him' anında doğru tuş dizisiyle Fatality yapılır."
+  ],
+  "tips": [
+   "Önce eğitim modunu bitirin; oyunun temel kavramlarını en iyi anlatan dövüş oyunu eğitimlerinden biridir.",
+   "Tek bir karakter seçip onun iki-üç kombosunu ve özel hareketlerini ezberleyin.",
+   "Sürekli saldırmak yerine blok yapıp rakibin açık verdiği anı cezalandırın.",
+   "Hareket listesindeki Fatality tuşlarını duraklatma menüsünden görebilirsiniz; mesafe de önemlidir.",
+   "Tam zamanında yapılan 'Flawless Block' rakibin baskısını kırar."
+  ],
+  "play_time_minutes": 5,
+  "faq": [
+   {
+    "question": "Mortal Kombat 11 aynı konsolda iki kişi oynanır mı?",
+    "answer": "Evet. İki kontrolcüyle aynı cihazda karşılıklı oynayabilirsiniz; çevrimiçi maçlar da vardır."
+   },
+   {
+    "question": "Mortal Kombat 11 mi Mortal Kombat 1 mi daha yeni?",
+    "answer": "Mortal Kombat 1 daha yenidir (2023) ve seriyi yeniden başlatır. Mortal Kombat 11 ise 2019'da çıkmıştır ve PS4 gibi eski konsollarda da oynanır."
+   },
+   {
+    "question": "Mortal Kombat 11 Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Mortal Kombat 11 PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Mortal Kombat 11 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-750, 2.66 GHz / AMD Phenom II X4 965, 3.4 GHz or AMD Ryzen 3 1200, 3.1 GHz işlemci, 8 GB RAM, NVIDIA GeForce GTX 670 or NVIDIA GeForce GTX 1050 / AMD Radeon HD 7950 or AMD Radeon R9 270 ekran kartı."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Mortal%20Kombat%2011"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/976310/"
+    }
+   ],
+   "fileSize": "",
+   "requirements": {
+    "minimum": {
+     "os": "64-bit Windows 7 / Windows 10",
+     "cpu": "Intel Core i5-750, 2.66 GHz / AMD Phenom II X4 965, 3.4 GHz or AMD Ryzen 3 1200, 3.1 GHz",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 670 or NVIDIA GeForce GTX 1050 / AMD Radeon HD 7950 or AMD Radeon R9 270",
+     "storage": "",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "64-bit Windows 7 / Windows 10",
+     "cpu": "Intel Core i5-2300, 2.8 GHz / AMD FX-6300, 3.5GHz or AMD Ryzen 5 1400, 3.2 GHz",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 780 or NVIDIA GeForce GTX 1060-6GB / AMD Radeon R9 290 or RX 570",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "tekken-8",
+  "name": "Tekken 8",
+  "category": "Konsol Oyunları",
+  "players": "1–2 oyuncu (yerel ve çevrimiçi)",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/tekken-8-steam.jpg",
+  "short_description": "Üç boyutlu dövüşün zirvesi. Heat sistemiyle saldırgan oynayın, Mishima destanının yeni bölümüne tanık olun.",
+  "description": "Tekken 8, Bandai Namco'nun üç boyutlu dövüş serisinin son oyunudur. Hikâye Jin Kazama ile babası Kazuya Mishima'nın hesaplaşmasını anlatır. Yeni Heat sistemi saldırgan oyunu ödüllendirir; hikâye modu, Arcade Quest ve çevrimiçi dereceli maçlar sunar.",
+  "rules": [
+   "Dört saldırı tuşu dört uzva karşılık gelir: sol yumruk, sağ yumruk, sol tekme, sağ tekme.",
+   "Geri basmak blok yapar; alt saldırılar için çömelerek blok gerekir, orta saldırılar çömelen rakibe isabet eder.",
+   "Yana adımla üç boyutlu sahada rakibin saldırısından sıyrılabilirsiniz.",
+   "Heat her rauntta bir kez açılır; kısa süreliğine saldırılarınızı güçlendirir ve blok üzerinden de hasar verdirir.",
+   "Can azalınca Rage açılır ve tek seferlik güçlü Rage Art kullanılabilir.",
+   "Alınan hasarın bir kısmı geri kazanılabilir; rakibe vurarak bu canı geri doldurursunuz."
+  ],
+  "tips": [
+   "Yeniyseniz 'Özel Stil' kontrolünü açın; kombo ve özel hareketler tek tuşa iner.",
+   "Arcade Quest modu temel kavramları adım adım öğretir; çevrimiçine girmeden önce bitirin.",
+   "Bir karakterin on kadar temel hareketini ve bir havaya kaldırma kombosunu öğrenmek başlangıç için yeterlidir.",
+   "Maçlarınızın tekrarını izleyin; oyun hangi anda neyi cezalandırabileceğinizi gösterir.",
+   "Duvara sıkışmayın; duvar komboları çok daha fazla hasar verir."
+  ],
+  "play_time_minutes": 5,
+  "faq": [
+   {
+    "question": "Tekken 8 PS4'te oynanır mı?",
+    "answer": "Hayır. Tekken 8 yalnızca PlayStation 5, Xbox Series X|S ve PC'de çıktı."
+   },
+   {
+    "question": "Tekken 8'de farklı platformlar birlikte oynayabilir mi?",
+    "answer": "Evet, oyun çapraz platform destekler; PS5, Xbox ve PC oyuncuları çevrimiçi eşleşebilir."
+   },
+   {
+    "question": "Tekken 8 Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Tekken 8 PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Tekken 8 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-6600K/AMD Ryzen 5 1600 işlemci, 8 GB RAM, Nvidia GeForce GTX 1050Ti/AMD Radeon R9 380X ekran kartı. Yaklaşık 100 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "Xbox Series X|S",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Tekken%208"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1778820/"
+    }
+   ],
+   "fileSize": "~100 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-Bit",
+     "cpu": "Intel Core i5-6600K/AMD Ryzen 5 1600",
+     "ram": "8 GB",
+     "gpu": "Nvidia GeForce GTX 1050Ti/AMD Radeon R9 380X",
+     "storage": "100 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-Bit",
+     "cpu": "Intel Core i7-7700K/AMD Ryzen 5 2600",
+     "ram": "16 GB",
+     "gpu": "Nvidia GeForce RTX 2070/AMD Radeon RX 5700 XT",
+     "storage": "100 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "efootball",
+  "name": "eFootball",
+  "category": "Konsol Oyunları",
+  "players": "1–2 oyuncu yerel, çevrimiçi 1v1",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/efootball-steam.jpg",
+  "short_description": "PES'in devamı olan ücretsiz futbol oyunu. Hayalinizdeki takımı kurun, çevrimiçi liglerde yarışın.",
+  "description": "eFootball, Konami'nin Pro Evolution Soccer (PES) serisinin yerini alan ücretsiz futbol oyunudur. Ana mod olan Dream Team'de oyuncu ve teknik direktör toplayarak kendi kadronuzu kurar, etkinliklerde ve çevrimiçi liglerde oynarsınız. Lisanslı kulüplerle arkadaşınıza karşı yerel maç da yapabilirsiniz.",
+  "rules": [
+   "Oyun ücretsiz indirilir; oyuncular oyun içi para (GP) ya da eFootball jetonuyla alınan sözleşmelerle kadroya katılır.",
+   "Dream Team'de diziliş ve takım oyun stili seçilir; oyuncuların oyun tarzı dizilişe uyduğunda takım daha verimli oynar.",
+   "Oyuncular maç oynadıkça deneyim kazanır; seviye puanlarını şut, pas, hız gibi alanlara siz dağıtırsınız.",
+   "eFootball Ligi'nde çevrimiçi rakiplerle oynayıp puan toplayarak üst kümelere çıkarsınız.",
+   "Yapay zekâya karşı etkinlikler ve görevler ödül olarak oyuncu, GP ve jeton verir.",
+   "Arkadaş maçı ve yerel maç modlarında lisanslı kulüpleri seçerek doğrudan oynayabilirsiniz."
+  ],
+  "tips": [
+   "Başlangıçta verilen ücretsiz oyuncuları ve giriş ödüllerini toplayın; ilk kadro için yeterlidir.",
+   "Jetonları rastgele paketlere değil, istediğiniz oyuncunun olduğu seçkilere saklayın.",
+   "Savunmada sürekli baskı tuşuna basmak yerine pozisyon alın ve pas yolunu kesin.",
+   "Takım oyun stilinize uyan teknik direktör seçin; uyumsuz stil oyuncuların verimini düşürür.",
+   "Çevrimiçine çıkmadan önce yapay zekâ etkinlikleriyle kontrollere alışın."
+  ],
+  "play_time_minutes": 15,
+  "faq": [
+   {
+    "question": "eFootball ücretsiz mi?",
+    "answer": "Evet. Oyun tüm platformlarda ücretsiz indirilir; oyun içi satın almalar isteğe bağlıdır."
+   },
+   {
+    "question": "eFootball ile PES aynı oyun mu?",
+    "answer": "eFootball, PES serisinin devamıdır. Konami 2021'de PES adını bırakıp seriyi her yıl güncellenen ücretsiz bir oyuna dönüştürdü."
+   },
+   {
+    "question": "eFootball Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var ve Steam, Türkçe seslendirmeyi de listeliyor."
+   },
+   {
+    "question": "eFootball sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-2300 / AMD Ryzen 3 3100 işlemci, 8 GB RAM, NVIDIA GeForce GTX 960 / AMD Radeon R9 380X ekran kartı. Yaklaşık 100 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "PC (Windows)",
+    "Android",
+    "iOS"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/eFootball"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1665460/"
+    }
+   ],
+   "fileSize": "~100 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 11 - 64bit",
+     "cpu": "Intel Core i5-2300 / AMD Ryzen 3 3100",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 960 / AMD Radeon R9 380X",
+     "storage": "100 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 11 - 64bit",
+     "cpu": "Intel Core i7-9800K / AMD Ryzen 5 3600",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 1660 / AMD Radeon RX 580",
+     "storage": "100 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "black-myth-wukong",
+  "name": "Black Myth: Wukong",
+  "category": "Konsol Oyunları",
+  "players": "Tek oyunculu",
+  "difficulty": "Zor",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/black-myth-wukong-steam.jpg",
+  "short_description": "Batı'ya Yolculuk efsanesinden doğan aksiyon-RPG. Asanızla onlarca zorlu boss'u devirin.",
+  "description": "Black Myth: Wukong, Çinli stüdyo Game Science'ın klasik 'Batı'ya Yolculuk' romanından esinlenen aksiyon-RPG oyunudur. 'Kaderin Seçtiği' adlı maymun savaşçıyı yönetir, altı bölüm boyunca çok sayıda boss ile karşılaşırsınız. Dövüş sistemi asa duruşlarına, büyülere ve dönüşümlere dayanır; zorluk seçeneği yoktur.",
+  "rules": [
+   "Hafif saldırılar Odak puanı biriktirir; biriken puanlar yüklü ağır saldırıyla harcanır.",
+   "Üç asa duruşu vardır: Ezme, Sütun ve Saplama. Her biri ağır saldırıyı ve kaçınma biçimini değiştirir.",
+   "Tam zamanında kaçınmak 'kusursuz kaçınma' sayılır ve ek Odak kazandırır; blok tuşu yoktur.",
+   "Düşmanı kısa süre donduran Hareketsiz Kılma gibi büyüler mana harcar ve bekleme süresine sahiptir.",
+   "Yendiğiniz bazı düşmanların ruhunu alarak kısa süreliğine onlara dönüşebilirsiniz.",
+   "Tapınaklarda dinlenmek canı ve su kabağını yeniler, düşmanları geri getirir; yetenek puanları buradan dağıtılır."
+  ],
+  "tips": [
+   "Hareketsiz Kılma büyüsünü boss'un tehlikeli saldırılarını kesmek ve bedava hasar vermek için kullanın.",
+   "Yetenek puanları tapınakta ücretsiz sıfırlanır; takıldığınız boss'a göre dağılımı değiştirin.",
+   "Su kabağını ve içindeki içkiyi geliştirmek, uzun dövüşlerde en büyük farkı yaratır.",
+   "Gizli bölgeleri arayın; bazı isteğe bağlı boss'lar ana boss'ları kolaylaştıran eşyalar düşürür.",
+   "Saldırırken açgözlü davranmayın; iki-üç vuruştan sonra kaçınmaya hazır olun."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Black Myth: Wukong kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 35–40 saat sürer. Gizli boss'lar ve bölgelerle 50–60 saate çıkar."
+   },
+   {
+    "question": "Black Myth: Wukong bir souls-like mı?",
+    "answer": "Kısmen. Zorlu boss'lar ve dinlenme noktaları türü andırır, ancak ölünce deneyim kaybetmezsiniz ve dövüş daha hızlı, kombo ağırlıklıdır. Geliştiricisi oyunu aksiyon-RPG olarak tanımlar."
+   },
+   {
+    "question": "Black Myth: Wukong Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var; destek arayüz ve altyazı düzeyindedir, seslendirme Türkçe değildir."
+   },
+   {
+    "question": "Black Myth: Wukong sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-8400 / AMD Ryzen 5 1600 işlemci, 16 GB RAM, NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB ekran kartı. Yaklaşık 130 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "Xbox Series X|S",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Black%20Myth%20Wukong"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2358720/"
+    }
+   ],
+   "fileSize": "~130 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel Core i5-8400 / AMD Ryzen 5 1600",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB",
+     "storage": "130 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit",
+     "cpu": "Intel Core i7-9700 / AMD Ryzen 5 5500",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5700 XT / INTEL Arc A750",
+     "storage": "130 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "split-fiction",
+  "name": "Split Fiction",
+  "category": "Konsol Oyunları",
+  "players": "2 oyuncu (co-op zorunlu)",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/split-fiction-steam.jpg",
+  "short_description": "It Takes Two'nun yapımcılarından iki kişilik yeni macera. Bilim kurgu ve fantastik dünyalar arasında geçiş yapın.",
+  "description": "Split Fiction, Hazelight Studios'un yalnızca iki oyuncuyla oynanan co-op aksiyon-macera oyunudur. Yazarlar Mio ve Zoe, fikirlerini çalmak isteyen bir şirketin makinesinde kendi hikâyelerinin içine hapsolur. Bölümler Mio'nun bilim kurgu ve Zoe'nin fantastik dünyaları arasında değişir; her bölüm yeni bir oynanış mekaniği getirir.",
+  "rules": [
+   "Oyun tek başına oynanamaz; aynı cihazda bölünmüş ekranla ya da çevrimiçi iki kişi gerekir.",
+   "Bir oyuncu Mio'yu, diğeri Zoe'yi yönetir; her bölümde ikisine farklı ve birbirini tamamlayan yetenekler verilir.",
+   "Platform, bulmaca, kovalamaca ve boss dövüşleri iki oyuncunun eşzamanlı hareketini ister.",
+   "Ölen oyuncu, diğeri hayattaysa kısa sürede geri döner; ikisi birden ölürse kontrol noktasından başlanır.",
+   "Ana yolun dışındaki 'Yan Hikâye' kapıları, kısa ve bambaşka türde ek bölümlere götürür.",
+   "Friend's Pass ile oyuna sahip tek kişi arkadaşını ücretsiz davet edebilir; farklı platformlar arasında da çalışır."
+  ],
+  "tips": [
+   "Yan hikâyeleri kaçırmayın; oyunun en yaratıcı ve komik bölümleri oralardadır.",
+   "Bulmacada takılınca rolleri sesli konuşun; çözüm çoğu zaman iki yeteneğin aynı anda kullanılmasıdır.",
+   "Zamanlama gerektiren sahnelerde birlikte sayın.",
+   "Kontrol noktaları çok sıktır; riskli atlayışları denemekten çekinmeyin.",
+   "It Takes Two'yu sevdiyseniz aynı kişiyle oynayın; oyun benzer bir tempo ve uzunluktadır."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Split Fiction tek kişi oynanır mı?",
+    "answer": "Hayır. Oyun yalnızca iki oyuncuyla, yerel ya da çevrimiçi co-op olarak oynanır."
+   },
+   {
+    "question": "Split Fiction kaç saatte biter?",
+    "answer": "Ana hikâye yaklaşık 14 saat sürer; yan hikâyelerle birlikte 16–18 saate çıkar."
+   },
+   {
+    "question": "Split Fiction Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Split Fiction PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Split Fiction sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-6600K or AMD Ryzen 5 2600X işlemci, 16 GB RAM, NVIDIA GeForce GTX 970 - 4GB or Radeon RX 470 - 4GB ekran kartı. Yaklaşık 85 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "Xbox Series X|S",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Split%20Fiction"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/2001120/"
+    }
+   ],
+   "fileSize": "~85 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "64 bit Windows 10/11",
+     "cpu": "Intel Core i5-6600K or AMD Ryzen 5 2600X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce GTX 970 - 4GB or Radeon RX 470 - 4GB",
+     "storage": "85 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "64 bit Windows 10/11",
+     "cpu": "Intel Core i7-11700k or AMD Ryzen 7 5800X",
+     "ram": "16 GB",
+     "gpu": "NVIDIA GeForce RTX 3070 - 8GB or AMD Radeon 6700 XT - 12GB",
+     "storage": "85 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "sackboy-a-big-adventure",
+  "name": "Sackboy: A Big Adventure",
+  "category": "Konsol Oyunları",
+  "players": "1–4 oyuncu (yerel ve çevrimiçi)",
+  "difficulty": "Kolay",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/sackboy-a-big-adventure-steam.jpg",
+  "short_description": "LittleBigPlanet'in kahramanı Sackboy'la üç boyutlu platform macerası. Ailece dört kişiye kadar oynayın.",
+  "description": "Sackboy: A Big Adventure, Sumo Digital'in LittleBigPlanet evreninde geçen üç boyutlu platform oyunudur. Sackboy, Craftworld'ü kötü Vex'ten kurtarmak için renkli bölümlerden geçer. Tek başına ya da dört kişiye kadar aynı ekranda ve çevrimiçi oynanabilir; her yaşa uygun bir aile oyunudur.",
+  "rules": [
+   "Bölümlerde koşar, zıplar, yuvarlanır, tutunur ve tokat atarak düşmanları yenersiniz.",
+   "Her bölümde gizli Düşçü Küreleri vardır; yeni dünyaların kapısı yeterli küre toplanınca açılır.",
+   "Topladığınız baloncuklar puan verir; puan eşiğine göre bronz, gümüş ya da altın ödül alırsınız.",
+   "Çıngıraklarla (Collectabell) Zom Zom'un dükkânından kostüm satın alırsınız.",
+   "Bazı bölümler yalnızca co-op'tur ve en az iki oyuncu ister.",
+   "Örgü Şövalye Sınavları zamana karşı oynanan zorlu ek parkurlardır."
+  ],
+  "tips": [
+   "Küreleri bulmak için ekranın arka planına ve yan yollara bakın; çoğu ana rotanın dışındadır.",
+   "Co-op'ta birbirinizi tutup fırlatarak tek başına ulaşılamayan yerlere çıkabilirsiniz.",
+   "Müzikli bölümlerde platformlar ritme göre hareket eder; şarkıyı dinleyerek atlayın.",
+   "Havada süzülme (zıplama tuşunu basılı tutma) uzun atlayışları kurtarır.",
+   "Bir dünyada takılırsanız önceki bölümlere dönüp eksik küreleri toplayın."
+  ],
+  "play_time_minutes": null,
+  "faq": [
+   {
+    "question": "Sackboy: A Big Adventure kaç kişilik?",
+    "answer": "1–4 oyuncuyla oynanır. Aynı konsolda yerel co-op ve çevrimiçi co-op desteklenir."
+   },
+   {
+    "question": "Sackboy çocuklar için uygun mu?",
+    "answer": "Evet. Şiddet içermeyen, kontrolleri basit bir platform oyunudur ve ebeveyn-çocuk birlikte oynamaya çok uygundur."
+   },
+   {
+    "question": "Sackboy: A Big Adventure Türkçe mi?",
+    "answer": "Evet. Steam mağaza sayfasına göre oyunun PC (Steam) sürümünde Türkçe dil desteği var ve Steam, Türkçe seslendirmeyi de listeliyor."
+   },
+   {
+    "question": "Sackboy: A Big Adventure sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel Core i5-6400 @ 2.7GHz, AMD FX-6300 @ 3.5GHz işlemci, 8 GB RAM, NVIDIA GeForce GTX 660, AMD Radeon R7 265 ekran kartı. Yaklaşık 60 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Sackboy%20A%20Big%20Adventure"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/1599660/"
+    }
+   ],
+   "fileSize": "~60 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "Windows 10 64-bit (version 1809)",
+     "cpu": "Intel Core i5-6400 @ 2.7GHz, AMD FX-6300 @ 3.5GHz",
+     "ram": "8 GB",
+     "gpu": "NVIDIA GeForce GTX 660, AMD Radeon R7 265",
+     "storage": "60 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Windows 10 64-bit (version 1809)",
+     "cpu": "Intel Core i7-4770K @ 3.5GHz AMD Ryzen 5 1500X @ 3.5GHz",
+     "ram": "12 GB",
+     "gpu": "NVIDIA GeForce GTX 1060, AMD Radeon RX580",
+     "storage": "60 GB",
+     "notes": ""
+    }
+   }
+  }
+ },
+ {
+  "slug": "overcooked-2",
+  "name": "Overcooked! 2",
+  "category": "Konsol Oyunları",
+  "players": "1–4 oyuncu (yerel ve çevrimiçi)",
+  "difficulty": "Orta",
+  "image": "https://yjnipjcevnxrzlgfmeci.supabase.co/storage/v1/object/public/game-images/games/overcooked-2-steam.jpg",
+  "short_description": "Kaos dolu mutfakta arkadaşlarınızla sipariş yetiştirin. Doğrayın, pişirin, servis edin, bulaşığı unutmayın.",
+  "description": "Overcooked! 2, Ghost Town Games ve Team17'nin co-op yemek pişirme oyunudur. Dört kişiye kadar oyuncu, hareket eden platformlar, yangınlar ve dar tezgâhlarla dolu mutfaklarda süre dolmadan siparişleri yetiştirmeye çalışır. Kuralları basit, iş bölümü yapmadan başarması zor bir parti oyunudur.",
+  "rules": [
+   "Siparişler ekranın üstünde sırayla belirir; her birinin malzemeleri ve süresi vardır.",
+   "Malzemeyi kasadan alır, doğrama tahtasında doğrar, gerekiyorsa ocakta ya da fritözde pişirirsiniz.",
+   "Hazır yemek tabağa konup servis penceresine verilir; kirli tabaklar geri gelir ve yıkanması gerekir.",
+   "Ocakta fazla kalan yemek yanar ve yangın çıkar; yangın söndürücüyle söndürülür.",
+   "Çiğ malzemeleri arkadaşınıza ya da doğrudan tencereye fırlatabilirsiniz.",
+   "Süre sonunda toplam puana göre bir ile üç yıldız arası alırsınız; siparişleri sırayla vermek bahşişi katlar."
+  ],
+  "tips": [
+   "Bölüm başlamadan görev dağıtın: biri doğrar, biri pişirir, biri servis ve bulaşığa bakar.",
+   "Siparişleri soldan sağa sırayla verin; sıra bozulmadıkça bahşiş çarpanı artar.",
+   "Fırlatmayı kullanın; boşluklarla ayrılmış mutfaklarda yürümekten çok daha hızlıdır.",
+   "Ocağa bir şey koyduysanız gözünüz üzerinde olsun; yangın bütün düzeni bozar.",
+   "Temiz tabak kalmadığında servis durur; bulaşığı biriktirmeyin."
+  ],
+  "play_time_minutes": 5,
+  "faq": [
+   {
+    "question": "Overcooked 2 kaç kişiyle oynanır?",
+    "answer": "1–4 oyuncuyla oynanır. Aynı konsolda yerel, ayrıca çevrimiçi co-op vardır; tek başına oynayan kişi iki aşçı arasında geçiş yapar."
+   },
+   {
+    "question": "Overcooked 2 PS5'te oynanır mı?",
+    "answer": "Evet. PS4 sürümü PS5'te çalışır. Ayrıca iki oyunu ve tüm ek paketleri birleştiren 'Overcooked! All You Can Eat' sürümü PS5 için çıkmıştır."
+   },
+   {
+    "question": "Overcooked! 2 Türkçe mi?",
+    "answer": "Steam mağaza sayfasında Türkçe, Overcooked! 2 PC sürümünün desteklediği diller arasında yer almıyor. Konsol sürümünün dil seçenekleri için PlayStation Store sayfasına bakın."
+   },
+   {
+    "question": "Overcooked! 2 sistem gereksinimleri nedir?",
+    "answer": "Steam'e göre PC sürümü için minimum gereksinimler: Intel i3-2100 / AMD A8-5600k işlemci, 4 GB RAM, GeForce GTX 630 / Radeon HD 6570 ekran kartı. Yaklaşık 3 GB boş alan gerekir."
+   }
+  ],
+  "digital_info": {
+   "platforms": [
+    "PlayStation 4",
+    "Xbox One",
+    "Nintendo Switch",
+    "PC (Windows)"
+   ],
+   "downloads": [
+    {
+     "label": "PlayStation Store",
+     "url": "https://store.playstation.com/tr-tr/search/Overcooked%202"
+    },
+    {
+     "label": "Steam",
+     "url": "https://store.steampowered.com/app/728880/"
+    }
+   ],
+   "fileSize": "~3 GB (PC)",
+   "requirements": {
+    "minimum": {
+     "os": "WIN7-64 bit",
+     "cpu": "Intel i3-2100 / AMD A8-5600k",
+     "ram": "4 GB",
+     "gpu": "GeForce GTX 630 / Radeon HD 6570",
+     "storage": "3 GB",
+     "notes": "PC (Steam) sürümü içindir; konsolda ek donanım gerekmez."
+    },
+    "recommended": {
+     "os": "Win7 -64 bit",
+     "cpu": "Intel i5-650 / AMD A10-5800K",
+     "ram": "",
+     "gpu": "Nvidia GeForce GTX 650 / Radeon HD 7510",
+     "storage": "",
+     "notes": ""
+    }
+   }
+  }
+ }
+]

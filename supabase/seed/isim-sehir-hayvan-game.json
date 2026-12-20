@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "isim-sehir-hayvan",
+  "name": "İsim Şehir Hayvan",
+  "category": "Zeka Oyunları",
+  "players": "2+ kişi",
+  "difficulty": "Kolay",
+  "image": "/media/tools/isim-sehir-hayvan.jpg",
+  "play_time_minutes": 20,
+  "short_description": "İsim Şehir Hayvan'da bir harf seçilir; herkes o harfle başlayan isim, şehir, hayvan, bitki ve eşya yazar. Farklı cevap 10, aynı cevap 5 puan getirir.",
+  "description": "İsim Şehir Hayvan, kâğıt ve kalemle oynanan klasik bir kelime oyunudur. Her turda bir harf belirlenir ve oyuncular süre dolmadan o harfle başlayan bir isim, şehir, hayvan, bitki, eşya ve ülke yazmaya çalışır.\n\nTur bitince cevaplar sırayla okunur ve puanlanır. Kimsenin yazmadığı cevap daha çok puan getirdiği için akla ilk geleni değil, başkalarının düşünmeyeceğini bulmak önemlidir. Belirlenen tur sayısı sonunda en yüksek toplam puana ulaşan oyuncu kazanır.\n\nOkulda, evde, yolculukta ya da yılbaşı gecesinde yalnızca kâğıt ve kalemle oynanır. Kâğıt bulamayanlar ya da ayrı şehirlerde olanlar aynı oyunu telefondan online da oynayabilir.",
+  "rules": [
+   "Kâğıdı hazırlayın: Herkes kâğıdına isim, şehir, hayvan, bitki, eşya ve ülke sütunlarını, en sona da puan sütununu çizer. Başlıklar oyundan önce birlikte belirlenir.",
+   "Harfi seçin: Bir oyuncu içinden alfabeyi sayar, bir başkası 'dur' der ve o anda gelinen harf turun harfi olur. Ğ gibi kelime başında bulunmayan harfler atlanır; aynı harf ikinci kez oynanmaz.",
+   "Yazmaya başlayın: Harf söylenince herkes aynı anda, o harfle başlayan birer cevabı her sütuna yazar. Kimse kimsenin kâğıdına bakmaz.",
+   "Turu bitirin: Bütün sütunları ilk dolduran oyuncu 'stop' ya da 'bitti' der ve herkes kalemi bırakır. Kimse bitiremezse önceden kararlaştırılan süre dolunca tur biter.",
+   "Cevapları okuyun: Sütunlar sırayla, herkesin cevabı yüksek sesle okunarak kontrol edilir. Harfle başlamayan, uydurma ya da başlığa uymayan cevap geçersiz sayılır.",
+   "Puanlayın: Kimsenin yazmadığı geçerli cevap 10, başkasıyla aynı olan cevap 5, boş ya da geçersiz cevap 0 puan alır. Her oyuncu turun toplamını puan sütununa yazar.",
+   "Yeni tura geçin: Harfi bu kez başka bir oyuncu seçtirir. Oyun, baştan kararlaştırılan tur sayısı kadar ya da harfler bitene kadar sürer.",
+   "Kazananı belirleyin: Bütün turların puanları toplanır ve en yüksek toplama ulaşan oyuncu oyunu kazanır."
+  ],
+  "tips": [
+   "Yeni başlayanlar için: Önce kolay sütunları doldurun, takıldığınız sütunda beklemeyin; boş bırakılan her kutu sıfır puandır.",
+   "Orta seviye taktik: Akla ilk gelen cevabı herkes yazar. A harfinde Ankara yerine Aydın ya da Artvin gibi daha az akla gelen bir cevap 5 yerine 10 puan getirir.",
+   "Yaygın ev kuralı: Bir sütunu yalnızca tek oyuncu doldurabildiyse o cevaba 20 puan verilir. Bu kural ve özel isimlerin, yabancı şehirlerin sayılıp sayılmayacağı oyundan önce konuşulmalıdır.",
+   "Zor harfler: J, V, Y ve Z gibi harfler için birkaç cevabı önceden aklınızda tutmak tur kazandırır; ezber yerine oyundan sonra listelere göz atmak yeterlidir."
+  ],
+  "faq": [
+   {
+    "question": "İsim Şehir Hayvan'da puanlama nasıl yapılır?",
+    "answer": "Kimsenin yazmadığı geçerli cevap 10, en az bir kişiyle aynı olan cevap 5, boş ya da geçersiz cevap 0 puan alır. Yaygın bir ev kuralına göre bir sütunu yalnızca tek kişi doldurabildiyse o cevap 20 puan sayılır."
+   },
+   {
+    "question": "İsim Şehir Hayvan'da hangi kategoriler vardır?",
+    "answer": "Klasik başlıklar isim, şehir, hayvan, bitki ve eşyadır; çoğu grup ülke sütununu da ekler. Meslek, ünlü, yemek, marka ve film gibi başlıklar da sık kullanılır. Başlıklar oyundan önce birlikte seçilir."
+   },
+   {
+    "question": "İsim Şehir Hayvan'da hangi harfler kullanılmaz?",
+    "answer": "Türkçede hiçbir kelime Ğ ile başlamadığı için Ğ oynanmaz. J gibi çok az kelimesi olan harfleri çıkarmak grubun kararına bağlıdır."
+   },
+   {
+    "question": "İsim Şehir Hayvan online oynanır mı?",
+    "answer": "Evet. Kuralı Ne'deki İsim Şehir Hayvan aracıyla masa kurup bağlantıyı gruba atarsınız; herkes kendi telefonundan yazar ve puan kendiliğinden hesaplanır. Uygulama indirmek ya da üye olmak gerekmez."
+   }
+  ]
+ }
+]

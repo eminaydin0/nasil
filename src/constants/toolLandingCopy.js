@@ -416,7 +416,7 @@ export const TOOL_LANDING = {
   },
 
   'isim-sehir-hayvan': {
-    h2: 'İsim şehir hayvan online nasıl oynanır?',
+    h2: 'İsim şehir hayvan online: kurallar ve puanlama',
     paragraphs: [
       'İsim şehir hayvan, harf çekilince herkesin o harfle başlayan bir isim, şehir, hayvan, bitki, eşya ve ülke yazdığı klasik kelime oyunudur. Bu sayfada online oynanır: uygulama indirmek de üye olmak da gerekmez. Masayı kuran bağlantıyı WhatsApp grubuna atar ya da karekodu gösterir. 12 kişiye kadar herkes kendi telefonundan katılır. Aynı salonda da oynanır, ayrı şehirlerden de.',
       'Harf rastgele çekilir ve aynı oyunda tekrar gelmez. Ğ ile J kapalı başlar. Cevap kâğıdı bütün telefonlarda aynı anda açılır. Bütün boşlukları dolduran “Stop! Bitirdim” der. Tur hemen bitmez, diğerlerinin kalan süresi yarıya iner. Tur süresi 60, 90, 120 ya da 180 saniye seçilir.',
@@ -429,7 +429,6 @@ export const TOOL_LANDING = {
       'Stop de, puanı sayfa hesaplasın, gecenin cevabını seçin.',
     ],
     related: [
-      { to: '/araclar/isim-sehir-hayvan/cevaplar', label: 'Harf harf isim şehir hayvan cevapları' },
       { to: '/oyun/adam-asmaca', label: 'Adam Asmaca nasıl oynanır' },
       { to: '/oyun/tabu', label: 'Tabu kuralları' },
       { to: '/oyun/sessiz-sinema', label: 'Sessiz Sinema kuralları' },

@@ -27,6 +27,23 @@ export const GAME_TOOL_LINKS = [
     label: 'Batak & King Yazboz',
     icon: 'PencilLine',
   },
+  // İsim Şehir Hayvan → online oyun + harf harf cevap listeleri
+  {
+    slugs: ['isim-sehir-hayvan'],
+    names: ['isim şehir'],
+    link: '/araclar/isim-sehir-hayvan',
+    label: 'İsim Şehir Hayvan online oyna',
+    note: 'Arkadaşlarınla telefondan, indirmeden',
+    icon: 'PencilLine',
+  },
+  {
+    slugs: ['isim-sehir-hayvan'],
+    names: ['isim şehir'],
+    link: '/araclar/isim-sehir-hayvan/cevaplar',
+    label: 'İsim şehir hayvan cevapları',
+    note: 'Harf harf isim, şehir, hayvan listeleri',
+    icon: 'PencilLine',
+  },
 ];
 
 /**
@@ -35,17 +52,20 @@ export const GAME_TOOL_LINKS = [
  * @returns {Object|null} { link, label } veya null
  */
 export function getToolForGame(game) {
-  if (!game) return null;
+  return getToolsForGame(game)[0] || null;
+}
+
+/** Oyunla eşleşen bütün bağlantılar (çoğu oyunda tek, İsim Şehir'de oyun + cevaplar). */
+export function getToolsForGame(game) {
+  if (!game) return [];
 
   const slug = (game.slug || '').toLowerCase().replace(/\s/g, '-');
-  const name = (game.name || '').toLowerCase();
+  const name = (game.name || '').toLocaleLowerCase('tr');
+  if (!slug && !name) return [];
 
-  for (const tool of GAME_TOOL_LINKS) {
-    const slugMatch = tool.slugs.some((s) => slug.includes(s) || s.includes(slug));
-    const nameMatch = tool.names.some((n) => name.includes(n));
-    if (slugMatch || nameMatch) {
-      return { link: tool.link, label: tool.label };
-    }
-  }
-  return null;
+  return GAME_TOOL_LINKS.filter((tool) => {
+    const slugMatch = slug && tool.slugs.some((s) => slug.includes(s) || s.includes(slug));
+    const nameMatch = name && tool.names.some((n) => name.includes(n));
+    return slugMatch || nameMatch;
+  }).map((tool) => ({ link: tool.link, label: tool.label, note: tool.note || 'Bu oyun için özel araç' }));
 }

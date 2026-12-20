@@ -8964,6 +8964,8 @@ body.home-night-body .comment-rule-select option {
 
 .gd-hero-actions {
   margin-top: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
 }
 
 .gd-hero-media {
