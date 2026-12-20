@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ChevronsRight, Crown, LoaderCircle } from 'lucide-react';
 import { playerTotal } from '../../../lib/isimSehirHayvan';
-import { answerState, roundScores, seatName } from '../../../lib/ishGame';
+import { answerState, laughCount, rejectKey, roundScores, seatName, topLaugh } from '../../../lib/ishGame';
 import { playBeeps } from '../party/useCountdown';
 import { tint } from '../ui/tint';
 import { Verdict } from './IshViews';
@@ -129,8 +129,37 @@ function Points({ value, kind, i }) {
   );
 }
 
-/** 2) Tek kategori: herkesin cevabı sırayla düşer, puanlar patlar. Hakem (masayı kuran) cevaba dokunup kararı değiştirir. */
-export function CategoryReveal({ table, step, onToggle }) {
+/** 😂 butonu: başkasının cevabında basılır; kendi cevabında yalnız sayı görünür. */
+function Laugh({ table, player, step, me, onLaugh }) {
+  const n = laughCount(table, player.id, step);
+  if (!onLaugh || player.id === me) {
+    return n ? (
+      <span className="ish-laugh is-static" aria-label={`${n} kişi güldü`}>
+        <span aria-hidden>😂</span>
+        <b>{n}</b>
+      </span>
+    ) : null;
+  }
+  const on = Boolean(table.laughs?.[rejectKey(player.id, step)]?.includes(me));
+  return (
+    <button
+      type="button"
+      className={`ish-laugh${on ? ' is-on' : ''}`}
+      aria-pressed={on}
+      aria-label={`Bu cevaba güldüm${n ? ` (${n} kişi güldü)` : ''}`}
+      onClick={() => onLaugh(player.id, step, !on)}
+    >
+      <span aria-hidden>😂</span>
+      {n ? <b>{n}</b> : null}
+    </button>
+  );
+}
+
+/**
+ * 2) Tek kategori: herkesin cevabı sırayla düşer, puanlar patlar. Hakem (masayı kuran) cevaba dokunup kararı değiştirir.
+ * onLaugh verilirse herkes başkasının cevabına 😂 basabilir; en çok güldüren "gecenin cevabı" olur.
+ */
+export function CategoryReveal({ table, step, onToggle, me, onLaugh }) {
   const scores = roundScores(table);
   const category = table.categories[step];
   const points = table.players.map((p) => scores[p.id].points[step]);
@@ -161,7 +190,8 @@ export function CategoryReveal({ table, step, onToggle }) {
             <li key={player.id} className={`ish-card${value === best && best >= 15 ? ' is-top' : ''}`} style={{ ...tint(i), '--i': i }}>
               <span className="ish-card-who">
                 <span className="ish-avatar">{seatName(player, i).slice(0, 1).toLocaleUpperCase('tr-TR')}</span>
-                <span>{seatName(player, i)}</span>
+                <span className="ish-card-name">{seatName(player, i)}</span>
+                {answer ? <Laugh table={table} player={player} step={step} me={me} onLaugh={onLaugh} /> : null}
               </span>
               {answer && onToggle ? (
                 <button
@@ -180,6 +210,7 @@ export function CategoryReveal({ table, step, onToggle }) {
           );
         })}
       </ul>
+      {onLaugh && step === 0 && table.round <= 2 ? <p className="tk-note tk-note--center ish-laugh-hint">Güldüren cevaba 😂 bas. En çok güldüren gecenin cevabı olur.</p> : null}
     </section>
   );
 }
@@ -191,6 +222,7 @@ export function RoundSummary({ table }) {
     .map((p, i) => ({ p, i, round: scores[p.id].total, before: playerTotal(table.rounds, p.id) }))
     .sort((a, b) => b.round - a.round || b.before - a.before);
   const top = Math.max(1, ...rows.map((r) => r.round));
+  const funny = topLaugh(table);
   return (
     <section className="ish-sum">
       <header className="ish-cat-head">
@@ -203,6 +235,11 @@ export function RoundSummary({ table }) {
           <SummaryRow key={row.p.id} row={row} rank={rank} top={top} table={table} scores={scores} />
         ))}
       </ol>
+      {funny ? (
+        <p className="ish-funny-line">
+          <span aria-hidden>😂</span> Turun cevabı: <b>“{funny.answer}”</b> · {funny.who}, {funny.cat}
+        </p>
+      ) : null}
     </section>
   );
 }

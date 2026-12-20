@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Check, Crown, Hand, HelpCircle, LoaderCircle, X } from 'lucide-react';
 import { leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { answerState, roundScores, rushSeconds, seatName } from '../../../lib/ishGame';
+import { answerState, gameHighlight, roundScores, rushSeconds, seatName } from '../../../lib/ishGame';
 import { STATUS, letterMatches } from '../../../lib/ishWords';
 import { tint } from '../ui/tint';
 import { formatClock, playBeeps, vibrate } from '../party/useCountdown';
@@ -250,6 +250,7 @@ export function WinnerHero({ table }) {
   const names = players.filter((p) => lead.includes(p.id)).map((p) => seatName(p, players.indexOf(p)));
   const first = players.findIndex((p) => p.id === lead[0]);
   const total = lead.length ? playerTotal(rounds, lead[0]) : 0;
+  const best = gameHighlight(rounds);
   return (
     <section className="ish-win" role="status" style={first >= 0 ? tint(first) : undefined}>
       <span className="ish-win-rays" aria-hidden />
@@ -260,6 +261,17 @@ export function WinnerHero({ table }) {
         <span className="ish-win-meta">
           <b>{total}</b> puan · {rounds.length} harf
         </span>
+      ) : null}
+      {best ? (
+        <div className="ish-win-best">
+          <small>
+            <span aria-hidden>😂</span> Gecenin cevabı
+          </small>
+          <strong>“{best.answer}”</strong>
+          <span>
+            {best.who} · {best.cat} · {best.n} kişi güldü
+          </span>
+        </div>
       ) : null}
     </section>
   );

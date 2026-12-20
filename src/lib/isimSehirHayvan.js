@@ -64,6 +64,17 @@ export function leaders(rounds, players) {
 }
 
 /** localStorage'dan gelen durumu doğrular; bozuk alanlar varsayılana döner. */
+/** Turun en çok güldüren cevabı (İsim Şehir masası 😂 oylaması): { who, cat, answer, n } */
+function cleanFunny(raw) {
+  if (!raw || typeof raw !== 'object' || typeof raw.answer !== 'string' || !raw.answer.trim()) return null;
+  return {
+    who: String(raw.who || '').slice(0, 20),
+    cat: String(raw.cat || '').slice(0, 30),
+    answer: raw.answer.slice(0, 40),
+    n: Math.max(1, Math.min(99, Math.round(Number(raw.n)) || 1)),
+  };
+}
+
 export function sanitizeState(raw) {
   const value = raw && typeof raw === 'object' ? raw : {};
   const letters = new Set(ALPHABET);
@@ -82,10 +93,11 @@ export function sanitizeState(raw) {
   const rounds = Array.isArray(value.rounds)
     ? value.rounds
         .filter((r) => r && letters.has(r.letter))
-        .map((r) => ({
-          letter: r.letter,
-          scores: r.scores && typeof r.scores === 'object' ? r.scores : {},
-        }))
+        .map((r) => {
+          const round = { letter: r.letter, scores: r.scores && typeof r.scores === 'object' ? r.scores : {} };
+          const funny = cleanFunny(r.funny);
+          return funny ? { ...round, funny } : round;
+        })
     : [];
 
   return {

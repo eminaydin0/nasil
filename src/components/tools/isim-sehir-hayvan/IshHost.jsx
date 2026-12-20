@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Plus, Printer, QrCode, Settings2, X } from 'lucide-react';
-import { ALPHABET, DEFAULT_CATEGORIES, DURATIONS, EXTRA_CATEGORIES, MAX_CATEGORIES, addCategory, leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { MAX_SEATS, callStop, closeRound, endGame, setReady, startNext, startSoon, waitsReady, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, unseat } from '../../../lib/ishGame';
+import { ALPHABET, DEFAULT_CATEGORIES, DURATIONS, EXTRA_CATEGORIES, MAX_CATEGORIES, addCategory } from '../../../lib/isimSehirHayvan';
+import { MAX_SEATS, callStop, closeRound, endGame, setReady, startNext, startSoon, waitsReady, freshGame, nextLetter, sanitizeTable, seat, seatName, setReveal, submit, toggleAnswer, toggleLaugh, unseat } from '../../../lib/ishGame';
 import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet, Switch } from '../ui/kit';
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
@@ -19,8 +19,10 @@ import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal'
 import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
 import { useWordChecks } from './useWordChecks';
+import { ISH_PATH as PATH, ishShareData } from './shareData';
+import { trackEvent } from '../../../utils/analytics';
 
-const PATH = '/araclar/isim-sehir-hayvan';
+const track = (action, label, value) => trackEvent(action, 'isim-sehir-hayvan', label, value);
 
 /** Masayı kuran telefon: harf, süre, cevap toplama ve puan burada. */
 export default function IshHost({ onPrint }) {
@@ -79,6 +81,9 @@ export default function IshHost({ onPrint }) {
           const next = submit(t, msg.id, msg.answers);
           return msg.stop ? callStop(next, msg.id, Date.now()) : next;
         });
+      }
+      if (msg.type === 'laugh' && msg.round === round && typeof msg.target === 'string') {
+        setTable((t) => toggleLaugh(t, msg.id, msg.target, Number(msg.c), Boolean(msg.on)));
       }
       if (msg.type === 'ready' && msg.round === round) setTable((t) => setReady(t, msg.id, Boolean(msg.on), neededRef.current, Date.now()));
       if (msg.type === 'leave') setTable((t) => unseat(t, msg.id));
@@ -156,7 +161,10 @@ export default function IshHost({ onPrint }) {
     setTable(nextLetter(table, Date.now()));
   };
   const openRoom = () => {
-    if (!table.room) setTable({ ...table, room: newRoomCode() });
+    if (!table.room) {
+      track('ish_room_open');
+      setTable({ ...table, room: newRoomCode() });
+    }
     setSheet('invite');
   };
   const addLocal = (name) => {
@@ -167,11 +175,17 @@ export default function IshHost({ onPrint }) {
   const setPaper = (next) =>
     setTable({ ...table, paper: next, players: next ? [...players.filter((p) => p.kind !== 'remote')] : players.filter((p) => p.kind !== 'local') });
 
-  const lead = leaders(table.rounds, players);
-  const ranked = players
-    .map((player, i) => ({ id: player.id, name: seatName(player, i), total: playerTotal(table.rounds, player.id), color: i }))
-    .sort((a, b) => b.total - a.total);
-  const winners = ranked.filter((p) => lead.includes(p.id)).map((p) => p.name);
+  const finishRound = (scores = null) => {
+    track('ish_round', paper ? 'kagit' : 'telefon', players.length);
+    setTable(closeRound(table, scores));
+  };
+
+  // Oyun bitişi bir kez sayılır; sayfa "bitti" ekranında yenilenince yeniden sayılmaz
+  const lastPhase = useRef(phase);
+  useEffect(() => {
+    if (phase === 'over' && lastPhase.current !== 'over') track('ish_game_over', paper ? 'kagit' : 'telefon', table.rounds.length);
+    lastPhase.current = phase;
+  }, [phase, paper, table.rounds.length]);
 
   const dock = <ChatDock chat={chat} />;
   const sheets = (
@@ -192,7 +206,7 @@ export default function IshHost({ onPrint }) {
           title={`${table.letter} harfinin puanları`}
           onClose={() => setSheet(null)}
           onSave={(scores) => {
-            setTable(closeRound(table, scores));
+            finishRound(scores);
             setSheet(null);
           }}
         />
@@ -201,16 +215,7 @@ export default function IshHost({ onPrint }) {
         <ConfirmSheet title="Yeni oyun" text="Puanlar ve çıkan harfler silinir, masadakiler kalır." confirmText="Yeni oyun aç" onClose={() => setSheet(null)} onConfirm={() => setTable(freshGame(table))} />
       ) : null}
       {sheet === 'share' ? (
-        <ShareSheet
-          onClose={() => setSheet(null)}
-          data={{
-            tool: 'İsim Şehir Hayvan',
-            path: PATH,
-            heading: winners.length === 1 ? `${winners[0]} ${phase === 'over' ? 'kazandı' : 'önde'}` : 'Skor',
-            sub: `${table.rounds.length} harf: ${table.rounds.map((r) => r.letter).join(' ')}`,
-            rows: ranked.map((p) => ({ name: p.name, value: p.total, lead: lead.includes(p.id), color: p.color })),
-          }}
-        />
+        <ShareSheet onClose={() => setSheet(null)} data={ishShareData(table)} />
       ) : null}
     </>
   );
@@ -391,19 +396,20 @@ export default function IshHost({ onPrint }) {
   if (phase === 'check') {
     const step = table.reveal;
     const toggle = (id, c) => setTable(toggleAnswer(table, id, c));
+    const laugh = paper ? null : (id, c, on) => setTable((t) => toggleLaugh(t, hostId, id, c, on));
     return (
       <div className="ish-wide ish-check tk-stack">
         {step < 0 ? (
           <AnswersIn table={table} waiting={words.waiting} offline={words.offline} host onStart={() => setTable(setReveal(table, 0))} />
         ) : (
           <>
-            {step < table.categories.length ? <CategoryReveal table={table} step={step} onToggle={toggle} /> : <RoundSummary table={table} />}
+            {step < table.categories.length ? <CategoryReveal table={table} step={step} onToggle={toggle} me={hostId} onLaugh={laugh} /> : <RoundSummary table={table} />}
             <p className="tk-note tk-note--center">
               {words.waiting
                 ? `${words.waiting} cevap hâlâ kontrol ediliyor; beklemezsen 0 sayılır, dokunarak kabul edebilirsin.`
                 : 'Hakem sensin: itiraz varsa cevaba dokun, karar ve puan değişir.'}
             </p>
-            <RevealNav table={table} step={step} host onStep={(next) => setTable(setReveal(table, next))} onFinish={() => setTable(closeRound(table))} />
+            <RevealNav table={table} step={step} host onStep={(next) => setTable(setReveal(table, next))} onFinish={() => finishRound()} />
             {step >= table.categories.length ? (
               <details className="ish-all">
                 <summary>Bütün cevapları gör</summary>

@@ -1,17 +1,20 @@
 import { useMemo, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { Copy, MessageCircle } from 'lucide-react';
+import { trackEvent } from '../../../utils/analytics';
 
-/** Oda daveti: kod, karekod ve WhatsApp bağlantısı. */
+/** Oda daveti: kod, karekod ve WhatsApp bağlantısı. Bağlantılar kanala göre utm etiketli. */
 export default function RoomInvite({ code, path, game }) {
   const [copied, setCopied] = useState(false);
-  const link = `${window.location.origin}${path}?oda=${code}`;
+  const invite = (source) => `${window.location.origin}${path}?oda=${code}&utm_source=${source}&utm_medium=davet`;
+  const link = invite('link');
+  const qrLink = invite('qr');
   const svg = useMemo(() => {
     const qr = qrcode(0, 'M');
-    qr.addData(link);
+    qr.addData(qrLink);
     qr.make();
     return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-  }, [link]);
+  }, [qrLink]);
 
   return (
     <div className="tk-room">
@@ -26,9 +29,10 @@ export default function RoomInvite({ code, path, game }) {
       </div>
       <a
         className="tk-btn tk-btn--wa tk-btn--block"
-        href={`https://wa.me/?text=${encodeURIComponent(`${game} oynuyoruz, gel! Bağlantıya dokun, adını yaz:\n${link}`)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(`${game} oynuyoruz, gel! Kurulum yok: bağlantıya dokun, adını yaz, 10 saniyede masadasın.\n${invite('whatsapp')}`)}`}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('room_invite', game, 'whatsapp')}
       >
         <MessageCircle size={18} aria-hidden />
         WhatsApp’tan çağır
@@ -36,7 +40,10 @@ export default function RoomInvite({ code, path, game }) {
       <button
         type="button"
         className="tk-btn tk-btn--quiet tk-btn--block"
-        onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(true), () => {})}
+        onClick={() => {
+          trackEvent('room_invite', game, 'link');
+          navigator.clipboard.writeText(link).then(() => setCopied(true), () => {});
+        }}
       >
         <Copy size={17} aria-hidden />
         {copied ? 'Bağlantı kopyalandı' : 'Bağlantıyı kopyala'}

@@ -380,7 +380,28 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .ish-card.is-top { border-color: rgba(255, 107, 26, 0.55); box-shadow: 0 0 0 1px rgba(255, 107, 26, 0.2), 0 14px 32px -16px rgba(255, 107, 26, 0.7); }
 .ish-card-who { grid-area: who; display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.85rem; font-weight: 700; color: var(--tk-dim); }
 .ish-card-who .ish-avatar { width: 24px; height: 24px; font-size: 0.72rem; }
-.ish-card-who > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ish-card-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 😂 oylaması: başkasının cevabına basılır, en çok güldüren "gecenin cevabı" olur */
+.ish-laugh {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; margin-left: auto; min-width: 44px; min-height: 36px; padding: 0.15rem 0.6rem;
+  border-radius: 999px; border: 1px solid var(--tk-line); background: rgba(255, 238, 214, 0.04); color: var(--tk-text); font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.ish-laugh > span { filter: grayscale(0.85); opacity: 0.75; transition: filter 0.15s, opacity 0.15s; }
+.ish-laugh b { font-size: 0.82rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ish-laugh:hover > span { filter: none; opacity: 1; }
+.ish-laugh:active { transform: scale(0.92); }
+.ish-laugh.is-on, .ish-laugh.is-static { border-color: rgba(255, 194, 74, 0.6); background: rgba(255, 194, 74, 0.16); }
+.ish-laugh.is-on > span, .ish-laugh.is-static > span { filter: none; opacity: 1; }
+.ish-laugh.is-on > span { animation: ish-laugh 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.ish-laugh.is-static { cursor: default; }
+@keyframes ish-laugh { 0% { transform: scale(0.6) rotate(-12deg); } 60% { transform: scale(1.35) rotate(8deg); } 100% { transform: none; } }
+.ish-laugh-hint { margin-top: 0.7rem; }
+.ish-funny-line { margin: 0.85rem 0 0; padding: 0.65rem 0.9rem; border-radius: 14px; border: 1px solid rgba(255, 194, 74, 0.35); background: rgba(255, 194, 74, 0.1); color: var(--tk-dim); font-weight: 600; overflow-wrap: anywhere; }
+.ish-funny-line b { color: var(--tk-text); font-weight: 800; }
+.ish-cta { display: grid; gap: 0.55rem; padding: 1rem; border-radius: 18px; border: 1px solid rgba(255, 107, 26, 0.45); background: radial-gradient(circle at 100% 0%, rgba(255, 107, 26, 0.22), transparent 60%), var(--tk-surface); }
+.ish-cta strong { color: var(--tk-text); font-size: 1.15rem; font-weight: 900; letter-spacing: -0.01em; }
+.ish-cta p { margin: 0; color: var(--tk-dim); font-size: 0.92rem; line-height: 1.45; }
 .ish-card-body { grid-area: body; display: block; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 button.ish-card-body { margin: -0.25rem -0.4rem; padding: 0.25rem 0.4rem; border-radius: 10px; cursor: pointer; }
 button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
@@ -613,6 +634,9 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
 .ish-win h2 { margin: 0; font-size: clamp(2rem, 9vw, 2.8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--tk-text); }
 .ish-win-meta { margin-top: 0.2rem; color: var(--tk-dim); font-size: 0.92rem; font-weight: 600; }
 .ish-win-meta b { color: var(--tk-text); font-size: 1.05rem; }
+.ish-win-best { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; max-width: 100%; margin-top: 0.9rem; padding: 0.7rem 1.1rem; border-radius: 16px; border: 1px dashed rgba(255, 194, 74, 0.6); background: rgba(0, 0, 0, 0.28); }
+.ish-win-best strong { color: var(--tk-text); font-size: 1.5rem; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+.ish-win-best > span { color: var(--tk-dim); font-size: 0.85rem; font-weight: 600; }
 @keyframes ish-spin { to { transform: translateX(-50%) rotate(360deg); } }
 @keyframes ish-crown { from { opacity: 0; transform: translateY(14px) scale(0.4) rotate(-20deg); } to { opacity: 1; transform: none; } }
 
@@ -666,5 +690,6 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
   100% { opacity: 0; transform: translate(-50%, -14px); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ish-laugh.is-on > span { animation: none; }
   .ish-finish-pop { animation: tk-float-still 3.2s linear forwards !important; transform: translateX(-50%); }
 }

@@ -2,26 +2,39 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { Sheet } from './kit';
 import { drawShareImage } from './shareImage';
+import { trackEvent } from '../../../utils/analytics';
+
+/** Paylaşılan bağlantı: gelen ziyaretin hangi kanaldan geldiği analizde görünsün diye utm etiketli. */
+function shareUrl(path, source) {
+  const url = new URL(path, 'https://kuraline.xyz');
+  url.searchParams.set('utm_source', source);
+  url.searchParams.set('utm_medium', 'paylasim');
+  return url.toString();
+}
 
 /**
- * Sonuç paylaşımı. data: { tool, path, heading, sub, rows: [{ name, value, lead }] }
+ * Sonuç paylaşımı. data: { tool, path, heading, sub, rows: [{ name, value, lead }], highlight?: { label, text, meta } }
  * Metin WhatsApp'a, görsel telefonun paylaş menüsüne gider; ikisinde de site adresi bulunur.
  */
 export default function ShareSheet({ data, onClose }) {
   const [status, setStatus] = useState('');
-  const url = `https://kuraline.xyz${data.path}`;
-  const text = [
-    `*${data.tool}* · ${data.heading}`,
-    data.sub,
-    data.rows.map((row, i) => `${row.lead ? '🏆' : `${i + 1}.`} ${row.name}${row.value === undefined ? '' : `: ${row.value}`}`).join('\n'),
-    url,
-  ]
-    .filter(Boolean)
-    .join('\n\n');
+  const { highlight } = data;
+  const textFor = (source) =>
+    [
+      `*${data.tool}* · ${data.heading}`,
+      data.sub,
+      highlight ? `😂 ${highlight.label}: *${highlight.text}*${highlight.meta ? ` (${highlight.meta})` : ''}` : null,
+      data.rows.map((row, i) => `${row.lead ? '🏆' : `${i + 1}.`} ${row.name}${row.value === undefined ? '' : `: ${row.value}`}`).join('\n'),
+      shareUrl(data.path, source),
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+  const track = (method) => trackEvent('result_share', data.tool, method);
 
   const copy = async () => {
+    track('kopya');
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(textFor('kopya'));
       setStatus('Kopyalandı');
     } catch {
       setStatus('Kopyalanamadı');
@@ -46,6 +59,7 @@ export default function ShareSheet({ data, onClose }) {
   };
 
   const shareImage = async () => {
+    track('gorsel');
     let file;
     try {
       file = new File([await image.current], 'kuraline-skor.png', { type: 'image/png' });
@@ -58,7 +72,7 @@ export default function ShareSheet({ data, onClose }) {
       return;
     }
     try {
-      await navigator.share({ files: [file], text: url });
+      await navigator.share({ files: [file], text: shareUrl(data.path, 'gorsel') });
     } catch (err) {
       if (err?.name !== 'AbortError') download(file);
     }
@@ -69,9 +83,10 @@ export default function ShareSheet({ data, onClose }) {
       <div className="tk-stack">
         <a
           className="tk-btn tk-btn--wa tk-btn--big tk-btn--block"
-          href={`https://wa.me/?text=${encodeURIComponent(text)}`}
+          href={`https://wa.me/?text=${encodeURIComponent(textFor('whatsapp'))}`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => track('whatsapp')}
         >
           <MessageCircle size={20} aria-hidden />
           WhatsApp’a gönder

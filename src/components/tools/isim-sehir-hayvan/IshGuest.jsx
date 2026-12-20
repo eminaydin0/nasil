@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MessageCircle, Plus } from 'lucide-react';
 import { sanitizeTable, seatName } from '../../../lib/ishGame';
 import { useWakeLock } from '../ui/hooks';
 import { deviceId, useRoom } from '../ui/room';
@@ -11,6 +12,9 @@ import { AnswerSheet, CheckTable, Leaderboard, LetterBar, RoundTable, StopNews, 
 import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
 import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
+import ShareSheet from '../ui/ShareSheet';
+import { ishShareData } from './shareData';
+import { trackEvent } from '../../../utils/analytics';
 
 const SEAT_KEY = 'kuraline_ish_koltuk_v1';
 
@@ -23,6 +27,7 @@ export default function IshGuest({ code, onLeave }) {
   });
   const [table, setTable] = useState(null);
   const [startAt, setStartAt] = useState(0); // geri sayımın bittiği an, bu telefonun saatiyle
+  const [sharing, setSharing] = useState(false);
   const [values, setValues] = useDraft(table);
   const timer = useCountdown();
   const seated = table?.players.filter((p) => p.kind !== 'local') || [];
@@ -87,6 +92,12 @@ export default function IshGuest({ code, onLeave }) {
     writeStored(SEAT_KEY, null);
     window.setTimeout(onLeave, 150);
   };
+  // Misafir masadan kalkınca bu telefonda kendi masası açılır
+  const ownTable = () => {
+    trackEvent('ish_own_table', 'isim-sehir-hayvan');
+    window.scrollTo({ top: 0 });
+    leave();
+  };
 
   if (!name) {
     return (
@@ -96,6 +107,7 @@ export default function IshGuest({ code, onLeave }) {
         onCancel={onLeave}
         onJoin={(value) => {
           unlockAudio();
+          trackEvent('ish_join', 'isim-sehir-hayvan');
           writeStored(SEAT_KEY, { code, name: value });
           setName(value);
         }}
@@ -154,7 +166,12 @@ export default function IshGuest({ code, onLeave }) {
           <AnswersIn table={table} waiting={0} />
         ) : (
           <>
-            {table.reveal < table.categories.length ? <CategoryReveal table={table} step={table.reveal} /> : <RoundSummary table={table} />}
+            {table.reveal < table.categories.length ? <CategoryReveal
+                table={table}
+                step={table.reveal}
+                me={id}
+                onLaugh={(target, c, on) => send({ type: 'laugh', id, round: table.round, target, c, on })}
+              /> : <RoundSummary table={table} />}
             <RevealNav table={table} step={table.reveal} />
             {table.reveal >= table.categories.length ? (
               <details className="ish-all">
@@ -176,9 +193,28 @@ export default function IshGuest({ code, onLeave }) {
             <Leaderboard table={table} me={id} />
             <RoundTable table={table} />
           </div>
-          <div className="tk-stack ish-side">{ready}</div>
+          <div className="tk-stack ish-side">
+            {ready}
+            {table.phase === 'over' ? (
+              <>
+                <button type="button" className="tk-btn tk-btn--wa tk-btn--big tk-btn--block" onClick={() => setSharing(true)}>
+                  <MessageCircle size={18} aria-hidden />
+                  Gruba at
+                </button>
+                <section className="ish-cta">
+                  <strong>Sıradaki masayı sen kur</strong>
+                  <p>Harfi sen çek, başka bir grubu sen çağır. Uygulama da üyelik de yok, bağlantı yeter.</p>
+                  <button type="button" className="tk-btn tk-btn--main tk-btn--block" onClick={ownTable}>
+                    <Plus size={18} aria-hidden />
+                    Kendi masanı kur
+                  </button>
+                </section>
+              </>
+            ) : null}
+          </div>
         </div>
       )}
+      {sharing ? <ShareSheet onClose={() => setSharing(false)} data={ishShareData(table)} /> : null}
       {table.phase !== 'write' ? (
         <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
           Masadan kalk
