@@ -79,9 +79,41 @@ export function headingFromTitle(title) {
   return stripped || text;
 }
 
+/**
+ * Search Console'a göre oyuna özel başlık: aranan soru başlıkta dursun.
+ * saklambac: "saklambaç kaç kişiyle oynanır" ve türevleri 3 ayda ~1.250 gösterim, 9-10. sıra (Aralık 2026).
+ */
+const GAME_TITLES = {
+  saklambac: 'Saklambaç Kaç Kişiyle Oynanır? Kuralları',
+};
+
+/**
+ * Oyuncu sayısı alanından ("3+ kişi", "2-4 oyuncu", "4 kişi", "4+ oyuncu (takımlar)") doğal cümle.
+ * Okunamazsa boş döner; çağıran eski yola düşer.
+ */
+export function playerAnswer(name, players, { short = false } = {}) {
+  const value = clean(players);
+  const label = clean(name);
+  if (!value || !label) return '';
+  const teams = /takım/i.test(value) && !short ? ' Oyuncular takımlara ayrılır.' : '';
+  const range = value.match(/^(\d+)\s*[-–]\s*(\d+)/);
+  if (range) return `${label} ${range[1]} ile ${range[2]} kişi arasında oynanır.${teams}`;
+  const plus = value.match(/^(\d+)\s*\+/);
+  if (plus) {
+    if (plus[1] === '1') return short ? `${label} tek başına da oynanır.` : `${label} tek başına da oynanır, kalabalık bir grupla da.`;
+    if (short) return `${label} en az ${plus[1]} kişiyle oynanır.`;
+    return `${label} en az ${plus[1]} kişiyle oynanır, daha kalabalık gruplarla da oynanabilir.${teams}`;
+  }
+  const single = value.match(/^(\d+)\s*(kişi|oyuncu)?\s*$/i);
+  if (single) return `${label} ${single[1]} kişiyle oynanır.${teams}`;
+  return '';
+}
+
 export function gameTitle(game) {
   const name = clean(game?.name);
   if (!name) return `Oyun Rehberi${BRAND_TAIL}`;
+  const preset = GAME_TITLES[game?.slug];
+  if (preset) return pickStep([withBrand(preset), shrinkName(preset, BRAND_TAIL)]);
   const digital = isDigitalGameCategory(game?.category);
   if (digital) {
     return pickStep([
@@ -91,8 +123,12 @@ export function gameTitle(game) {
       shrinkName(name, ` Rehberi${BRAND_TAIL}`),
     ]);
   }
+  // Oyuncu sayısı biliniyorsa en çok aranan iki soru başlıkta: nasıl oynanır, kaç kişiyle
+  const players = playerAnswer(name, game?.players);
   return pickStep([
-    `${name} Nasıl Oynanır? Kuralları ve Puanlama${BRAND_TAIL}`,
+    players ? `${name} Nasıl Oynanır? Kaç Kişiyle, Kuralları${BRAND_TAIL}` : `${name} Nasıl Oynanır? Kuralları ve Puanlama${BRAND_TAIL}`,
+    players ? `${name} Nasıl Oynanır? Kaç Kişiyle Oynanır?${BRAND_TAIL}` : '',
+    `${name} Nasıl Oynanır? Kuralları${BRAND_TAIL}`,
     `${name} Nasıl Oynanır?${BRAND_TAIL}`,
     shrinkName(name, ` Nasıl Oynanır?${BRAND_TAIL}`),
   ]);
@@ -243,9 +279,22 @@ export function gameDescription(game) {
     bits.push(sentence);
   };
 
-  const shortBits = sentences(g.shortDescription);
+  const physicalGame = !isDigitalGameCategory(g.category);
+  // Kişi sayısı ilk cümlede söylendiğinde tanımdaki aynı bilgi tekrar edilmez
+  const shortBits = sentences(
+    physicalGame && clean(g.players)
+      ? clean(g.shortDescription).replace(/,?\s*(?:evde\s+)?(?:en az\s+)?(?:\d+|iki|üç|dört|beş|altı)(?:\s*(?:-|ile)\s*\d+)?\s+kişiyle oynanan/giu, '')
+      : g.shortDescription,
+  );
+  // Fiziksel oyunda ilk cümle "kaç kişiyle oynanır" sorusunun cevabı
+  let answer = physicalGame ? playerAnswer(g.name, g.players) : '';
+  // Oyunun kendi tanım cümlesi sığmıyorsa cevabın kısa hali kullanılır
+  if (answer && shortBits[0] && `${answer} ${endSentence(shortBits[0])}`.length > DESC_MAX) {
+    answer = playerAnswer(g.name, g.players, { short: true });
+  }
+  if (answer) push(answer);
   push(shortBits[0]);
-  if (g.players && !mentionsPlayers(bits.join(' '), g.players)) {
+  if (!answer && g.players && !mentionsPlayers(bits.join(' '), g.players)) {
     push(playerSentence(g.players));
   }
   const time = formatPlayTime(g.playTimeMinutes);
@@ -257,21 +306,23 @@ export function gameDescription(game) {
   sentences(g.description).forEach(push);
   if (g.difficulty) push(`Zorluk: ${g.difficulty}`);
 
+  // Bütün cümleler sığdığı sürece eklenir; sığmayan atlanır, sonraki kısa cümle denenir.
+  // Hâlâ kısa kalırsa sığmayan ilk cümle kesilip "…" ile biter: yarım cümle nokta ile bitmez.
   let text = '';
+  let skipped = '';
   for (const bit of bits) {
     const next = text ? `${text} ${bit}` : bit;
     if (next.length <= DESC_MAX) {
       text = next;
       if (text.length >= DESC_MIN) break;
-      continue;
+    } else if (!skipped) {
+      skipped = bit;
     }
-    if (text.length >= DESC_MIN) break;
-    const room = DESC_MAX - (text ? text.length + 1 : 0);
-    if (room > 0) {
-      const partial = clampDescription(bit, 1, room);
-      if (partial) text = text ? `${text} ${partial}` : partial;
-    }
-    break;
+  }
+  if (text.length < DESC_MIN && skipped) {
+    const room = DESC_MAX - (text ? text.length + 1 : 0) - 1;
+    const partial = room > 0 ? clampDescription(skipped, 1, room) : '';
+    if (partial) text = `${text ? `${text} ` : ''}${partial.replace(/[.!?]$/, '')}…`;
   }
   return clampDescription(text);
 }

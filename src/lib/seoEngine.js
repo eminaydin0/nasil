@@ -30,6 +30,7 @@ import {
   TOOL_NAMES,
   toolDescription,
   toolTitle,
+  playerAnswer,
 } from './seoMeta.js';
 import { absoluteCover } from './coverImage.js';
 import { BRAND_FAQS, BRAND_SEARCH_VARIANTS } from '../constants/brandAliases.js';
@@ -263,13 +264,12 @@ function generateAutoFaqs(game) {
     },
   ];
   const players = parsePlayerCount(g.players);
+  const answer = playerAnswer(g.name, g.players);
 
-  if (players?.label) {
+  if (answer || players?.label) {
     faqs.push({
       question: `${g.name} kaç kişiyle oynanır?`,
-      answer: players.min === players.max
-        ? `${g.name} genellikle ${players.label} oynanır.`
-        : `${g.name} ${players.label} arasında oynanabilir.`,
+      answer: answer || `${g.name} ${players.label} ile oynanır.`,
       source: 'auto-players',
     });
   }
@@ -372,13 +372,14 @@ export function buildGameFaqs(game) {
   const adminQuestions = new Set(
     adminFaqs.map((f) => f.question.toLocaleLowerCase('tr-TR'))
   );
+  // "Kaç kişiyle oynanır" en çok aranan soru: admin sormuşsa (farklı yazılışla da) tekrar eklenmez, sormamışsa en üste çıkar
+  const askedPlayers = adminFaqs.some((f) => /kaç (kişi|oyuncu)|kişiyle|kişilik|oyuncu gerek/i.test(f.question));
+  const auto = autoFaqs.filter(
+    (f) => !adminQuestions.has(f.question.toLocaleLowerCase('tr-TR')) && !(askedPlayers && f.source === 'auto-players')
+  );
+  const playersFaq = auto.filter((f) => f.source === 'auto-players');
 
-  const merged = [
-    ...adminFaqs,
-    ...autoFaqs.filter(
-      (f) => !adminQuestions.has(f.question.toLocaleLowerCase('tr-TR'))
-    ),
-  ];
+  const merged = [...playersFaq, ...adminFaqs, ...auto.filter((f) => f.source !== 'auto-players')];
 
   return dedupeList(merged, (f) => f.question).slice(0, 12);
 }

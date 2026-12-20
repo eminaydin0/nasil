@@ -319,8 +319,9 @@ function minutesToIso8601(minutes) {
 }
 
 /** @deprecated gameTitle kullan. Eski çağrılar kategoriye göre doğru şablona düşsün. */
-export function getGameSeoHeadline(gameName, category) {
-  return gameTitle({ name: gameName, category });
+/** game: bütün oyun kaydı (slug, oyuncu sayısı) verilirse başlık onlara göre seçilir. */
+export function getGameSeoHeadline(gameName, category, game = {}) {
+  return gameTitle({ ...game, name: gameName, category });
 }
 
 // Oyun için HowTo schema oluşturucu

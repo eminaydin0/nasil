@@ -14,6 +14,7 @@ import {
   questionParticle,
   toolDescription,
   toolTitle,
+  playerAnswer,
 } from '../src/lib/seoMeta.js';
 import { generateComparisonPairs, isPublishableGame } from '../src/constants/sitemapRoutes.js';
 import { buildCategorySeoMeta } from '../src/lib/seoEngine.js';
@@ -107,7 +108,36 @@ test('açıklama kural cümlesini ve oyuncu sayısını taşır', () => {
   });
   assertDescription(description, 'Bilye');
   assert.match(description, /Nişan alma/);
-  assert.match(description, /2\+ kişi/);
+  // İlk cümle "kaç kişiyle oynanır" sorusunun cevabı
+  assert.match(description, /^Bilye en az 2 kişiyle oynanır/);
+});
+
+test('oyuncu sayısı doğal cümleye çevrilir', () => {
+  assert.equal(playerAnswer('Pişti', '2-4 kişi'), 'Pişti 2 ile 4 kişi arasında oynanır.');
+  assert.equal(playerAnswer('Saklambaç', '3+ kişi'), 'Saklambaç en az 3 kişiyle oynanır, daha kalabalık gruplarla da oynanabilir.');
+  assert.equal(playerAnswer('Tavla', '2 kişi'), 'Tavla 2 kişiyle oynanır.');
+  assert.equal(playerAnswer('Beş Taş', '1+ kişi'), 'Beş Taş tek başına da oynanır, kalabalık bir grupla da.');
+  assert.match(playerAnswer('Tabu', '4+ oyuncu (takımlar)'), /en az 4 kişiyle.*takımlara ayrılır/);
+  assert.equal(playerAnswer('X', 'herkes'), '');
+});
+
+test('oyuncu sayısı bilinen fiziksel oyunun başlığında "Kaç Kişiyle" var, saklambaçın kendi başlığı var', () => {
+  assert.equal(gameTitle({ name: 'Pişti', category: 'Kağıt Oyunları', players: '2-4 kişi' }), 'Pişti Nasıl Oynanır? Kaç Kişiyle, Kuralları | Kuralı Ne');
+  assert.equal(gameTitle({ slug: 'saklambac', name: 'Saklambaç', category: 'Geleneksel Oyunlar' }), 'Saklambaç Kaç Kişiyle Oynanır? Kuralları | Kuralı Ne');
+  assert.equal(gameTitle({ name: 'Valorant', category: 'PC Oyunları', players: '10' }), 'Valorant Rehberi: Nasıl Oynanır, İpuçları | Kuralı Ne');
+});
+
+test('açıklama yarım cümleyle bitmez', () => {
+  const description = gameDescription({
+    name: 'Saklambaç',
+    category: 'Geleneksel Oyunlar',
+    players: '3+ kişi',
+    shortDescription: 'Bir ebe sayar, diğerleri saklanır.',
+    rules: ['Belirleyin ev içindeki oyun sınırlarını, girilmeyecek odaları ve ebenin gözünü yumacağı kale noktasını önceden.'],
+    description: 'Kısa.',
+  });
+  assertDescription(description, 'Saklambaç');
+  assert.match(description, /[.!?…]$/);
 });
 
 test('araç açıklamaları 140-160 aralığında', () => {

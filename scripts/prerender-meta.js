@@ -24,6 +24,7 @@ import {
   buildCategorySeoMeta,
   buildComparisonSeoMeta,
   buildGameStructuredData,
+  buildGameFaqs,
   buildNewsStructuredData,
 } from '../src/lib/seoEngine.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
@@ -295,9 +296,8 @@ function buildGameBody(game) {
   parts.push(listBlock('Nasıl Oynanır — Kurallar', game.rules, 12));
   parts.push(listBlock('İpuçları', game.tips, 8));
 
-  const faq = Array.isArray(game.faq)
-    ? game.faq.filter((f) => f?.question && f?.answer).slice(0, 6)
-    : [];
+  // Sayfadaki ve şemadaki SSS ile aynı liste (admin + otomatik, "kaç kişiyle oynanır" dahil)
+  const faq = buildGameFaqs(game).slice(0, 8);
   if (faq.length) {
     parts.push(
       '<h2>Sıkça Sorulan Sorular</h2>' +

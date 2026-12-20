@@ -251,7 +251,7 @@ async function resolveGame(slug) {
   }
   if (error || !data) return null;
 
-  const title = getGameSeoHeadline(data.name, data.category);
+  const title = getGameSeoHeadline(data.name, data.category, data);
 
   return {
     title,
