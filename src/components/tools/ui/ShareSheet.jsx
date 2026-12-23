@@ -13,17 +13,15 @@ function shareUrl(path, source) {
 }
 
 /**
- * Sonuç paylaşımı. data: { tool, path, heading, sub, rows: [{ name, value, lead }], highlight?: { label, text, meta } }
+ * Sonuç paylaşımı. data: { tool, path, heading, sub, rows: [{ name, value, lead }] }
  * Metin WhatsApp'a, görsel telefonun paylaş menüsüne gider; ikisinde de site adresi bulunur.
  */
 export default function ShareSheet({ data, onClose }) {
   const [status, setStatus] = useState('');
-  const { highlight } = data;
   const textFor = (source) =>
     [
       `*${data.tool}* · ${data.heading}`,
       data.sub,
-      highlight ? `😂 ${highlight.label}: *${highlight.text}*${highlight.meta ? ` (${highlight.meta})` : ''}` : null,
       data.rows.map((row, i) => `${row.lead ? '🏆' : `${i + 1}.`} ${row.name}${row.value === undefined ? '' : `: ${row.value}`}`).join('\n'),
       shareUrl(data.path, source),
     ]

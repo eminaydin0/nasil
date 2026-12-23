@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ChevronsRight, Crown, LoaderCircle } from 'lucide-react';
 import { playerTotal } from '../../../lib/isimSehirHayvan';
-import { answerState, laughCount, rejectKey, roundScores, seatName, topLaugh } from '../../../lib/ishGame';
+import { answerState, roundScores, seatName } from '../../../lib/ishGame';
 import { playBeeps } from '../party/useCountdown';
 import { tint } from '../ui/tint';
 import { Verdict } from './IshViews';
+import { JudgeButton } from './IshJudge';
 
 const STAGGER = 320; // kartlar arası ms
 const KIND_LABEL = { unique: 'Tek', shared: 'Aynı', empty: 'Boş', invalid: 'Geçersiz' };
@@ -129,37 +130,10 @@ function Points({ value, kind, i }) {
   );
 }
 
-/** 😂 butonu: başkasının cevabında basılır; kendi cevabında yalnız sayı görünür. */
-function Laugh({ table, player, step, me, onLaugh }) {
-  const n = laughCount(table, player.id, step);
-  if (!onLaugh || player.id === me) {
-    return n ? (
-      <span className="ish-laugh is-static" aria-label={`${n} kişi güldü`}>
-        <span aria-hidden>😂</span>
-        <b>{n}</b>
-      </span>
-    ) : null;
-  }
-  const on = Boolean(table.laughs?.[rejectKey(player.id, step)]?.includes(me));
-  return (
-    <button
-      type="button"
-      className={`ish-laugh${on ? ' is-on' : ''}`}
-      aria-pressed={on}
-      aria-label={`Bu cevaba güldüm${n ? ` (${n} kişi güldü)` : ''}`}
-      onClick={() => onLaugh(player.id, step, !on)}
-    >
-      <span aria-hidden>😂</span>
-      {n ? <b>{n}</b> : null}
-    </button>
-  );
-}
-
 /**
- * 2) Tek kategori: herkesin cevabı sırayla düşer, puanlar patlar. Hakem (masayı kuran) cevaba dokunup kararı değiştirir.
- * onLaugh verilirse herkes başkasının cevabına 😂 basabilir; en çok güldüren "gecenin cevabı" olur.
+ * 2) Tek kategori: herkesin cevabı sırayla düşer, puanlar patlar. onJudge yalnızca masayı kuranda (hakem) vardır.
  */
-export function CategoryReveal({ table, step, onToggle, me, onLaugh }) {
+export function CategoryReveal({ table, step, onJudge }) {
   const scores = roundScores(table);
   const category = table.categories[step];
   const points = table.players.map((p) => scores[p.id].points[step]);
@@ -180,37 +154,22 @@ export function CategoryReveal({ table, step, onToggle, me, onLaugh }) {
           const state = answerState(table, player.id, step);
           const kind = scores[player.id].kinds[step];
           const value = points[i];
-          const body = (
-            <>
-              <span className={`ish-answer${answer ? '' : ' is-empty'}${answer && !state.counts ? ' is-out' : ''}`}>{answer || 'boş'}</span>
-              {answer ? <Verdict state={state} /> : null}
-            </>
-          );
           return (
             <li key={player.id} className={`ish-card${value === best && best >= 15 ? ' is-top' : ''}`} style={{ ...tint(i), '--i': i }}>
               <span className="ish-card-who">
                 <span className="ish-avatar">{seatName(player, i).slice(0, 1).toLocaleUpperCase('tr-TR')}</span>
                 <span className="ish-card-name">{seatName(player, i)}</span>
-                {answer ? <Laugh table={table} player={player} step={step} me={me} onLaugh={onLaugh} /> : null}
+                {answer && onJudge ? <JudgeButton state={state} answer={answer} onClick={() => onJudge(player.id, step)} /> : null}
               </span>
-              {answer && onToggle ? (
-                <button
-                  type="button"
-                  className="ish-card-body"
-                  onClick={() => onToggle(player.id, step)}
-                  aria-label={`${answer}: ${state.counts ? 'sayılıyor, silmek için dokun' : 'sayılmıyor, kabul etmek için dokun'}`}
-                >
-                  {body}
-                </button>
-              ) : (
-                <span className="ish-card-body">{body}</span>
-              )}
+              <span className="ish-card-body">
+                <span className={`ish-answer${answer ? '' : ' is-empty'}${answer && !state.counts ? ' is-out' : ''}`}>{answer || 'boş'}</span>
+                {answer ? <Verdict state={state} /> : null}
+              </span>
               <Points value={value} kind={kind} i={i} />
             </li>
           );
         })}
       </ul>
-      {onLaugh && step === 0 && table.round <= 2 ? <p className="tk-note tk-note--center ish-laugh-hint">Güldüren cevaba 😂 bas. En çok güldüren gecenin cevabı olur.</p> : null}
     </section>
   );
 }
@@ -222,7 +181,6 @@ export function RoundSummary({ table }) {
     .map((p, i) => ({ p, i, round: scores[p.id].total, before: playerTotal(table.rounds, p.id) }))
     .sort((a, b) => b.round - a.round || b.before - a.before);
   const top = Math.max(1, ...rows.map((r) => r.round));
-  const funny = topLaugh(table);
   return (
     <section className="ish-sum">
       <header className="ish-cat-head">
@@ -235,11 +193,6 @@ export function RoundSummary({ table }) {
           <SummaryRow key={row.p.id} row={row} rank={rank} top={top} table={table} scores={scores} />
         ))}
       </ol>
-      {funny ? (
-        <p className="ish-funny-line">
-          <span aria-hidden>😂</span> Turun cevabı: <b>“{funny.answer}”</b> · {funny.who}, {funny.cat}
-        </p>
-      ) : null}
     </section>
   );
 }
@@ -295,7 +248,7 @@ export function RevealNav({ table, step, host, onStep, onFinish }) {
             </button>
           ) : (
             <button type="button" className="tk-btn tk-btn--main tk-btn--big tk-grow" onClick={() => onStep(step + 1)}>
-              {step + 1 < count ? `Sıradaki: ${table.categories[step + 1]}` : 'Tur özeti'}
+              <span className="ish-nav-label">{step + 1 < count ? `Sıradaki: ${table.categories[step + 1]}` : 'Tur özeti'}</span>
               <ArrowRight size={19} aria-hidden />
             </button>
           )}

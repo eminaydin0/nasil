@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { START_DELAY, callStop, closeRound, endGame, freshGame, gameHighlight, laughCount, nextLetter, startNext, roundScores, sanitizeTable, seat, setReady, startSoon, startsWith, submit, toggleLaugh, toggleReject } from '../src/lib/ishGame.js';
+import { START_DELAY, callStop, closeRound, endGame, judgeAnswer, nextLetter, startNext, roundScores, sanitizeTable, seat, setReady, startSoon, startsWith, submit } from '../src/lib/ishGame.js';
 import { playerTotal } from '../src/lib/isimSehirHayvan.js';
 
 function table() {
@@ -22,12 +22,12 @@ test('aynı 5 + boşun payı, farklı 10 + boşun payı, boş ve yanlış harf 0
 
 test('reddedilen cevap puan almaz ve boş sayılır', () => {
   let t = submit(submit(table(), 'a', ['İrem', '']), 'b', ['İrem', '']);
-  t = toggleReject(t, 'b', 0);
+  t = judgeAnswer(t, 'b', 0, false);
   // Tek doğru yazan Ali: 10 + reddedilenin 10'u + boşun 10'u
   assert.equal(roundScores(t).a.total, 30);
   assert.equal(roundScores(t).b.total, 0);
   // Geri alınınca ikisi aynı (5'er) + boşun 10'u bölünür
-  assert.equal(roundScores(toggleReject(t, 'b', 0)).b.total, 10);
+  assert.equal(roundScores(judgeAnswer(t, 'b', 0, true)).b.total, 10);
 });
 
 test('Türkçe I ve İ ayrı harftir', () => {
@@ -148,39 +148,8 @@ test('oyun bitince herkes hazır derse puanlar sıfırlanır, yeni oyunun ilk ha
   assert.equal(startNext(endGame(counting), 1).phase, 'over');
 });
 
-test('😂: başkasının dolu cevabına gülünür, kendi cevabına ve boşa gülünmez', () => {
-  let t = submit(submit(table(), 'a', ['İrem', '']), 'b', ['İguana', 'İzmir']);
-  t = { ...t, phase: 'check' };
-  assert.equal(toggleLaugh(t, 'b', 'b', 0), t, 'kendi cevabı');
-  assert.equal(toggleLaugh(t, 'b', 'a', 1), t, 'boş cevap');
-  assert.equal(toggleLaugh(t, 'yabanci', 'b', 0), t, 'masada olmayan');
-  t = toggleLaugh(toggleLaugh(t, 'a', 'b', 0, true), 'c', 'b', 0, true);
-  assert.equal(laughCount(t, 'b', 0), 2);
-  // Aynı mesaj iki kez gelirse sayı artmaz, vazgeçince düşer
-  assert.equal(laughCount(toggleLaugh(t, 'a', 'b', 0, true), 'b', 0), 2);
-  assert.equal(laughCount(toggleLaugh(t, 'a', 'b', 0, false), 'b', 0), 1);
-  // Yazma aşamasında gülünmez
-  const writing = { ...t, phase: 'write' };
-  assert.equal(toggleLaugh(writing, 'a', 'b', 1), writing);
-});
-
-test('😂: turun cevabı skor tablosuna yazılır, gecenin cevabı en çok güleni seçer', () => {
-  let t = { ...submit(submit(table(), 'a', ['İrem', 'İnek']), 'b', ['İguana', 'İzmir']), phase: 'check' };
-  t = toggleLaugh(toggleLaugh(t, 'a', 'b', 0), 'c', 'b', 0);
-  t = toggleLaugh(t, 'b', 'a', 1);
-  t = closeRound(t);
-  assert.deepEqual(t.rounds[0].funny, { who: 'Ece', cat: 'İsim', answer: 'İguana', n: 2 });
-  assert.deepEqual(t.laughs, {});
-  // Kimse gülmediyse turda funny olmaz
-  const quiet = closeRound({ ...submit(nextLetter(t, 2000), 'a', ['Ali', 'Ankara']), phase: 'check' });
-  assert.equal(quiet.rounds[1].funny, undefined);
-  assert.equal(gameHighlight(quiet.rounds).answer, 'İguana');
-  // Yeniden yüklenince korunur, yeni oyunda silinir
-  assert.deepEqual(sanitizeTable(JSON.parse(JSON.stringify(quiet)), 'a').rounds[0].funny, quiet.rounds[0].funny);
-  assert.equal(gameHighlight(freshGame(quiet).rounds), null);
-});
-
-test('😂: bozuk ya da masadan kalkan oyuncuya ait gülüşler temizlenir', () => {
-  const t = sanitizeTable({ players: [{ id: 'a', kind: 'host' }, { id: 'b', kind: 'remote' }], laughs: { 'b:0': ['a', 'a', 'x'], 'x:1': ['a'], 'a:0': 'bozuk' } }, 'a');
-  assert.deepEqual(t.laughs, { 'b:0': ['a'] });
+test('eski sürümden kalan 😂 verisi atılır', () => {
+  const t = sanitizeTable({ laughs: { 'a:0': ['b'] }, rounds: [{ letter: 'A', scores: { a: 10 }, funny: { who: 'Ece', answer: 'Aslan', n: 2 } }] }, 'a');
+  assert.equal('laughs' in t, false);
+  assert.deepEqual(t.rounds, [{ letter: 'A', scores: { a: 10 } }]);
 });

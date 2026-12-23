@@ -45,21 +45,7 @@ export function sanitizeTable(raw, hostId) {
     // İlk harften önce ve tur arası: "hazırım" diyenler; herkes hazırsa startsAt'te (masayı kuranın saati) yeni harf çekilir
     ready: keyList(value.ready).filter((id) => players.some((p) => p.id === id)),
     startsAt: ['lobby', 'score', 'over'].includes(phase) ? Number(value.startsAt) || 0 : 0,
-    // Sonuç gösteriminde 😂: { "oyuncuId:kategori": [gülenlerin kimlikleri] }
-    laughs: cleanLaughs(value.laughs, players),
   };
-}
-
-function cleanLaughs(raw, players) {
-  if (!raw || typeof raw !== 'object') return {};
-  const ids = new Set(players.map((p) => p.id));
-  const out = {};
-  for (const [key, list] of Object.entries(raw).slice(0, 200)) {
-    if (!ids.has(key.slice(0, key.lastIndexOf(':'))) || !Array.isArray(list)) continue;
-    const voters = [...new Set(list.filter((v) => ids.has(v)))];
-    if (voters.length) out[key] = voters;
-  }
-  return out;
 }
 
 /** Hazır beklenen aşamalar: oyun başı (lobi), iki tur arası ve oyun sonu (yeni oyun). */
@@ -175,7 +161,6 @@ export function nextLetter(table, now, rng = Math.random) {
     done: [],
     ready: [],
     startsAt: 0,
-    laughs: {},
   };
 }
 
@@ -189,14 +174,6 @@ export function submit(table, id, answers) {
 export const rejectKey = (id, c) => `${id}:${c}`;
 
 const without = (list, key) => list.filter((k) => k !== key);
-
-export function toggleReject(table, id, c) {
-  const key = rejectKey(id, c);
-  return {
-    ...table,
-    rejected: table.rejected.includes(key) ? without(table.rejected, key) : [...table.rejected, key],
-  };
-}
 
 /**
  * Bir cevabın bu turdaki durumu.
@@ -217,15 +194,18 @@ export function answerState(table, id, c) {
   return { counts, check, manual: false, same };
 }
 
-/** Masayı kuranın kararı: sayılan cevabı düşürür, sayılmayanı (belirsiz, AI'ın reddettiği) kabul eder. Tekrar dokunmak geri alır. */
-export function toggleAnswer(table, id, c) {
+/**
+ * Masayı kuranın açık kararı: cevap sayılsın (true) ya da sayılmasın (false). Aynı kararı tekrar vermek bir şey değiştirmez.
+ * Otomatik karar zaten aynıysa hakem işareti kalkar. Kelime kontrolü sürüyorsa karar yine yazılır; sonradan gelen sonuç onu ezmez.
+ */
+export function judgeAnswer(table, id, c, counts) {
   const key = rejectKey(id, c);
-  const accepted = table.accepted || [];
-  if (table.rejected.includes(key)) return { ...table, rejected: without(table.rejected, key) };
-  if (accepted.includes(key)) return { ...table, accepted: without(accepted, key) };
-  return answerState(table, id, c).counts
-    ? { ...table, rejected: [...table.rejected, key] }
-    : { ...table, accepted: [...accepted, key] };
+  const clean = { ...table, rejected: without(table.rejected, key), accepted: without(table.accepted || [], key) };
+  const auto = answerState(clean, id, c);
+  if (auto.empty) return table;
+  const settled = !auto.check || [STATUS.valid, STATUS.invalid].includes(auto.check.s);
+  if (settled && auto.counts === counts) return clean;
+  return counts ? { ...clean, accepted: [...clean.accepted, key] } : { ...clean, rejected: [...clean.rejected, key] };
 }
 
 /** Sunucu kararlarını masaya işler (yalnız aynı turdaysa). */
@@ -276,54 +256,9 @@ export function roundScores(table) {
 export function closeRound(table, manual = null) {
   const auto = manual ? null : roundScores(table);
   const scores = Object.fromEntries(table.players.map((p, i) => [p.id, manual ? Number(manual[i]) || 0 : auto[p.id].total]));
-  const funny = manual ? null : topLaugh(table);
-  const closed = { letter: table.letter, scores, ...(funny ? { funny } : {}) };
-  return { ...table, phase: 'score', rounds: [...table.rounds, closed], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1, ready: [], startsAt: 0, laughs: {} };
+  return { ...table, phase: 'score', rounds: [...table.rounds, { letter: table.letter, scores }], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1, ready: [], startsAt: 0 };
 }
 
 export function freshGame(table) {
-  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1, ready: [], startsAt: 0, laughs: {} };
-}
-
-/**
- * 😂: sonuçlar gösterilirken bir oyuncu başkasının cevabına güler (ya da vazgeçer).
- * Kendi cevabına ve boş cevaba gülünmez. on verilmezse durum tersine döner.
- */
-export function toggleLaugh(table, voter, id, c, on) {
-  if (table.phase !== 'check' || voter === id) return table;
-  if (!table.players.some((p) => p.id === voter) || !table.players.some((p) => p.id === id)) return table;
-  if (!foldWord(table.answers[id]?.[c])) return table;
-  const key = rejectKey(id, c);
-  const list = table.laughs?.[key] || [];
-  const has = list.includes(voter);
-  const want = on === undefined ? !has : Boolean(on);
-  if (want === has) return table;
-  const laughs = { ...table.laughs };
-  const next = want ? [...list, voter] : list.filter((v) => v !== voter);
-  if (next.length) laughs[key] = next;
-  else delete laughs[key];
-  return { ...table, laughs };
-}
-
-export const laughCount = (table, id, c) => table.laughs?.[rejectKey(id, c)]?.length || 0;
-
-/** Bu turda en çok güldüren cevap: { who, cat, answer, n } ya da null. Eşitlikte önce gelen kategori. */
-export function topLaugh(table) {
-  let best = null;
-  table.players.forEach((player, i) => {
-    table.categories.forEach((cat, c) => {
-      const n = laughCount(table, player.id, c);
-      const answer = table.answers[player.id]?.[c];
-      if (!n || !answer) return;
-      if (!best || n > best.n || (n === best.n && c < best.c)) best = { who: seatName(player, i), cat, answer, n, c };
-    });
-  });
-  return best && { who: best.who, cat: best.cat, answer: best.answer, n: best.n };
-}
-
-/** Oyunun en çok güldüren cevabı ("Gecenin cevabı"): turlardan en çok 😂 alan, eşitlikte sonraki tur. */
-export function gameHighlight(rounds) {
-  let best = null;
-  for (const round of rounds) if (round.funny && (!best || round.funny.n >= best.n)) best = { ...round.funny, letter: round.letter };
-  return best;
+  return { ...table, phase: 'lobby', letter: null, used: [], rounds: [], answers: {}, rejected: [], accepted: [], checks: {}, reveal: -1, ready: [], startsAt: 0 };
 }

@@ -7,14 +7,21 @@ import IshHost from './IshHost';
 import IshGuest from './IshGuest';
 import IshYazdir from './IshYazdir';
 
-/** Davet bağlantısıyla (?oda=KOD) gelen misafirdir; diğer herkes kendi masasını kurar. */
+/** Davet bağlantısıyla (?oda=KOD) gelen ya da lobide oda kodunu yazan misafirdir; diğer herkes kendi masasını kurar. */
 export default function IsimSehirHayvan() {
   const [params, setParams] = useSearchParams();
   const [printing, setPrinting] = useState(null);
   const code = cleanRoomCode(params.get('oda'));
   const guest = code && readStored(ISH_KEY, null)?.room !== code;
 
-  if (guest) return <IshGuest key={code} code={code} onLeave={() => setParams({}, { replace: true })} />;
+  // ish-play: telefonda oyun ekranı doldurur, sayfanın geri kalanı gizlenir (toolkit.css)
+  if (guest) {
+    return (
+      <div className="ish-play ish-play--guest">
+        <IshGuest key={code} code={code} onLeave={() => setParams({}, { replace: true })} />
+      </div>
+    );
+  }
   if (printing) return <IshYazdir categories={printing} onBack={() => setPrinting(null)} />;
-  return <IshHost onPrint={setPrinting} />;
+  return <IshHost onPrint={setPrinting} onJoin={(oda) => setParams({ oda })} />;
 }

@@ -420,13 +420,13 @@ export const TOOL_LANDING = {
     paragraphs: [
       'İsim şehir hayvan, harf çekilince herkesin o harfle başlayan bir isim, şehir, hayvan, bitki, eşya ve ülke yazdığı klasik kelime oyunudur. Bu sayfada online oynanır: uygulama indirmek de üye olmak da gerekmez. Masayı kuran bağlantıyı WhatsApp grubuna atar ya da karekodu gösterir. 12 kişiye kadar herkes kendi telefonundan katılır. Aynı salonda da oynanır, ayrı şehirlerden de.',
       'Harf rastgele çekilir ve aynı oyunda tekrar gelmez. Ğ ile J kapalı başlar. Cevap kâğıdı bütün telefonlarda aynı anda açılır. Bütün boşlukları dolduran “Stop! Bitirdim” der. Tur hemen bitmez, diğerlerinin kalan süresi yarıya iner. Tur süresi 60, 90, 120 ya da 180 saniye seçilir.',
-      'Puanı sayfa mahalle kuralıyla hesaplar. Kimsenin yazmadığı cevap 10, başkasıyla aynı cevap 5 puan alır. Boş ya da yanlış bırakanın 10 puanı doğru yazanlara bölünür. İki kişi Ankara, biri Adana yazdıysa Adana yazan 20 alır. Cevaplar sözlükle ve yapay zekâyla kontrol edilir, uydurma kelime puan almaz. İtiraz olursa hakem masayı kurandır: cevaba dokunur, karar değişir.',
-      'Sonuçlar kategori kategori açılır. Güldüren cevaba 😂 basılır. En çok güldüren cevap gecenin cevabı olur ve skorla birlikte gruba atılır. Başlıklar değiştirilebilir: meslek, ünlü, yemek, marka, film ya da kendi yazdığın bir başlık, en çok on tane. Kâğıtla oynamak isteyen boş oyun kâğıdını A4 yazdırır. Yılbaşı gecesi, bayram sofrası ve sınıf etkinliği için uygundur.',
+      'Puanı sayfa mahalle kuralıyla hesaplar. Kimsenin yazmadığı cevap 10, başkasıyla aynı cevap 5 puan alır. Boş ya da yanlış bırakanın 10 puanı doğru yazanlara bölünür. İki kişi Ankara, biri Adana yazdıysa Adana yazan 20 alır. Cevaplar sözlükle ve yapay zekâyla kontrol edilir, uydurma kelime puan almaz. İtiraz olursa hakem masayı kurandır: “Değiştir”e basar, sayılsın ya da sayılmasın der.',
+      'Sonuçlar kategori kategori açılır. Oyun bitince sıralama tek dokunuşla gruba atılır. Başlıklar değiştirilebilir: meslek, ünlü, yemek, marka, film ya da kendi yazdığın bir başlık, en çok on tane. Kâğıtla oynamak isteyen boş oyun kâğıdını A4 yazdırır. Yılbaşı gecesi, bayram sofrası ve sınıf etkinliği için uygundur.',
     ],
     steps: [
       'Masayı kur, bağlantıyı gruba at ya da karekodu göster.',
       'Harf çekilsin, herkes kendi telefonuna yazsın.',
-      'Stop de, puanı sayfa hesaplasın, gecenin cevabını seçin.',
+      'Stop de, puanı sayfa hesaplasın.',
     ],
     related: [
       { to: '/oyun/adam-asmaca', label: 'Adam Asmaca nasıl oynanır' },
@@ -438,7 +438,7 @@ export const TOOL_LANDING = {
       {
         question: 'İsim şehir hayvan online nasıl oynanır?',
         answer:
-          'Masayı kuran “Arkadaşlarını çağır”a basar, bağlantıyı WhatsApp grubuna atar ya da karekodu gösterir. Katılan adını yazıp masaya oturur. Harf çekilince herkes cevabını kendi telefonuna yazar, süre bitince puan kendiliğinden hesaplanır.',
+          'Masayı kuran “Arkadaşlarını çağır”a basar, bağlantıyı WhatsApp grubuna atar, karekodu gösterir ya da 5 haneli oda kodunu söyler. Katılan bağlantıya dokunur ya da bu sayfada “Kodun var mı?” kutusuna kodu yazar, adını girip masaya oturur. Harf çekilince herkes cevabını kendi telefonuna yazar, süre bitince puan kendiliğinden hesaplanır.',
       },
       {
         question: 'Uygulama indirmem ya da üye olmam gerekir mi?',
@@ -458,7 +458,7 @@ export const TOOL_LANDING = {
       {
         question: 'Uydurma ya da yanlış kelimeler nasıl ayıklanır?',
         answer:
-          'Her cevap Türkçe kelime ve yer adı listelerinden, gerekirse yapay zekâyla kontrol edilir. Harfe uymayan ya da gerçek olmayan cevap puan almaz. Karar masayı kuranın elindedir: cevaba dokunursa kabul eder ya da siler.',
+          'Her cevap Türkçe kelime ve yer adı listelerinden, gerekirse yapay zekâyla kontrol edilir. Harfe uymayan ya da gerçek olmayan cevap puan almaz. Son söz masayı kuranındır: cevabın yanındaki “Değiştir”e basıp sayılsın ya da sayılmasın der.',
       },
       {
         question: 'Hangi kategoriler var, kendi kategorimi ekleyebilir miyim?',
@@ -469,11 +469,6 @@ export const TOOL_LANDING = {
         question: 'Hangi harfler çıkmaz?',
         answer:
           'Ğ ile kelime başlamadığı, J ile de çok az kelime olduğu için ikisi varsayılan olarak kapalıdır. Ayarlardan istediğin harfi açıp kapatabilirsin. Çıkan harf aynı oyunda bir daha gelmez.',
-      },
-      {
-        question: 'Gecenin cevabı nedir?',
-        answer:
-          'Sonuçlar açılırken herkes başkasının cevabına 😂 basabilir. Her turun en çok güldüren cevabı saklanır, oyun sonunda en çok güldüren cevap kazananın yanında gecenin cevabı olarak çıkar ve paylaşım görseline eklenir.',
       },
       {
         question: 'İsim şehir hayvan kâğıdını nasıl yazdırırım?',

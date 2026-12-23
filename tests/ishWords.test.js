@@ -10,7 +10,7 @@ import {
   startingLetter,
 } from '../supabase/functions/_shared/wordRules.js';
 import { AiError, parseAiResponse, validateBatch } from '../supabase/functions/_shared/wordEngine.js';
-import { answerState, closeRound, nextLetter, roundScores, sanitizeTable, seat, submit, toggleAnswer } from '../src/lib/ishGame.js';
+import { answerState, closeRound, nextLetter, roundScores, sanitizeTable, seat, submit, judgeAnswer } from '../src/lib/ishGame.js';
 import { checkKey, serverKey, toCheck } from '../src/lib/ishWords.js';
 
 // ─── Normalizasyon ───
@@ -333,12 +333,14 @@ test('belirsiz cevap varsayılan 0; hakem kabul edince sayılır, geçerliyi sil
   let t = submit(submit(table('E', ['Hayvan']), 'a', ['Ejderha']), 'b', ['Eşek']);
   t = withChecks(t, [[0, 'Ejderha', 'review'], [0, 'Eşek', 'valid']]);
   assert.equal(roundScores(t).a.total, 0);
-  t = toggleAnswer(t, 'a', 0);
+  t = judgeAnswer(t, 'a', 0, true);
   assert.equal(answerState(t, 'a', 0).manual, true);
   assert.equal(roundScores(t).a.total, 15);
-  t = toggleAnswer(t, 'b', 0);
+  t = judgeAnswer(t, 'b', 0, false);
   assert.equal(roundScores(t).b.total, 0);
-  t = toggleAnswer(toggleAnswer(t, 'a', 0), 'b', 0);
+  assert.deepEqual(judgeAnswer(t, 'b', 0, false), t, 'aynı karar bir şey değiştirmez');
+  t = judgeAnswer(judgeAnswer(t, 'a', 0, false), 'b', 0, true);
+  assert.equal(answerState(t, 'b', 0).manual, false, 'otomatik kararla aynıysa hakem işareti kalkar');
   assert.deepEqual([roundScores(t).a.total, roundScores(t).b.total], [0, 30]);
 });
 
@@ -404,4 +406,11 @@ test('tur kapanınca kararlar temizlenir, kayıttan bozuk karar gelmez', () => {
   const dirty = sanitizeTable({ ...t, checks: { x: { s: 'hack' }, '0|emin': { s: 'valid', r: 'ok' } }, accepted: ['a:0', 5] }, 'a');
   assert.deepEqual(Object.keys(dirty.checks), ['0|emin']);
   assert.deepEqual(dirty.accepted, ['a:0']);
+});
+
+test('kelime kontrolü sürerken verilen hakem kararını sonradan gelen sonuç ezmez', () => {
+  let t = submit(table('E', ['Hayvan']), 'a', ['Eşek']);
+  t = judgeAnswer(withChecks(t, [[0, 'Eşek', 'checking']]), 'a', 0, false);
+  t = withChecks(t, [[0, 'Eşek', 'valid']]);
+  assert.equal(answerState(t, 'a', 0).counts, false);
 });

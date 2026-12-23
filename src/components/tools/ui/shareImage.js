@@ -20,12 +20,11 @@ function tile(ctx, x, y, w, h, r) {
 }
 
 /** Skoru 1080 px genişliğinde PNG'ye çizer: masa üstünde taşlar. */
-export async function drawShareImage({ tool, heading, sub, rows, path, highlight }) {
+export async function drawShareImage({ tool, heading, sub, rows, path }) {
   await document.fonts?.ready;
   const shown = rows.slice(0, 10);
   const rowH = 128;
-  const extra = highlight ? 214 : 0; // öne çıkan cevap kutusu
-  const height = 400 + extra + shown.length * rowH + 130;
+  const height = 400 + shown.length * rowH + 130;
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = height;
@@ -51,30 +50,8 @@ export async function drawShareImage({ tool, heading, sub, rows, path, highlight
     ctx.fillText(fit(ctx, sub, 936), 72, 274);
   }
 
-  if (highlight) {
-    const y = 322;
-    ctx.fillStyle = 'rgba(255, 138, 69, 0.14)';
-    ctx.strokeStyle = '#ff8a45';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.roundRect(72, y, 936, 184, 26);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#ff8a45';
-    ctx.font = `800 32px ${FONT}`;
-    ctx.fillText(fit(ctx, `😂 ${highlight.label}`, 872), 106, y + 54);
-    ctx.fillStyle = '#fbf6ee';
-    ctx.font = `800 62px ${FONT}`;
-    ctx.fillText(fit(ctx, `“${highlight.text}”`, 872), 106, y + 122);
-    if (highlight.meta) {
-      ctx.fillStyle = '#b9ad9e';
-      ctx.font = `600 30px ${FONT}`;
-      ctx.fillText(fit(ctx, highlight.meta, 872), 106, y + 164);
-    }
-  }
-
   shown.forEach((row, i) => {
-    const y = 336 + extra + i * rowH;
+    const y = 336 + i * rowH;
     tile(ctx, 72, y, 936, 98, 20);
     ctx.fillStyle = COLORS[(row.color ?? i) % COLORS.length];
     ctx.beginPath();

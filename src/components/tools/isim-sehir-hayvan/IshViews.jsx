@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { Check, Crown, Hand, HelpCircle, LoaderCircle, X } from 'lucide-react';
 import { leaders, playerTotal } from '../../../lib/isimSehirHayvan';
-import { answerState, gameHighlight, roundScores, rushSeconds, seatName } from '../../../lib/ishGame';
+import { answerState, roundScores, rushSeconds, seatName } from '../../../lib/ishGame';
 import { STATUS, letterMatches } from '../../../lib/ishWords';
 import { tint } from '../ui/tint';
 import { formatClock, playBeeps, vibrate } from '../party/useCountdown';
+import { JudgeButton } from './IshJudge';
 
 /** Harf + süre. total verilirse altta süre çubuğu, count verilirse "4/6" doluluk sayacı. */
 export function LetterBar({ letter, left, note, total, filled = 0, count = 0 }) {
@@ -153,8 +154,8 @@ export function Verdict({ state }) {
   );
 }
 
-/** Cevapların karşılaştırması. onToggle yalnızca masayı kuranda (hakem) vardır. */
-export function CheckTable({ table, onToggle }) {
+/** Cevapların karşılaştırması. onJudge yalnızca masayı kuranda (hakem) vardır. */
+export function CheckTable({ table, onJudge }) {
   const scores = roundScores(table);
   return (
     <div className="tk-stack">
@@ -168,28 +169,16 @@ export function CheckTable({ table, onToggle }) {
             {table.players.map((player, i) => {
               const answer = table.answers[player.id]?.[c];
               const state = answerState(table, player.id, c);
-              const out = answer && !state.counts ? 'is-out' : undefined;
+              const out = answer && !state.counts;
               return (
                 <li key={player.id} style={tint(i)}>
                   <span className="tk-dot" aria-hidden />
                   <small>{seatName(player, i)}</small>
-                  {answer && onToggle ? (
-                    <button
-                      type="button"
-                      className={out}
-                      onClick={() => onToggle(player.id, c)}
-                      aria-pressed={state.counts}
-                      aria-label={`${answer}: ${state.counts ? 'sayılıyor, silmek için dokun' : 'sayılmıyor, kabul etmek için dokun'}`}
-                    >
-                      <span className="tk-said">{answer}</span>
-                      <Verdict state={state} />
-                    </button>
-                  ) : (
-                    <span>
-                      <span className={`tk-said ${out || ''}`}>{answer || '·'}</span>
-                      {answer ? <Verdict state={state} /> : null}
-                    </span>
-                  )}
+                  <span className="tk-check-said">
+                    <span className={`tk-said${out ? ' is-out' : ''}`}>{answer || '·'}</span>
+                    {answer ? <Verdict state={state} /> : null}
+                    {answer && onJudge ? <JudgeButton state={state} answer={answer} onClick={() => onJudge(player.id, c)} /> : null}
+                  </span>
                   <span className="tk-mini">{scores[player.id].points[c]}</span>
                 </li>
               );
@@ -250,7 +239,6 @@ export function WinnerHero({ table }) {
   const names = players.filter((p) => lead.includes(p.id)).map((p) => seatName(p, players.indexOf(p)));
   const first = players.findIndex((p) => p.id === lead[0]);
   const total = lead.length ? playerTotal(rounds, lead[0]) : 0;
-  const best = gameHighlight(rounds);
   return (
     <section className="ish-win" role="status" style={first >= 0 ? tint(first) : undefined}>
       <span className="ish-win-rays" aria-hidden />
@@ -261,17 +249,6 @@ export function WinnerHero({ table }) {
         <span className="ish-win-meta">
           <b>{total}</b> puan · {rounds.length} harf
         </span>
-      ) : null}
-      {best ? (
-        <div className="ish-win-best">
-          <small>
-            <span aria-hidden>😂</span> Gecenin cevabı
-          </small>
-          <strong>“{best.answer}”</strong>
-          <span>
-            {best.who} · {best.cat} · {best.n} kişi güldü
-          </span>
-        </div>
       ) : null}
     </section>
   );

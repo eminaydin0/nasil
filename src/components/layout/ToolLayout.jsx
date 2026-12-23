@@ -85,7 +85,7 @@ export default function ToolLayout({ slug, title, description, flush = false, ex
   );
 
   return (
-    <div className="tk-page min-h-screen overflow-x-clip">
+    <div className="tk-page min-h-screen overflow-x-clip" data-tool={slug}>
       <SEO
         title={toolSeo.title}
         description={toolSeo.description}

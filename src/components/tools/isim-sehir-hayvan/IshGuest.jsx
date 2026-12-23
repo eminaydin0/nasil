@@ -87,6 +87,12 @@ export default function IshGuest({ code, onLeave }) {
     return () => window.clearInterval(interval);
   }, [missing, round, values, send, id]);
 
+  // Yeni aşama hep sayfanın başından görünür (yazarken klavye sayfayı kaydırır)
+  const phase = table?.phase;
+  useEffect(() => {
+    if (phase) window.scrollTo({ top: 0 });
+  }, [phase]);
+
   const leave = () => {
     send({ type: 'leave', id });
     writeStored(SEAT_KEY, null);
@@ -118,10 +124,10 @@ export default function IshGuest({ code, onLeave }) {
   if (!me) {
     return (
       <div className="tk-narrow tk-stack tk-note--center" role="status">
-        <p className="tk-title">{status === 'open' && !hostOnline ? 'Masayı kuran henüz bağlı değil' : 'Masaya oturuyorsun…'}</p>
-        <p className="tk-note">Oda {code}. Masayı kuran telefonda isim şehir sayfası açık olmalı.</p>
+        <p className="tk-title">{status === 'open' && !hostOnline ? 'Bu kodda açık masa bulunamadı' : 'Masaya oturuyorsun…'}</p>
+        <p className="tk-note">Oda {code}. Kodu kontrol et; masayı kuran telefonda isim şehir sayfası açık olmalı. Açılınca kendiliğinden oturursun.</p>
         <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
-          Vazgeç
+          Geri dön, kodu değiştir
         </button>
       </div>
     );
@@ -166,12 +172,7 @@ export default function IshGuest({ code, onLeave }) {
           <AnswersIn table={table} waiting={0} />
         ) : (
           <>
-            {table.reveal < table.categories.length ? <CategoryReveal
-                table={table}
-                step={table.reveal}
-                me={id}
-                onLaugh={(target, c, on) => send({ type: 'laugh', id, round: table.round, target, c, on })}
-              /> : <RoundSummary table={table} />}
+            {table.reveal < table.categories.length ? <CategoryReveal table={table} step={table.reveal} /> : <RoundSummary table={table} />}
             <RevealNav table={table} step={table.reveal} />
             {table.reveal >= table.categories.length ? (
               <details className="ish-all">

@@ -306,6 +306,7 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .tk-print-preview .tombala-cell { font-size: 1rem; }
 
 /* — İsim Şehir Hayvan — */
+.tk-page[data-tool='isim-sehir-hayvan'] .tk-head h1 { font-size: calc(clamp(1.15rem, 4.5vw, 1.65rem) - 3px); }
 .tk-letterbar { position: sticky; top: calc(var(--app-header-offset, 0px) + 0.5rem); z-index: 5; display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1rem 0.9rem; border: 1px solid var(--tk-line-strong); border-radius: 16px; background: var(--tk-surface); }
 .tk-stage--full .tk-letterbar { top: 0.5rem; }
 .tk-letterbar .tk-tile { flex: none; width: 74px; height: 88px; font-size: 3.2rem; color: var(--tk-c0); }
@@ -319,10 +320,10 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .tk-check li { display: grid; grid-template-columns: 8px minmax(3.5rem, 6rem) minmax(0, 1fr) 34px; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 700; }
 .tk-check .tk-dot { width: 8px; height: 24px; }
 .tk-check small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-dim); }
-.tk-check button { min-height: 44px; padding: 0.3rem 0.7rem; border: 1px dashed var(--tk-line-strong); border-radius: 9px; background: none; color: var(--tk-text); font-size: 1rem; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .tk-check .tk-said { display: block; }
 .tk-check .is-out .tk-said, .tk-check .tk-said.is-out { text-decoration: line-through; opacity: 0.5; }
-.tk-check button.is-out { border-style: dotted; }
+.tk-check-said { min-width: 0; overflow-wrap: anywhere; }
+.tk-check-said .ish-judge-btn { margin: 0.35rem 0; }
 .tk-why { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: var(--tk-dim); white-space: normal !important; }
 .tk-why svg { flex: none; }
 .tk-why--ok { color: var(--tk-good) !important; }
@@ -381,30 +382,10 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .ish-card-who { grid-area: who; display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.85rem; font-weight: 700; color: var(--tk-dim); }
 .ish-card-who .ish-avatar { width: 24px; height: 24px; font-size: 0.72rem; }
 .ish-card-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* 😂 oylaması: başkasının cevabına basılır, en çok güldüren "gecenin cevabı" olur */
-.ish-laugh {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; margin-left: auto; min-width: 44px; min-height: 36px; padding: 0.15rem 0.6rem;
-  border-radius: 999px; border: 1px solid var(--tk-line); background: rgba(255, 238, 214, 0.04); color: var(--tk-text); font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
-}
-.ish-laugh > span { filter: grayscale(0.85); opacity: 0.75; transition: filter 0.15s, opacity 0.15s; }
-.ish-laugh b { font-size: 0.82rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-.ish-laugh:hover > span { filter: none; opacity: 1; }
-.ish-laugh:active { transform: scale(0.92); }
-.ish-laugh.is-on, .ish-laugh.is-static { border-color: rgba(255, 194, 74, 0.6); background: rgba(255, 194, 74, 0.16); }
-.ish-laugh.is-on > span, .ish-laugh.is-static > span { filter: none; opacity: 1; }
-.ish-laugh.is-on > span { animation: ish-laugh 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
-.ish-laugh.is-static { cursor: default; }
-@keyframes ish-laugh { 0% { transform: scale(0.6) rotate(-12deg); } 60% { transform: scale(1.35) rotate(8deg); } 100% { transform: none; } }
-.ish-laugh-hint { margin-top: 0.7rem; }
-.ish-funny-line { margin: 0.85rem 0 0; padding: 0.65rem 0.9rem; border-radius: 14px; border: 1px solid rgba(255, 194, 74, 0.35); background: rgba(255, 194, 74, 0.1); color: var(--tk-dim); font-weight: 600; overflow-wrap: anywhere; }
-.ish-funny-line b { color: var(--tk-text); font-weight: 800; }
 .ish-cta { display: grid; gap: 0.55rem; padding: 1rem; border-radius: 18px; border: 1px solid rgba(255, 107, 26, 0.45); background: radial-gradient(circle at 100% 0%, rgba(255, 107, 26, 0.22), transparent 60%), var(--tk-surface); }
 .ish-cta strong { color: var(--tk-text); font-size: 1.15rem; font-weight: 900; letter-spacing: -0.01em; }
 .ish-cta p { margin: 0; color: var(--tk-dim); font-size: 0.92rem; line-height: 1.45; }
 .ish-card-body { grid-area: body; display: block; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
-button.ish-card-body { margin: -0.25rem -0.4rem; padding: 0.25rem 0.4rem; border-radius: 10px; cursor: pointer; }
-button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
 .ish-answer { display: block; font-size: 1.4rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; color: var(--tk-text); overflow-wrap: anywhere; }
 .ish-answer.is-empty { font-size: 1.05rem; font-weight: 600; font-style: italic; color: var(--tk-dim); }
 .ish-answer.is-out { color: #cdbfae; text-decoration: line-through; text-decoration-color: var(--tk-bad); text-decoration-thickness: 2px; }
@@ -421,13 +402,14 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
 .ish-kind b { color: var(--tk-accent); }
 .ish-pts-wrap.is-settled .ish-pts, .ish-pts-wrap.is-settled .ish-kind { animation-delay: 0s; }
 
-.ish-nav { display: grid; gap: 0.75rem; }
+.ish-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; }
 .ish-dots { display: flex; justify-content: center; gap: 6px; }
 .ish-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--tk-line-strong); transition: width 0.3s, background 0.3s; }
 .ish-dots i.is-past { background: var(--tk-dim); }
 .ish-dots i.is-now { width: 24px; background: var(--tk-accent); }
 .ish-nav-row { display: flex; align-items: center; gap: 0.5rem; }
 .ish-nav-row .tk-btn { flex: 1; min-width: 0; }
+.ish-nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ish-nav-row .tk-iconbtn { width: 52px; height: 58px; border-radius: 14px; }
 
 .ish-sum-list { display: grid; gap: 0.5rem; margin: 0.95rem 0 0; padding: 0; list-style: none; }
@@ -634,9 +616,6 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
 .ish-win h2 { margin: 0; font-size: clamp(2rem, 9vw, 2.8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--tk-text); }
 .ish-win-meta { margin-top: 0.2rem; color: var(--tk-dim); font-size: 0.92rem; font-weight: 600; }
 .ish-win-meta b { color: var(--tk-text); font-size: 1.05rem; }
-.ish-win-best { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; max-width: 100%; margin-top: 0.9rem; padding: 0.7rem 1.1rem; border-radius: 16px; border: 1px dashed rgba(255, 194, 74, 0.6); background: rgba(0, 0, 0, 0.28); }
-.ish-win-best strong { color: var(--tk-text); font-size: 1.5rem; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
-.ish-win-best > span { color: var(--tk-dim); font-size: 0.85rem; font-weight: 600; }
 @keyframes ish-spin { to { transform: translateX(-50%) rotate(360deg); } }
 @keyframes ish-crown { from { opacity: 0; transform: translateY(14px) scale(0.4) rotate(-20deg); } to { opacity: 1; transform: none; } }
 
@@ -662,7 +641,7 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
 .ish-split > .ish-main > .tk-table-wrap { order: 2; }
 .ish-split > .ish-side { order: 1; }
 .ish-split > .tk-dock-space { grid-column: 1 / -1; order: 3; }
-.ish-check > * { width: 100%; max-width: 46rem; margin-inline: auto; }
+.ish-check > :not(.tk-scrim) { width: 100%; max-width: 46rem; margin-inline: auto; }
 .ish-check > .ish-cat { max-width: none; }
 @media (min-width: 860px) {
   .ish-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; }
@@ -671,6 +650,142 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
   .ish-side { position: sticky; top: calc(var(--app-header-offset, 0px) + 1rem); }
   .ish-check .ish-cards { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
   .ish-write .ish-paper .tk-answer.ish-line > span { font-size: 0.86rem; }
+}
+
+/* — Hakem kararı: cevap dokunulmaz, küçük düğme iki seçenekli pencere açar — */
+.ish-judge-btn { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 0.7rem; border-radius: 999px; border: 1px solid var(--tk-line-strong); background: transparent; color: var(--tk-dim); font-size: 0.78rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.ish-judge-btn:hover { border-color: var(--tk-accent); color: var(--tk-text); }
+.ish-judge-btn.is-open { border-color: #f2b544; background: rgba(242, 181, 68, 0.14); color: #ffdc94; }
+.ish-card-who .ish-judge-btn { margin-left: auto; }
+.ish-judge { display: grid; justify-items: center; gap: 0.7rem; text-align: center; }
+.ish-judge-who { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: var(--tk-dim); font-size: 0.9rem; font-weight: 700; }
+.ish-judge-word { max-width: 100%; color: var(--tk-text); font-size: 1.7rem; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.ish-judge-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; width: 100%; margin-top: 0.3rem; }
+.ish-judge-opt { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.85rem 0.5rem; border-radius: 16px; border: 2px solid var(--tk-line-strong); background: transparent; color: var(--tk-text); font-size: 1rem; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.ish-judge-opt small { color: var(--tk-dim); font-size: 0.76rem; font-weight: 600; }
+.ish-judge-opt.is-yes svg { color: var(--tk-good); }
+.ish-judge-opt.is-no svg { color: var(--tk-bad); }
+.ish-judge-opt.is-yes[aria-pressed='true'] { border-color: var(--tk-good); background: rgba(79, 191, 125, 0.16); }
+.ish-judge-opt.is-no[aria-pressed='true'] { border-color: var(--tk-bad); background: rgba(240, 112, 92, 0.16); }
+
+/* — Kodla katılma — */
+.tk-joincode { display: grid; gap: 0.6rem; padding: 0.8rem 0.9rem; border-radius: 16px; border: 1px solid var(--tk-line); background: rgba(0, 0, 0, 0.22); }
+.tk-joincode label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+.tk-joincode strong { color: var(--tk-text); font-size: 0.98rem; font-weight: 800; }
+.tk-joincode small { color: var(--tk-dim); font-size: 0.84rem; font-weight: 600; }
+.tk-joincode-row { display: flex; gap: 0.5rem; }
+.tk-joincode-row .tk-input { flex: 1; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; }
+.tk-joincode-row .tk-input::placeholder { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; }
+
+/* — İsim Şehir: telefonda sıkı yerleşim — */
+@media (max-width: 639px) {
+  .tk-stage-body:has(.ish-write, .ish-wide) { padding: 0.75rem; }
+  .ish-write.tk-stack, .ish-check.tk-stack { gap: 0.7rem; }
+
+  /* Harf + süre: tek ince şerit */
+  .tk-letterbar { gap: 0.7rem; padding: 0.4rem 0.7rem 0.55rem 0.5rem; border-radius: 14px; }
+  .tk-letterbar .tk-tile { width: 42px; height: 46px; border-radius: 9px; font-size: 1.7rem; }
+  .ish-lb-main { display: flex; align-items: baseline; gap: 0.5rem; }
+  .tk-letterbar strong { font-size: 1.45rem; letter-spacing: -0.02em; }
+  .tk-letterbar small { margin-top: 0; font-size: 0.82rem; }
+  .ish-lb-count { padding: 0.2rem 0.5rem; font-size: 0.82rem; }
+  .ish-lb-count b { font-size: 1rem; }
+  /* "Ece bitirdi!" şeridin sağ boşluğuna oturur: süre de alttaki uyarı da okunur kalır */
+  .ish-write .ish-finish-anchor { top: calc(var(--app-header-offset, 0px) + 5.2rem); margin-bottom: -0.7rem; }
+  .ish-write .ish-finish-pop { left: 71%; top: -4.2rem; gap: 0.35rem; max-width: 56%; padding: 0.25rem 0.75rem 0.25rem 0.25rem; font-size: 0.88rem; }
+  .ish-write .ish-finish-pop b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ish-write .ish-finish-pop .ish-avatar { width: 28px; height: 28px; }
+
+  .ish-stop { gap: 0.6rem; padding: 0.5rem 0.75rem; }
+  .ish-stop strong { font-size: 0.92rem; }
+  .ish-stop span { font-size: 0.8rem; }
+  .ish-stop-who:has(> :only-child) { display: none; }
+
+  .ish-paper { border-radius: 14px; }
+  .ish-paper .tk-answer.ish-line { min-height: 48px; }
+  .ish-paper .tk-answer.ish-line > span { padding-left: 0.75rem; font-size: 0.74rem; }
+  .tk-page .ish-paper .tk-answer.ish-line input.tk-input:not([type='checkbox']):not([type='radio']) { min-height: 47px; font-size: 1.05rem; }
+
+  :is(.ish-write, .ish-wide) .tk-btn--big { min-height: 50px; font-size: 1rem; }
+
+  /* Yazarken yüzen düğmeler gizli: Stop'un ve boşlukların üstüne binmesin */
+  .ish-write:has(.ish-paper:not(.is-done)) :is(.tk-dock-btns, .tk-dock-tray) { display: none; }
+  .tk-stage:has(.ish-write, .ish-wide) .tk-dock-btn { width: 44px; height: 44px; }
+
+  /* Cevaplar toplanıyor */
+  .ish-in { gap: 0.65rem; padding-top: 0.5rem; }
+  .ish-in-badge { width: 92px; height: 92px; }
+  .ish-in-letter { width: 54px; height: 62px; border-radius: 11px; font-size: 2.1rem; }
+  .ish-in-tick { right: 0; bottom: 2px; width: 28px; height: 28px; }
+  .ish-in-title { font-size: 1.35rem; }
+  .ish-in-sub { margin-top: -0.35rem; font-size: 0.88rem; }
+  .ish-in-list li { padding: 0.4rem 0.7rem; }
+
+  /* Kategori sonuçları */
+  .ish-cat-head h2 { font-size: 1.45rem; }
+  .ish-cat-step { font-size: 0.72rem; }
+  .ish-cat-letter { width: 40px; height: 46px; font-size: 1.6rem; }
+  .ish-cards, .ish-sum-list { gap: 0.45rem; margin-top: 0.7rem; }
+  .ish-card { gap: 0.15rem 0.7rem; padding: 0.5rem 0.6rem 0.55rem 0.85rem; border-radius: 14px; }
+  .ish-answer { font-size: 1.15rem; }
+  .ish-answer.is-empty { font-size: 0.95rem; }
+  .ish-pts { min-width: 44px; height: 42px; border-radius: 11px; font-size: 1.25rem; }
+  .ish-kind { font-size: 0.64rem; }
+
+  /* Sıradaki düğmesi hep elin altında; sohbet düğmeleri üstüne çıkar */
+  .ish-nav:has(.ish-nav-row) { position: sticky; bottom: 0; z-index: 4; gap: 0.5rem; padding: 0.55rem 0 calc(0.5rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--tk-table) 22%); }
+  .ish-nav-row .tk-btn.tk-btn--big { min-height: 44px; padding: 0.4rem 0.7rem; font-size: 0.92rem; }
+  .ish-nav-row .tk-iconbtn { width: 44px; height: 44px; border-radius: 12px; }
+  body:has(.ish-nav) .tk-dock { bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
+
+  /* Tur özeti ve sıralama */
+  .ish-sum-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 14px; }
+  .ish-rank { width: 30px; height: 30px; border-radius: 9px; }
+  .ish-sum-name { font-size: 0.96rem; }
+  .ish-sum-score strong { font-size: 1.35rem; }
+  .ish-board-row { min-height: 52px; padding-block: 0.3rem; border-radius: 14px; }
+  .ish-board-row .ish-avatar { width: 32px; height: 32px; font-size: 0.86rem; }
+  .ish-board-total { font-size: 1.35rem; }
+  .ish-win { padding: 1rem 0.9rem; border-radius: 18px; }
+  .ish-win h2 { font-size: 1.65rem; }
+
+  /* Hazır paneli ve geri sayım */
+  .ish-ready { gap: 0.6rem; padding: 0.8rem; border-radius: 16px; }
+  .ish-ready-head strong { font-size: 1rem; }
+  .ish-seat { width: 42px; height: 42px; font-size: 1.02rem; }
+  .ish-seats li { width: 3.7rem; }
+  .ish-go { gap: 0.5rem; padding: 1rem 1rem 1.2rem; }
+  .ish-go-num { width: 4.4rem; height: 4.9rem; border-radius: 14px; font-size: 3rem; }
+}
+
+/* — İsim Şehir: telefonda oyun tam ekran boyu; oynarken adımlar, diğer araçlar ve alt bilgi görünmez.
+   Lobide bu içerik durur (arama motoru da okur) ama ekranın altında kalır. — */
+@media (max-width: 639px) {
+  .tk-page[data-tool='isim-sehir-hayvan'] .tk-stage:not(.tk-stage--full) { min-height: calc(100dvh - var(--app-header-offset, 0px) - 5.5rem); }
+  body:has(.ish-play) :is(.tk-steps, .tk-below, .site-footer, footer) { display: none; }
+  body .page-main:has(.ish-play) { padding-bottom: var(--mobile-bottom-ui, 0px); } /* yalnız çerez bildirimi açıkken yer bırakır */
+  .tk-page:has(.ish-play) { display: flex; flex-direction: column; min-height: calc(100dvh - var(--app-header-offset, 0px)); padding: 0.6rem 0 calc(0.6rem + env(safe-area-inset-bottom)); }
+  .tk-page:has(.ish-play) .tk-wrap { flex: 1; display: flex; flex-direction: column; }
+  .tk-page:has(.ish-play) .tk-head { margin-bottom: 0.6rem; }
+  .tk-page:has(.ish-play) .tk-stage:not(.tk-stage--full) { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .tk-stage--full .tk-stage-body:has(.ish-play) { min-height: 100%; }
+  .tk-stage-body:has(.ish-play) { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .ish-play--guest { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .ish-play--guest > .tk-narrow { margin-block: auto; }
+  .ish-play:not(.ish-play--guest), .ish-play--guest > :is(.ish-check, .ish-write) { flex: 1; align-content: start; }
+
+  /* Sonuçlar: kartlar üstte, Sıradaki düğmesi ekranın dibinde */
+  .ish-check.tk-stack { display: flex; flex-direction: column; }
+  .ish-check > :not(.tk-scrim) { flex: none; }
+  .ish-check > .ish-in { margin-block: auto; }
+  .ish-check > .ish-nav { order: 5; margin-top: auto; }
+  .ish-check > .tk-btn--quiet { order: 6; }
+  :is(.ish-check, .ish-write) > .tk-dock-space { display: none; }
+  body:has(.ish-play--guest .ish-nav) .tk-dock { bottom: calc(8.6rem + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 350px) {
+  .ish-nav-row .tk-btn.tk-btn--big { gap: 0.3rem; padding-inline: 0.4rem; font-size: 0.86rem; }
 }
 
 /* — Bitirenler: uyarıdaki rozetler ve "Mustafa bitirdi!" bildirimi — */
@@ -690,8 +805,7 @@ button.ish-card-body:hover { background: rgba(255, 238, 214, 0.06); }
   100% { opacity: 0; transform: translate(-50%, -14px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ish-laugh.is-on > span { animation: none; }
-  .ish-finish-pop { animation: tk-float-still 3.2s linear forwards !important; transform: translateX(-50%); }
+  .ish-write .ish-finish-pop { animation: tk-float-still 3.2s linear forwards !important; transform: translateX(-50%); }
 }
 
 /* ─── İsim Şehir cevap sayfaları (/araclar/isim-sehir-hayvan/cevaplar) ─── */
