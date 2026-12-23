@@ -1,0 +1,25 @@
+import { useSearchParams } from 'react-router-dom';
+import { cleanRoomCode } from '../tools/ui/room.js';
+import { DOST_KEY } from '../tools/ui/saved.js';
+import { readStored } from '../tools/ui/storage.js';
+import '../tools/ui/toolkit.css';
+import css from './DostKazigi.module.css';
+import Guest from './Guest';
+import Host from './Host';
+import { unlock } from './sound';
+
+// Google Fonts gereken alfabeyi (latin-ext: ş ğ ı İ) kendi seçip indirir
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@400;500;600&display=swap';
+
+/** Davet bağlantısıyla (?oda=KOD) gelen ya da kodu yazan misafirdir; diğer herkes kendi masasını kurar. */
+export default function DostKazigi() {
+  const [params, setParams] = useSearchParams();
+  const code = cleanRoomCode(params.get('oda'));
+  const guest = code && readStored(DOST_KEY, null)?.room !== code;
+  return (
+    <div className={`tk-page ${css.room}`} onPointerDown={unlock} onPointerUp={unlock} onKeyDown={unlock}>
+      <link rel="stylesheet" href={FONTS} />
+      {guest ? <Guest key={code} code={code} onLeave={() => setParams({}, { replace: true })} /> : <Host onJoin={(oda) => setParams({ oda })} />}
+    </div>
+  );
+}

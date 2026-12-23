@@ -27,6 +27,15 @@ export const GAME_TOOL_LINKS = [
     label: 'Batak & King Yazboz',
     icon: 'PencilLine',
   },
+  // Dost Kazığı → tarayıcıda oynanan sürüm
+  {
+    slugs: ['dost-kazigi'],
+    names: ['dost kazığı'],
+    link: '/oyun/dost-kazigi/oyna',
+    label: 'Hemen Oyna',
+    note: 'Botlara karşı ya da arkadaşlarınla online',
+    icon: 'Play',
+  },
   // İsim Şehir Hayvan → online oyun + harf harf cevap listeleri
   {
     slugs: ['isim-sehir-hayvan'],
@@ -67,5 +76,5 @@ export function getToolsForGame(game) {
     const slugMatch = slug && tool.slugs.some((s) => slug.includes(s) || s.includes(slug));
     const nameMatch = name && tool.names.some((n) => name.includes(n));
     return slugMatch || nameMatch;
-  }).map((tool) => ({ link: tool.link, label: tool.label, note: tool.note || 'Bu oyun için özel araç' }));
+  }).map((tool) => ({ link: tool.link, label: tool.label, note: tool.note || 'Bu oyun için özel araç', play: tool.icon === 'Play' }));
 }

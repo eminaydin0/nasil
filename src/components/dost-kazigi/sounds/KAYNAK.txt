@@ -1,0 +1,3 @@
+Kart ve fiş sesleri: Kenney "Casino Audio" 1.1 (kenney.nl), Creative Commons Zero (CC0).
+Ogg dosyalarından tek kanal AAC (.m4a) olarak çevrildi; her tarayıcıda çalsın diye.
+Oyun, kayıtların başındaki boşluğu atlayıp yalnız vuruş anını çalar (sound.ts).

@@ -20,6 +20,8 @@ import HomePage from './pages/HomePage';
 function SiteShell({ children }) {
   const { pathname } = useLocation();
   const isAuth = pathname === '/auth';
+  // Dost Kazığı masası ekranın tamamını kaplar
+  const bare = isAuth || pathname.replace(/\/$/, '') === '/oyun/dost-kazigi/oyna';
 
   useEffect(() => {
     document.body.classList.add('home-night-body');
@@ -28,7 +30,7 @@ function SiteShell({ children }) {
 
   return (
     <div className="home-night-shell flex min-h-screen min-w-0 flex-col overflow-x-clip bg-[#0c0b09]">
-      {!isAuth && <Header />}
+      {!bare && <Header />}
       <AnalyticsRouteTracker />
       <ScrollToTop />
       <main
@@ -38,8 +40,8 @@ function SiteShell({ children }) {
       >
         {children}
       </main>
-      {!isAuth && <Footer />}
-      {!isAuth && <GameAssistant />}
+      {!bare && <Footer />}
+      {!bare && <GameAssistant />}
     </div>
   );
 }
@@ -62,6 +64,7 @@ const IsimSehirHayvanPage = lazy(() => import('./pages/Tools/IsimSehirHayvanPage
 const IshAnswersPage = lazy(() => import('./pages/Tools/IshAnswersPage'));
 const SessizSinemaPage = lazy(() => import('./pages/Tools/SessizSinemaPage'));
 const Okey101ScorePage = lazy(() => import('./pages/GameDetail/Okey101ScorePage'));
+const DostKazigiPlayPage = lazy(() => import('./pages/GameDetail/DostKazigiPlayPage'));
 const NewsPage = lazy(() => import('./pages/News'));
 const NewsDetailPage = lazy(() => import('./pages/NewsDetail'));
 const FreeGamesPage = lazy(() => import('./pages/FreeGames'));
@@ -178,6 +181,7 @@ function App() {
                           <Route path="/araclar/zar-at" element={<DicePage />} />
                           <Route path="/araclar/skor-tablosu" element={<ScoreBoardPage />} />
                           <Route path="/kategori/:categoryName" element={<CategoryPage />} />
+                          <Route path="/oyun/dost-kazigi/oyna" element={<DostKazigiPlayPage />} />
                           <Route path="/oyun/:slug" element={<GameDetail />} />
                           <Route
                             path="/oyun/:slug/101-skor-tablosu"

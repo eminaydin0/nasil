@@ -529,6 +529,8 @@ export function resolvePageLabel(path, games = [], toolLinks = {}) {
     return term ? `Oyun Arama: "${term}"` : 'Tüm Oyunlar';
   }
 
+  if (pathname === '/oyun/dost-kazigi/oyna') return 'Oyna: Dost Kazığı';
+
   if (pathname.startsWith('/oyun/') && !pathname.includes('101-skor-tablosu')) {
     const slug = pathname.replace('/oyun/', '');
     const game = games.find((g) => g.slug === slug);

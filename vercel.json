@@ -62,6 +62,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/oyun/dost-kazigi/oyna",
+      "destination": "/index.html"
+    },
+    {
       "source": "/oyun/:slug/101-skor-tablosu",
       "destination": "/index.html"
     }

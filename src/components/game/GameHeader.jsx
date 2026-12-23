@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, Image as ImageIcon, ChevronLeft, ChevronRight, X, ZoomIn, Wrench, ArrowUpRight } from 'lucide-react';
+import { Eye, Image as ImageIcon, ChevronLeft, ChevronRight, X, ZoomIn, Wrench, Play, ArrowUpRight } from 'lucide-react';
 import SocialShare from './SocialShare';
 import { getToolsForGame } from '../../constants/gameTools';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
@@ -74,9 +74,9 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
         {relatedTools.length > 0 && (
           <div className="gd-hero-actions">
             {relatedTools.map((tool) => (
-              <Link key={tool.link} to={tool.link} className="gd-tool-cta">
+              <Link key={tool.link} to={tool.link} className={`gd-tool-cta${tool.play ? ' gd-tool-cta--play' : ''}`}>
                 <span className="gd-tool-cta-icon" aria-hidden="true">
-                  <Wrench size={20} />
+                  {tool.play ? <Play size={20} /> : <Wrench size={20} />}
                 </span>
                 <span className="gd-tool-cta-body">
                   <strong>{tool.label}</strong>

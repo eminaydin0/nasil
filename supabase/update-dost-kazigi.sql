@@ -1,0 +1,52 @@
+-- Dost Kazığı rehberi: kurallar oynanabilir sürümle aynı olsun. Supabase > SQL Editor'de çalıştırılır.
+-- Üretildi: node scripts/build-dost-kazigi-sql.js (metin: src/lib/dostKazigi/guide.js)
+update public.games set
+  players = '2-4 kişi',
+  short_description = 'Eşleşen kartları alıp rakibinin önüne yıktığın, en az ceza puanıyla bitirenin kazandığı 2-4 kişilik iskambil oyunu.',
+  description = 'Dost Kazığı, jokersiz 52 kartlık tek desteyle oynanan bir iskambil oyunudur. Kartlar ortaya atılır. Elinizdeki kart ortanın ya da bir rakibin önündeki yığının üst kartıyla aynı sayıdaysa o kartları alır, hepsini bir dostunuzun önüne yıkarsınız.
+
+Herkesin önünde açık bir ceza yığını birikir ve her kartın bir ceza puanı vardır. En düşük puanı toplayan kazanır. 3''lüler 30, J''ler (Vale) 20 puanla en tehlikeli kartlardır.
+
+Oyun 2, 3 ya da 4 kişiyle oynanır. Sitedeki sürümde botlara karşı ya da arkadaşlarınla telefondan online oynayabilir, maçı 1, 3 ya da 5 tur kurabilirsin.',
+  rules = '[
+  "Hazırlayın: Jokersiz 52 kartlık tek deste karıştırılır. Ortaya 4 açık kart üst üste konur, herkese 4 kart dağıtılır.",
+  "Yığınları bilin: Ortada bir yığın, herkesin önünde de boş başlayan açık bir ceza yığını olur. Yığınların yalnızca en üstteki kartı eşleşir. Renk önemsizdir, yalnızca sayı ya da figür eşleşir.",
+  "Sırayı bilin: Dağıtanın sağındaki başlar, sıra saat yönünün tersine döner. Her sırada elden tam 1 kart oynanır, pas geçilmez.",
+  "Ortaya atın: Elinizdeki hiçbir kart eşleşmiyorsa bir kartı ortadaki yığının üstüne atarsınız.",
+  "Ortadan kazık atın: Kartınız ortanın üst kartıyla aynı sayıdaysa ortanın üstünde o sayıdan kaç kart varsa alır, kendi kartınızla birlikte istediğiniz rakibin önüne koyarsınız.",
+  "Rakipten alıp kazık atın: Kartınız bir rakibin üst kartıyla aynı sayıdaysa onun üstünde o sayıdan kaç kart varsa alır, kendi kartınızla birlikte istediğiniz rakibe verirsiniz. İsterseniz kartınızı aynı rakibin üstüne bırakırsınız.",
+  "Kendi önünüzden kurtulun: Kartınız kendi üst kartınızla aynı sayıdaysa önünüzün üstünde o sayıdan kaç kart varsa alır, kendi kartınızla birlikte istediğiniz rakibe verirsiniz.",
+  "Zorunluluğu bilin: Elinizdeki herhangi bir kart eşleşiyorsa kazık atmak zorundasınız, ortaya atamazsınız. Kimse kendi önüne kart koyamaz.",
+  "Yeniden dağıtın: Herkesin eli bitince desteden 4''er kart daha dağıtılır, sıra kaldığı yerden sürer. Deste ve eller bitince tur biter; ortada kalan kartlar sayılmaz.",
+  "Puanlayın: Önünüzdeki her 3 için 30, her J (Vale) için 20, her Q (Kız), K (Kral) ve A (As) için 10, diğer kartlar için üstündeki sayı kadar ceza yazılır.",
+  "Maçı bitirin: Maç 1, 3 ya da 5 tur sürer, puanlar toplanır ve her turda dağıtıcılık sağdakine geçer. En düşük toplam kazanır, eşitlikte birincilik paylaşılır."
+]'::jsonb,
+  tips = '[
+  "Yeni başlayanlar için: Önünüzdeki üst karta dikkat edin. O sayıdan kart rakiplerin elindeyse üstüne bir ceza daha gelebilir; sizin elinizdeyse o kartlardan kurtulabilirsiniz.",
+  "Orta seviye taktik: Puanı en düşük rakipten kart almayın, onu rahatlatırsınız. Kartınızı onun üstüne bırakmak çoğu zaman daha iyidir.",
+  "İleri seviye taktik: Ortaya pahalı kart atmayın. Ortanın üstünde duran bir 3 ya da J, eşi elinde olan için hazır bir kazıktır."
+]'::jsonb,
+  faq = '[
+  {
+    "question": "Dost Kazığı''nda amaç nedir?",
+    "answer": "En az ceza puanıyla bitirmektir. Eşleşen kartları alıp rakiplerin önüne yıkar, kendi önünüzde az puan birikmesini umarsınız."
+  },
+  {
+    "question": "Dost Kazığı kaç kişiyle ve hangi kartlarla oynanır?",
+    "answer": "2, 3 ya da 4 kişiyle, jokersiz 52 kartlık tek desteyle oynanır. Herkese 4 kart dağıtılır, eller bitince desteden 4''er kart daha verilir."
+  },
+  {
+    "question": "Dost Kazığı''nda hangi kart kaç puan?",
+    "answer": "3 kartı 30, J (Vale) 20, Q (Kız), K (Kral) ve A (As) 10 ceza puanıdır. Diğer kartlar üstündeki sayı kadardır. Destedeki toplam ceza 524 puandır."
+  },
+  {
+    "question": "Eşleşen kartım varken ortaya kart atabilir miyim?",
+    "answer": "Hayır. Elinizdeki herhangi bir kartla kazık atılabiliyorsa kazık atmak zorundasınız. Birden fazla seçenek varsa hangisini oynayacağınıza siz karar verirsiniz."
+  },
+  {
+    "question": "Dost Kazığı online oynanır mı?",
+    "answer": "Evet. Bu sitede botlara karşı ya da arkadaşlarınızla telefondan ücretsiz oynanır. Masayı kuran bağlantıyı ya da 5 haneli oda kodunu paylaşır, uygulama indirmek gerekmez."
+  }
+]'::jsonb,
+  updated_at = now()
+where slug = 'dost-kazigi';

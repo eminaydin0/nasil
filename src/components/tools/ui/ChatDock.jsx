@@ -6,8 +6,9 @@ import { MAX_TEXT, QUICK_LINES, REACTIONS } from './useChat';
 /**
  * Oda sohbeti: sağ altta tepki ve sohbet düğmeleri, gelen mesaj için kısa balon,
  * ekranda yükselen emojiler. `chat` useChat'in döndürdüğü nesnedir.
+ * plain: emoji tepkileri olmadan, yalnız yazılı sohbet.
  */
-export default function ChatDock({ chat, lockedNote = 'Cevaplar yazılırken sohbet kapalı. Tepki atabilirsin.' }) {
+export default function ChatDock({ chat, plain = false, lockedNote = 'Cevaplar yazılırken sohbet kapalı. Tepki atabilirsin.' }) {
   const [tray, setTray] = useState(false);
   const { open, setOpen, unread, toast, floaters, enabled } = chat;
 
@@ -30,7 +31,7 @@ export default function ChatDock({ chat, lockedNote = 'Cevaplar yazılırken soh
     <>
       <div className="tk-dock-space" aria-hidden />
       <div className="tk-floaters" aria-hidden>
-        {floaters.map((f) => (
+        {(plain ? [] : floaters).map((f) => (
           <span key={f.key} className="tk-floater" style={{ left: `${f.x}%`, '--c': `var(--tk-c${f.color % 6})` }}>
             <b>{f.emoji}</b>
             <small>{f.name}</small>
@@ -55,9 +56,11 @@ export default function ChatDock({ chat, lockedNote = 'Cevaplar yazılırken soh
           </div>
         ) : null}
         <div className="tk-dock-btns">
-          <button type="button" className={`tk-dock-btn${tray ? ' is-on' : ''}`} aria-expanded={tray} aria-label="Tepki at" onClick={() => setTray((v) => !v)}>
-            <SmilePlus size={22} aria-hidden />
-          </button>
+          {plain ? null : (
+            <button type="button" className={`tk-dock-btn${tray ? ' is-on' : ''}`} aria-expanded={tray} aria-label="Tepki at" onClick={() => setTray((v) => !v)}>
+              <SmilePlus size={22} aria-hidden />
+            </button>
+          )}
           <button type="button" className="tk-dock-btn" aria-label={unread ? `Sohbet, ${unread} yeni mesaj` : 'Sohbet'} onClick={() => setOpen(true)}>
             <MessageCircle size={22} aria-hidden />
             {unread ? <i className="tk-dock-badge">{unread > 9 ? '9+' : unread}</i> : null}
@@ -65,12 +68,12 @@ export default function ChatDock({ chat, lockedNote = 'Cevaplar yazılırken soh
         </div>
       </div>
 
-      {open ? <ChatSheet chat={chat} lockedNote={lockedNote} onClose={() => setOpen(false)} /> : null}
+      {open ? <ChatSheet chat={chat} plain={plain} lockedNote={lockedNote} onClose={() => setOpen(false)} /> : null}
     </>
   );
 }
 
-function ChatSheet({ chat, lockedNote, onClose }) {
+function ChatSheet({ chat, plain, lockedNote, onClose }) {
   const { messages, locked } = chat;
   const [draft, setDraft] = useState('');
   const [slow, setSlow] = useState(false);
@@ -92,13 +95,15 @@ function ChatSheet({ chat, lockedNote, onClose }) {
       onClose={onClose}
       footer={
         <div className="tk-stack" style={{ width: '100%', gap: '0.55rem' }}>
-          <div className="tk-chat-reacts" role="group" aria-label="Tepki gönder">
-            {REACTIONS.map((emoji) => (
-              <button key={emoji} type="button" onClick={() => chat.sendReaction(emoji)} aria-label={`${emoji} gönder`}>
-                {emoji}
-              </button>
-            ))}
-          </div>
+          {plain ? null : (
+            <div className="tk-chat-reacts" role="group" aria-label="Tepki gönder">
+              {REACTIONS.map((emoji) => (
+                <button key={emoji} type="button" onClick={() => chat.sendReaction(emoji)} aria-label={`${emoji} gönder`}>
+                  {emoji}
+                </button>
+              ))}
+            </div>
+          )}
           {locked ? (
             <p className="tk-chat-locked">
               <Lock size={15} aria-hidden />
@@ -107,7 +112,7 @@ function ChatSheet({ chat, lockedNote, onClose }) {
           ) : (
             <>
               <div className="tk-chat-quick">
-                {QUICK_LINES.map((line) => (
+                {(plain ? QUICK_LINES.map((line) => line.replace(/\p{Extended_Pictographic}/gu, '').trim()) : QUICK_LINES).map((line) => (
                   <button key={line} type="button" className="tk-chip" onClick={() => submit(line)}>
                     {line}
                   </button>
@@ -134,7 +139,7 @@ function ChatSheet({ chat, lockedNote, onClose }) {
                   <SendHorizontal size={20} aria-hidden />
                 </button>
               </form>
-              {slow ? <p className="tk-note tk-note--center">Biraz yavaş, kanka 🙂</p> : null}
+              {slow ? <p className="tk-note tk-note--center">{plain ? 'Biraz yavaş, kanka' : 'Biraz yavaş, kanka 🙂'}</p> : null}
             </>
           )}
         </div>

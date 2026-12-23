@@ -9126,6 +9126,11 @@ body.home-night-body .comment-rule-select option {
   border-color: var(--gd-accent-line);
 }
 
+.gd-tool-cta--play {
+  background: var(--gd-accent-tint);
+  border-color: var(--gd-accent-line);
+}
+
 .gd-tool-cta-icon {
   flex: 0 0 auto;
   display: inline-flex;
