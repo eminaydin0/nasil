@@ -10,6 +10,10 @@
       "destination": "/api/feeds?kind=sitemap-index"
     },
     {
+      "source": "/sitemap-static.xml",
+      "destination": "/api/feeds?kind=static-sitemap"
+    },
+    {
       "source": "/sitemap-news.xml",
       "destination": "/api/feeds?kind=news-sitemap"
     },
@@ -94,6 +98,16 @@
     {
       "source": "/haberler/gta-6cikistarihi-bellioldu",
       "destination": "/haberler/gta-6-cikis-tarihi-belli-oldu",
+      "permanent": true
+    },
+    {
+      "source": "/kategori/dis-mekan-ic-mekan",
+      "destination": "/kategori/geleneksel-oyunlar",
+      "permanent": true
+    },
+    {
+      "source": "/kategori/ic-mekan-dis-mekan",
+      "destination": "/kategori/geleneksel-oyunlar",
       "permanent": true
     },
     {

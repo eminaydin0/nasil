@@ -23,9 +23,14 @@ export const JUNK_GAME_SLUGS = new Set([
   'ahbdas',
 ]);
 
-/** Statik sayfalar elle güncellenir. Üretim anındaki saat lastmod olmaz. */
+/**
+ * Statik sayfaların lastmod'u. Üretim anındaki saat lastmod olmaz: tarih yalnız içerik değişince
+ * değişir. Sayfada `lastmod` yoksa bu varsayılan geçerlidir; metni değişen sayfanın kendi
+ * `lastmod` alanı elle güncellenir. `lastmodFrom` olan sayfalar tarihi canlı veriden alır
+ * (liste sayfaları yeni oyun/haber gelince değişir).
+ */
 export const STATIC_SITEMAP_LASTMOD = '2026-10-31';
-export const TOOL_SITEMAP_LASTMOD = '2026-12-20';
+export const TOOL_SITEMAP_LASTMOD = '2026-12-25';
 export const JUNK_SLUG_PATTERN = /^(test|demo|deneme)(-|_|$)/i;
 
 export function isPublishableGame(game) {
@@ -40,14 +45,14 @@ export function isPublishableGame(game) {
 
 /** Statik sayfa rotaları */
 export const STATIC_SITEMAP_PAGES = [
-  { path: '', changefreq: 'daily', priority: '1.0', ...PAGE_SEO.home },
-  { path: '/oyunlar', changefreq: 'daily', priority: '0.9', ...PAGE_SEO.allGames },
-  { path: '/haberler', changefreq: 'daily', priority: '0.85', ...PAGE_SEO.news },
-  { path: '/ucretsiz-oyunlar', changefreq: 'daily', priority: '0.88', ...PAGE_SEO.freeGames },
-  { path: '/indirimler', changefreq: 'daily', priority: '0.85', ...PAGE_SEO.deals },
-  { path: '/araclar', changefreq: 'daily', priority: '0.95', ...PAGE_SEO.tools },
-  { path: PLAY_PATH, changefreq: 'weekly', priority: '0.8', ...PLAY_SEO },
-  { path: '/hakkimizda', changefreq: 'weekly', priority: '0.85', ...PAGE_SEO.about },
+  { path: '', changefreq: 'daily', priority: '1.0', lastmodFrom: 'all', ...PAGE_SEO.home },
+  { path: '/oyunlar', changefreq: 'daily', priority: '0.9', lastmodFrom: 'games', ...PAGE_SEO.allGames },
+  { path: '/haberler', changefreq: 'daily', priority: '0.85', lastmodFrom: 'news', ...PAGE_SEO.news },
+  { path: '/ucretsiz-oyunlar', changefreq: 'daily', priority: '0.88', lastmod: '2026-12-25', ...PAGE_SEO.freeGames },
+  { path: '/indirimler', changefreq: 'daily', priority: '0.85', lastmod: '2026-12-25', ...PAGE_SEO.deals },
+  { path: '/araclar', changefreq: 'daily', priority: '0.95', lastmod: TOOL_SITEMAP_LASTMOD, ...PAGE_SEO.tools },
+  { path: PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-24', ...PLAY_SEO },
+  { path: '/hakkimizda', changefreq: 'weekly', priority: '0.85', lastmod: '2026-12-25', ...PAGE_SEO.about },
   { path: '/iletisim', changefreq: 'monthly', priority: '0.6', ...PAGE_SEO.contact },
   { path: '/kullanim-kosullari', changefreq: 'monthly', priority: '0.5', ...PAGE_SEO.terms },
   { path: '/gizlilik', changefreq: 'monthly', priority: '0.5', ...PAGE_SEO.privacy },
@@ -132,6 +137,23 @@ export function generateComparisonPairs(games) {
   });
 
   return result;
+}
+
+const latestTime = (values) => {
+  const times = values.map((value) => new Date(value).getTime()).filter((time) => !Number.isNaN(time));
+  return times.length ? new Date(Math.max(...times)).toISOString() : '';
+};
+
+/**
+ * Statik sitemap satırları: [{ loc, lastmod }]. gamesLastmod / newsLastmod: en son oyun
+ * güncellemesi ve en son haber yayını (ISO); alınamadıysa boş bırakılır ve o satır tarihsiz yazılır.
+ */
+export function staticSitemapEntries({ gamesLastmod = '', newsLastmod = '' } = {}) {
+  const live = { games: gamesLastmod, news: newsLastmod, all: latestTime([gamesLastmod, newsLastmod]) };
+  return STATIC_SITEMAP_PAGES.map((page) => ({
+    loc: buildSitemapLoc(page.path),
+    lastmod: page.lastmodFrom ? live[page.lastmodFrom] || '' : latestTime([page.lastmod || STATIC_SITEMAP_LASTMOD]),
+  }));
 }
 
 export function buildSitemapLoc(path) {

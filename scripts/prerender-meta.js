@@ -34,6 +34,20 @@ import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js
 import { buildToolJsonLd, buildToolLandingHtml } from '../src/lib/toolServerHtml.js';
 import { getIshAnswerRoutes } from '../src/lib/ishAnswersHtml.js';
 import { buildGamesListHtml, buildHomeNewsHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
+import {
+  buildCategoryHtml,
+  buildGameBreadcrumbHtml,
+  buildGameRelatedHtml,
+  buildHomeSectionsHtml,
+  buildNewsRelatedHtml,
+  buildOtherToolsHtml,
+  buildSiteFooterHtml,
+  buildToolsHubHtml,
+} from '../src/lib/siteLinksHtml.js';
+import { buildStaticPageHtml } from '../src/lib/staticPageHtml.js';
+import { SITE_TOOLS, groupToolsByCategory } from '../src/constants/tools.js';
+import { TOOLS_HUB_FAQS } from '../src/constants/toolLandingCopy.js';
+import { CATEGORY_SEO } from '../src/constants/seo.js';
 import { GAME_PAGE_SELECT, NEWS_PAGE_SELECT, injectPageData } from '../src/lib/pageData.js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
@@ -286,10 +300,10 @@ function listBlock(heading, items, limit) {
     .join('')}</ul>`;
 }
 
-/** Oyun sayfası için crawlable body. */
-function buildGameBody(game) {
+/** Oyun sayfası için crawlable body. related: { games, posts } — benzer oyun ve haber linkleri. */
+function buildGameBody(game, related = {}) {
   // Sayfadaki görünen H1 ile aynı (GameHeader); marka eki yalnız <title>'da kalır.
-  const parts = [`<h1>${escapeHtml(`${game.name} Nasıl Oynanır?`)}</h1>`];
+  const parts = [buildGameBreadcrumbHtml(game), `<h1>${escapeHtml(`${game.name} Nasıl Oynanır?`)}</h1>`];
   if (game.shortDescription) parts.push(`<p>${escapeHtml(game.shortDescription)}</p>`);
   if (game.description) {
     parts.push(`<p>${escapeHtml(stripMarkdown(game.description).slice(0, 600))}</p>`);
@@ -316,13 +330,14 @@ function buildGameBody(game) {
           .join('')
     );
   }
+  parts.push(buildGameRelatedHtml(game, related));
   return parts.filter(Boolean).join('\n');
 }
 
 /** Haber sayfası için crawlable body. */
-function buildNewsBody(post) {
+function buildNewsBody(post, posts = []) {
   // Haberin tam metni (başlıklar, listeler, linkler) — botlar JS'siz okur
-  return buildNewsArticleHtml(post);
+  return buildNewsArticleHtml(post) + buildNewsRelatedHtml(post, posts);
 }
 
 async function fetchDynamicRoutes() {
@@ -332,6 +347,17 @@ async function fetchDynamicRoutes() {
     .from('games')
     .select(GAME_PAGE_SELECT)
     .order('updated_at', { ascending: false });
+
+  const { data: newsRaw } = await supabase
+    .from('news_posts')
+    .select(NEWS_PAGE_SELECT)
+    .eq('is_published', true);
+  // Zamanlanmış (gelecek tarihli) haberlere link verilmez
+  const now = Date.now();
+  const newsPosts = newsRaw || [];
+  const liveNews = newsPosts
+    .filter((post) => !(new Date(post.published_at || post.created_at).getTime() > now))
+    .sort((a, b) => new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at));
 
   const gameRows = new Map((gamesRaw || []).map((row) => [row.slug, row]));
   const games = (gamesRaw || []).filter(isPublishableGame).map(formatGameRow);
@@ -347,7 +373,7 @@ async function fetchDynamicRoutes() {
       image: game.image,
       imageAlt: `${game.name} — Kuralı Ne?`,
       structuredData: buildGameStructuredData(game),
-      bodyHtml: buildGameBody(game),
+      bodyHtml: buildGameBody(game, { games, posts: liveNews }),
       pageData: { kind: 'game', slug: game.slug, row: gameRows.get(game.slug) },
     });
 
@@ -357,21 +383,19 @@ async function fetchDynamicRoutes() {
     }
   });
 
+  const categoryNames = Object.keys(gamesByCategory).sort((a, b) => a.localeCompare(b, 'tr'));
   Object.entries(gamesByCategory).forEach(([category, categoryGames]) => {
     const meta = buildCategorySeoMeta(category, categoryGames);
-    const listHtml = categoryGames
-      .slice(0, 30)
-      .map(
-        (g) =>
-          `<li><a href="/oyun/${escapeHtml(g.slug)}">${escapeHtml(g.name)}</a></li>`
-      )
-      .join('');
     routes.push({
       path: meta.url,
       title: meta.title,
       description: meta.description,
       keywords: meta.keywords,
-      bodyHtml: `<h1>${escapeHtml(headingFromTitle(meta.title))}</h1><ul>${listHtml}</ul>`,
+      bodyHtml: buildCategoryHtml(category, categoryGames, {
+        heading: headingFromTitle(meta.title),
+        description: CATEGORY_SEO[category]?.description || meta.description,
+        categories: categoryNames,
+      }),
     });
   });
 
@@ -390,12 +414,7 @@ async function fetchDynamicRoutes() {
       });
     });
 
-  const { data: newsPosts } = await supabase
-    .from('news_posts')
-    .select(NEWS_PAGE_SELECT)
-    .eq('is_published', true);
-
-  (newsPosts || []).forEach((post) => {
+  newsPosts.forEach((post) => {
     const meta = buildNewsSeoMeta({
       slug: post.slug,
       title: post.title,
@@ -440,16 +459,17 @@ async function fetchDynamicRoutes() {
         createdAt: post.created_at,
         updatedAt: post.updated_at,
       }),
-      bodyHtml: buildNewsBody(post),
+      bodyHtml: buildNewsBody(post, liveNews),
       pageData: { kind: 'news', slug: canonicalNewsSlug(post.slug), row: post },
     });
   });
 
   // Genel gezinme bloğunun altına: ana sayfada son haberler, listelerde tüm oyun ve haber linkleri
   const listHtml = {
-    '/': buildHomeNewsHtml(newsPosts || []),
+    '/': buildHomeSectionsHtml({ categories: categoryNames, tools: SITE_TOOLS }) + buildHomeNewsHtml(newsPosts),
     '/oyunlar': buildGamesListHtml(games),
-    '/haberler': buildNewsListHtml(newsPosts || []),
+    '/haberler': buildNewsListHtml(newsPosts),
+    '/araclar': buildToolsHubHtml(groupToolsByCategory(), TOOLS_HUB_FAQS),
   };
 
   return { routes, listHtml };
@@ -500,7 +520,7 @@ async function main() {
       structuredData: r.structuredData || (tool ? buildToolJsonLd(path) : undefined),
       bodyHtml:
         r.bodyHtml ||
-        `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(description)}</p>${tool ? buildToolLandingHtml(path) : ''}<nav><a href="/oyunlar">Oyunlar</a> · <a href="/haberler">Haberler</a> · <a href="/ucretsiz-oyunlar">Bedava Oyunlar</a> · <a href="/indirimler">İndirimler</a> · <a href="/araclar">Araçlar</a></nav>`,
+        `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(description)}</p>${tool ? buildToolLandingHtml(path) + buildOtherToolsHtml(SITE_TOOLS, path) : ''}${buildStaticPageHtml(path)}`,
     };
   });
 
@@ -514,6 +534,7 @@ async function main() {
   const allRoutes = [...staticRoutes, ...dynamicRoutes];
 
   const seen = new Set();
+  const siteFooter = buildSiteFooterHtml();
   let count = 0;
 
   for (const route of allRoutes) {
@@ -522,7 +543,9 @@ async function main() {
     if (seen.has(key)) continue;
     seen.add(key);
 
-    let html = injectPageData(injectMeta(baseHtml, route), route.pageData);
+    // Alt bilgi linkleri her sayfada: kurumsal sayfalar ve ana bölümler JS'siz de bağlı kalsın
+    const withFooter = { ...route, bodyHtml: `${route.bodyHtml || ''}${siteFooter}` };
+    let html = injectPageData(injectMeta(baseHtml, withFooter), route.pageData);
     if (route.path === '/') html = injectHeroHead(html, heroHead);
     if (route.path === '/araclar/101-yazboz') html = withScorepadManifest(html);
     writeRouteHtml(route.path, html);

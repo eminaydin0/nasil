@@ -4,6 +4,7 @@
  *   /sitemap-news.xml         → tüm yayındaki haberler (kind=news-sitemap)
  *   /sitemap-google-news.xml  → son 48 saatin haberleri, Google News formatı (kind=google-news)
  *   /rss.xml                  → son 30 haber, tam metin (kind=rss)
+ *   /sitemap-static.xml       → sabit sayfalar; ana sayfa ve liste sayfalarının tarihi canlı (kind=static-sitemap)
  *   /sitemap-games.xml        → yayındaki tüm oyunlar (kind=games-sitemap); admin'den eklenen
  *                               oyun deploy beklemeden sitemap'e girer
  */
@@ -13,7 +14,7 @@ import { markdownToHtml } from '../src/lib/newsServerHtml.js';
 import {
   generateComparisonPairs,
   isPublishableGame,
-  STATIC_SITEMAP_LASTMOD,
+  staticSitemapEntries,
   TOOL_SITEMAP_LASTMOD,
 } from '../src/constants/sitemapRoutes.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
@@ -31,7 +32,7 @@ const SUPABASE_ANON_KEY =
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const GOOGLE_NEWS_WINDOW_MS = 48 * 60 * 60 * 1000;
-const KINDS = new Set(['news-sitemap', 'google-news', 'rss', 'games-sitemap', 'sitemap-index']);
+const KINDS = new Set(['news-sitemap', 'google-news', 'rss', 'games-sitemap', 'sitemap-index', 'static-sitemap']);
 
 export function escapeXml(text) {
   return String(text ?? '')
@@ -69,10 +70,14 @@ function publishedAt(post) {
   return post.published_at || post.created_at;
 }
 
+/**
+ * lastmod = yayın tarihi. news_posts.updated_at görüntülenme sayacı artınca da değiştiği için
+ * "içerik değişti" sinyali olarak kullanılamaz; yanlış lastmod Google'ın tarihe güvenini bitirir.
+ */
 export function buildNewsSitemap(posts) {
   const urls = posts
     .map((post) => {
-      const lastmod = iso(post.updated_at || publishedAt(post));
+      const lastmod = iso(publishedAt(post));
       const image = absolute(post.cover_image);
       return [
         '  <url>',
@@ -154,7 +159,7 @@ export function buildRss(posts) {
     })
     .join('\n');
 
-  const lastBuild = posts[0] ? new Date(posts[0].updated_at || publishedAt(posts[0])).toUTCString() : new Date(0).toUTCString();
+  const lastBuild = posts[0] ? new Date(publishedAt(posts[0])).toUTCString() : new Date(0).toUTCString();
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
@@ -211,19 +216,38 @@ function latest(values) {
   return times.length ? new Date(Math.max(...times)).toISOString() : '';
 }
 
+const gamesLastmodOf = (games) => latest((games || []).map((game) => game.updated_at || game.created_at));
+const newsLastmodOf = (posts) => latest((posts || []).map(publishedAt));
+
+/** Sabit sayfalar. Ana sayfa, /oyunlar ve /haberler tarihi son oyun/haberden gelir; veri yoksa tarihsiz. */
+export function buildStaticSitemap({ games = null, posts = null } = {}) {
+  const urls = staticSitemapEntries({ gamesLastmod: gamesLastmodOf(games), newsLastmod: newsLastmodOf(posts) })
+    .map(({ loc, lastmod }) =>
+      ['  <url>', `    <loc>${escapeXml(loc)}</loc>`, lastmod ? `    <lastmod>${lastmod}</lastmod>` : '', '  </url>']
+        .filter(Boolean)
+        .join('\n')
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>`;
+}
+
 /**
  * Sitemap dizini. Haberde yayın tarihi kullanılır: news_posts.updated_at her görüntülenmede
  * de değiştiği için "yeni haber var" sinyali olarak güvenilmez.
  * Veri alınamazsa (null) ilgili satır lastmod'suz yazılır; dizin yine de tam kalır.
  */
 export function buildSitemapIndex({ games = null, posts = null } = {}) {
-  const gamesLastmod = latest((games || []).map((game) => game.updated_at || game.created_at));
-  const newsLastmod = latest((posts || []).map(publishedAt));
+  const gamesLastmod = gamesLastmodOf(games);
+  const newsLastmod = newsLastmodOf(posts);
+  const staticLastmod = latest(staticSitemapEntries({ gamesLastmod, newsLastmod }).map((entry) => entry.lastmod));
   const hasComparisons = generateComparisonPairs(games || []).some(({ gameA, gameB }) =>
     isIndexableComparison(gameA, gameB)
   );
   const files = [
-    ['sitemap-static.xml', iso(STATIC_SITEMAP_LASTMOD)],
+    ['sitemap-static.xml', staticLastmod],
     ['sitemap-tools.xml', iso(TOOL_SITEMAP_LASTMOD)],
     ['sitemap-games.xml', gamesLastmod],
     ['sitemap-news.xml', newsLastmod],
@@ -289,10 +313,11 @@ export default async function handler(req, res) {
 
   try {
     let body;
-    if (kind === 'sitemap-index') {
+    if (kind === 'sitemap-index' || kind === 'static-sitemap') {
       const [games, posts] = await Promise.allSettled([fetchPublishableGames(), fetchPublishedNews(kind)]);
-      [games, posts].filter((r) => r.reason).forEach((r) => console.error('[api/feeds] sitemap-index', r.reason));
-      body = buildSitemapIndex({ games: games.value, posts: posts.value });
+      [games, posts].filter((r) => r.reason).forEach((r) => console.error(`[api/feeds] ${kind}`, r.reason));
+      const data = { games: games.value, posts: posts.value };
+      body = kind === 'sitemap-index' ? buildSitemapIndex(data) : buildStaticSitemap(data);
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
       res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');

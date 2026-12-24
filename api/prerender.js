@@ -3,7 +3,7 @@
  * Destek: news | game | category | compare
  */
 import { createClient } from '@supabase/supabase-js';
-import { getGameSeoHeadline } from '../src/constants/seo.js';
+import { CATEGORY_SEO, getGameSeoHeadline } from '../src/constants/seo.js';
 import { absoluteCover } from '../src/lib/coverImage.js';
 import {
   categoryDescription,
@@ -23,6 +23,13 @@ import { findSlugAlias, gamePath } from '../src/utils/gameSlugAlias.js';
 import { buildNewsStructuredData } from '../src/lib/seoEngine.js';
 import { GAME_PAGE_SELECT, NEWS_PAGE_SELECT, injectPageData } from '../src/lib/pageData.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
+import {
+  buildCategoryHtml,
+  buildGameBreadcrumbHtml,
+  buildGameRelatedHtml,
+  buildNewsRelatedHtml,
+  buildSiteFooterHtml,
+} from '../src/lib/siteLinksHtml.js';
 
 const SITE_URL = 'https://kuraline.xyz';
 const SUPABASE_URL =
@@ -135,7 +142,7 @@ function injectMeta(
 
   const bodySnippet = `<div id="prerender-content">${
     bodyHtml || `<h1>${escapeHtml(headingFromTitle(title))}</h1><p>${escapeHtml(desc)}</p>`
-  }</div>`;
+  }${buildSiteFooterHtml()}</div>`;
   return replaceRootContent(out, bodySnippet);
 }
 
@@ -199,6 +206,15 @@ async function resolveNews(slug) {
 
   if (error || !data) return null;
 
+  // "İlgili haberler" linkleri; alınamazsa haber yine tam metniyle çıkar
+  const { data: recent } = await supabase
+    .from('news_posts')
+    .select('slug, title, published_at, created_at')
+    .eq('is_published', true)
+    .lte('published_at', new Date().toISOString())
+    .order('published_at', { ascending: false })
+    .limit(60);
+
   return {
     title: data.seo_title || data.title,
     description: truncate(data.seo_description || data.excerpt || data.title),
@@ -210,7 +226,7 @@ async function resolveNews(slug) {
     type: 'article',
     publishedTime: data.published_at || data.created_at,
     modifiedTime: data.updated_at || data.published_at || data.created_at,
-    bodyHtml: buildNewsArticleHtml(data),
+    bodyHtml: buildNewsArticleHtml(data) + buildNewsRelatedHtml(data, recent || []),
     pageData: { kind: 'news', slug: canonical, row: data },
     structuredData: buildNewsStructuredData({
       slug: canonical,
@@ -252,11 +268,32 @@ async function resolveGame(slug) {
   if (error || !data) return null;
 
   const title = getGameSeoHeadline(data.name, data.category, data);
+  const description = gameDescription(data);
+
+  // Statik dosyası olmayan (deploy'dan sonra eklenen) oyun: içerik haritası ve benzer oyun linkleri
+  const [{ data: siblings }, { data: news }] = await Promise.all([
+    supabase.from('games').select('slug, name, category, short_description').eq('category', data.category || '').limit(200),
+    supabase
+      .from('news_posts')
+      .select('slug, title, related_game_id, published_at')
+      .eq('is_published', true)
+      .eq('related_game_id', data.id)
+      .lte('published_at', new Date().toISOString())
+      .order('published_at', { ascending: false })
+      .limit(5),
+  ]);
+  const bodyHtml = [
+    buildGameBreadcrumbHtml(data),
+    `<h1>${escapeHtml(`${data.name} Nasıl Oynanır?`)}</h1>`,
+    `<p>${escapeHtml(data.short_description || description)}</p>`,
+    buildGameRelatedHtml(data, { games: (siblings || []).filter(isPublishableGame), posts: news || [] }),
+  ].join('');
 
   return {
     title,
+    bodyHtml,
     robots: isPublishableGame(data) ? undefined : 'noindex, follow',
-    description: gameDescription(data),
+    description,
     keywords: `${data.name} kuralı ne, ${data.name} kuralları, ${data.name} nasıl oynanır, ${data.category || ''}, kuralı ne`.replace(/,\s*,/g, ','),
     image: absoluteCover(data),
     canonical: `${SITE_URL}/oyun/${data.slug}`,
@@ -291,9 +328,10 @@ async function resolveCategory(name) {
 
   const { data: games } = await supabase
     .from('games')
-    .select('name, short_description, image')
+    .select('slug, name, short_description, image, players')
     .eq('category', resolved)
-    .limit(8);
+    .limit(200);
+  const listed = (games || []).filter(isPublishableGame);
 
   const title = categoryTitle(resolved);
   const description = categoryDescription(resolved, games || []);
@@ -301,6 +339,10 @@ async function resolveCategory(name) {
   return {
     title,
     description,
+    bodyHtml: buildCategoryHtml(resolved, listed, {
+      heading: headingFromTitle(title),
+      description: CATEGORY_SEO[resolved]?.description || description,
+    }),
     keywords: `${resolved}, ${resolved} oyunları, nasıl oynanır, kuralı ne, oyun rehberi`,
     image: games?.[0]?.image || null,
     canonical: `${SITE_URL}/kategori/${canonical}`,

@@ -4,7 +4,6 @@ import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import {
   STATIC_SITEMAP_PAGES,
-  STATIC_SITEMAP_LASTMOD,
   TOOL_SITEMAP_LASTMOD,
   getToolSitemapPages,
   isPublishableGame,
@@ -43,7 +42,7 @@ const DYNAMIC_SITEMAP_FILES = ['sitemap-categories.xml'];
 
 // Bu sitemap'ler statik dosya değil: /api/feeds her istekte veritabanından üretir (vercel.json rewrite).
 // Vercel statik dosyayı rewrite'tan önce sunar; public/ altında kalan eski kopya canlı listeyi gizler.
-const LIVE_SITEMAPS = ['sitemap.xml', 'sitemap-news.xml', 'sitemap-google-news.xml', 'sitemap-games.xml'];
+const LIVE_SITEMAPS = ['sitemap.xml', 'sitemap-static.xml', 'sitemap-news.xml', 'sitemap-google-news.xml', 'sitemap-games.xml'];
 
 function removeStaleLiveSitemaps() {
   for (const file of LIVE_SITEMAPS) fs.rmSync(path.join(publicDir, file), { force: true });
@@ -85,13 +84,7 @@ function toolEntries(toolPages) {
 
 function writeStaticOnlySitemaps() {
   const toolPages = getToolSitemapPages();
-  const staticEntries = STATIC_SITEMAP_PAGES.map((page) =>
-    urlEntry({
-      loc: buildSitemapLoc(page.path),
-      lastmod: STATIC_SITEMAP_LASTMOD,
-    })
-  );
-  writeSitemap('sitemap-static.xml', wrapUrlset(staticEntries));
+  // sitemap-static.xml yazılmıyor: /api/feeds canlı üretir (bkz. LIVE_SITEMAPS)
   writeSitemap('sitemap-tools.xml', wrapUrlset(toolEntries(toolPages)));
 
   // DB düşerse önceki iyi sitemap'leri SİLME — boş dosya yazmak Google keşfini bozar
@@ -103,7 +96,7 @@ function writeStaticOnlySitemaps() {
     }
   }
 
-  console.log(`✅ Statik sitemap (${staticEntries.length} URL) — dinamik veri alınamadı`);
+  console.log('✅ Araç sitemap yazıldı — dinamik veri alınamadı');
 }
 
 function escapeXml(text) {
@@ -250,14 +243,9 @@ async function generateSitemap() {
   );
   console.log(`✅ ${comparisons.length} karşılaştırma (indexlenebilir)`);
 
-  const staticEntries = STATIC_SITEMAP_PAGES.map((page) =>
-    urlEntry({
-      loc: buildSitemapLoc(page.path),
-      lastmod: STATIC_SITEMAP_LASTMOD,
-    })
-  );
+  // sitemap-static.xml yazılmıyor: /api/feeds canlı üretir (bkz. LIVE_SITEMAPS); sayım için.
+  const staticEntries = STATIC_SITEMAP_PAGES;
   const toolSitemapEntries = toolEntries(toolPages);
-  writeSitemap('sitemap-static.xml', wrapUrlset(staticEntries));
   writeSitemap('sitemap-tools.xml', wrapUrlset(toolSitemapEntries));
 
   // ── Oyunlar ──
@@ -299,7 +287,7 @@ async function generateSitemap() {
     if (cover && !ok) report.dropped.push(`haber ${post.title} — ${cover}`);
     newsEntries.push(urlEntry({
       loc: `${SITEMAP_BASE_URL}/haberler/${encodeURIComponent(slug)}`,
-      lastmod: toLastmod(post.updated_at || post.published_at || post.created_at),
+      lastmod: toLastmod(post.published_at || post.created_at),
       image: ok ? sitemapImage(cover, post.title) : null,
     }));
   }

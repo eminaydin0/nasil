@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { INDEXNOW_KEY, ownUrls, submitToIndexNow } from '../server/indexNow.js';
-import { buildSitemapIndex } from '../api/feeds.js';
+import { buildNewsSitemap, buildSitemapIndex, buildStaticSitemap } from '../api/feeds.js';
 import { buildGamesListHtml, buildHomeNewsHtml, buildNewsListHtml } from '../src/lib/listServerHtml.js';
 
 test('anahtar dosyası public altında ve içeriği anahtarla aynı', () => {
@@ -78,5 +78,28 @@ test('sitemap dizini haberde yayın tarihini yazar, veri yoksa tarihsiz ama tam 
   assert.match(xml, /sitemap-games\.xml<\/loc>\n {4}<lastmod>2026-12-13T/);
   const empty = buildSitemapIndex();
   assert.equal(empty.match(/<loc>/g).length, 6);
+  // statik ve araç sitemap'i veri olmadan da tarihli: elle yazılan tarihler
   assert.equal(empty.match(/<lastmod>/g).length, 2);
+});
+
+test('haber sitemap\'i görüntülenmeyle değişen updated_at yerine yayın tarihini yazar', () => {
+  const xml = buildNewsSitemap([
+    { slug: 'haber', title: 'Haber', published_at: '2026-12-15T00:00:00Z', updated_at: '2026-12-18T00:00:00Z' },
+  ]);
+  assert.match(xml, /<lastmod>2026-12-15T/);
+  assert.doesNotMatch(xml, /2026-12-18/);
+});
+
+test('statik sitemap: liste sayfaları canlı tarihi alır, veri yoksa tarihsiz kalır', () => {
+  const xml = buildStaticSitemap({
+    games: [{ updated_at: '2026-12-23T00:00:00Z' }],
+    posts: [{ published_at: '2026-12-15T00:00:00Z' }],
+  });
+  assert.match(xml, /kuraline\.xyz\/<\/loc>\n {4}<lastmod>2026-12-23T/);
+  assert.match(xml, /\/oyunlar<\/loc>\n {4}<lastmod>2026-12-23T/);
+  assert.match(xml, /\/haberler<\/loc>\n {4}<lastmod>2026-12-15T/);
+  assert.match(xml, /\/gizlilik<\/loc>\n {4}<lastmod>2026-10-31T/);
+  const empty = buildStaticSitemap();
+  assert.equal(empty.match(/<loc>/g).length, 13);
+  assert.doesNotMatch(empty, /kuraline\.xyz\/<\/loc>\n {4}<lastmod>/);
 });
