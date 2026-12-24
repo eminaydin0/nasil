@@ -21,6 +21,22 @@ export function needsGeneratedCover(url) {
   return isUnsplashUrl(value) || isSharedPexelsUrl(value) || isBundledGameImage(value);
 }
 
+/** Kendi barındırdığımız görsel: site içi yol, kuraline.xyz ya da Supabase depomuz. */
+export function isOwnImage(url) {
+  const value = String(url || '').trim();
+  if (!value) return false;
+  if (value.startsWith('/') && !value.startsWith('//')) return true;
+  return /^https?:\/\/(www\.)?kuraline\.xyz\//i.test(value) || /^https?:\/\/[a-z0-9]+\.supabase\.co\/storage\//i.test(value);
+}
+
+/** Haberin kapağı kullanılamıyorsa paylaşım kartı için üretilen görsel. */
+export function generatedNewsCoverPath(post) {
+  const params = new URLSearchParams();
+  params.set('name', String(post?.title || 'Oyun Haberleri').trim());
+  params.set('category', String(post?.category || 'Oyun Haberleri'));
+  return `/api/og?${params.toString()}`;
+}
+
 export function needsWebpReupload(url) {
   return /\.(jfif|avif)(?:$|\?|#)/i.test(String(url || ''));
 }

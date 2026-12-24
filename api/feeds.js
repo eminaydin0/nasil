@@ -18,7 +18,7 @@ import {
   TOOL_SITEMAP_LASTMOD,
 } from '../src/constants/sitemapRoutes.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
-import { absoluteCover } from '../src/lib/coverImage.js';
+import { absoluteCover, isOwnImage } from '../src/lib/coverImage.js';
 import { gameDescription, gameTitle } from '../src/lib/seoMeta.js';
 
 const SITE_URL = 'https://kuraline.xyz';
@@ -55,6 +55,15 @@ function iso(value) {
   return Number.isNaN(date.getTime()) ? '' : date.toISOString();
 }
 
+/**
+ * Görsel sitemap'ine yalnız kendi barındırdığımız görseller girer. Başka sitedeki görseli
+ * bildirmek bize bir şey kazandırmaz; adres kırılınca da Search Console hatası olur.
+ */
+function ownImage(url) {
+  const value = absolute(url);
+  return isOwnImage(value) ? value : '';
+}
+
 function absolute(url) {
   const value = String(url || '').trim();
   if (!value) return '';
@@ -78,7 +87,7 @@ export function buildNewsSitemap(posts) {
   const urls = posts
     .map((post) => {
       const lastmod = iso(publishedAt(post));
-      const image = absolute(post.cover_image);
+      const image = ownImage(post.cover_image);
       return [
         '  <url>',
         `    <loc>${escapeXml(postUrl(post))}</loc>`,
@@ -189,7 +198,7 @@ export function buildGamesSitemap(games) {
   const urls = games
     .map((game) => {
       const lastmod = iso(game.updated_at || game.created_at);
-      const image = absolute(absoluteCover(game));
+      const image = ownImage(absoluteCover(game));
       return [
         '  <url>',
         `    <loc>${escapeXml(`${SITE_URL}/oyun/${encodeURIComponent(game.slug)}`)}</loc>`,

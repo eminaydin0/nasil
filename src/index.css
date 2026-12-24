@@ -8948,6 +8948,14 @@ body.home-night-body .comment-rule-select option {
   text-wrap: balance;
 }
 
+.gd-hero-question {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--gd-ink);
+}
+
 .gd-hero-lede {
   margin: 0;
   max-width: 56ch;

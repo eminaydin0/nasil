@@ -29,7 +29,7 @@ import {
   buildNewsStructuredData,
 } from '../src/lib/seoEngine.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
-import { headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
+import { gameQuickAnswer, gameRuleQuestion, headingFromTitle, stripHomeOnlySchemas } from '../src/lib/seoMeta.js';
 import { buildNewsArticleHtml, jsonLdScript } from '../src/lib/newsServerHtml.js';
 import { buildToolJsonLd, buildToolLandingHtml } from '../src/lib/toolServerHtml.js';
 import { getIshAnswerRoutes } from '../src/lib/ishAnswersHtml.js';
@@ -48,6 +48,7 @@ import { buildStaticPageHtml } from '../src/lib/staticPageHtml.js';
 import { SITE_TOOLS, groupToolsByCategory } from '../src/constants/tools.js';
 import { TOOLS_HUB_FAQS } from '../src/constants/toolLandingCopy.js';
 import { CATEGORY_SEO } from '../src/constants/seo.js';
+import { absoluteCover, generatedCoverPath, generatedNewsCoverPath, isOwnImage } from '../src/lib/coverImage.js';
 import { GAME_PAGE_SELECT, NEWS_PAGE_SELECT, injectPageData } from '../src/lib/pageData.js';
 import { canonicalNewsSlug } from '../src/constants/newsSlugRedirects.js';
 import { supabase, USING_FALLBACK_CREDENTIALS } from './supabase-build.js';
@@ -244,6 +245,41 @@ function injectMeta(
   return out;
 }
 
+const SHARE_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+const shareImageChecks = new Map();
+const replacedCovers = [];
+
+/**
+ * Başka sitede duran kapak paylaşım kartında kullanılabilir mi: 200 dönmeli, jpeg/png/webp/gif
+ * olmalı (SVG'yi sosyal ağlar göstermez) ve 5 MB'ı geçmemeli. Kendi görsellerimiz denetlenmez.
+ */
+async function shareImageUsable(url) {
+  if (!url || isOwnImage(url)) return true;
+  if (!shareImageChecks.has(url)) {
+    shareImageChecks.set(
+      url,
+      (async () => {
+        try {
+          // Paylaşım botu kimliğiyle: bazı siteler tarayıcıya görseli verir, bota 403 döner
+          const headers = { 'User-Agent': 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)' };
+          let res = await fetch(url, { method: 'HEAD', headers, redirect: 'follow', signal: AbortSignal.timeout(10000) });
+          if (!res.ok) {
+            res = await fetch(url, { headers: { ...headers, Range: 'bytes=0-0' }, redirect: 'follow', signal: AbortSignal.timeout(10000) });
+          }
+          if (!res.ok) return false;
+          const type = res.headers.get('content-type') || '';
+          const range = res.headers.get('content-range');
+          const size = Number(range ? range.split('/')[1] : res.headers.get('content-length')) || 0;
+          return /^image\/(jpeg|png|webp|gif)/i.test(type) && size <= SHARE_IMAGE_MAX_BYTES;
+        } catch {
+          return false;
+        }
+      })()
+    );
+  }
+  return shareImageChecks.get(url);
+}
+
 function writeRouteHtml(routePath, html) {
   if (routePath === '/') {
     fs.writeFileSync(indexPath, html, 'utf8');
@@ -304,7 +340,11 @@ function listBlock(heading, items, limit) {
 function buildGameBody(game, related = {}) {
   // Sayfadaki görünen H1 ile aynı (GameHeader); marka eki yalnız <title>'da kalır.
   const parts = [buildGameBreadcrumbHtml(game), `<h1>${escapeHtml(`${game.name} Nasıl Oynanır?`)}</h1>`];
-  if (game.shortDescription) parts.push(`<p>${escapeHtml(game.shortDescription)}</p>`);
+  // Sayfanın başındaki soru ve kısa cevap (GameHeader ile aynı metin)
+  const question = gameRuleQuestion(game);
+  const answer = gameQuickAnswer(game);
+  if (answer && question) parts.push(`<h2>${escapeHtml(question)}</h2>`);
+  if (answer) parts.push(`<p>${escapeHtml(answer)}</p>`);
   if (game.description) {
     parts.push(`<p>${escapeHtml(stripMarkdown(game.description).slice(0, 600))}</p>`);
   }
@@ -363,6 +403,24 @@ async function fetchDynamicRoutes() {
   const games = (gamesRaw || []).filter(isPublishableGame).map(formatGameRow);
   const gamesByCategory = {};
 
+  // Kırık, SVG ya da aşırı büyük dış kapak: statik HTML'de (og:image, şema) üretilen kapak kullanılır.
+  // Veritabanındaki adres değişmez; sayfa kendi görselini göstermeye devam eder.
+  await Promise.all(
+    games.map(async (game) => {
+      if (await shareImageUsable(game.image)) return;
+      replacedCovers.push(`oyun ${game.slug}: ${game.image}`);
+      game.image = generatedCoverPath(game);
+    })
+  );
+  const newsShareImage = new Map();
+  await Promise.all(
+    newsPosts.map(async (post) => {
+      if (await shareImageUsable(post.cover_image)) return;
+      replacedCovers.push(`haber ${post.slug}: ${post.cover_image}`);
+      newsShareImage.set(post.slug, generatedNewsCoverPath(post));
+    })
+  );
+
   games.forEach((game) => {
     const meta = buildGameSeoMeta(game);
     routes.push({
@@ -370,7 +428,7 @@ async function fetchDynamicRoutes() {
       title: meta.title,
       description: meta.description,
       keywords: meta.keywords,
-      image: game.image,
+      image: absoluteCover(game),
       imageAlt: `${game.name} — Kuralı Ne?`,
       structuredData: buildGameStructuredData(game),
       bodyHtml: buildGameBody(game, { games, posts: liveNews }),
@@ -414,7 +472,9 @@ async function fetchDynamicRoutes() {
       });
     });
 
-  newsPosts.forEach((post) => {
+  newsPosts.forEach((row) => {
+    // Kapağı kullanılamayan haber: meta, şema ve gövdede üretilen kart; gömülü kayıt (row) aynı kalır
+    const post = newsShareImage.has(row.slug) ? { ...row, cover_image: newsShareImage.get(row.slug) } : row;
     const meta = buildNewsSeoMeta({
       slug: post.slug,
       title: post.title,
@@ -460,7 +520,7 @@ async function fetchDynamicRoutes() {
         updatedAt: post.updated_at,
       }),
       bodyHtml: buildNewsBody(post, liveNews),
-      pageData: { kind: 'news', slug: canonicalNewsSlug(post.slug), row: post },
+      pageData: { kind: 'news', slug: canonicalNewsSlug(post.slug), row },
     });
   });
 
@@ -553,6 +613,11 @@ async function main() {
   }
 
   write404Page(baseHtml);
+
+  if (replacedCovers.length) {
+    console.warn(`⚠️  ${replacedCovers.length} dış kapak kullanılamıyor, paylaşım kartında üretilen kapak yazıldı:`);
+    replacedCovers.forEach((line) => console.warn(`   - ${line}`));
+  }
 
   console.log(
     `✅ ${count} route prerender edildi (${staticRoutes.length} statik + ${dynamicRoutes.length} dinamik) — ${SITE_CONFIG.url}`

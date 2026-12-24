@@ -11,6 +11,8 @@ import {
   comparisonDescription,
   comparisonTitle,
   gameDescription,
+  gameQuickAnswer,
+  gameRuleQuestion,
   withBrand,
   stripHomeOnlySchemas,
   headingFromTitle,
@@ -285,7 +287,8 @@ async function resolveGame(slug) {
   const bodyHtml = [
     buildGameBreadcrumbHtml(data),
     `<h1>${escapeHtml(`${data.name} Nasıl Oynanır?`)}</h1>`,
-    `<p>${escapeHtml(data.short_description || description)}</p>`,
+    gameRuleQuestion(data) ? `<h2>${escapeHtml(gameRuleQuestion(data))}</h2>` : '',
+    `<p>${escapeHtml(gameQuickAnswer(data) || description)}</p>`,
     buildGameRelatedHtml(data, { games: (siblings || []).filter(isPublishableGame), posts: news || [] }),
   ].join('');
 

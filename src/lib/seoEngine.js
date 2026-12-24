@@ -254,12 +254,12 @@ function generateAutoFaqs(game) {
 
   const faqs = [
     {
-      question: `${g.name} kuralı ne`,
+      question: `${g.name} kuralı ne?`,
       answer: g.shortDescription
-        ? `${g.name} kuralı ne: ${truncateText(g.shortDescription, 220, '…')}`
+        ? `${truncateText(g.shortDescription, 220, '…')}${g.rules?.length ? ` ${g.name} ${g.rules.length} kuralla oynanır; hepsi bu sayfada sırayla anlatılır.` : ''}`
         : g.rules?.length
-          ? `${g.name} kuralı ne, ${g.rules.length} adımda anlatılır. İlk adım: ${truncateText(g.rules[0], 160, '…')}`
-          : `${g.name} kuralı ne sorusunun yanıtı bu sayfada: kurallar, oyuncu sayısı ve ipuçları bir arada.`,
+          ? `${g.name} ${g.rules.length} kuralla oynanır. İlk kural: ${truncateText(g.rules[0], 160, '…')}`
+          : `${g.name} kuralları, oyuncu sayısı ve ipuçları bu sayfada bir arada.`,
       source: 'auto-query',
     },
   ];

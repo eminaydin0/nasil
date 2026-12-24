@@ -24,7 +24,8 @@ import { supabase } from '../scripts/supabase-build.js';
 
 function assertTitle(title, label) {
   assert.ok(title.length <= TITLE_LIMIT, `${label} ${title.length}: ${title}`);
-  assert.ok(title.endsWith(`| ${BRAND}`), `${label} markasız: ${title}`);
+  // Fiziksel oyun başlığında marka sorunun kendisidir ("Okey Kuralı Ne? …"), sonda ayrıca yazılmaz
+  assert.ok(title.includes(BRAND), `${label} markasız: ${title}`);
 }
 
 function assertDescription(description, label) {
@@ -36,7 +37,7 @@ function assertDescription(description, label) {
 
 test('masa oyunu tam şablonu kullanır', () => {
   const title = gameTitle({ name: '101 Okey', category: 'Masa Oyunları' });
-  assert.equal(title, '101 Okey Nasıl Oynanır? Kuralları ve Puanlama | Kuralı Ne');
+  assert.equal(title, '101 Okey Kuralı Ne? Nasıl Oynanır, Kuralları');
   assertTitle(title, '101');
 });
 
@@ -122,8 +123,8 @@ test('oyuncu sayısı doğal cümleye çevrilir', () => {
 });
 
 test('oyuncu sayısı bilinen fiziksel oyunun başlığında "Kaç Kişiyle" var, saklambaçın kendi başlığı var', () => {
-  assert.equal(gameTitle({ name: 'Pişti', category: 'Kağıt Oyunları', players: '2-4 kişi' }), 'Pişti Nasıl Oynanır? Kaç Kişiyle, Kuralları | Kuralı Ne');
-  assert.equal(gameTitle({ slug: 'saklambac', name: 'Saklambaç', category: 'Geleneksel Oyunlar' }), 'Saklambaç Kaç Kişiyle Oynanır? Kuralları | Kuralı Ne');
+  assert.equal(gameTitle({ name: 'Pişti', category: 'Kağıt Oyunları', players: '2-4 kişi' }), 'Pişti Kuralı Ne? Nasıl Oynanır, Kaç Kişiyle');
+  assert.equal(gameTitle({ slug: 'saklambac', name: 'Saklambaç', category: 'Geleneksel Oyunlar' }), 'Saklambaç Kuralı Ne? Kaç Kişiyle Oynanır, Nasıl Oynanır');
   assert.equal(gameTitle({ name: 'Valorant', category: 'PC Oyunları', players: '10' }), 'Valorant Rehberi: Nasıl Oynanır, İpuçları | Kuralı Ne');
 });
 
@@ -164,7 +165,7 @@ test('yayındaki oyunlarda başlık ve açıklama çakışmaz', async () => {
   for (const game of games) {
     const title = gameTitle(game);
     const description = gameDescription(game);
-    if (title.length > TITLE_LIMIT || !title.endsWith(`| ${BRAND}`)) {
+    if (title.length > TITLE_LIMIT || !title.includes(BRAND)) {
       problems.push(`başlık: ${game.slug} (${title.length}) ${title}`);
     }
     if (description.length < DESC_MIN || description.length > DESC_MAX) {
@@ -182,7 +183,7 @@ test('yayındaki oyunlarda başlık ve açıklama çakışmaz', async () => {
     const title = comparisonTitle(gameA, gameB);
     const description = comparisonDescription(gameA, gameB);
     const key = `${gameA.slug}|${gameB.slug}`;
-    if (title.length > TITLE_LIMIT || !title.endsWith(`| ${BRAND}`)) {
+    if (title.length > TITLE_LIMIT || !title.includes(BRAND)) {
       problems.push(`karşılaştırma başlık: ${key} (${title.length}) ${title}`);
     }
     if (description.length < DESC_MIN || description.length > DESC_MAX) {

@@ -6,7 +6,8 @@ const urlsToCache = [
   '/index.html',
   '/manifest.json',
   '/logo.png',
-  '/favicon.png',
+  '/favicon.ico',
+  '/favicon-96.png',
   '/icon-192.png',
   '/icon-512.png',
 ];

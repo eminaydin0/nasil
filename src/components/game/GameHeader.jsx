@@ -5,6 +5,7 @@ import SocialShare from './SocialShare';
 import { getToolsForGame } from '../../constants/gameTools';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 import { coverSrc } from '../../lib/coverImage';
+import { gameQuickAnswer, gameRuleQuestion } from '../../lib/seoMeta';
 
 export default function GameHeader({ game, viewCount, selectedImage, setSelectedImage }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -14,12 +15,9 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
   const cover = coverSrc(game, 1200) || CARD_FALLBACK_IMAGE;
   const extras = (game.gallery || []).filter((img) => img && img !== game.image);
   const allImages = [cover, ...extras];
-  const rules = Array.isArray(game.rules) ? game.rules : [];
-  const answer = [game.shortDescription, game.players ? `Oyuncu sayısı: ${game.players}.` : '', rules[0] || '']
-    .map((part) => String(part || '').replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
-    .slice(0, 3)
-    .join(' ');
+  // İnsanların aradığı soru ve kısa cevabı sayfanın başında: "Körebe kuralı ne?"
+  const question = gameRuleQuestion(game);
+  const answer = gameQuickAnswer(game);
   const currentImage = selectedImage || cover;
   const currentIndex = allImages.indexOf(currentImage) >= 0 ? allImages.indexOf(currentImage) : 0;
   const views = Number(viewCount) || 0;
@@ -69,6 +67,7 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
           </div>
         </div>
         <h1 className="gd-hero-title">{game.name} Nasıl Oynanır?</h1>
+        {answer && question ? <h2 className="gd-hero-question">{question}</h2> : null}
         {answer ? <p className="game-answer gd-hero-lede">{answer}</p> : null}
 
         {relatedTools.length > 0 && (

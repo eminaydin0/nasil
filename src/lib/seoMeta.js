@@ -83,8 +83,11 @@ export function headingFromTitle(title) {
  * Search Console'a göre oyuna özel başlık: aranan soru başlıkta dursun.
  * saklambac: "saklambaç kaç kişiyle oynanır" ve türevleri 3 ayda ~1.250 gösterim, 9-10. sıra (Aralık 2026).
  */
+const RULE_QUESTION = `${BRAND}?`;
+
 const GAME_TITLES = {
-  saklambac: 'Saklambaç Kaç Kişiyle Oynanır? Kuralları',
+  // "Kuralı ne" kalıbı başta; gösterimi getiren "kaç kişiyle oynanır" ifadesi bitişik kalır
+  saklambac: 'Saklambaç Kuralı Ne? Kaç Kişiyle Oynanır, Nasıl Oynanır',
 };
 
 /**
@@ -123,15 +126,36 @@ export function gameTitle(game) {
       shrinkName(name, ` Rehberi${BRAND_TAIL}`),
     ]);
   }
-  // Oyuncu sayısı biliniyorsa en çok aranan iki soru başlıkta: nasıl oynanır, kaç kişiyle
+  // Başlık insanların yazdığı sırayla başlar: "Okey kuralı ne". Marka adı aynı ifade olduğu için
+  // sona ayrıca "| Kuralı Ne" eklenmez. Ardından en çok aranan iki soru: nasıl oynanır, kaç kişiyle.
   const players = playerAnswer(name, game?.players);
   return pickStep([
-    players ? `${name} Nasıl Oynanır? Kaç Kişiyle, Kuralları${BRAND_TAIL}` : `${name} Nasıl Oynanır? Kuralları ve Puanlama${BRAND_TAIL}`,
-    players ? `${name} Nasıl Oynanır? Kaç Kişiyle Oynanır?${BRAND_TAIL}` : '',
-    `${name} Nasıl Oynanır? Kuralları${BRAND_TAIL}`,
-    `${name} Nasıl Oynanır?${BRAND_TAIL}`,
-    shrinkName(name, ` Nasıl Oynanır?${BRAND_TAIL}`),
+    players ? `${name} ${RULE_QUESTION} Nasıl Oynanır, Kaç Kişiyle` : `${name} ${RULE_QUESTION} Nasıl Oynanır, Kuralları`,
+    `${name} ${RULE_QUESTION} Nasıl Oynanır`,
+    `${name} ${RULE_QUESTION}`,
+    shrinkName(name, ` ${RULE_QUESTION}`),
   ]);
+}
+
+/** Fiziksel oyun sayfasının başındaki soru başlığı: "Körebe kuralı ne?" Dijital oyunda boş. */
+export function gameRuleQuestion(game) {
+  const name = clean(game?.name);
+  if (!name || isDigitalGameCategory(game?.category)) return '';
+  return `${name} kuralı ne?`;
+}
+
+/**
+ * O sorunun kısa cevabı: kısa tanım, oyuncu sayısı ve ilk kural. Sayfanın başında (GameHeader)
+ * ve statik HTML'de aynı metin kullanılır.
+ */
+export function gameQuickAnswer(game) {
+  const rules = Array.isArray(game?.rules) ? game.rules : [];
+  const first = typeof rules[0] === 'string' ? rules[0] : rules[0]?.text;
+  const short = game?.shortDescription || game?.short_description;
+  return [short, game?.players ? `Oyuncu sayısı: ${game.players}.` : '', first || '']
+    .map(clean)
+    .filter(Boolean)
+    .join(' ');
 }
 
 export function comparisonTitle(gameA, gameB) {
