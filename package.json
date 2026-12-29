@@ -26,6 +26,7 @@
     "@supabase/supabase-js": "^2.89.0",
     "@vercel/og": "^1.0.3",
     "axios": "^1.13.2",
+    "cannon-es": "^0.20.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^0.562.0",
     "qrcode-generator": "^2.0.4",
@@ -35,7 +36,8 @@
     "react-helmet-async": "^3.0.0",
     "react-hot-toast": "^2.6.0",
     "react-router-dom": "^7.11.0",
-    "sweetalert2": "^11.26.17"
+    "sweetalert2": "^11.26.17",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

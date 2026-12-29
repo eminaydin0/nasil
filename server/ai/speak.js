@@ -9,6 +9,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 import { buildStorySlides, slideSpeech, speechKey } from '../../src/lib/gameStory.js';
+import { clipText } from '../../src/lib/tombalaVoice.js';
 
 const SUPABASE_URL =
   process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || 'https://yjnipjcevnxrzlgfmeci.supabase.co';
@@ -21,6 +22,7 @@ const SUPABASE_ANON_KEY =
 const API = 'https://generativelanguage.googleapis.com/v1beta/models';
 const DEFAULT_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
 const STYLE = 'sıcak, samimi ve net; arkadaşına oyun anlatan biri gibi, acele etmeden';
+const CALLER_STYLE = 'tombala çeken neşeli sunucu gibi; canlı, net ve yüksek sesle';
 const SAMPLE_RATE = 24000;
 const MAX_CHARS = 1200;
 
@@ -49,9 +51,9 @@ export function pcmToWav(pcm, sampleRate = SAMPLE_RATE) {
 }
 
 // Yeni modeller `voice` + `speech_metadata` bekler, eskileri `prebuiltVoiceConfig`.
-const bodies = (text) => [
+const bodies = (text, style) => [
   {
-    contents: [{ role: 'user', parts: [{ text, speech_metadata: { style: STYLE } }] }],
+    contents: [{ role: 'user', parts: [{ text, speech_metadata: { style } }] }],
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: voiceName() } } },
   },
   {
@@ -63,10 +65,10 @@ const bodies = (text) => [
   },
 ];
 
-async function synthesize(apiKey, text) {
+async function synthesize(apiKey, text, style = STYLE) {
   let lastError = 'Ses üretilemedi';
   for (const model of models()) {
-    for (const body of bodies(text)) {
+    for (const body of bodies(text, style)) {
       const res = await fetch(`${API}/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -95,9 +97,27 @@ async function synthesize(apiKey, text) {
   return { error: lastError, status: 502 };
 }
 
-export async function runSpeak({ slug, index, version }) {
+async function answer(apiKey, text, style) {
+  try {
+    const result = await synthesize(apiKey, text, style);
+    if (Buffer.isBuffer(result)) return { status: 200, audio: result };
+    console.error('[AI speak]', result.error);
+    return { status: result.status, error: 'Ses şu an üretilemiyor' };
+  } catch (err) {
+    console.error('[AI speak]', err);
+    return { status: 502, error: 'Ses şu an üretilemiyor' };
+  }
+}
+
+/** clip: tombala anonsu ("n17", "p1"); yoksa slug + index + version ile hikâye kartı. */
+export async function runSpeak({ slug, index, version, clip }) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return { status: 503, error: 'Seslendirme yapılandırılmamış' };
+  if (clip) {
+    // Yalnızca sabit 93 anons: 1-90 ve üç ödül
+    const line = clipText(clip);
+    return line ? answer(apiKey, line, CALLER_STYLE) : { status: 400, error: 'Geçersiz istek' };
+  }
   if (!SUPABASE_ANON_KEY) return { status: 503, error: 'Veritabanı yapılandırılmamış' };
   const i = Number(index);
   if (!/^[a-z0-9-]{1,80}$/.test(String(slug || '')) || !Number.isInteger(i) || i < 0 || i > 60) {
@@ -123,21 +143,13 @@ export async function runSpeak({ slug, index, version }) {
   const text = slideSpeech(slide, data.name).slice(0, MAX_CHARS);
   if (speechKey(text) !== String(version || '')) return { status: 409, error: 'Kart değişmiş' };
 
-  try {
-    const result = await synthesize(apiKey, text);
-    if (Buffer.isBuffer(result)) return { status: 200, audio: result };
-    console.error('[AI speak]', result.error);
-    return { status: result.status, error: 'Ses şu an üretilemiyor' };
-  } catch (err) {
-    console.error('[AI speak]', err);
-    return { status: 502, error: 'Ses şu an üretilemiyor' };
-  }
+  return answer(apiKey, text, STYLE);
 }
 
 /** Vercel fonksiyonu ve yerel geliştirme sunucusu aynı yanıtı yazar. */
 export async function sendSpeak(req, res) {
   const params = new URL(req.url, 'http://x').searchParams;
-  const result = await runSpeak({ slug: params.get('slug'), index: params.get('i'), version: params.get('v') });
+  const result = await runSpeak({ slug: params.get('slug'), index: params.get('i'), version: params.get('v'), clip: params.get('t') });
   res.statusCode = result.status;
   if (result.audio) {
     res.setHeader('Content-Type', 'audio/wav');

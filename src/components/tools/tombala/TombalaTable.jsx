@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { TOMBALA_MAX, cardNumbers, completedRows } from '../../../lib/tombala';
 import { PRIZES, freshPrizes, missingFor, openPrize, playerName } from '../../../lib/tombalaGame';
@@ -7,7 +7,22 @@ import { tint } from '../ui/tint';
 import { readStored, writeStored } from '../ui/storage';
 import { playBeeps, unlockAudio, vibrate } from '../party/useCountdown';
 import TombalaCard from './TombalaCard';
-import { canSpeak, hush, speak } from './speech';
+import { numberClip, numberWords, prizeClip } from '../../../lib/tombalaVoice';
+import { canSpeak, hush, prepareClip, sayClip } from './speech';
+
+// Üç boyutlu küre ayrı pakette; yalnızca oyun ekranı açılınca iner
+const Tombala3D = lazy(() => import('../three/Tombala3D'));
+
+/** WebGL yoksa ya da kullanıcı hareket azaltmayı seçtiyse düz top kalır. */
+function canUse3d() {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 const MARKS_KEY = 'kuraline_tombala_isaret_v2';
 const BOARD = Array.from({ length: TOMBALA_MAX }, (_, i) => i + 1);
@@ -26,7 +41,12 @@ export default function TombalaTable({ table, mine, online, controls, onClaim, o
   const [marks, setMarks] = useState(() => loadMarks(table));
   const [marksGame, setMarksGame] = useState(table.game);
   const [voice, setVoice] = useState(voiceDefault);
+  const [solid, setSolid] = useState(canUse3d);
   const announced = useRef(drawn.length);
+  const sayNumber = (n) => {
+    hush();
+    sayClip(numberClip(n), numberWords(n));
+  };
 
   // Yeni oyunda eski işaretler silinir
   if (marksGame !== table.game) {
@@ -52,17 +72,20 @@ export default function TombalaTable({ table, mine, online, controls, onClaim, o
     if (announced.current === drawn.length) return;
     announced.current = drawn.length;
     if (!drawn.length) return;
-    if (voice) {
-      hush();
-      speak(String(drawn[drawn.length - 1]));
-    }
+    if (!voice) return;
+    const n = drawn[drawn.length - 1];
+    // Küre varken sayı, top yerine oturunca okunur (bkz. onShown); kayıt o arada iner
+    if (solid) prepareClip(numberClip(n));
+    else sayNumber(n);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- yalnızca yeni sayı çıkınca
   }, [drawn, voice]);
 
   useEffect(() => {
     if (!freshKey) return;
     vibrate([80, 60, 200]);
     playBeeps([[660, 120], [880, 120], [1320, 320]]);
-    if (voice) speak(news);
+    // Ödül anonsu sayının ardından gelsin
+    if (voice) window.setTimeout(() => sayClip(prizeClip(fresh[0].k), news), solid ? 2600 : 900);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- yalnızca yeni ödül çıkınca
   }, [freshKey]);
 
@@ -86,12 +109,23 @@ export default function TombalaTable({ table, mine, online, controls, onClaim, o
   return (
     <div className="tk-stack tk-tmb">
       {news && iWon ? <Confetti key={freshKey} /> : null}
-      <div className="tk-tmb-top">
-        <div className={`tk-ball${rolling ? ' tk-ball--roll' : ''}`} key={rolling ? 'roll' : last}>
-          <span aria-live="polite" aria-atomic="true">
-            {rolling ?? last ?? '?'}
-          </span>
-        </div>
+      <div className={`tk-tmb-top${solid ? ' tk-tmb-top--solid' : ''}`}>
+        {solid ? (
+          <div className="tk-drum">
+            <Suspense fallback={null}>
+              <Tombala3D number={last} mixing={rolling !== null} remaining={TOMBALA_MAX - drawn.length} onShown={(n) => voice && n === last && sayNumber(n)} onFail={() => setSolid(false)} />
+            </Suspense>
+            <span className="tk-sr" aria-live="polite" aria-atomic="true">
+              {rolling !== null ? '' : last ?? 'Torba hazır'}
+            </span>
+          </div>
+        ) : (
+          <div className={`tk-ball${rolling ? ' tk-ball--roll' : ''}`} key={rolling ? 'roll' : last}>
+            <span aria-live="polite" aria-atomic="true">
+              {rolling ?? last ?? '?'}
+            </span>
+          </div>
+        )}
         <div className="tk-tmb-side">
           <div className="tk-tmb-recent" aria-label="Önceki sayılar">
             {drawn.length > 1

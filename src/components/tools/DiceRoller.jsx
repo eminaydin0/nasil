@@ -1,6 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Segment } from './ui/kit';
 import { vibrate } from './party/useCountdown';
+
+// Üç boyutlu masa ayrı pakette; yalnızca bu araç açılınca iner
+const Dice3D = lazy(() => import('./three/Dice3D'));
+
+/** WebGL yoksa ya da kullanıcı hareket azaltmayı seçtiyse düz zarlar kalır. */
+function canUse3d() {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+const SHAKE = 22;
 
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const roll = (count) => Array.from({ length: count }, () => Math.floor(Math.random() * 6) + 1);
@@ -20,14 +35,30 @@ export default function DiceRoller() {
   const [values, setValues] = useState([6, 5]);
   const [rolling, setRolling] = useState(false);
   const [history, setHistory] = useState([]);
+  const [solid, setSolid] = useState(canUse3d);
+  const [throwId, setThrowId] = useState(0);
   const timer = useRef(0);
+  const busy = useRef(false);
 
   useEffect(() => () => window.clearInterval(timer.current), []);
 
-  const throwDice = () => {
-    if (rolling) return;
+  const finish = useCallback((next) => {
+    busy.current = false;
+    setValues(next);
+    setRolling(false);
+    setHistory((list) => [next, ...list].slice(0, 12));
+    vibrate(60);
+  }, []);
+
+  const throwDice = useCallback(() => {
+    if (busy.current) return;
+    busy.current = true;
     setRolling(true);
     vibrate(30);
+    if (solid) {
+      setThrowId((id) => id + 1);
+      return;
+    }
     let left = 8;
     timer.current = window.setInterval(() => {
       const next = roll(count);
@@ -35,15 +66,37 @@ export default function DiceRoller() {
       left -= 1;
       if (left > 0) return;
       window.clearInterval(timer.current);
-      setRolling(false);
-      setHistory((list) => [next, ...list].slice(0, 12));
-      vibrate(60);
+      finish(next);
     }, 80);
+  }, [solid, count, finish]);
+
+  // Telefonu sallayınca da atılır
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('DeviceMotionEvent' in window)) return undefined;
+    let last = 0;
+    const onMotion = (event) => {
+      const a = event.accelerationIncludingGravity;
+      if (!a) return;
+      const force = Math.abs(Math.hypot(a.x || 0, a.y || 0, a.z || 0) - 9.8);
+      const now = Date.now();
+      if (force < SHAKE || now - last < 1200) return;
+      last = now;
+      throwDice();
+    };
+    window.addEventListener('devicemotion', onMotion);
+    return () => window.removeEventListener('devicemotion', onMotion);
+  }, [throwDice]);
+
+  // iPhone sallama iznini yalnızca bir dokunuşun içinde sorar
+  const press = () => {
+    const ask = window.DeviceMotionEvent?.requestPermission;
+    if (typeof ask === 'function') ask.call(window.DeviceMotionEvent).catch(() => {});
+    throwDice();
   };
 
   const sum = values.reduce((a, b) => a + b, 0);
   const double = count === 2 && values[0] === values[1];
-  const result = rolling ? 'Yuvarlanıyor…' : history.length ? (count === 1 ? `${sum} geldi` : `Toplam ${sum}${double ? ', çift!' : ''}`) : 'Atmak için masaya dokun';
+  const result = rolling ? 'Yuvarlanıyor…' : history.length ? (count === 1 ? `${sum} geldi` : `Toplam ${sum}${double ? ', çift!' : ''}`) : 'Atmak için masaya dokun ya da telefonu salla';
 
   return (
     <div className="tk-narrow tk-stack">
@@ -58,15 +111,23 @@ export default function DiceRoller() {
         }}
         options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: n }))}
       />
-      <button type="button" className={`tk-dice${count > 3 ? ' tk-dice--many' : ''}`} onClick={throwDice} aria-label="Zarları at">
-        {values.map((value, i) => (
-          <Die key={i} value={value} rolling={rolling} />
-        ))}
-      </button>
+      {solid ? (
+        <button type="button" className="tk-dice tk-dice--solid" onClick={press} aria-label="Zarları at">
+          <Suspense fallback={null}>
+            <Dice3D count={count} values={values} throwId={throwId} onSettle={finish} onImpact={() => vibrate(8)} onFail={() => setSolid(false)} />
+          </Suspense>
+        </button>
+      ) : (
+        <button type="button" className={`tk-dice${count > 3 ? ' tk-dice--many' : ''}`} onClick={press} aria-label="Zarları at">
+          {values.map((value, i) => (
+            <Die key={i} value={value} rolling={rolling} />
+          ))}
+        </button>
+      )}
       <p className="tk-title tk-note--center" style={{ fontSize: '1.5rem' }} role="status">
         {result}
       </p>
-      <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={throwDice} disabled={rolling}>
+      <button type="button" className="tk-btn tk-btn--main tk-btn--big" onClick={press} disabled={rolling}>
         {count === 1 ? 'Zarı at' : 'Zarları at'}
       </button>
       {history.length > 1 ? (

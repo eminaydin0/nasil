@@ -28,7 +28,19 @@
 .hf-card-inner { position: relative; display: block; width: 100%; height: 100%; }
 .hf-card--idle .hf-card-inner { transform: rotate(calc((var(--i) - 1) * 4deg)); }
 .hf-face { position: absolute; inset: 0; overflow: hidden; border-radius: 0.875rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.hf-face--back { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px), repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px), linear-gradient(160deg, #c2410c, #7c2d12); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 0 0 4px #7c2d12, inset 0 0 0 5px rgba(255, 237, 213, 0.6); }
+/* Kart arkası: koyu zemin, turuncu yalnızca ince desende, çerçevede ve ortadaki işarette */
+.hf-face--back {
+  background:
+    repeating-linear-gradient(45deg, rgba(249, 115, 22, 0.13) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, rgba(249, 115, 22, 0.13) 0 1px, transparent 1px 11px),
+    radial-gradient(90% 70% at 50% 40%, #241c15, #120f0c 80%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 238, 214, 0.1), inset 0 0 0 7px #14110e, inset 0 0 0 8px rgba(249, 115, 22, 0.45);
+}
+.hf-face--back::after {
+  content: '?'; position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center;
+  width: 34%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(249, 115, 22, 0.7); background: #14110e;
+  color: #fb923c; font-weight: 800; font-size: clamp(1.1rem, 3.2vw, 1.75rem); line-height: 1;
+}
 .hf-face--front { background: #1c1917; }
 a.hf-card .hf-face--back { opacity: 0; }
 .hf-face--front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

@@ -222,6 +222,11 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 
 /* — Zar — */
 .tk-dice { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.1rem; width: 100%; min-height: 15rem; padding: 1.5rem 0.75rem; border: 1px solid var(--tk-line); border-radius: 18px; background: radial-gradient(circle at 50% 35%, #1f5a41, #0f3526 75%); cursor: pointer; }
+/* Üç boyutlu masa: tuval düğmeyi doldurur, çuha düğmenin kendi zemini */
+.tk-dice--solid { position: relative; display: block; padding: 0; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; touch-action: manipulation; box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45); }
+@media (min-width: 640px) { .tk-dice--solid { aspect-ratio: 16 / 9; } }
+.tk-dice3d { position: absolute; inset: 0; }
+.tk-dice3d canvas { display: block; width: 100%; height: 100%; }
 .tk-die { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: clamp(68px, 20vw, 96px); aspect-ratio: 1; padding: clamp(9px, 2.6vw, 13px); border-radius: 20%; place-content: stretch; }
 .tk-dice--many .tk-die { width: clamp(58px, 16vw, 80px); }
 .tk-die i { width: 78%; aspect-ratio: 1; place-self: center; border-radius: 50%; background: #2a2118; }
@@ -276,6 +281,12 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .tk-ball--mini { width: 38px; border-width: 2px; font-size: 1rem; letter-spacing: -0.02em; box-shadow: none; animation: none; }
 @keyframes tk-pop { from { transform: scale(0.8); } 60% { transform: scale(1.06); } }
 .tk-tmb-top { display: flex; align-items: center; gap: 0.9rem; max-width: 34rem; width: 100%; margin: 0 auto; }
+/* Üç boyutlu küre: solda cam küre, sağda çıkan top. Düğmeler altına iner. */
+.tk-tmb-top--solid { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+.tk-drum { position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: 18px; background: radial-gradient(ellipse at 50% 100%, rgba(255, 238, 214, 0.07), transparent 70%); }
+.tk-drum3d { position: absolute; inset: 0; }
+.tk-drum3d canvas { display: block; width: 100%; height: 100%; }
+.tk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tk-tmb-side { flex: 1; min-width: 0; display: grid; gap: 0.6rem; }
 .tk-tmb-recent { display: flex; gap: 0.3rem; overflow: hidden; min-height: 38px; align-items: center; }
 .tk-prizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; list-style: none; margin: 0; padding: 0; }

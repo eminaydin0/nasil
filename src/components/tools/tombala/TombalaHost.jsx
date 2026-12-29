@@ -70,7 +70,7 @@ export default function TombalaHost({ onPrint }) {
     unlockAudio();
     const pool = remainingNumbers(table.drawn);
     if (!pool.length) return;
-    let ticks = 9;
+    let ticks = 15;
     roll.current = window.setInterval(() => {
       ticks -= 1;
       if (ticks > 0) {

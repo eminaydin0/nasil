@@ -92,3 +92,36 @@ test('ham ses WAV başlığıyla sarılır', () => {
   assert.equal(wav.readUInt32LE(24), 24000);
   assert.equal(wav.length, 4844);
 });
+
+test('zar: üstteki yüz doğru okunur, karşılıklı yüzler 7 eder', async () => {
+  const { FACES, layoutFor, topFace, uprightFor } = await import('../src/components/tools/three/diceMath.js');
+  for (let i = 0; i < 6; i += 2) assert.equal(FACES[i] + FACES[i + 1], 7);
+  for (const value of [1, 2, 3, 4, 5, 6]) {
+    for (const yaw of [0, 0.7, 2.4]) {
+      const [x, y, z, w] = uprightFor(value, yaw);
+      const face = topFace({ x, y, z, w });
+      assert.equal(face.value, value);
+      assert.ok(face.flat > 0.999);
+    }
+  }
+  // 45° yatmış zar "düz" sayılmaz
+  assert.ok(topFace({ x: Math.sin(Math.PI / 8), y: 0, z: 0, w: Math.cos(Math.PI / 8) }).flat < 0.94);
+  const phone = layoutFor(0.9, 32);
+  const desk = layoutFor(2, 32);
+  assert.ok(phone.half.w < desk.half.w && phone.half.w >= 2.3);
+});
+
+test('tombala anonsları: sayılar yazıyla, yalnızca 93 geçerli kayıt', async () => {
+  const { allClips, clipText, clipUrl, numberWords } = await import('../src/lib/tombalaVoice.js');
+  assert.equal(numberWords(7), 'yedi');
+  assert.equal(numberWords(10), 'on');
+  assert.equal(numberWords(17), 'on yedi');
+  assert.equal(numberWords(90), 'doksan');
+  assert.equal(clipText('n66'), 'Altmış altı.');
+  assert.equal(clipText('n8'), 'Sekiz.');
+  assert.equal(clipText('p3'), 'Tombala!');
+  for (const bad of ['n0', 'n91', 'n007', 'p4', 'merhaba', '', null]) assert.equal(clipText(bad), null);
+  assert.equal(allClips().length, 93);
+  assert.ok(allClips().every((key) => clipText(key)));
+  assert.match(clipUrl('n5'), /^\/api\/ai\/speak\?t=n5&v=\d+$/);
+});
