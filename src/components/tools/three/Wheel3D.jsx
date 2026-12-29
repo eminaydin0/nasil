@@ -243,6 +243,7 @@ export default function Wheel3D({ items, colors, spinId, onStart, onResult, onTi
     let bounced = false;
     let distance = 11;
     let under = -1; // okun altındaki dilim
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; // hareket azaltma açıksa kamera yerinde kalır
 
     const clearSlices = () => {
       for (const { mesh, material, label } of slices) {
@@ -302,10 +303,17 @@ export default function Wheel3D({ items, colors, spinId, onStart, onResult, onTi
       // Tam karşıdan; yalnızca hafifçe geri yatık ve çok az salınır ki kalınlığı ve parlamaları okunsun
       stage.rotation.y = Math.sin(time / 2600) * 0.06;
       stage.rotation.x = -0.08;
-      const target = spinning && Math.abs(speed) < 5 ? 1 : 0; // son turlarda kamera hafifçe yaklaşır
-      zoom += (target - zoom) * 0.035;
-      camera.position.set(0, 0.12, distance - zoom * 1.1);
-      camera.lookAt(0, 0.12, 0);
+      // Seçim anı: çark yavaşladıkça kamera dile ve altındaki dilime doğru iyice sokulur,
+      // kazanan belli olunca bir süre orada kalır, sonra geri çekilir
+      let target = 0;
+      if (calm) target = 0;
+      else if (spinning) target = Math.min(1, Math.max(0, (6.5 - Math.abs(speed)) / 5));
+      else if (winAt && time - winAt < 2600) target = 1;
+      zoom += (target - zoom) * (target > zoom ? 0.05 : 0.03);
+      const near = zoom * zoom * (3 - 2 * zoom); // yumuşak giriş çıkış
+      const lookY = 0.12 + near * (R * 0.66 - 0.12);
+      camera.position.set(0, 0.12 + near * (R * 0.56 - 0.12), distance * (1 - near * 0.54));
+      camera.lookAt(0, lookY, 0);
       wheel.rotation.z = -angle;
       flapper.rotation.z = bend;
     };
