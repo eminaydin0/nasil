@@ -1,0 +1,993 @@
+[
+  {
+    "slug": "pis-yedili",
+    "name": "Pis Yedili",
+    "category": "Kağıt Oyunları",
+    "players": "2-6 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Yerdeki kartın türüne ya da sayısına uyan kartı atarak elinizi ilk bitirmeye çalıştığınız, yedilinin ceza kartı çektirdiği iskambil oyunu.",
+    "description": "Pis Yedili, 52 kartlık tek desteyle oynanan, kuralı birkaç dakikada öğrenilen bir kart atma oyunudur. Amaç elinizdeki kartları herkesten önce bitirmektir. Sırası gelen oyuncu, yerde açık duran kartla aynı türden ya da aynı sayıdan bir kart atar; atamayan desteden kart çeker.\n\nOyuna adını veren yedili, sıradaki oyuncuya ceza kartı çektirir. Vale türü değiştirir, onlu oyunun yönünü çevirir, as ise atan oyuncuya bir kart daha oynama hakkı verir. Bu özel kartlar sayesinde bitmek üzere olan bir oyuncu bir anda elinde bir yığın kartla kalabilir.\n\nÖzel kartların ne yaptığı evden eve epey değişir. Bu yüzden oyuna başlamadan önce yedilinin kaç kart çektirdiğini ve asın ne işe yaradığını masada konuşmak iyi olur.",
+    "rules": [
+      "Dağıtım: Jokersiz 52 kartlık deste karılır, her oyuncuya yedişer kart verilir. Kalan kartlar kapalı olarak ortaya konur, çekilen kartlar buradan alınır.",
+      "İlk turda herkes sinek atmak zorundadır. Elinde sinek olmayan oyuncu, sinek bulana kadar ortadaki desteden kart çeker.",
+      "Sonraki turlarda sırası gelen oyuncu, yerdeki en üst kartla aynı türden ya da aynı sayıdan tek bir kart atar.",
+      "Uygun kartı olmayan oyuncu desteden bir kart çeker. Çektiği kart uyuyorsa onu atabilir, uymuyorsa sıra bir sonraki oyuncuya geçer.",
+      "Yedili atıldığında sıradaki oyuncu desteden üç kart çeker. Elinde yedili varsa kart çekmek yerine onu atar ve ceza birikerek bir sonraki oyuncuya geçer.",
+      "Vale, yerdeki kartın türüne bakılmadan atılabilir ve atan oyuncu bundan sonra oynanacak türü söyler. Onlu atıldığında oyunun yönü tersine döner.",
+      "As atan oyuncu, asın üstüne aynı türden ya da başka bir as olmak üzere bir kart daha oynar.",
+      "Elinde tek kart kalan oyuncu bunu yüksek sesle \"tek\" diyerek duyurur. Söylemeyi unutursa ceza olarak desteden kart çeker.",
+      "Elindeki son kartı atan oyuncu eli kazanır. Diğerlerinin elinde kalan kartlar ceza puanı olarak yazılır; kararlaştırılan el sayısı sonunda en az ceza puanı olan oyunu kazanır."
+    ],
+    "tips": [
+      "Valeleri erken harcamayın; elinizde uygun tür kalmadığında sizi kart çekmekten kurtaran tek kart odur.",
+      "Yedilinizi saklamak, size yedili geldiğinde cezayı bir sonraki oyuncuya devretmenizi sağlar. Ancak el biterse elinizde kalan yedili yüksek ceza puanı yazdırır.",
+      "Solunuzdaki oyuncunun kartı azaldıysa onun elinde olmadığını düşündüğünüz türe çevirmeye çalışın.",
+      "Elinizde en çok bulunan türü oyunda tutmaya çalışın; vale attığınızda o türü isteyin.",
+      "Son iki kartınızın aynı türden ya da aynı sayıdan olmasını sağlarsanız bitirme şansınız artar."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Pis Yedili'de yedili kaç kart çektirir?",
+        "answer": "En yaygın kuralda üç kart çektirir. Bazı evlerde iki kart çekilir; hangisinin geçerli olacağını oyundan önce kararlaştırın."
+      },
+      {
+        "question": "Pis Yedili'de as ne işe yarar?",
+        "answer": "Yaygın kuralda as atan oyuncu bir kart daha oynar. Bazı masalarda ise as sıradaki oyuncuyu atlatır ya da diğer herkese birer kart çektirir; bu, evden eve en çok değişen kuraldır."
+      },
+      {
+        "question": "Pis Yedili'de puanlar nasıl hesaplanır?",
+        "answer": "Yaygın bir sayımda elde kalan vale 25, yedili 20, as 15, papaz ile kız 10, diğer kartlar üzerindeki sayı kadar ceza puanıdır. Puan tutmadan, yalnızca elini ilk bitiren kazanır diye de oynanabilir."
+      },
+      {
+        "question": "Pis Yedili kaç kişiyle oynanır?",
+        "answer": "Tek desteyle iki ile altı kişi rahatça oynar. Daha kalabalık gruplarda iki deste karıştırılarak oynanabilir."
+      }
+    ]
+  },
+  {
+    "slug": "poker",
+    "name": "Poker (Texas Hold'em)",
+    "category": "Kağıt Oyunları",
+    "players": "2-10 kişi",
+    "difficulty": "Orta",
+    "short_description": "Her oyuncunun iki kapalı kartını masadaki beş ortak kartla birleştirip en iyi beşli eli kurmaya çalıştığı, en yaygın poker türü.",
+    "description": "Texas Hold'em, pokerin dünyada en çok oynanan türüdür. Her oyuncuya yalnızca kendisinin gördüğü iki kart verilir; masanın ortasına da herkesin kullanabildiği beş ortak kart açılır. Bu yedi karttan en iyi beşli eli kuran ya da herkesi oyundan çekilmeye ikna eden oyuncu eli kazanır.\n\nOyun dört tur halinde ilerler ve her turda oyuncular fişlerini ortaya koyup koymamaya karar verir. Elinizin gücü kadar rakiplerin ne düşündüğünü okumak da önemlidir; bu yüzden poker hem olasılık hem de gözlem oyunudur.\n\nEvde arkadaşlarla oynarken herkese eşit sayıda oyun fişi dağıtıp turnuva gibi oynayabilirsiniz: fişi biten elenir, tüm fişleri toplayan kazanır.",
+    "rules": [
+      "Jokersiz 52 kartlık deste kullanılır. Dağıtıcıyı gösteren buton her elde bir sola kayar; butonun solundaki iki oyuncu küçük ve büyük kör adı verilen zorunlu fişleri ortaya koyar.",
+      "Her oyuncuya ikişer kapalı kart dağıtılır. İlk fiş turu büyük körün solundaki oyuncudan başlar.",
+      "Sırası gelen oyuncu üç şeyden birini yapar: elini bırakıp çekilir, masadaki miktarı görerek devam eder ya da artırır. Kimse artırmadıysa fiş koymadan pas geçilebilir.",
+      "İlk turdan sonra ortaya üç ortak kart birden açılır; buna flop denir ve ikinci fiş turu oynanır.",
+      "Dördüncü ortak kart (turn) açılır ve üçüncü fiş turu oynanır. Ardından beşinci kart (river) açılır ve son fiş turu yapılır.",
+      "Son turdan sonra birden fazla oyuncu kaldıysa kartlar açılır. Herkes iki kapalı kartı ile beş ortak karttan dilediği beşini kullanarak en iyi elini kurar.",
+      "Eller güçlüden zayıfa şöyle sıralanır: floş royal, floş, kare, ful, renk, kent, üçlü, iki per, per ve yüksek kart.",
+      "En güçlü ele sahip oyuncu ortadaki tüm fişleri alır; eller eşitse fişler bölüşülür. Herkes çekilirse kalan tek oyuncu kartını göstermeden kazanır.",
+      "Fişinin tamamını ortaya koyan oyuncu elde kalır ama yalnızca karşılayabildiği miktar kadar fiş kazanabilir. Fişi biten oyuncu oyundan çıkar."
+    ],
+    "tips": [
+      "Her eli oynamayın. Başlangıçta yüksek perler ve as ile papaz gibi güçlü kartlarla girmek, zayıf ellerde çekilmek uzun vadede en sağlam yaklaşımdır.",
+      "Pozisyona dikkat edin: turda en son konuşan oyuncu herkesin ne yaptığını görerek karar verir, bu yüzden butona yakınken daha fazla elle oynayabilirsiniz.",
+      "Masadaki ortak kartların rakiplere hangi elleri verebileceğini düşünün; üç aynı türden kart açıldıysa birinin renk yapmış olması mümkündür.",
+      "Blöfü seyrek ve tutarlı bir hikâyeyle yapın. Her elde blöf yapan oyuncu kısa sürede okunur.",
+      "Elin sıralamasını ezberleyin; özellikle rengin kenti, fulün de rengi geçtiğini karıştırmayın."
+    ],
+    "play_time_minutes": 60,
+    "faq": [
+      {
+        "question": "Pokerde en güçlü el hangisidir?",
+        "answer": "Aynı türden onlu, vale, kız, papaz ve astan oluşan floş royal en güçlü eldir. Onu floş, kare ve ful izler."
+      },
+      {
+        "question": "Texas Hold'em'de kaç kart dağıtılır?",
+        "answer": "Her oyuncuya iki kapalı kart verilir, masaya da sırayla toplam beş ortak kart açılır. En iyi beşli el bu yedi kart içinden kurulur."
+      },
+      {
+        "question": "Pokerde renk mi büyük, kent mi?",
+        "answer": "Renk kentten büyüktür. Kent sıralı beş kart, renk ise aynı türden beş karttır; ikisi bir arada olursa floş olur."
+      },
+      {
+        "question": "Poker parasız oynanabilir mi?",
+        "answer": "Evet. Herkese eşit sayıda oyun fişi dağıtıp fişi biten elenir kuralıyla ya da kazanılan elleri puan olarak yazarak oynayabilirsiniz; kurallar aynıdır."
+      }
+    ]
+  },
+  {
+    "slug": "yirmi-bir",
+    "name": "Yirmi Bir (Blackjack)",
+    "category": "Kağıt Oyunları",
+    "players": "2-7 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Kartlarınızın toplamını 21'i geçmeden kasanın toplamından yükseğe çıkarmaya çalıştığınız, her oyuncunun kasaya karşı oynadığı kart oyunu.",
+    "description": "Yirmi Bir, oyuncuların birbirine değil kartı dağıtan kasaya karşı oynadığı bir sayı oyunudur. Amaç, elinizdeki kartların toplamını 21'i aşmadan kasanın toplamından daha yükseğe taşımaktır. 21'i geçen taraf doğrudan kaybeder.\n\nSayı kartları üzerindeki değer kadar, vale, kız ve papaz 10 sayılır. As, elinize hangisi uygunsa 1 ya da 11 olarak hesaplanır. İlk iki kartla, yani bir as ve 10 değerinde bir kartla 21 yapmak en iyi eldir ve oyuna adını veren blackjack budur.\n\nOyun fişle ya da kazanılan elleri puan olarak yazarak oynanabilir. Evde oynarken kasalık her elde ya da birkaç elde bir sıradaki oyuncuya geçer; böylece herkes iki tarafı da dener.",
+    "rules": [
+      "Bir ya da birkaç 52 kartlık deste jokersiz karılır. Oyunculardan biri kasa olur ve kartları o dağıtır.",
+      "Kasa her oyuncuya ikişer açık kart verir. Kendisine de iki kart alır; bunlardan biri açık, diğeri kapalıdır.",
+      "Kartların değeri: 2'den 10'a kadar olanlar üzerindeki sayı, vale, kız ve papaz 10, as ise 1 ya da 11'dir.",
+      "Sırası gelen oyuncu kart ister ya da durur. İstediği kadar kart çekebilir; ancak toplamı 21'i geçerse yanar ve o eli hemen kaybeder.",
+      "İlk iki kartın toplamı uygun görülürse ortaya konan fiş ikiye katlanıp yalnızca bir kart daha çekilebilir. İlk iki kart aynı değerdeyse el ikiye bölünüp iki ayrı el olarak oynanabilir.",
+      "Tüm oyuncular oynadıktan sonra kasa kapalı kartını açar. Kasa toplamı 16 ve altındayken kart çekmek, 17 ve üstündeyken durmak zorundadır.",
+      "Kasa yanarsa elde kalan tüm oyuncular kazanır. Yanmazsa toplamı kasadan yüksek olanlar kazanır, düşük olanlar kaybeder, eşitlikte el berabere sayılır.",
+      "İlk iki kartla yapılan 21, sonradan kart çekilerek yapılan 21'i geçer. Fişle oynanıyorsa bu el genellikle bir buçuk kat kazandırır."
+    ],
+    "tips": [
+      "Toplamınız 17 ve üstündeyse durun; bu noktada çekeceğiniz kartların çoğu sizi yakar.",
+      "Kasanın açık kartı 2 ile 6 arasındaysa ve toplamınız 12 ya da üstündeyse durmak çoğunlukla doğrudur; kasanın yanma ihtimali yüksektir.",
+      "Kasanın açık kartı 7 ya da daha büyükse ve toplamınız 16'nın altındaysa kart çekin.",
+      "İki as ya da iki sekiz geldiğinde eli bölün; iki onluyu ve iki beşliyi ise bölmeyin.",
+      "Toplamınız 11 olduğunda eli ikiye katlamak en güçlü hamlelerden biridir, çünkü destede 10 değerinde çok kart vardır."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Yirmi Bir'de as kaç sayılır?",
+        "answer": "As, elinize hangisi yararsa 1 ya da 11 sayılır. Örneğin as ve altılı 17 eder; üstüne dokuzlu çekerseniz as 1'e döner ve toplam 16 olur."
+      },
+      {
+        "question": "Blackjack ne demektir?",
+        "answer": "İlk iki kartla, yani bir as ile 10 değerinde bir kartla 21 yapmaya blackjack denir. Üç ya da daha fazla kartla yapılan 21'den üstündür."
+      },
+      {
+        "question": "Kasa kaçta durmak zorundadır?",
+        "answer": "Kasa 16 ve altında kart çekmek, 17 ve üstünde durmak zorundadır; karar verme hakkı yoktur. As içeren 17'de kasanın çekip çekmeyeceği masadan masaya değişir."
+      },
+      {
+        "question": "Yirmi Bir'de eşitlik olursa ne olur?",
+        "answer": "Oyuncu ile kasanın toplamı eşitse el berabere biter; kimse kazanmaz, fişle oynanıyorsa oyuncu fişini geri alır."
+      }
+    ]
+  },
+  {
+    "slug": "altmis-alti",
+    "name": "Altmış Altı",
+    "category": "Kağıt Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Orta",
+    "short_description": "24 kartla iki kişinin oynadığı, alınan kartların ve papaz ile kız eşleşmelerinin puanıyla 66'ya ilk ulaşanın eli kazandığı koz oyunu.",
+    "description": "Altmış Altı, iki kişi için tasarlanmış hızlı bir el alma oyunudur. Desteden yalnızca dokuzludan asa kadar olan 24 kart kullanılır. Amaç, aldığınız ellerdeki kartların puanını ve ilan ettiğiniz evlilikleri toplayarak 66'ya rakipten önce ulaşmaktır.\n\nOyunun ilginç yanı, puanların kâğıda yazılmamasıdır. Kaç puan topladığınızı aklınızda tutar, 66'ya ulaştığınızı düşündüğünüz anda eli durdurursunuz. Erken ilan ederseniz ceza yersiniz, geç kalırsanız rakip sizden önce davranabilir.\n\nKapalı deste bitene kadar türe uymak zorunlu değildir; deste bitince kurallar sıkılaşır. Bu iki aşamalı yapı, küçük bir desteyle şaşırtıcı derecede derin bir oyun çıkarır. Oyun puanı sayımı kaynaktan kaynağa küçük farklar gösterir.",
+    "rules": [
+      "Deste: Dört türün as, onlu, papaz, kız, vale ve dokuzlusu alınır; toplam 24 kart. Büyüklük sırası da bu şekildedir ve onlu papazdan büyüktür.",
+      "Dağıtım: Her oyuncuya altışar kart verilir. Sıradaki kart açılır ve türü koz olur; kalan deste bu kartın üzerine çapraz biçimde kapalı konur.",
+      "İlk kartı dağıtmayan oyuncu atar. Kapalı deste bitene kadar türe uymak zorunlu değildir; dilediğiniz kartı atabilirsiniz. Eli, atılan türün büyüğü ya da koz alır.",
+      "Eli alan önce, rakibi sonra desteden birer kart çeker ve bir sonraki ele eli alan başlar.",
+      "Aynı türden papaz ve kızı olan oyuncu, sıra kendisindeyken ikisini gösterip birini atarak evlilik ilan eder: 20 puan, koz türündeyse 40 puan. Bu puanın sayılması için en az bir el almış olmak gerekir.",
+      "Kozun dokuzlusunu tutan oyuncu, sıra kendisindeyken onu destenin altındaki açık koz kartıyla değiştirebilir.",
+      "Kapalı deste bitince türe uymak, tür yoksa koz atmak zorunlu olur. Son eli alan oyuncu 10 puan kazanır.",
+      "Kart puanları: as 11, onlu 10, papaz 4, kız 3, vale 2, dokuzlu 0. Toplamının 66'ya ulaştığını düşünen oyuncu bunu ilan eder ve el orada biter.",
+      "Eli kazanan 1 oyun puanı alır; rakip 33'ün altında kaldıysa 2, hiç el alamadıysa 3 puan alır. Yanlış ilan eden oyuncunun rakibi puan kazanır. 7 oyun puanına ilk ulaşan maçı kazanır."
+    ],
+    "tips": [
+      "Puanınızı her elden sonra içinizden toplayın; oyunun en sık kaybedildiği yer sayıyı şaşırmaktır.",
+      "Papaz ve kızı aynı türden tutuyorsanız ikisinden birini harcamadan önce evlilik ilan etme fırsatını bekleyin.",
+      "Deste bitmeden önce onluları tek başına atmayın; rakip asla ya da kozla alırsa bir elde çok puan kaptırırsınız.",
+      "Deste bitince türe uyma zorunluluğu başlar. Son altı kartta elinizde koz üstünlüğü olması çoğu zaman eli getirir.",
+      "Kozun dokuzlusu elinize geldiyse açık koz yüksek bir kartsa hemen değiştirin."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Altmış Altı kaç kartla oynanır?",
+        "answer": "24 kartla oynanır: her türün as, onlu, papaz, kız, vale ve dokuzlusu. Diğer kartlar desteden çıkarılır."
+      },
+      {
+        "question": "Altmış Altı'da evlilik kaç puandır?",
+        "answer": "Aynı türden papaz ve kız 20 puan, koz türündeyse 40 puandır. İlan edebilmek için sıranın sizde olması ve ikisinden birini o elde atmanız gerekir."
+      },
+      {
+        "question": "Altmış Altı'da desteyi kapatmak ne demektir?",
+        "answer": "Sıra kendisinde olan oyuncu açık koz kartını ters çevirerek desteyi kapatabilir. Bundan sonra kart çekilmez, türe uymak zorunlu olur ve son el puanı verilmez; kapatan 66'ya ulaşamazsa rakibi puan alır."
+      },
+      {
+        "question": "Altmış Altı dört kişiyle oynanır mı?",
+        "answer": "Asıl oyun iki kişiliktir. Üç ve dört kişilik uyarlamaları vardır ancak kuralları farklıdır."
+      }
+    ]
+  },
+  {
+    "slug": "solitaire",
+    "name": "Solitaire",
+    "category": "Kağıt Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Kolay",
+    "short_description": "Tek başınıza oynadığınız, kartları sütunlarda kırmızı ve siyah dönüşümlü dizerek dört türü astan papaza kadar sıraladığınız sabır oyunu.",
+    "description": "Solitaire, tek kişinin 52 kartlık desteyle oynadığı sabır oyunlarının genel adıdır. Bilgisayarlardan tanınan ve burada anlatılan klasik hali Klondike'tır. Amaç, karışık duran desteyi dört türe ayırıp her türü astan papaza kadar sırayla dizmektir.\n\nMasada yedi sütun kart bulunur ve yalnızca en üstteki kartlar açıktır. Kartları sütunlar arasında taşıyarak kapalı kartları açar, çıkan asları yukarıdaki temel yuvalarına yerleştirip üzerlerine sırayla eklersiniz.\n\nHer dağıtım çözülemez; bazı oyunlar ne yaparsanız yapın tıkanır. Yine de doğru sırayla hamle yapmak kazanma oranını belirgin biçimde artırır. Gerçek kartlarla da ekranda da aynı kurallarla oynanır; tek fark, ekranda kartları sizin yerinize bilgisayarın dizmesidir.",
+    "rules": [
+      "Diziliş: Soldan sağa yedi sütun kurulur; birinci sütunda bir, ikincide iki, yedincide yedi kart olur. Her sütunun yalnızca en üstteki kartı açıktır. Kalan 24 kart kapalı deste olarak kenara konur.",
+      "Amaç, dört temel yuvasının her birine bir türü astan başlayıp papaza kadar sırayla dizmektir.",
+      "Sütunlarda kartlar büyükten küçüğe ve renk değiştirerek dizilir: siyah altılının üzerine yalnızca kırmızı beşli konabilir.",
+      "Açık kartlardan oluşan düzgün bir sırayı tek parça halinde başka bir sütuna taşıyabilirsiniz. Altından çıkan kapalı kart açılır.",
+      "Boşalan bir sütuna yalnızca papaz ya da papazla başlayan bir sıra konabilir.",
+      "Hamle kalmadığında desteden kart açılır. Kolay oyunda kartlar birer birer, zor oyunda üçer üçer açılır ve yalnızca en üstteki kart kullanılabilir.",
+      "Deste bittiğinde açılmış kartlar karıştırılmadan ters çevrilip yeniden deste yapılır.",
+      "Dört tür de temel yuvalarında papaza kadar tamamlanınca oyunu kazanırsınız. Yapacak hamle kalmazsa oyun kaybedilir."
+    ],
+    "tips": [
+      "Desteden kart açmadan önce masadaki tüm hamlelere bakın; öncelik her zaman kapalı kartları açmaktır.",
+      "Altında en çok kapalı kart bulunan sütunları önce açmaya çalışın.",
+      "Elinizde yerleştirecek papaz yokken bir sütunu boşaltmayın; boş sütun papaz gelene kadar işe yaramaz.",
+      "As ve ikilileri çıkar çıkmaz temele alın. Daha büyük kartları temele çıkarmadan önce, sütunlarda onlara ihtiyaç duyup duymayacağınızı düşünün.",
+      "İki farklı papazdan birini boş sütuna koyacaksanız, elinizde bekleyen kızın rengine uygun olanı seçin."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Solitaire'de her oyun kazanılabilir mi?",
+        "answer": "Hayır. Bazı dağıtımlar hiçbir hamle sırasıyla çözülemez. Çoğu dağıtım kuramsal olarak çözülebilir olsa da kapalı kartları göremediğiniz için hepsini kazanmak mümkün değildir."
+      },
+      {
+        "question": "Solitaire'de boş sütuna hangi kart konur?",
+        "answer": "Klasik Klondike kurallarında boş sütuna yalnızca papaz ya da papazla başlayan bir sıra konabilir."
+      },
+      {
+        "question": "Birer kart ile üçer kart açmanın farkı nedir?",
+        "answer": "Birer açmada destedeki her karta ulaşabilirsiniz, oyun daha kolaydır. Üçer açmada yalnızca üçüncü kart kullanılabildiği için bazı kartlara ulaşmak birkaç tur sürer."
+      },
+      {
+        "question": "Solitaire ile Klondike aynı şey mi?",
+        "answer": "Solitaire, tek kişilik kart oyunlarının genel adıdır. Klondike bunların en bilinen türüdür; günlük dilde Solitaire denince çoğunlukla Klondike kastedilir."
+      }
+    ]
+  },
+  {
+    "slug": "bric",
+    "name": "Briç",
+    "category": "Kağıt Oyunları",
+    "players": "4 kişi",
+    "difficulty": "Zor",
+    "short_description": "Karşılıklı oturan iki ortaklığın önce ihaleyle kaç el alacağını taahhüt ettiği, sonra bu sayıyı tutturmaya çalıştığı dört kişilik kart oyunu.",
+    "description": "Briç, dört kişinin iki ortaklık halinde oynadığı bir el alma oyunudur. Karşılıklı oturanlar ortaktır. Her el iki bölümden oluşur: önce ihale yapılır, sonra kartlar oynanır.\n\nİhalede ortaklar, yalnızca izin verilen sözcüklerle konuşarak ellerindeki gücü birbirlerine anlatır ve kaç el alabileceklerini taahhüt eder. İhaleyi kazanan taraf kozu ve hedefi belirlemiş olur. Oyun bölümünde bu taahhüdü tutturmaya çalışır; karşı taraf ise engellemeye uğraşır.\n\nKurallar aslında azdır, zor olan ihale dilini ve oyun tekniğini öğrenmektir. Briç bu yüzden bir zihin sporu sayılır; kulüplerde ve turnuvalarda her masanın aynı kartları oynadığı düzenle şansın payı en aza indirilir.",
+    "rules": [
+      "Jokersiz 52 kartlık deste dört oyuncuya on üçer kart olarak dağıtılır. Türlerin sırası küçükten büyüğe sinek, karo, kupa, maçadır; kozsuz oyun hepsinin üstündedir.",
+      "İhaleyi dağıtan oyuncu başlatır ve söz saat yönünde ilerler. Bir teklif, bir sayı ile bir türden oluşur: örneğin bir kupa, kupa kozken altı el üstüne bir el, yani yedi el alma taahhüdüdür.",
+      "Her teklif bir öncekinden yüksek olmalıdır. Oyuncular pas geçebilir, rakibin teklifine kontr, kontra da sürkontr diyebilir. Art arda üç pas gelince ihale biter.",
+      "Son teklif kontrat olur. Kontratı alan ortaklıkta o türü ilk söyleyen oyuncu deklaran olur ve iki eli de o oynar.",
+      "İlk kartı deklaranın solundaki oyuncu atar. Ardından deklaranın ortağı kartlarını masaya açar; bu el yer adını alır ve kartlarını deklaran seçer.",
+      "Her oyuncu atılan türe uymak zorundadır. O türden kartı olmayan koz atabilir ya da başka bir kart verebilir. Eli en büyük koz, koz yoksa atılan türün en büyüğü alır ve sonraki ele o başlar.",
+      "On üç el oynandıktan sonra alınan eller sayılır. Deklaran taahhüt ettiği sayıya ulaştıysa kontratı yapmış olur ve puan alır.",
+      "Kontrat tutmazsa eksik kalan her el için karşı taraf ceza puanı alır. On iki ve on üç el taahhüt edip tutturmak ek prim kazandırır."
+    ],
+    "tips": [
+      "Elinizi sayın: as 4, papaz 3, kız 2, vale 1 puan. Yaklaşık 12 puan ve üstü ihaleyi açmak için yeterli kabul edilir.",
+      "Ortağınızla ortak sekiz ya da daha fazla kartınız olan türü koz yapmaya çalışın.",
+      "Deklaranken ilk kartı oynamadan önce durup planınızı yapın: kaç kesin eliniz var, eksikleri nereden çıkaracaksınız?",
+      "Kozlu oyunda rakiplerin kozlarını erken toplamak, uzun türünüzdeki kartların çakılmasını önler.",
+      "Savunmada ortağınızın attığı kartları izleyin; hangi türü sevdiğini anlatan işaret sistemlerini öğrenmek büyük fark yaratır."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Briçte ihale nasıl yapılır?",
+        "answer": "Oyuncular sırayla bir sayı ve bir tür söyleyerek teklif verir; her teklif öncekinden yüksek olmalıdır. Art arda üç pas gelince son teklif kontrat olur."
+      },
+      {
+        "question": "Briçte yer ne demektir?",
+        "answer": "Deklaranın ortağının masaya açtığı eldir. Yer oyuncusu oyuna karışmaz; kartlarını deklaran seçip oynar."
+      },
+      {
+        "question": "Briç öğrenmek zor mu?",
+        "answer": "El alma kuralları kısa sürede öğrenilir. Zaman alan kısım, ortağınızla anlaşmanızı sağlayan ihale sistemidir; bunun için kulüp kursları ve başlangıç kitapları işe yarar."
+      },
+      {
+        "question": "Briçte şlem nedir?",
+        "answer": "On üç elin on ikisini alma taahhüdüne küçük şlem, hepsini alma taahhüdüne büyük şlem denir. Tutturulursa yüksek prim kazandırır."
+      }
+    ]
+  },
+  {
+    "slug": "maca-kizi",
+    "name": "Maça Kızı (Hearts)",
+    "category": "Kağıt Oyunları",
+    "players": "4 kişi",
+    "difficulty": "Orta",
+    "short_description": "Kupaları ve maça kızını almaktan kaçındığınız, en az ceza puanı toplayanın kazandığı dört kişilik kozsuz el alma oyunu.",
+    "description": "Maça Kızı, çoğu el alma oyununun tersine el almamaya çalıştığınız bir kart oyunudur. Dört kişi, ortaksız olarak oynar. Aldığınız her kupa bir ceza puanı, maça kızı ise tek başına on üç ceza puanıdır. Oyun sonunda en az puanı olan kazanır.\n\nKoz yoktur; eli atılan türün en büyük kartı alır. Bu yüzden asıl beceri, tehlikeli kartlarınızı doğru anda başkasının aldığı ele bırakmaktır. Her elin başında üç kart değiştirilmesi de elinizi düzeltme fırsatı verir.\n\nOyunun bir de ters yüzü vardır: bütün ceza kartlarını tek başına toplayan oyuncu ceza almaz, cezayı rakiplerine yazdırır. Bu ihtimal, kötü görünen bir eli büyük bir fırsata çevirebilir.",
+    "rules": [
+      "Jokersiz 52 kart dört oyuncuya on üçer olarak dağıtılır. Kartların sırası astan ikiliye doğrudur ve as en büyüktür.",
+      "Kart geçme: Herkes elinden üç kart seçip kapalı olarak başka bir oyuncuya verir. İlk elde sola, ikincide sağa, üçüncüde karşıya geçilir; dördüncü elde kart geçilmez ve döngü yeniden başlar.",
+      "Sinek ikilisini tutan oyuncu ilk ele bu kartla başlar. Oyun saat yönünde ilerler ve herkes atılan türe uymak zorundadır.",
+      "O türden kartı olmayan oyuncu dilediği kartı atabilir. Yaygın kuralda ilk elde kupa ya da maça kızı atılamaz.",
+      "Eli, atılan türün en büyük kartını oynayan alır ve sonraki ele o başlar. Koz yoktur.",
+      "Bir elde kupa ya da maça kızı atılana, yani kupa kırılana kadar hiç kimse ele kupayla başlayamaz.",
+      "On üç el bitince sayım yapılır: alınan her kupa 1, maça kızı 13 ceza puanıdır. Bir elde toplam 26 ceza puanı dağılır.",
+      "Bütün kupaları ve maça kızını tek başına alan oyuncu ceza almaz; diğer üç oyuncuya yirmi altışar puan yazılır.",
+      "Bir oyuncunun toplamı 100'e ulaştığında oyun biter ve en az puanı olan oyuncu kazanır."
+    ],
+    "tips": [
+      "Kart geçerken maçanın as ve papazını, yanlarında koruyacak küçük maçanız yoksa elinizden çıkarın; maça kızını toplayan çoğunlukla bu kartlardır.",
+      "Maça kızı elinizdeyse ve yanında dört beş maça daha varsa onu tutmak, vermekten daha güvenlidir.",
+      "Bir türü erkenden bitirmek, o tür oynandığında tehlikeli kartlarınızı atmanızı sağlar.",
+      "Küçük maçalarla ele başlayarak maça kızını sahibinin elinden çıkmaya zorlayabilirsiniz.",
+      "Bir oyuncu art arda bütün kupaları topluyorsa hepsini almaya çalışıyor olabilir; bir kupayı bilerek alıp planını bozun."
+    ],
+    "play_time_minutes": 30,
+    "faq": [
+      {
+        "question": "Maça Kızı'nda maça kızı kaç puandır?",
+        "answer": "Maça kızı 13 ceza puanıdır. Her kupa da 1 ceza puanı olduğundan bir elde toplam 26 ceza puanı bulunur."
+      },
+      {
+        "question": "Maça Kızı'nda oyuna kim başlar?",
+        "answer": "Kart geçme bittikten sonra sinek ikilisini elinde tutan oyuncu ilk ele bu kartla başlar."
+      },
+      {
+        "question": "Bütün ceza kartlarını alırsam ne olur?",
+        "answer": "On üç kupayı ve maça kızını tek başınıza alırsanız ceza almazsınız; diğer üç oyuncunun her birine 26 puan yazılır."
+      },
+      {
+        "question": "Maça Kızı ile Papaz Kaçtı aynı oyun mu?",
+        "answer": "Hayır. Burada anlatılan, dünyada Hearts adıyla bilinen el alma oyunudur. Kartların eşleştirildiği ve elinde tek kart kalanın kaybettiği çocuk oyunu ayrı bir oyundur."
+      }
+    ]
+  },
+  {
+    "slug": "esek-kart-oyunu",
+    "name": "Eşek (kart oyunu)",
+    "category": "Kağıt Oyunları",
+    "players": "3-8 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Herkesin aynı anda kart geçirerek dört aynı kartı toplamaya çalıştığı, elini masaya en son koyanın harf aldığı hızlı bir refleks oyunu.",
+    "description": "Eşek, kalabalık arkadaş gruplarında oynanan, kuralı bir dakikada anlatılan bir hız oyunudur. Her oyuncunun elinde dört kart vardır ve herkes aynı anda birer kart geçirerek aynı sayıdan dört kartı bir araya getirmeye çalışır.\n\nDörtlüyü tamamlayan oyuncu elini masanın ortasına koyar. Bunu gören herkes elini onun üstüne kapatır; en geç kalan oyuncu bir harf alır. Harfler sırasıyla E, Ş, E ve K'dir. Sözcüğü ilk tamamlayan oyunu kaybeder.\n\nOyunun asıl eğlencesi, kartlarınıza bakarken bir gözünüzün de masada olması gerektiğidir. Bazı gruplarda dörtlüyü yapan elini sessizce koyar, bazılarında bağırarak vurur. Ayrıntılar evden eve değişir, temel düzen aynıdır.",
+    "rules": [
+      "Desteden oyuncu sayısı kadar dörtlü takım ayrılır. Örneğin beş kişi oynuyorsa beş farklı sayının dörder kartı alınır, yani yirmi kartla oynanır.",
+      "Kartlar karılır ve herkese dörder kart dağıtılır. Oyuncular kartlarına bakar ama kimseye göstermez.",
+      "Bir oyuncunun işaretiyle herkes aynı anda, elinden istemediği bir kartı kapalı olarak solundaki oyuncunun önüne koyar ve sağından gelen kartı eline alır.",
+      "Bu değişim, bir oyuncunun elinde aynı sayıdan dört kart toplanana kadar aynı tempoda sürer.",
+      "Dörtlüyü tamamlayan oyuncu kartlarını bırakıp elini masanın ortasına koyar.",
+      "Bunu fark eden diğer oyuncular da ellerini hemen onun üstüne koyar. Elini en son koyan, yani en üstte kalan oyuncu turu kaybeder.",
+      "Turu kaybeden oyuncuya bir harf yazılır: önce E, sonra Ş, sonra E, en son K.",
+      "Kartlar yeniden karılıp dağıtılır. Harflerini tamamlayıp EŞEK olan ilk oyuncu oyunu kaybeder."
+    ],
+    "tips": [
+      "Elinizde iki tane olan sayıyı tutun, tek kalan kartları geçirin; hangi sayıyı topladığınıza erken karar verin.",
+      "Gözünüzü yalnızca kartlara dikmeyin. Turların çoğunu dörtlüyü yapan değil, masayı izlemeyen kaybeder.",
+      "Size sürekli aynı sayı geliyorsa sağınızdaki oyuncu onu toplamıyor demektir; o sayıya dönmek işe yarayabilir.",
+      "Dörtlüyü yaptığınızda elinizi belli etmeden, sakin biçimde koyun. Ne kadar geç fark edilirse o kadar eğlenceli olur.",
+      "Kart geçirme temposunu herkesin yetişebileceği hızda tutun; çok hızlanınca kartlar karışır."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Eşek kaç kartla oynanır?",
+        "answer": "Oyuncu sayısının dört katı kadar kartla oynanır. Dört kişi için on altı, altı kişi için yirmi dört kart ayrılır; her sayıdan dört kart bulunmalıdır."
+      },
+      {
+        "question": "Eşek en az kaç kişiyle oynanır?",
+        "answer": "Üç kişiyle oynanabilir ancak oyun dört ve üstünde keyifli hale gelir. Tek desteyle on üç kişiye kadar çıkılabilir."
+      },
+      {
+        "question": "Eşek'in farklı oynanış biçimleri var mı?",
+        "answer": "Evet. Bazı evlerde kartlar aynı anda değil sırayla geçirilir, bazılarında oyunu kaybeden için küçük bir ceza belirlenir. Bazı yörelerde Eşek adıyla tamamen farklı kart oyunları da oynanır."
+      },
+      {
+        "question": "Eşek'te iki kişi aynı anda dörtlü yaparsa ne olur?",
+        "answer": "Elini masaya ilk koyan geçerli sayılır. Sonuç değişmez: elini en son koyan oyuncu harf alır."
+      }
+    ]
+  },
+  {
+    "slug": "tombala",
+    "name": "Tombala",
+    "category": "Masa Oyunları",
+    "players": "2+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Torbadan çekilen 1 ile 90 arasındaki sayıları kartınızda kapattığınız, bir sırayı dolduranın çinko, bütün kartı dolduranın tombala yaptığı oyun.",
+    "description": "Tombala, özellikle yılbaşı gecelerinde ve kalabalık aile toplantılarında oynanan bir şans oyunudur. Bir torbanın içinde 1'den 90'a kadar numaralı taşlar bulunur. Her oyuncunun önünde üzerinde on beş sayı yazan bir kart vardır.\n\nBir kişi torbadan taşları teker teker çekip sayıyı yüksek sesle okur. Kartında o sayı bulunan oyuncu üzerini bir pulla kapatır. Bir yatay sırasını ilk dolduran birinci çinkoyu, iki sırasını dolduran ikinci çinkoyu, kartının tamamını dolduran da tombalayı yapar.\n\nOyunda beceri gerekmez; tek yapmanız gereken okunan sayıyı kaçırmamaktır. Bu yüzden küçük çocuklarla büyükler aynı masada eşit şansla oynar. Ödül olarak kuruyemiş, şeker ya da küçük hediyeler konabilir.",
+    "rules": [
+      "Her oyuncu bir ya da birkaç tombala kartı alır. Bir kartta üç yatay sıra ve her sırada beş sayı bulunur; toplam on beş sayı vardır.",
+      "1'den 90'a kadar numaralı taşlar torbaya konur ve iyice karıştırılır. Taşları çekip okuyacak bir kişi seçilir.",
+      "Okuyucu torbadan bakmadan bir taş çeker, sayıyı yüksek sesle söyler ve taşı kenara ayırır.",
+      "Kartında bu sayı olan oyuncular üzerini pul, fasulye ya da benzeri bir işaretle kapatır.",
+      "Bir yatay sıradaki beş sayının hepsini ilk kapatan oyuncu \"çinko\" diye seslenir. Bu birinci çinkodur.",
+      "Oyun devam eder. Kartında iki yatay sırayı tamamlayan ilk oyuncu ikinci çinkoyu yapar.",
+      "Kartındaki on beş sayının tamamını ilk kapatan oyuncu \"tombala\" diye seslenir ve oyunu kazanır.",
+      "Çinko ya da tombala diyen oyuncunun kartı, çekilmiş taşlarla karşılaştırılarak kontrol edilir. Hata varsa oyun kaldığı yerden sürer."
+    ],
+    "tips": [
+      "Birden fazla kartla oynuyorsanız kartları alt alta dizin; okunan sayıyı her kartta aynı sütunda ararsınız.",
+      "Karttaki sütunlar onluklara göre düzenlidir: ilk sütunda 1 ile 9, ikincide 10 ile 19 arası sayılar bulunur. Sayıyı ararken doğrudan ilgili sütuna bakın.",
+      "Okuyucudan sayıları acele etmeden ve iki kez söylemesini isteyin; kalabalık masada kaçan sayı en sık yapılan hatadır.",
+      "Çekilen taşları sıralı bir tablaya dizmek, sonradan kontrolü kolaylaştırır.",
+      "Küçük çocuklarla oynarken herkese tek kart verin; takip etmesi kolay olur."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Tombalada kaç sayı vardır?",
+        "answer": "Torbada 1'den 90'a kadar doksan taş bulunur. Her kartta bunlardan on beşi yazılıdır."
+      },
+      {
+        "question": "Çinko ne demektir?",
+        "answer": "Karttaki bir yatay sıranın beş sayısının da kapatılmasıdır. İlk sıra tamamlandığında birinci çinko, ikinci sıra tamamlandığında ikinci çinko olur."
+      },
+      {
+        "question": "Tombala kaç kişiyle oynanır?",
+        "answer": "İki kişiyle bile oynanabilir, üst sınırı kart sayısı belirler. Kalabalık gruplarda daha eğlencelidir."
+      },
+      {
+        "question": "Tombalada iki kişi aynı anda tombala yaparsa ne olur?",
+        "answer": "Aynı sayıyla iki kart birden tamamlanırsa ödül paylaştırılır. Bazı evlerde kazananı belirlemek için bu iki oyuncu arasında bir taş daha çekilir."
+      }
+    ]
+  },
+  {
+    "slug": "dokuz-tas",
+    "name": "Dokuz Taş",
+    "category": "Masa Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Orta",
+    "short_description": "İki oyuncunun dokuzar taşla üç taşı yan yana getirip rakibinin taşlarını topladığı, iç içe üç kareden oluşan tahtada oynanan strateji oyunu.",
+    "description": "Dokuz Taş, Anadolu'da toprağa çizilen tahtalarda da oynanmış, çok eski bir strateji oyunudur. Tahta iç içe üç kareden ve bunların kenar ortalarını birleştiren çizgilerden oluşur; taşlar çizgilerin kesiştiği yirmi dört noktaya konur.\n\nHer oyuncunun dokuz taşı vardır. Amaç, kendi üç taşınızı bir çizgi üzerinde yan yana getirmektir. Bunu her başardığınızda rakibin bir taşını tahtadan alırsınız. Rakibi iki taşa düşüren ya da hamle yapamaz hale getiren oyuncu kazanır.\n\nOyun iki aşamalıdır: önce taşlar sırayla tahtaya yerleştirilir, sonra çizgiler boyunca kaydırılır. Tahta küçük görünse de yerleştirme aşamasında yapılan hatalar oyunun sonuna kadar etkisini gösterir.",
+    "rules": [
+      "Tahta boş başlar. Her oyuncu farklı renkte dokuz taş alır ve ilk hamleyi kimin yapacağı belirlenir.",
+      "Yerleştirme: Oyuncular sırayla birer taşı tahtadaki boş bir noktaya koyar. Bu aşama iki tarafın dokuz taşı da bitene kadar sürer.",
+      "Aynı çizgi üzerinde yan yana üç taşını dizen oyuncu, rakibin taşlarından birini seçip tahtadan çıkarır. Çapraz dizilişler sayılmaz.",
+      "Rakibin üçlü oluşturmuş taşları alınamaz. Ancak rakibin tüm taşları üçlülerin içindeyse bunlardan biri alınabilir.",
+      "Hareket: Bütün taşlar yerleştirildikten sonra oyuncular sırayla bir taşını çizgi boyunca komşu boş noktaya kaydırır. Taşların üzerinden atlanmaz.",
+      "Kaydırma sırasında da üçlü yapan oyuncu rakibin bir taşını alır. Bir üçlüyü açıp sonraki hamlede yeniden kapatmak yeni bir üçlü sayılır.",
+      "Yaygın kuralda üç taşı kalan oyuncu, komşuluk aranmadan taşını tahtadaki herhangi bir boş noktaya taşıyabilir.",
+      "İki taşa düşen ya da sırası geldiğinde hiçbir taşını oynatamayan oyuncu oyunu kaybeder."
+    ],
+    "tips": [
+      "Yerleştirirken köşeler yerine kenar ortalarındaki kesişim noktalarını tercih edin; bu noktaların daha çok komşusu vardır.",
+      "Yerleştirme aşamasında üçlü yapmaya çalışmaktan çok, taşlarınızın sonradan hareket edebileceği bir düzen kurmaya özen gösterin.",
+      "Tek bir taşı ileri geri oynatarak iki üçlüyü sırayla kapatabildiğiniz konuma ulaşırsanız her hamlede taş alırsınız.",
+      "Rakibin iki taşı bir çizgide yan yanaysa üçüncü noktayı hemen kapatın.",
+      "Rakibin taşlarını sıkıştırıp hareketsiz bırakmak da kazandırır; her zaman taş almak zorunda değilsiniz."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Dokuz Taş tahtası nasıl çizilir?",
+        "answer": "İç içe üç kare çizin ve karelerin kenar ortalarını birer çizgiyle birbirine bağlayın. Köşeler ve kenar ortaları olmak üzere toplam yirmi dört nokta oluşur."
+      },
+      {
+        "question": "Dokuz Taş'ta çapraz üçlü sayılır mı?",
+        "answer": "Hayır. Üçlü yalnızca tahtada çizili olan yatay ve dikey çizgiler üzerinde yapılır; köşeler arasında çizgi yoktur."
+      },
+      {
+        "question": "Üç taş kalınca uçma kuralı zorunlu mu?",
+        "answer": "Zorunlu değildir, yaygın bir kuraldır. Bazı oyuncular uçmayı hiç kullanmaz; oyuna başlamadan önce kararlaştırın."
+      },
+      {
+        "question": "Dokuz Taş ile Üç Taş arasındaki fark nedir?",
+        "answer": "Üç Taş dokuz noktalı küçük bir tahtada üçer taşla oynanır ve ilk üçlüyü yapan kazanır. Dokuz Taş'ta ise üçlü yapmak yalnızca rakipten taş aldırır, oyun daha uzun sürer."
+      }
+    ]
+  },
+  {
+    "slug": "uc-tas",
+    "name": "Üç Taş",
+    "category": "Masa Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Kolay",
+    "short_description": "İki oyuncunun üçer taşını dokuz noktalı küçük bir tahtada kaydırarak aynı çizgi üzerinde yan yana getirmeye çalıştığı geleneksel oyun.",
+    "description": "Üç Taş, kâğıda, kaldırıma ya da toprağa çizilen basit bir tahtayla oynanan iki kişilik bir oyundur. Tahta, bir karenin içine çizilen çizgilerin oluşturduğu dokuz noktadan ibarettir. Her oyuncunun üç taşı vardır; taş yerine düğme, çakıl ya da kapak da kullanılır.\n\nAmaç, üç taşınızı bir çizgi üzerinde sıralamaktır. XOX'a benzer, ancak önemli bir farkı vardır: taşlar yerleştirildikten sonra oyun bitmez, taşlar çizgiler boyunca kaydırılarak sürer. Bu yüzden beraberlikle bitmesi daha zordur.\n\nOyun birkaç dakika sürer ve genellikle art arda birçok el oynanır. Çaprazların kullanılıp kullanılmayacağı yöreye göre değişir; başlamadan önce tahtayı nasıl çizeceğinizi kararlaştırın.",
+    "rules": [
+      "Bir kare çizilir, karşılıklı kenar ortaları birleştirilir. Böylece üç sıra ve üç sütun halinde dokuz nokta oluşur. Yaygın çizimde karenin köşegenleri de eklenir.",
+      "Her oyuncu farklı renkte ya da biçimde üç taş alır. İlk hamleyi kimin yapacağı sayışmayla ya da yazı turayla belirlenir.",
+      "Oyuncular sırayla birer taşını boş bir noktaya koyar. Bu aşamada üç taşını aynı çizgi üzerine dizen oyunu hemen kazanır.",
+      "Altı taş da yerleştirildiği halde kazanan çıkmadıysa kaydırma aşaması başlar.",
+      "Sırası gelen oyuncu bir taşını, çizgi boyunca bitişik boş bir noktaya kaydırır. Taşların üzerinden atlanmaz.",
+      "Oyuncu sırası geldiğinde hamle yapmak zorundadır; pas geçilmez.",
+      "Üç taşını yatay, dikey ya da tahtada çiziliyse çapraz bir çizgide yan yana getiren ilk oyuncu oyunu kazanır.",
+      "Yeni oyuna, bir önceki oyunu kaybeden oyuncu başlar."
+    ],
+    "tips": [
+      "Orta nokta en çok çizginin geçtiği yerdir. İlk hamlede ortayı almak belirgin bir üstünlük sağlar; bazı gruplar bu yüzden ilk taşın ortaya konmasını yasaklar.",
+      "Yerleştirirken rakibin iki taşını aynı çizgide yalnız bırakmayın; üçüncü noktayı kapatın.",
+      "Kaydırma aşamasında tek hamlenizin rakibe hangi noktayı açtığını kontrol edin; çoğu oyun zorunlu bir hamleyle kaybedilir.",
+      "Rakibin taşlarını köşelere sıkıştırırsanız hamle seçeneği azalır ve istemediği yeri açmak zorunda kalır."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {
+        "question": "Üç Taş ile XOX aynı oyun mu?",
+        "answer": "Değil. XOX'ta işaretler konduktan sonra yerinden oynamaz ve dokuz kare dolunca oyun biter. Üç Taş'ta her oyuncunun yalnızca üç taşı vardır ve taşlar kaydırılarak oyun sürer."
+      },
+      {
+        "question": "Üç Taş'ta çapraz gitmek serbest mi?",
+        "answer": "Tahtayı nasıl çizdiğinize bağlıdır. Köşegenler çizildiyse çapraz hareket ve çapraz üçlü geçerlidir; çizilmediyse yalnızca yatay ve dikey oynanır."
+      },
+      {
+        "question": "Üç Taş için ne gerekir?",
+        "answer": "Tahtayı çizecek bir kâğıt ya da tebeşir ile iki farklı renkte üçer taş yeterlidir. Düğme, fasulye ya da şişe kapağı da kullanılabilir."
+      },
+      {
+        "question": "Üç Taş'ta ilk başlayan hep kazanır mı?",
+        "answer": "İlk oyuncu ortayı alırsa güçlü bir üstünlük kurar. Dengeli olması için ilk taşın ortaya konmaması kuralı eklenebilir ya da başlama sırası her oyunda değiştirilir."
+      }
+    ]
+  },
+  {
+    "slug": "go",
+    "name": "Go",
+    "category": "Masa Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Zor",
+    "short_description": "Siyah ve beyaz taşların çizgilerin kesişim noktalarına sırayla konduğu, tahtada rakipten daha fazla alan çevirenin kazandığı strateji oyunu.",
+    "description": "Go, Doğu Asya kökenli, binlerce yıldır oynanan bir strateji oyunudur. İki oyuncu, 19'a 19 çizgili bir tahtanın kesişim noktalarına sırayla siyah ve beyaz taş koyar. Konan taşlar yerinden oynatılmaz; yalnızca çevrilip esir alınırsa tahtadan kalkar.\n\nAmaç rakibin taşlarını toplamak değil, tahtada daha fazla boş alanı kendi taşlarınızla çevirmektir. Taş almak bu amaca hizmet eden bir araçtır. Kurallar birkaç maddeden ibarettir ama ortaya çıkan konumlar son derece çeşitlidir.\n\nYeni başlayanlar için 9'a 9 ve 13'e 13 tahtalar kullanılır; oyun kısalır ve temel kavramlar daha çabuk oturur. Güç farkı olan oyuncular arasında, zayıf tarafa başlangıçta fazladan taş verilerek denge kurulabilir.",
+    "rules": [
+      "Tahta boş başlar. Siyah ilk hamleyi yapar, ardından oyuncular sırayla birer taş koyar. Taşlar karelerin içine değil, çizgilerin kesişim noktalarına konur.",
+      "Bir taşın çizgi boyunca bitişiğindeki boş noktalar onun nefesleridir. Aynı renkten bitişik taşlar bir grup oluşturur ve nefeslerini paylaşır.",
+      "Bir taşın ya da grubun son nefesi de rakip taşla kapatılırsa o taşlar esir alınır ve tahtadan kaldırılır.",
+      "Kendi taşınızı, hiç nefesi kalmayacak bir noktaya koyamazsınız. Tek istisna, bu hamlenin rakip taşları esir alıp nefes açmasıdır.",
+      "Ko kuralı: Tahtayı bir önceki hamleden hemen önceki haline döndüren hamle yapılamaz. Bu, tek taşın sonsuza dek karşılıklı alınmasını önler.",
+      "Hamle yapmak istemeyen oyuncu pas geçebilir. İki oyuncu art arda pas geçince oyun biter.",
+      "Oyun sonunda kurtulması mümkün olmayan taşlar ölü sayılıp tahtadan alınır. Her oyuncunun tamamen çevirdiği boş noktalar onun alanıdır.",
+      "Puan, sayım yöntemine göre alan ile esirlerin ya da alan ile tahtadaki taşların toplamıdır. İkinci oynamanın karşılığı olarak beyaza komi adı verilen ek puan verilir; toplamı yüksek olan kazanır."
+    ],
+    "tips": [
+      "Oyuna köşelerden başlayın, sonra kenarlara, en son ortaya yönelin. Köşede alan çevirmek en az taşla olur.",
+      "İçinde iki ayrı boş nokta, yani iki göz bulunan grup esir alınamaz. Tehlikedeki gruplarınıza iki göz yapmaya çalışın.",
+      "Taşlarınızı birbirine bağlı ya da bağlanabilir tutun; kopuk küçük gruplar kolay hedef olur.",
+      "Her tehdide cevap vermek zorunda değilsiniz. Tahtanın başka bir yerinde daha büyük bir hamle varsa onu oynayın.",
+      "Öğrenirken 9'a 9 tahtada çok sayıda kısa oyun oynayın; esir alma ve yaşam ölüm sezgisi en hızlı böyle gelişir."
+    ],
+    "play_time_minutes": 60,
+    "faq": [
+      {
+        "question": "Go tahtası kaça kaçtır?",
+        "answer": "Standart tahta 19'a 19 çizgilidir. Yeni başlayanlar ve kısa oyunlar için 9'a 9 ve 13'e 13 tahtalar da kullanılır."
+      },
+      {
+        "question": "Go'da oyuna kim başlar?",
+        "answer": "Siyah taşlarla oynayan başlar. İlk hamlenin üstünlüğünü dengelemek için beyaza komi denen ek puan verilir; bu sayı kural setine göre genellikle 6,5 ya da 7,5'tir."
+      },
+      {
+        "question": "Go'da oyun nasıl biter?",
+        "answer": "İki oyuncu da yapacak yararlı hamle kalmadığını düşünüp art arda pas geçtiğinde oyun biter ve sayım yapılır. Bir oyuncu durumu umutsuz görürse çekilerek de oyunu bitirebilir."
+      },
+      {
+        "question": "Go satrançtan zor mu?",
+        "answer": "Kuralları satrançtan daha azdır ve çabuk öğrenilir. Ancak tahta büyük ve hamle seçeneği çok olduğu için iyi oynamak uzun süre çalışma gerektirir."
+      }
+    ]
+  },
+  {
+    "slug": "mahjong",
+    "name": "Mahjong",
+    "category": "Masa Oyunları",
+    "players": "4 kişi",
+    "difficulty": "Zor",
+    "short_description": "Dört oyuncunun taş çekip atarak elindeki taşları üçlü takımlara ve bir çifte tamamlamaya çalıştığı, Çin kökenli klasik taş oyunu.",
+    "description": "Mahjong, dört kişinin üzeri desenli taşlarla oynadığı Çin kökenli bir oyundur. İşleyişi okey ve remi gibi oyunları andırır: sırayla taş çeker, elinizdeki taşları takımlar halinde düzenler ve işe yaramayan bir taşı atarsınız. Elini ilk tamamlayan oyuncu turu kazanır.\n\nTakımda üç sayı serisi, rüzgâr ve ejderha adı verilen onur taşları, bazı sürümlerde de çiçek ve mevsim taşları bulunur. Kazanan el, çoğu sürümde dört takım ile bir çiftten oluşur.\n\nMahjong'un tek bir resmî kuralı yoktur. Çin, Hong Kong, Japon ve Amerikan sürümleri arasında özellikle puanlama ve geçerli sayılan eller bakımından büyük farklar vardır. Burada sürümlerin ortak iskeleti anlatılmıştır. Bilgisayarlardaki tek kişilik taş eşleştirme oyunu ise yalnızca aynı taşları kullanan farklı bir oyundur.",
+    "rules": [
+      "Takım: Bambu, daire ve karakter serilerinin her birinde 1'den 9'a kadar taşlar bulunur ve her taştan dört tane vardır. Bunlara dört rüzgâr ile üç ejderha taşının dörder kopyası eklenir; toplam 136 taş eder. Bazı sürümlerde sekiz çiçek ve mevsim taşı da kullanılır.",
+      "Taşlar kapalı olarak karıştırılır. Her oyuncu önüne iki kat yüksekliğinde bir duvar örer ve dört duvar bir kare oluşturacak biçimde birleştirilir.",
+      "Zarla duvarın açılacağı yer belirlenir. Her oyuncu on üç taş alır; dağıtıcı on dört taşla başlar ve ilk taşı o atar.",
+      "Sıra dağıtıcıdan başlayıp saatin tersi yönünde ilerler. Sırası gelen oyuncu duvardan bir taş çeker, ardından elinden bir taşı açık olarak ortaya atar.",
+      "Aynı seriden ardışık üç taş bir sıra, birbirinin aynısı üç taş bir üçlü, dört taş bir dörtlüdür. Dörtlü açan oyuncu elindeki taş sayısını korumak için duvardan ek bir taş çeker.",
+      "Atılan taşla üçlü ya da dörtlü tamamlayabilen herhangi bir oyuncu, sırası olmasa da o taşı alabilir. Sıra tamamlamak için ise yalnızca kendinden hemen önce oynayan oyuncunun attığı taş alınabilir.",
+      "Atılan taşı alan oyuncu tamamladığı takımı masaya açık olarak koyar, bir taş atar ve oyun onun sağındaki oyuncudan devam eder.",
+      "Dört takım ve bir çiftten oluşan on dört taşlık eli tamamlayan oyuncu bunu duyurur ve turu kazanır. Kazandıran son taş duvardan çekilebilir ya da herhangi bir oyuncunun attığı taş olabilir.",
+      "Duvardaki taşlar biter ve kimse elini tamamlayamazsa tur berabere sayılır. Puanlama ve kazanmak için gereken en düşük el değeri oynanan sürüme göre değişir."
+    ],
+    "tips": [
+      "Önce hangi sürümü oynayacağınızı kararlaştırın; aynı el bir sürümde geçerliyken diğerinde hiç puan etmeyebilir.",
+      "Başlangıçta bağlantısı olmayan tek rüzgâr ve ejderha taşlarını, ardından serilerin ucundaki 1 ve 9'ları atmak elinizi hızlandırır.",
+      "Ortaya atılan taşları izleyin. Bir taşın üç kopyası atıldıysa dördüncüsünü beklemenin anlamı yoktur.",
+      "Her fırsatta taş alıp takım açmayın; açık takımlar elinizi rakiplere gösterir ve birçok sürümde elin değerini düşürür.",
+      "Bir rakibin eli tamamlanmak üzereyse, daha önce atılmış ve kimsenin almadığı taşlara benzer taşlar atmak daha güvenlidir."
+    ],
+    "play_time_minutes": 90,
+    "faq": [
+      {
+        "question": "Mahjong kaç taşla oynanır?",
+        "answer": "Temel takım 136 taştır. Çiçek ve mevsim taşlarının kullanıldığı sürümlerde bu sayı 144'e çıkar; bazı sürümler ek taşlar da kullanır."
+      },
+      {
+        "question": "Mahjong kaç kişiyle oynanır?",
+        "answer": "Klasik oyun dört kişiliktir. Bazı ülkelerde üç kişilik sürümler de oynanır ancak taş takımı ve kuralları farklıdır."
+      },
+      {
+        "question": "Mahjong okeye benziyor mu?",
+        "answer": "Temel mantık benzerdir: taş çekilir, taş atılır, seriler ve aynı taşlardan takımlar kurulur. Mahjong'da başkasının attığı taşı sıranız olmadan alabilmeniz ve puanlamanın ele göre değişmesi başlıca farklardır."
+      },
+      {
+        "question": "Mahjong Solitaire ile Mahjong aynı oyun mu?",
+        "answer": "Hayır. Mahjong Solitaire, üst üste dizilmiş taşlardan aynı olanları eşleştirip kaldırdığınız tek kişilik bir bulmacadır; yalnızca taşların görünüşü ortaktır."
+      }
+    ]
+  },
+  {
+    "slug": "bilardo-8-top",
+    "name": "Bilardo (8 Top)",
+    "category": "Masa Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Orta",
+    "short_description": "Düz ve çizgili toplardan kendi grubunuzu deliklere sokup en son siyah 8 numaralı topu düşürmeye çalıştığınız, cepli masada oynanan bilardo oyunu.",
+    "description": "8 Top, altı cepli bilardo masasında oynanan en yaygın oyundur. Masada beyaz ıstaka topu ile on beş numaralı top bulunur: 1'den 7'ye kadar düz renkli, 9'dan 15'e kadar çizgili toplar ve siyah 8 numara.\n\nİki oyuncudan biri düz, diğeri çizgili topları alır. Kendi grubundaki yedi topun hepsini ceplere sokan oyuncu, son olarak 8 numaralı topu düşürerek oyunu kazanır. 8'i erken düşürmek ya da düşürürken faul yapmak ise oyunu kaybettirir.\n\nKahvehanelerde ve salonlarda birçok ev kuralı dolaşır. Aşağıda uluslararası kurallara yakın, en yaygın oynanış anlatılmıştır; ayrıntılarda anlaşmak için oyundan önce birkaç maddeyi konuşmak yeterlidir.",
+    "rules": [
+      "Diziliş: On beş top üçgen çerçeveyle dizilir. 8 numara üçgenin ortasında durur, arka iki köşeye biri düz biri çizgili top konur. Beyaz top masanın diğer ucundaki çizginin gerisine yerleştirilir.",
+      "Açılış vuruşunu yapan oyuncu top sokarsa oynamaya devam eder. Açılışta bir top girmiş olsa bile gruplar henüz belli değildir; masa açık sayılır.",
+      "Gruplar, açılıştan sonra bir oyuncunun kurallara uygun biçimde soktuğu ilk topla belirlenir. Düz top soktuysa düzler onun, çizgililer rakibinin olur.",
+      "Oyuncu her vuruşta beyaz topla önce kendi grubundan bir topa vurmalıdır. Kendi topunu soktuğu sürece oynamaya devam eder; sokamazsa sıra rakibe geçer.",
+      "Faul sayılan durumlar: beyaz topun cebe girmesi, önce rakibin topuna ya da 8'e vurmak, hiçbir topa dokunamamak ve vuruştan sonra hiçbir topun banda değmemesi ya da cebe girmemesi.",
+      "Faulden sonra rakip beyaz topu eline alır ve masada dilediği yere koyarak oynar.",
+      "Grubundaki yedi topu bitiren oyuncu 8 numaraya oynar. Çoğu kuralda 8'i hangi cebe sokacağını vuruştan önce söylemesi gerekir.",
+      "8'i söylediği cebe kurallara uygun biçimde düşüren oyunu kazanır. 8'i grubunu bitirmeden sokan, masadan dışarı atan ya da 8'i sokarken faul yapan oyuncu oyunu kaybeder."
+    ],
+    "tips": [
+      "Vurmadan önce yalnızca topun nereye gireceğini değil, beyaz topun nerede duracağını da düşünün; bir sonraki vuruşunuzu o belirler.",
+      "Açık masada grubunuzu aceleyle seçmeyin. Topları daha dağınık ve ceplere yakın duran grubu almak avantajlıdır.",
+      "Sert vurmak çoğu zaman gereksizdir. Yumuşak vuruşlar hem daha isabetli olur hem beyazı kontrol etmenizi sağlar.",
+      "Sokamayacağınız bir vuruşta, beyazı rakibin rahat oynayamayacağı bir yere bırakmayı hedefleyin.",
+      "Kümelenmiş ya da banda yapışmış toplarınızı oyunun başında çözün; sona bırakırsanız 8'e ulaşamadan takılırsınız."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "8 Top'ta siyah top erken girerse ne olur?",
+        "answer": "Kendi grubunuzu bitirmeden 8 numarayı sokarsanız oyunu kaybedersiniz. Açılış vuruşunda girmesi ise kaybettirmez; kurala göre toplar yeniden dizilir ya da 8 yerine konup oyun sürer."
+      },
+      {
+        "question": "8 Top'ta beyaz top girerse ne olur?",
+        "answer": "Fauldür. Rakip beyaz topu eline alır ve masada istediği yere koyarak oynar. Bazı salon kurallarında beyaz yalnızca baş çizginin gerisine konur."
+      },
+      {
+        "question": "Düz ve çizgili toplar nasıl belirlenir?",
+        "answer": "Açılıştan sonra kurallara uygun biçimde sokulan ilk top grubu belirler. Açılış vuruşunda giren toplar grubu belirlemez."
+      },
+      {
+        "question": "8 Top ile üç bant bilardo aynı mı?",
+        "answer": "Hayır. Üç bant, cepsiz masada üç topla oynanan ayrı bir oyundur. 8 Top cepli masada on altı topla oynanır."
+      }
+    ]
+  },
+  {
+    "slug": "dart",
+    "name": "Dart (501)",
+    "category": "Masa Oyunları",
+    "players": "2 kişi ya da 2 takım",
+    "difficulty": "Orta",
+    "short_description": "Her oyuncunun 501 puandan başlayıp attığı okların değerini düşerek tam sıfıra, son oku çift dilime isabet ettirerek inmeye çalıştığı dart oyunu.",
+    "description": "501, dartın en yaygın oynanan ve turnuvalarda kullanılan oyunudur. Her oyuncu 501 puanla başlar. Sırayla üçer ok atılır ve isabet edilen dilimlerin değeri puandan düşülür. Puanını tam olarak sıfıra indiren ilk oyuncu kazanır.\n\nOyunu zorlaştıran kural, bitirişin çift dilimle yapılma zorunluluğudur. Tahtanın dış halkası değeri ikiye, iç halkası üçe katlar. Son okunuz dış halkaya ya da tam merkeze isabet etmeli ve puanı tam sıfırlamalıdır. Fazla atarsanız o elin puanı sayılmaz.\n\nBu yüzden dart yalnızca nişan alma oyunu değil, aynı zamanda hızlı hesap oyunudur. Hangi sayıyı bırakacağınızı her atıştan önce düşünmeniz gerekir. Daha kısa oyunlar için aynı kurallarla 301 de oynanır.",
+    "rules": [
+      "Tahtanın merkezi yerden 1,73 metre yükseğe asılır. Atış çizgisi tahtanın yüzeyinden 2,37 metre uzaktadır ve atış sırasında çizgi geçilmez.",
+      "Kimin başlayacağını belirlemek için her oyuncu merkeze birer ok atar; merkeze en yakın atan başlar.",
+      "Her oyuncu 501 puanla başlar. Sırası gelen art arda üç ok atar ve isabet ettiği dilimlerin toplamı puanından düşülür.",
+      "Tahta 1'den 20'ye kadar numaralı dilimlere ayrılmıştır. Dış dar halka dilimin değerini ikiye, iç dar halka üçe katlar. Merkezin dış halkası 25, tam ortası 50 puandır.",
+      "Tahtadan düşen ya da tahtaya saplanmayan ok puan getirmez ve yeniden atılmaz.",
+      "Oyunu bitirmek için puan tam sıfıra indirilmelidir ve son ok bir çift dilime isabet etmelidir. Tam orta, 25'in çifti sayıldığı için bitiriş için geçerlidir.",
+      "Atışlar puanı sıfırın altına ya da 1'e düşürürse veya sıfıra çift olmayan bir dilimle inilirse el yanar. O elde atılan okların hiçbiri sayılmaz ve puan el başındaki haline döner.",
+      "Puanını kurallara uygun biçimde ilk sıfırlayan oyuncu o ayağı kazanır. Maçlar genellikle önceden belirlenen sayıda ayak üzerinden oynanır."
+    ],
+    "tips": [
+      "Puan toplarken üçlü 20'ye nişan alın; tek elde en yüksek sayı olan 180 üç tane üçlü 20 ile yapılır.",
+      "Bitirişe yaklaşırken 32 puan bırakmaya çalışın. Çift 16'yı kaçırıp tek 16'ya vurursanız çift 8, sonra çift 4 kalır; yeniden hesap yapmanız gerekmez.",
+      "Tek sayıda puan kaldıysa önce tek bir dilimle puanınızı çifte çevirin.",
+      "170 ve altındaki sayıların çoğu üç okla bitirilebilir. Sık karşılaşılan bitiriş yollarını ezberlemek sizi hesap yükünden kurtarır.",
+      "Duruşunuzu ve kol hareketinizi her atışta aynı tutun. Tutarlı bir atış, güçlü atıştan daha değerlidir."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Dart tahtası kaç metre yüksekliğe asılır?",
+        "answer": "Tahtanın tam merkezi yerden 1,73 metre yüksekte olmalıdır. Atış çizgisi tahta yüzeyinden 2,37 metre uzağa çizilir."
+      },
+      {
+        "question": "Dartta çift bitiriş ne demektir?",
+        "answer": "Son okun dış dar halkaya ya da tam merkeze isabet etmesi ve puanı tam sıfıra indirmesi demektir. Örneğin 40 puan kaldıysa çift 20 atmanız gerekir."
+      },
+      {
+        "question": "Dartta bir elde en fazla kaç puan alınır?",
+        "answer": "Üç okla en fazla 180 puan alınır. Bunun için üç okun da üçlü 20 dilimine isabet etmesi gerekir."
+      },
+      {
+        "question": "Dartta merkez kaç puandır?",
+        "answer": "Tam orta 50, onu çevreleyen dış halka 25 puandır. En yüksek tek atış ise 60 puanlık üçlü 20'dir."
+      }
+    ]
+  },
+  {
+    "slug": "langirt",
+    "name": "Langırt",
+    "category": "Masa Oyunları",
+    "players": "2 ya da 4 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Çubuklara dizili oyuncu figürlerini kollarla çevirip kaydırarak topu rakip kaleye göndermeye çalıştığınız masa üstü futbol oyunu.",
+    "description": "Langırt, bir masanın içine yerleştirilmiş çubuklu futbolcu figürleriyle oynanan masa futboludur. Masanın iki yanında duran oyuncular çubukları ileri geri kaydırır ve bileklerini çevirerek topa vurdurur. Amaç topu rakibin kalesine sokmaktır.\n\nMasada sekiz çubuk bulunur; dördü bir takıma, dördü diğerine aittir. Bire bir oynandığında tek oyuncu dört çubuğu da yönetir. İkiye iki oynandığında bir oyuncu kaleci ve defans çubuklarını, diğeri orta saha ve forvet çubuklarını alır.\n\nOyun salonlarında, kafelerde ve okul kantinlerinde oynanır. Jetonlu masalarda oyun, makinenin verdiği toplar bitene kadar sürer. Turnuva kurallarında ise belirli bir gol sayısına ilk ulaşan kazanır ve çubukları hızla döndürmek yasaktır.",
+    "rules": [
+      "Her takımın dört çubuğu vardır. Standart masada bunlar kaleden ileriye doğru bir kaleci, iki defans, beş orta saha ve üç forvet figürü taşır.",
+      "İlk servisi kimin kullanacağı yazı turayla belirlenir. Top, orta saha çubuğunun önünde oyuna sokulur; eski tip masalarda yandaki servis deliğinden bırakılır.",
+      "Oyuncular yalnızca kendi çubuklarının kollarını tutar. Çubuğu ileri geri kaydırarak figürleri konumlandırır, bileği çevirerek topa vurur.",
+      "Top rakip kaleye tamamen girdiğinde gol sayılır. Kaleye girip geri sıçrayan top da goldür.",
+      "Golden sonra top, golü yiyen takımın servisiyle yeniden oyuna girer.",
+      "Turnuva kurallarında çubuğu topa vurmadan önce ya da sonra tam tur döndürmek fauldür. Masayı sarsmak, kaldırmak ve oyun alanına elle girmek de yasaktır.",
+      "Top masadan dışarı çıkarsa ya da hiçbir figürün yetişemediği bir yerde durursa yeniden servisle oyuna sokulur.",
+      "Kararlaştırılan gol sayısına ilk ulaşan takım oyunu kazanır; bu sayı çoğunlukla beştir. Jetonlu masalarda toplar bittiğinde daha çok gol atan kazanır."
+    ],
+    "tips": [
+      "Kolu avucunuzla sıkmak yerine bileğinizle gevşek tutun; hem daha hızlı vurursunuz hem kontrolünüz artar.",
+      "Topu durdurmayı öğrenin. Figürü hafifçe öne ya da arkaya eğip topu sıkıştırmak, rastgele vurmaktan çok daha fazla gol getirir.",
+      "Kaleci ile defans çubuğunu yan yana değil kademeli tutun; iki sıra birlikte kalenin daha geniş bir bölümünü kapatır.",
+      "Orta sahadan forvete kısa pas atıp topu forvette durdurarak şut çekmek, uzaktan sert vurmaktan daha isabetlidir.",
+      "Rakibin savunma figürlerinin hareketini izleyin; çoğu oyuncu hep aynı yöne kayar ve bıraktığı boşluk bellidir."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Langırtta çevirmek yasak mı?",
+        "answer": "Turnuva kurallarında çubuğu topa vurmadan önce ya da sonra tam tur döndürmek fauldür. Arkadaş arasında oynarken bu kuralın uygulanıp uygulanmayacağını baştan kararlaştırın."
+      },
+      {
+        "question": "Langırt kaç kişiyle oynanır?",
+        "answer": "Bire bir ya da ikiye iki oynanır. İkili oyunda takım arkadaşlarından biri savunma çubuklarını, diğeri hücum çubuklarını yönetir."
+      },
+      {
+        "question": "Langırtta maç kaç golde biter?",
+        "answer": "Sabit bir sayı yoktur; çoğunlukla beş gole ilk ulaşan kazanır. Jetonlu masalarda ise makinenin verdiği toplar bitince oyun sona erer."
+      },
+      {
+        "question": "Langırt masasında kaç oyuncu figürü vardır?",
+        "answer": "Standart masada her takımın on bir figürü bulunur: bir kaleci, iki defans, beş orta saha ve üç forvet. Bazı masalarda kaleci çubuğunda üç figür olur."
+      }
+    ]
+  },
+  {
+    "slug": "sudoku",
+    "name": "Sudoku",
+    "category": "Zeka Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "9'a 9'luk tabloyu, her satırda, her sütunda ve her 3'e 3'lük kutuda 1'den 9'a kadar rakamlar birer kez yer alacak biçimde doldurduğunuz mantık bulmacası.",
+    "description": "Sudoku, sayılarla oynanan ama hesap gerektirmeyen bir mantık bulmacasıdır. Tablo seksen bir kareden oluşur ve dokuz adet 3'e 3'lük kutuya bölünmüştür. Karelerin bir kısmında rakamlar hazır verilir; geri kalanını siz doldurursunuz.\n\nTek kural şudur: her satırda, her sütunda ve her kutuda 1'den 9'a kadar rakamların her biri yalnızca bir kez bulunmalıdır. Düzgün hazırlanmış bir sudokunun tek bir çözümü vardır ve bu çözüme tahmin yürütmeden, yalnızca akıl yürüterek ulaşılabilir.\n\nBulmacanın zorluğunu verilen rakam sayısından çok, çözüm için gereken tekniklerin karmaşıklığı belirler. Gazetelerde, bulmaca kitaplarında ve telefon uygulamalarında kolaydan çok zora kadar her düzeyde bulunur.",
+    "rules": [
+      "Tablo dokuz satır ve dokuz sütundan oluşur. Kalın çizgilerle dokuz adet 3'e 3'lük kutuya ayrılmıştır.",
+      "Bulmaca, bazı karelerde hazır rakamlarla başlar. Bu rakamlar değiştirilemez.",
+      "Boş karelere 1'den 9'a kadar rakamlar yazılır.",
+      "Her yatay satırda 1'den 9'a kadar her rakam tam bir kez bulunmalıdır.",
+      "Her dikey sütunda 1'den 9'a kadar her rakam tam bir kez bulunmalıdır.",
+      "Her 3'e 3'lük kutuda 1'den 9'a kadar her rakam tam bir kez bulunmalıdır.",
+      "Bir kareye yazacağınız rakamdan emin değilseniz, olası rakamları karenin köşesine küçük notlar halinde yazabilirsiniz.",
+      "Bütün kareler kurallara uygun biçimde dolduğunda bulmaca çözülmüş olur."
+    ],
+    "tips": [
+      "En dolu satır, sütun ya da kutudan başlayın; eksik rakam sayısı az olan yerde seçenekler hızla daralır.",
+      "Bir rakamı seçip tabloyu tarayın: o rakamın bulunduğu satır ve sütunları eleyince bir kutuda konabileceği tek kare kalıyorsa oraya yazın.",
+      "Bir kareye yalnızca tek bir rakam uyuyorsa onu hemen yerleştirin; her yeni rakam başka kareleri de açar.",
+      "Tıkandığınızda boş karelere aday rakamları küçük yazın. Bir satırda iki karede aynı iki aday kalıyorsa o iki rakam o satırın diğer karelerinden silinebilir.",
+      "Tahmin yürütmeyin. Yanlış bir tahmin çok sonra ortaya çıkar ve bulmacayı baştan çözmeniz gerekir."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Sudoku çözmek için matematik bilmek gerekir mi?",
+        "answer": "Hayır. Rakamlar yalnızca dokuz farklı simge olarak kullanılır; toplama ya da çarpma yapılmaz. Aynı bulmaca harflerle ya da şekillerle de hazırlanabilir."
+      },
+      {
+        "question": "Sudokunun birden fazla çözümü olabilir mi?",
+        "answer": "Doğru hazırlanmış bir sudokunun yalnızca bir çözümü vardır. Birden fazla çözümü olan bulmaca hatalı kabul edilir."
+      },
+      {
+        "question": "Sudokuda çaprazlarda da rakamlar farklı olmalı mı?",
+        "answer": "Klasik sudokuda hayır; kural yalnızca satır, sütun ve kutular için geçerlidir. Çaprazların da farklı olması gereken tür, çapraz sudoku adlı ayrı bir çeşittir."
+      },
+      {
+        "question": "Sudokuya yeni başlayan nereden başlamalı?",
+        "answer": "Kolay düzeydeki bulmacalarla başlayın ve önce her rakamın kutularda nereye girebileceğini tarama yöntemini öğrenin. Aday notu tutmaya orta düzeye geçince başlamanız yeterlidir."
+      }
+    ]
+  },
+  {
+    "slug": "xox",
+    "name": "XOX",
+    "category": "Zeka Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Kolay",
+    "short_description": "İki oyuncunun dokuz karelik tabloya sırayla X ve O koyduğu, üç işaretini yatay, dikey ya da çapraz olarak yan yana ilk dizenin kazandığı oyun.",
+    "description": "XOX, bir kâğıt ve kalemle her yerde oynanabilen, kuralı tek cümleyle anlatılan iki kişilik bir oyundur. İki yatay ve iki dikey çizgiyle dokuz karelik bir tablo çizilir. Oyunculardan biri X, diğeri O işaretini alır.\n\nOyuncular sırayla boş bir kareye kendi işaretini koyar. Üç işaretini aynı hizada, yatay, dikey ya da çapraz olarak ilk dizen oyunu kazanır. Dokuz kare dolduğu halde kimse üçlü yapamadıysa oyun berabere biter.\n\nOyun küçük olduğu için bütün ihtimalleri hesaplanabilir: iki taraf da hatasız oynarsa sonuç her zaman beraberliktir. Bu nedenle XOX, çocuklara sırayla oynamayı, ileriyi düşünmeyi ve rakibin hamlesini engellemeyi öğretmek için iyi bir başlangıç oyunudur.",
+    "rules": [
+      "Kâğıda iki yatay ve iki dikey çizgi çekerek üç satır ve üç sütundan oluşan dokuz karelik bir tablo çizin.",
+      "Oyunculardan biri X, diğeri O işaretini alır. Genellikle X ile oynayan başlar.",
+      "Sırası gelen oyuncu boş karelerden birine kendi işaretini koyar. Dolu kareye işaret konmaz, konan işaret silinmez.",
+      "Oyuncular sırayla birer işaret koyar; pas geçilmez.",
+      "Üç işaretini aynı satırda, aynı sütunda ya da iki köşegenden birinde yan yana getiren ilk oyuncu oyunu kazanır ve üçlünün üzerine bir çizgi çeker.",
+      "Dokuz karenin tamamı dolduğu halde kimse üçlü yapamadıysa oyun berabere biter.",
+      "Art arda oynanan oyunlarda başlama sırası her seferinde değiştirilir."
+    ],
+    "tips": [
+      "İlk hamlede köşeye ya da ortaya oynayın. Kenar ortasındaki kareler en az üçlü ihtimali sunan yerlerdir.",
+      "Rakip köşeden başladıysa ortayı alın; başka bir hamle çoğunlukla kaybettirir.",
+      "Rakibin iki işareti aynı hizadaysa üçüncü kareyi hemen kapatın. Kendi iki işaretiniz hizadaysa önce oyunu bitirin.",
+      "Aynı anda iki farklı üçlüyü tehdit eden bir hamle, yani çatal kurmaya çalışın; rakip yalnızca birini kapatabilir.",
+      "Rakibin çatal kurabileceği kareyi önceden görüp oraya siz oynayın ya da onu savunmaya zorlayan bir ikili yapın."
+    ],
+    "play_time_minutes": 2,
+    "faq": [
+      {
+        "question": "XOX'ta her zaman kazanmanın yolu var mı?",
+        "answer": "Yoktur. İki oyuncu da doğru oynarsa oyun her zaman berabere biter. Kazanmak ancak rakip hata yaptığında mümkündür."
+      },
+      {
+        "question": "XOX'ta ilk hamle nereye yapılmalı?",
+        "answer": "Köşe ve orta en güçlü başlangıçlardır. Köşeden başlamak, rakibin hata yapabileceği en fazla durumu ortaya çıkarır."
+      },
+      {
+        "question": "XOX'un başka adları var mı?",
+        "answer": "İngilizcede Tic-Tac-Toe, bazı ülkelerde Noughts and Crosses olarak bilinir. Türkiye'de X-O-X ya da üç taş diye de anılır, ancak Üç Taş taşların kaydırıldığı ayrı bir oyundur."
+      },
+      {
+        "question": "XOX daha büyük tabloda oynanabilir mi?",
+        "answer": "Evet. Dört ya da beş karelik tablolarda oynanabilir. Geniş bir kareli kâğıtta beş işareti yan yana dizmeye dayanan türü daha uzun ve daha zorlu bir oyundur."
+      }
+    ]
+  },
+  {
+    "slug": "sos",
+    "name": "SOS",
+    "category": "Zeka Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Kareli kâğıda sırayla S ya da O harfi yazılan, yatay, dikey ya da çapraz olarak SOS dizilimini tamamlayanın puan alıp yeniden oynadığı kalem kâğıt oyunu.",
+    "description": "SOS, okul sıralarında kareli defter sayfasına oynanan klasik bir kalem kâğıt oyunudur. Önce bir oyun alanı çizilir; sonra oyuncular sırayla boş karelere harf yazar. Amaç, yan yana üç karede S, O, S dizilimini mümkün olduğunca çok kez oluşturmaktır.\n\nXOX'tan farkı, oyuncuların kendilerine ait bir harfinin olmamasıdır. Herkes her hamlede S ya da O yazmakta serbesttir. Bir SOS'u tamamlayan oyuncu puan alır ve bir hamle daha yapar; bu yüzden tek bir hata, rakibe art arda birçok puan kazandırabilir.\n\nOyun alanı ne kadar büyükse oyun o kadar uzun ve hesaplı olur. Küçük bir tabloda birkaç dakikada biter; geniş bir sayfada ise sonlara doğru zincirleme hamleler belirleyici hale gelir.",
+    "rules": [
+      "Kareli kâğıtta bir oyun alanı belirleyin. En az 3'e 3 olmalıdır; 6'ya 6 ya da daha büyük alanlar daha keyifli oyun çıkarır.",
+      "İlk oyuncu belirlenir. Sırası gelen oyuncu boş bir kareye dilediği harfi, S ya da O yazar.",
+      "Harfler oyunculara ait değildir. İki oyuncu da her hamlede iki harften birini seçebilir.",
+      "Yazdığı harfle yatay, dikey ya da çapraz olarak yan yana üç karede SOS dizilimini tamamlayan oyuncu bir puan alır ve üzerine çizgi çeker.",
+      "Tek hamleyle birden fazla SOS tamamlanırsa her biri için ayrı puan alınır.",
+      "SOS tamamlayan oyuncu bir hamle daha yapar. Puan aldığı sürece oynamaya devam eder; puan alamadığı ilk hamleden sonra sıra rakibe geçer.",
+      "Önceden çizilmiş bir SOS'un harfleri, farklı yöndeki yeni bir SOS'ta yeniden kullanılabilir.",
+      "Bütün kareler dolduğunda oyun biter ve en çok SOS yapan oyuncu kazanır. Puanlar eşitse oyun berabere kalır."
+    ],
+    "tips": [
+      "Bir harf yazmadan önce çevresindeki sekiz yöne bakın. Rakibe tek hamlede tamamlayabileceği bir S ile O ya da arası boş iki S bırakmayın.",
+      "Bir O'nun bitişiğine O yazarsanız o doğrultuda SOS oluşamaz; yine de yeni harfin diğer yönlerdeki komşularını kontrol edin.",
+      "Oyunun ortasında güvenli hamleler azalır. Rakibi, size puan verecek ilk hamleyi yapmak zorunda bırakmaya çalışın.",
+      "Puan aldığınızda acele etmeyin; ek hamlenizle yeni bir SOS daha tamamlayıp tamamlayamayacağınıza bakın.",
+      "Kenar ve köşe kareleri daha az yöne açıldığı için daha güvenlidir; zor durumda kaldığınızda oralara oynayın."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "SOS'ta herkes istediği harfi yazabilir mi?",
+        "answer": "Evet. Harfler oyunculara ait değildir; her hamlede S ya da O yazmayı siz seçersiniz. Puan, dizilimi tamamlayan hamleyi yapana yazılır."
+      },
+      {
+        "question": "SOS yapan oyuncu tekrar oynar mı?",
+        "answer": "Evet. SOS tamamlayan oyuncu bir hamle daha yapar ve puan aldığı sürece oynamayı sürdürür."
+      },
+      {
+        "question": "SOS kaç karelik alanda oynanır?",
+        "answer": "Sabit bir ölçü yoktur. Kısa oyunlar için 5'e 5 ya da 6'ya 6, uzun oyunlar için daha geniş bir alan çizebilirsiniz."
+      },
+      {
+        "question": "SOS üç kişiyle oynanabilir mi?",
+        "answer": "Oynanabilir. Kurallar aynıdır; herkes kendi tamamladığı SOS'ları farklı renkte kalemle çizer ya da puanları ayrı yazar."
+      }
+    ]
+  },
+  {
+    "slug": "rubik-kupu",
+    "name": "Rubik Küpü",
+    "category": "Zeka Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Karıştırılmış 3'e 3'lük küpün katmanlarını çevirerek altı yüzün her birini yeniden tek renge getirmeye çalıştığınız mekanik bulmaca.",
+    "description": "Rubik Küpü, her yüzü dokuz kareden oluşan ve katmanları bağımsız dönebilen bir mekanik bulmacadır. Çözülmüş halde altı yüzün her biri tek renktir. Küp karıştırıldıktan sonra amaç, katmanları çevirerek bu hale geri dönmektir.\n\nKüp üç tür parçadan oluşur: altı merkez, on iki kenar ve sekiz köşe. Merkez parçalar birbirine göre yer değiştirmez; bu yüzden her yüzün hangi renk olacağını ortadaki kare belirler. Çözmenin sırrı, tek tek kareleri değil parçaları doğru yerine taşımaktır.\n\nKüp sezgiyle değil, yöntemle çözülür. Yeni başlayanlar için en yaygın yol, küpü alttan üste doğru üç katman halinde tamamlayan katman yöntemidir. Aşağıdaki adımlar bu yöntemin sırasını verir; her adım için kısa hamle dizileri ezberlenir.",
+    "rules": [
+      "Yüzlerin rengini merkez parçalar belirler; merkezler birbirine göre yer değiştirmez. Standart küpte beyazın karşısında sarı, mavinin karşısında yeşil, kırmızının karşısında turuncu bulunur.",
+      "Beyaz artı: Beyaz merkezin çevresine dört beyaz kenar parçasını yerleştirin. Her kenarın diğer rengi, yan yüzdeki merkezle aynı olmalıdır.",
+      "Beyaz köşeler: Dört beyaz köşeyi, yan renkleri komşu merkezlere uyacak biçimde yerlerine oturtun. Böylece ilk katman tamamlanır.",
+      "Orta katman: Küpü beyaz yüz altta kalacak biçimde çevirin. Üst katmanda sarı renk içermeyen kenar parçalarını bulup orta katmandaki yerlerine indirin.",
+      "Sarı artı: Üst yüzdeki sarı kenarları, yerlerine bakmadan yalnızca sarı yüzleri yukarı bakacak biçimde çevirerek bir artı oluşturun.",
+      "Sarı yüz: Üst katmandaki köşeleri çevirerek üst yüzün tamamını sarı yapın.",
+      "Son katmanın köşelerini kendi aralarında yer değiştirerek doğru konumlarına getirin.",
+      "Son olarak üst katmanın kenar parçalarını yerlerine taşıyın. Altı yüz de tek renk olduğunda küp çözülmüştür."
+    ],
+    "tips": [
+      "Kareleri değil parçaları düşünün. Bir köşe parçasının üç rengi vardır ve bu parça yalnızca o üç rengin merkezlerinin kesiştiği köşeye aittir.",
+      "Hamle yazımını öğrenin: R sağ, L sol, U üst, D alt, F ön, B arka yüzün saat yönünde çeyrek dönüşüdür; harfin yanındaki kesme işareti ters yönü gösterir.",
+      "Algoritmaları harf harf ezberlemek yerine parmaklarınıza alıştırın; birkaç gün tekrarla hareket kendiliğinden gelir.",
+      "Bir algoritmayı yarıda bırakmayın. Yarım kalan dizi, önceki adımlarda kurduğunuz katmanları bozar.",
+      "Küpünüz sıkıysa ya da takılıyorsa yağlamak ve gerginliğini ayarlamak çözüm süresini belirgin biçimde kısaltır."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Rubik Küpü'nü çözmeyi öğrenmek ne kadar sürer?",
+        "answer": "Katman yöntemiyle çoğu kişi birkaç gün ile bir iki hafta arasında, bakmadan çözebilecek düzeye gelir. Süre, ayırdığınız zamana ve tekrar sayısına bağlıdır."
+      },
+      {
+        "question": "Rubik Küpü en az kaç hamlede çözülür?",
+        "answer": "Hangi karışıklıkta olursa olsun küp en fazla 20 hamlede çözülebilir. Ancak bu en kısa yolu bulmak insan için pratik değildir; başlangıç yöntemleri yüz hamle civarında sürer."
+      },
+      {
+        "question": "Küpün bir parçasını söküp takarsam çözülür mü?",
+        "answer": "Parçaları rastgele takarsanız küp büyük ihtimalle çözülemez hale gelir. Yalnızca çevirerek ulaşılabilen dizilimler çözülebilir; tek bir köşeyi döndürmek bile bunu bozar."
+      },
+      {
+        "question": "Hızlı çözenler hangi yöntemi kullanır?",
+        "answer": "En yaygın hız yöntemi CFOP'tur: artı, ilk iki katman, son katmanın yönlendirilmesi ve yerleştirilmesi. Katman yöntemini öğrendikten sonra geçmek daha kolaydır."
+      }
+    ]
+  },
+  {
+    "slug": "tangram",
+    "name": "Tangram",
+    "category": "Zeka Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Kolay",
+    "short_description": "Bir kareden kesilmiş yedi geometrik parçanın tamamını kullanarak verilen gölge şekli oluşturmaya çalıştığınız Çin kökenli bulmaca.",
+    "description": "Tangram, bir karenin yedi parçaya bölünmesiyle elde edilen Çin kökenli bir bulmacadır. Parçalar şunlardır: iki büyük üçgen, bir orta boy üçgen, iki küçük üçgen, bir kare ve bir paralelkenar. Hepsi bir araya geldiğinde yeniden tam bir kare oluşturur.\n\nBulmacada size yalnızca dış hatları belli olan bir gölge şekil verilir: bir kuş, bir ev, koşan bir insan ya da bir harf. Göreviniz, yedi parçayı kullanarak bu şekli birebir oluşturmaktır.\n\nKural çok az olduğu için küçük çocuklar da oynayabilir, ama bazı şekiller yetişkinleri de uzun süre uğraştırır. Tangram, parçaların döndürülmesini ve birleştirilmesini zihinde canlandırmayı gerektirdiği için okullarda geometri öğretiminde de kullanılır. Kartondan keserek kendi takımınızı yapabilirsiniz.",
+    "rules": [
+      "Tangram takımı yedi parçadan oluşur: iki büyük üçgen, bir orta üçgen, iki küçük üçgen, bir kare ve bir paralelkenar.",
+      "Oluşturmak istediğiniz gölge şekli seçin. Şeklin yalnızca dış çizgisi verilir, parçaların iç sınırları gösterilmez.",
+      "Şekli oluştururken yedi parçanın tamamı kullanılmalıdır; artan parça olamaz.",
+      "Parçalar aynı düzlemde yan yana durmalıdır. Hiçbir parça bir diğerinin üzerine binemez.",
+      "Her parça en az bir başka parçaya kenarından ya da köşesinden değmelidir.",
+      "Parçaları dilediğiniz gibi döndürebilirsiniz. Paralelkenar gerektiğinde ters yüz edilebilir; diğer parçalar çevrilince değişmediği için buna ihtiyaç duymaz.",
+      "Yedi parçayla oluşturduğunuz şekil verilen gölgeyle birebir örtüştüğünde bulmaca çözülmüş olur."
+    ],
+    "tips": [
+      "İki büyük üçgenle başlayın. Şeklin en geniş bölümüne yalnızca onlar sığar ve yerleri belli olunca geri kalan kolaylaşır.",
+      "Paralelkenarı en sona bırakmayın; oturmuyorsa ters çevirmeyi deneyin.",
+      "İki küçük üçgenin birleşince bir kare, bir paralelkenar ya da orta üçgenle aynı şekli oluşturduğunu aklınızda tutun. Bir parça yerine bu ikiliyi deneyebilirsiniz.",
+      "Gölgedeki sivri uçlara ve dik köşelere bakın; hangi parçanın hangi açıyla oturduğunu en çabuk onlar ele verir.",
+      "Takıldığınızda bütün parçaları dağıtıp yeniden başlayın. Yanlış yerleşmiş bir büyük üçgeni korumaya çalışmak çözümü engeller."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Tangram kaç parçadan oluşur?",
+        "answer": "Yedi parçadan oluşur: beş üçgen, bir kare ve bir paralelkenar. Üçgenlerin ikisi büyük, biri orta, ikisi küçüktür."
+      },
+      {
+        "question": "Tangram kaç yaş için uygundur?",
+        "answer": "Dört beş yaşından itibaren basit şekillerle oynanabilir. Zor şekiller yetişkinler için de uğraştırıcıdır; yaş sınırı yoktur."
+      },
+      {
+        "question": "Tangramda bütün parçaları kullanmak zorunlu mu?",
+        "answer": "Evet. Klasik kuralda her şekil yedi parçanın tamamıyla ve parçalar üst üste bindirilmeden yapılır."
+      },
+      {
+        "question": "Evde tangram nasıl yapılır?",
+        "answer": "Kalın bir kartona kare çizip kareyi tangram şablonuna göre yedi parçaya bölün ve kesin. Hazır şablonlar bulmaca kitaplarında ve ders kitaplarında bulunur."
+      }
+    ]
+  },
+  {
+    "slug": "kare-kapmaca",
+    "name": "Kare Kapmaca",
+    "category": "Zeka Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Noktalı kâğıtta sırayla komşu iki noktayı birleştirdiğiniz, bir karenin dördüncü kenarını çizenin o kareyi kazanıp yeniden oynadığı kalem kâğıt oyunu.",
+    "description": "Kare Kapmaca, noktalardan oluşan bir ızgara üzerinde oynanan iki kişilik bir kalem kâğıt oyunudur. Oyuncular sırayla yan yana duran iki noktayı bir çizgiyle birleştirir. Bir karenin dördüncü kenarını çizen oyuncu o kareyi kazanır, içine adının baş harfini yazar ve bir hamle daha yapar.\n\nOyunun başında herkes rahatça çizgi çeker. Ancak bir süre sonra, çizilecek her yeni çizginin rakibe kare kazandıracağı bir noktaya gelinir. Asıl oyun burada başlar: kim kimi ilk kareyi vermek zorunda bırakacak?\n\nBasit görünmesine karşın oyunun ciddi bir stratejisi vardır. Bir kareyi kazanınca yeniden oynama kuralı, sonlara doğru uzun zincirlerin tek hamlede toplanmasına yol açar. Zincirleri doğru yöneten oyuncu genellikle kazanır.",
+    "rules": [
+      "Kâğıda eşit aralıklı noktalardan oluşan bir ızgara çizin. Başlangıç için altıya altı nokta, yani yirmi beş karelik bir alan uygundur.",
+      "Sırası gelen oyuncu, yatay ya da dikey olarak yan yana duran iki noktayı tek bir çizgiyle birleştirir. Çapraz çizgi çizilmez.",
+      "Daha önce çizilmiş bir çizginin üzerinden geçilmez. Her hamlede tam bir çizgi çizilir; pas geçilmez.",
+      "Bir karenin dördüncü kenarını çizen oyuncu o kareyi kazanır ve içine kendi harfini ya da işaretini koyar.",
+      "Kare kazanan oyuncu bir çizgi daha çizmek zorundadır. Kare kazandığı sürece oynamaya devam eder.",
+      "Tek bir çizgi iki kareyi birden tamamlarsa oyuncu ikisini de kazanır ve yine yalnızca bir ek hamle yapar.",
+      "Bütün çizgiler çizilip tüm kareler dolduğunda oyun biter. En çok kareyi kazanan oyuncu oyunu kazanır."
+    ],
+    "tips": [
+      "Bir karenin üçüncü kenarını çizmeyin; dördüncüsünü rakip çizer ve kareyi alır. Oyunun ilk yarısı bu hatadan kaçınmakla geçer.",
+      "Güvenli çizgi kalmadığında rakibe en kısa zinciri verin. Uzun zincirler sona kalsın.",
+      "Zincirlerin sayısını izleyin. Güvenli hamleler bittiğinde sıranın kimde olacağı, uzun zincirleri kimin toplayacağını belirler.",
+      "Bir zinciri toplarken son iki kareyi bilerek bırakıp sırayı rakibe vermek, bir sonraki uzun zinciri size kazandırabilir.",
+      "Küçük alanlarda birkaç oyun oynayarak zincir mantığını kavrayın, sonra büyük ızgaralara geçin."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Kare Kapmaca kaç noktayla oynanır?",
+        "answer": "Sabit bir ölçü yoktur. Kısa oyunlar için dörde dört ya da altıya altı nokta, uzun oyunlar için ona on nokta çizebilirsiniz."
+      },
+      {
+        "question": "Kare kapatan oyuncu tekrar oynamak zorunda mı?",
+        "answer": "Evet. Kare kazanan oyuncu bir çizgi daha çizmek zorundadır. Bu bazen istemediği halde rakibe kare açacak bir çizgi çizmesine yol açar."
+      },
+      {
+        "question": "Kare Kapmaca ikiden fazla kişiyle oynanır mı?",
+        "answer": "Oynanabilir. Üç ya da dört kişi sırayla çizgi çizer ve herkes kazandığı kareye kendi harfini yazar; kurallar değişmez."
+      },
+      {
+        "question": "Kare Kapmaca'nın başka adı var mı?",
+        "answer": "İngilizcede Dots and Boxes olarak bilinir. Türkçede Nokta Birleştirme ya da Kutu Kapmaca adlarıyla da anılır."
+      }
+    ]
+  }
+]

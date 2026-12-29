@@ -1,0 +1,888 @@
+[
+  {
+    "slug": "celik-comak",
+    "name": "Çelik Çomak",
+    "category": "Geleneksel Oyunlar",
+    "players": "4+ kişi",
+    "difficulty": "Orta",
+    "short_description": "Uçları sivriltilmiş kısa bir sopanın (çelik) uzun bir sopayla (çomak) havalandırılıp uzağa vurulduğu, iki takımla açık alanda oynanan oyun.",
+    "description": "Çelik çomak, Anadolu'nun hemen her yöresinde bilinen, iki sopayla oynanan bir açık hava oyunudur. Kısa ve iki ucu sivri sopaya çelik, onu fırlatmaya yarayan uzun sopaya çomak denir. Bir takım vuruş yapar, öteki takım sahaya dağılıp çeliği karşılar.\n\nOyunun özü basittir: çeliği olabildiğince uzağa göndermek ve karşı takımın onu havada yakalamasına izin vermemek. Vuruşun gittiği mesafe çoğu yerde çomak boyuyla ölçülür ve sayı olarak yazılır.\n\nÇelik hızlı uçan sert bir parçadır, bu yüzden geniş ve boş bir alan şarttır. Kurallar köyden köye değişir; oyuna başlamadan önce sayının nasıl tutulacağını ve kaç sayıda biteceğini konuşmak tartışmayı önler.",
+    "rules": [
+      "Yaklaşık bir karış boyunda, iki ucu sivriltilmiş bir çelik ve kol boyuna yakın bir çomak hazırlayın. Yere küçük bir çukur kazın ya da iki taşı yan yana koyun; burası vuruş yeridir.",
+      "Oyuncular iki eşit takıma ayrılır. Kurayla ya da sayışmayla biri vurucu, öteki karşılayıcı takım olur; karşılayıcılar sahaya dağılır.",
+      "Vurucu çeliği çukurun üzerine enlemesine koyar, çomağı altına sokup çeliği ileri doğru fırlatır.",
+      "Karşılayıcılardan biri çeliği yere düşmeden yakalarsa vurucu oyundan çıkar ya da en yaygın kurala göre takımlar yer değiştirir.",
+      "Çelik yakalanamazsa vurucu çomağı çukurun üzerine yatırır. Karşılayıcı, çeliği düştüğü yerden çomağa doğru atar; çomağı vurursa vurucunun sırası biter.",
+      "Çomak vurulamazsa vurucu çeliğin yanına gider, sivri ucuna çomakla vurup çeliği havalandırır ve havadayken ikinci bir vuruşla uzağa gönderir. Çoğu yerde bu iş için üç hak verilir.",
+      "Çeliğin düştüğü yer ile çukur arası çomakla ölçülür; her çomak boyu bir sayıdır. Sayı vurucunun takımına yazılır.",
+      "Takımın bütün vurucuları elendiğinde ya da çelik yakalandığında roller değişir. Baştan kararlaştırılan sayıya önce ulaşan takım kazanır."
+    ],
+    "tips": [
+      "Çeliği havalandırırken sivri ucun tam kenarına kısa ve sert vurun; ortaya yakın vurursanız çelik yerinden kalkmaz.",
+      "Karşılayıcıyken herkes aynı yere toplanmasın; biri yakına, öbürleri uzağa yayılsın.",
+      "Çelikleri gürgen, kızılcık gibi sert ağaçtan yapın; yumuşak ağaç birkaç vuruşta ucundan kırılır.",
+      "Vuruş yönünde kimsenin durmadığından emin olun; seyirciler vurucunun arkasında kalmalıdır.",
+      "İlk fırlatışta çeliği alçaktan ve boş bölgeye gönderin; yüksek giden çelik kolay yakalanır."
+    ],
+    "play_time_minutes": 30,
+    "faq": [
+      {
+        "question": "Çelik çomak kaç kişiyle oynanır?",
+        "answer": "İki kişiyle bile oynanabilir ama oyun iki takım hâlinde, toplam dört ile on kişi arasında daha keyiflidir. Takımların eşit sayıda olması yeterlidir."
+      },
+      {
+        "question": "Çelik ve çomak ne kadar uzunlukta olmalı?",
+        "answer": "Çelik genellikle bir karış kadar, yani 15-20 santimetre; çomak ise 60-80 santimetre civarındadır. Kesin bir ölçü yoktur, oyuncuların boyuna göre ayarlanır."
+      },
+      {
+        "question": "Çelik çomak her yerde aynı kuralla mı oynanır?",
+        "answer": "Hayır. Sayının çomakla mı çelikle mi ölçüleceği, kaç vuruş hakkı olduğu ve çelik yakalanınca ne olacağı yöreye göre değişir. Oyundan önce kuralları birlikte belirlemek en doğrusudur."
+      },
+      {
+        "question": "Çelik çomak tehlikeli mi?",
+        "answer": "Çelik sert ve hızlı uçtuğu için dikkat gerekir. Geniş bir alanda oynayın, vuruş hattının önünde kimseyi bulundurmayın ve küçük çocuklarla oynarken çeliğin uçlarını körleştirin."
+      }
+    ]
+  },
+  {
+    "slug": "yedi-kiremit",
+    "name": "Yedi Kiremit",
+    "category": "Geleneksel Oyunlar",
+    "players": "6+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Üst üste dizilen yedi kiremit parçasının topla devrilip, vurulmadan yeniden dizilmeye çalışıldığı iki takımlı sokak oyunu.",
+    "description": "Yedi kiremit, bir top ve yedi yassı taş ya da kiremit parçasıyla oynanan, Türkiye'nin en bilinen sokak oyunlarından biridir. Yedi taş, dokuz kiremit, dalya ve tombik gibi adlarla da anılır.\n\nBir takım kuleyi topla devirir ve onu yeniden dizmeye uğraşır. Öteki takım ise topu kaparak dizmeye çalışanları vurur. Kule tamamlanırsa dizen takım, bütün oyuncular vurulursa topu elinde tutan takım kazanır.\n\nOyun hem nişan almayı hem hızlı koşmayı hem de takım hâlinde düşünmeyi gerektirir. Kimin karşı takımı oyalayacağına, kimin taşları dizeceğine anında karar vermek gerekir. Sokakta, okul bahçesinde ya da parkta, düz ve geniş her zeminde oynanabilir.",
+    "rules": [
+      "Yedi yassı taşı ya da kiremit parçasını büyükten küçüğe üst üste dizin. Kuleden birkaç adım uzağa bir atış çizgisi çizin.",
+      "Oyuncular iki eşit takıma ayrılır. Kurayla biri atıcı takım olur; öteki takım kulenin arkasına ve çevresine dağılır.",
+      "Atıcı takımın oyuncuları sırayla çizginin gerisinden topu kuleye atar. Her oyuncunun hakkı çoğu yerde bir ya da üç atıştır.",
+      "Kule hiç devrilmezse atış hakkı karşı takıma geçer ve roller değişir.",
+      "Kule devrildiği anda atıcı takım dağılıp kaçar. Karşı takım topu yakalar ve kaçanları topla vurmaya çalışır.",
+      "Atıcı takımın oyuncuları fırsat buldukça kuleye dönüp taşları yeniden üst üste dizer. Vurulan oyuncu o tur için oyundan çıkar.",
+      "Kule vurulmadan tamamlanırsa dizen takım yüksek sesle haber verir, bir sayı kazanır ve yeniden atış yapar.",
+      "Kule dizilemeden atıcı takımın bütün oyuncuları vurulursa sayı karşı takıma yazılır ve atış sırası onlara geçer."
+    ],
+    "tips": [
+      "Kuleyi dizen takımda işi bölüşün: bir iki kişi dizer, öbürleri topu taşıyanların dikkatini üzerine çeker.",
+      "Topu tutan takım topla koşmak yerine birbirine paslaşsın; pas, koşan oyuncudan hızlıdır.",
+      "Kuleye atarken alt taşlara nişan alın; alttan vurulan kule tamamen dağılır ve geç toplanır.",
+      "Vuran takımdan bir oyuncu hep kulenin yakınında beklesin; böylece dizmeye gelen kolay hedef olur.",
+      "Yumuşak bir top kullanın; sert top yakın mesafeden can yakar."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Yedi kiremit kaç kişiyle oynanır?",
+        "answer": "En az altı kişi, yani üçer kişilik iki takım önerilir. Alan elverdiği sürece takımlar daha kalabalık olabilir."
+      },
+      {
+        "question": "Yedi kiremit için hangi malzemeler gerekir?",
+        "answer": "Yedi yassı taş ya da kiremit parçası ve elde tutulabilen yumuşak bir top yeterlidir. Taş bulamazsanız tahta takozlar da iş görür."
+      },
+      {
+        "question": "Topu havada yakalayan oyuncu vurulmuş sayılır mı?",
+        "answer": "Çoğu yerde hayır; topu yere düşmeden tutan oyuncu vurulmuş sayılmaz. Bu kural mahalleden mahalleye değiştiği için oyundan önce kararlaştırılmalıdır."
+      },
+      {
+        "question": "Yedi kiremit ile dokuz taş aynı oyun mu?",
+        "answer": "Evet, aynı oyunun farklı adlarıdır. Taş sayısı ve atış mesafesi yöreye göre değişir, oynanış aynı kalır."
+      }
+    ]
+  },
+  {
+    "slug": "asik-oyunu",
+    "name": "Aşık Oyunu",
+    "category": "Geleneksel Oyunlar",
+    "players": "2+ kişi",
+    "difficulty": "Orta",
+    "short_description": "Koyun ya da keçinin aşık kemikleriyle oynanan, çizgiden yapılan atışla çemberdeki kemikleri dışarı çıkarmaya dayanan çok eski bir nişan oyunu.",
+    "description": "Aşık oyunu, koyun ve keçi gibi hayvanların arka bacağındaki küçük eklem kemiğiyle oynanır. Orta Asya'dan Anadolu'ya uzanan geniş bir coğrafyada bilinen, çok eski bir oyundur.\n\nEn yaygın oynanışta her oyuncu yere çizilen çemberin içine eşit sayıda aşık diker. Sonra oyuncular sırayla, belirli bir uzaklıktan kendi atış aşıklarını fırlatarak çemberdeki aşıkları dışarı çıkarmaya çalışır. Dışarı çıkan aşık, onu çıkaranın olur.\n\nAşık kemiğinin dört yüzü birbirinden farklıdır ve her yüzün ayrı bir adı vardır. Bazı oyunlarda kemik zar gibi atılır ve hangi yüzünün üste geldiğine bakılır. Bu yüzden aşık tek bir oyun değil, aynı kemikle oynanan bir oyun ailesidir.",
+    "rules": [
+      "Yere bir çember çizin ve çemberden birkaç adım uzağa atış çizgisi belirleyin.",
+      "Her oyuncu çemberin ortasına eşit sayıda aşık koyar. Aşıklar yan yana, dik duracak biçimde dizilir.",
+      "Her oyuncu atış için ayrı bir aşık seçer. Bu aşık çoğu yerde enek ya da saka adıyla anılır ve genellikle ötekilerden iri ve ağırdır.",
+      "Atış sırası sayışmayla ya da herkesin aşığını çizgiye doğru atıp en yakın düşenin başlamasıyla belirlenir.",
+      "Sırası gelen oyuncu çizginin gerisinden atış aşığını fırlatır. Çemberin dışına çıkardığı aşıklar onun olur.",
+      "Aşık çıkaran oyuncu, atış aşığının durduğu yerden yeniden atar. Hiç aşık çıkaramayan oyuncunun sırası biter ve sıra bir sonrakine geçer.",
+      "Çemberde aşık kalmayınca tur biter. En çok aşık toplayan oyuncu turu kazanır; istenirse aşıklar yeniden dizilip yeni tura geçilir."
+    ],
+    "tips": [
+      "Atış aşığınızı iri ve ağır seçin; hafif aşık dizilenlere çarpınca geri seker.",
+      "Dizinin ucuna değil ortasına nişan alın; ortadan vurulan dizi iki yana dağılır.",
+      "Atışı yukarıdan bırakmak yerine yere yakın ve sürterek yapın; aşık sekmeden ilerler.",
+      "Kemikleri kaynatıp iyice temizleyin ve kurutun; istenirse boyanarak kimin aşığı olduğu kolayca ayırt edilir.",
+      "Kemik bulamıyorsanız plastik ya da ahşap aşık taklitleriyle aynı oyunu oynayabilirsiniz."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Aşık kemiği nedir, nereden bulunur?",
+        "answer": "Koyun, keçi gibi hayvanların arka bacak eklemindeki küçük kemiktir. Kasaplardan istenebilir; kaynatılıp temizlendikten sonra oyunda kullanılır."
+      },
+      {
+        "question": "Aşık oyunu kaç kişiyle oynanır?",
+        "answer": "İki kişiyle oynanabilir, kalabalık gruplarla da oynanır. Takım hâlinde oynanan biçimleri de vardır."
+      },
+      {
+        "question": "Aşık kemiğinin yüzlerinin adı nedir?",
+        "answer": "Dört yüzün her birinin ayrı adı vardır ama bu adlar yöreye göre değişir; çik, tök, alçı, tohan gibi adlar yaygındır. Kendi çevrenizde hangi adların kullanıldığını büyüklerinize sorabilirsiniz."
+      },
+      {
+        "question": "Aşık oyunu her yerde aynı mı oynanır?",
+        "answer": "Hayır. Çemberden aşık çıkarma en yaygın biçimdir; ayrıca aşığın zar gibi atıldığı ve üste gelen yüze göre sonuç alınan oyunlar da vardır. Atış mesafesi ve dizilen aşık sayısı da yöreden yöreye farklıdır."
+      }
+    ]
+  },
+  {
+    "slug": "topac-cevirme",
+    "name": "Topaç Çevirme",
+    "category": "Geleneksel Oyunlar",
+    "players": "1+ kişi",
+    "difficulty": "Orta",
+    "short_description": "Ucu çivili ahşap topacın ip sarılıp yere fırlatılarak döndürüldüğü, en uzun süre kimin topacının döneceğine bakılan beceri oyunu.",
+    "description": "Topaç, armut biçiminde yontulmuş, ucunda metal bir çivi bulunan ahşap bir oyuncaktır. Gövdesine sıkıca ip sarılır ve yere doğru fırlatılırken ip geri çekilir; topaç çivisinin üzerinde dönmeye başlar.\n\nTek başına oynanabildiği gibi arkadaşlarla yarışmaya da dönüşür. En yaygın yarışta herkes topacını aynı anda atar ve en uzun süre dönen topacın sahibi kazanır. Çember içinde oynanan ve duran topaca öteki topaçlarla vurulan biçimleri de vardır.\n\nOyunun zor kısmı ilk atışı öğrenmektir. İpi düzgün sarmak ve bileği doğru anda geri çekmek biraz alıştırma ister. Bir kez öğrenildiğinde topacı avuç içine alıp döndürmeye devam etmek gibi hünerler de denenebilir.",
+    "rules": [
+      "Düz ve sert bir zemin seçin. Toprak ya da beton uygundur; çim ve halı topacı hemen durdurur.",
+      "İpin ucunu topacın çivisine yakın yerden başlatıp gövdeye doğru sıkıca, üst üste bindirmeden sarın. İpin öbür ucunu parmağınıza dolayın.",
+      "Topacı çivisi yukarı bakacak biçimde avucunuzda tutun. Kolunuzu ileri doğru savururken topacı bırakın ve ipi hızla geri çekin.",
+      "Topaç çivisinin üzerine düşüp dönmeye başlarsa atış geçerlidir. Yan yatan ya da hiç dönmeyen atış sayılmaz.",
+      "Süre yarışında bütün oyuncular işaretle birlikte aynı anda atar. Topacı en son duran oyuncu turu kazanır.",
+      "Çemberli oyunda yere bir çember çizilir ve herkes topacını içine atar. Çemberin dışına çıkan ya da ilk duran topaç ortaya konur.",
+      "Öteki oyuncular sırayla kendi topaçlarını ortadaki topaca isabet ettirmeye çalışır. Kaç tur oynanacağı ve vurana ne kazandıracağı baştan kararlaştırılır."
+    ],
+    "tips": [
+      "İpi gevşek sararsanız topaç dönmeden düşer; her sarımı bir öncekinin hemen yanına ve gergin yerleştirin.",
+      "İpin ucuna düğüm atın ya da bir düğme bağlayın; çekerken elinizden kaymaz.",
+      "Topacı yere çarpar gibi değil, ileri doğru bırakır gibi atın; bilek hareketi koldan daha önemlidir.",
+      "Çivinin ucu körelmişse zımparayla hafifçe yuvarlatın; düzgün uç topacın yalpalamasını azaltır.",
+      "Yakınınızda kimse yokken atın; ipten kurtulan topaç beklenmedik yöne gidebilir."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Topaç nasıl çevrilir?",
+        "answer": "İp çividen gövdeye doğru sıkıca sarılır, topaç çivisi yukarıda tutulur ve ileri savrulurken ip geri çekilir. Topaç havada dönerek çivisinin üzerine iner."
+      },
+      {
+        "question": "Topacım neden dönmüyor?",
+        "answer": "En sık nedenler ipin gevşek sarılması, topacın yan bırakılması ve ipin geç çekilmesidir. Zemin yumuşaksa da topaç hemen durur."
+      },
+      {
+        "question": "Topaç ipi ne kadar uzun olmalı?",
+        "answer": "Kesin bir ölçü yoktur; çoğu topaç için bir metre civarında, gövdeyi baştan sona saracak uzunlukta bir ip yeterlidir. İp çok kalın olursa sarımlar üst üste biner."
+      },
+      {
+        "question": "Topaç oyununun kuralları her yerde aynı mı?",
+        "answer": "Hayır. En uzun döndürme yarışı her yerde bilinir; çemberli ve vuruşlu biçimlerin kuralları ise mahalleden mahalleye değişir."
+      }
+    ]
+  },
+  {
+    "slug": "cember-cevirme",
+    "name": "Çember Çevirme",
+    "category": "Geleneksel Oyunlar",
+    "players": "1+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Metal bir çemberin ucu kıvrık bir tel ya da çubukla düşürülmeden yuvarlanarak sürüldüğü, yarışa da dönüşebilen sokak oyunu.",
+    "description": "Çember çevirme, bir çember ve onu süren bir çubuktan başka hiçbir şey gerektirmeyen eski bir sokak oyunudur. Çember çoğu zaman eski bir bisiklet jantı, fıçı kasnağı ya da kalın telden bükülmüş bir halkadır. Çubuğun ucu U biçiminde kıvrılır; çember bu kıvrımın içinde yuvarlanır.\n\nAmaç çemberi devirmeden olabildiğince uzun süre ve istenen yöne sürmektir. Tek başına oynanırken bir denge ve dikkat alıştırmasıdır. Birkaç kişi bir araya geldiğinde ise başlangıç ve bitiş çizgisi olan bir yarışa dönüşür.\n\nDüz yolda sürmek kolaydır; asıl hüner dönüşlerde, yokuşlarda ve engellerin arasında ortaya çıkar. Bu yüzden parkuru zorlaştırmak oyunu uzun süre taze tutar.",
+    "rules": [
+      "Her oyuncu için bir çember ve ucu U biçiminde kıvrılmış bir sürme çubuğu hazırlayın.",
+      "Düz bir alanda başlangıç ve bitiş çizgilerini belirleyin. İsterseniz araya dönülecek bir işaret ya da engeller koyun.",
+      "Oyuncular çemberlerini dik tutarak başlangıç çizgisine dizilir.",
+      "İşaretle birlikte herkes çemberini eliyle bir kez itip yuvarlar, sonra yalnızca çubukla sürmeye devam eder.",
+      "Yarış boyunca çembere elle dokunulmaz; yön ve hız çubukla verilir.",
+      "Çemberi devrilen oyuncu, çemberi düştüğü yerde kaldırır ve oradan devam eder. Bazı yerlerde ise başlangıç çizgisine döner.",
+      "Çemberiyle birlikte bitiş çizgisini ilk geçen oyuncu yarışı kazanır."
+    ],
+    "tips": [
+      "Çubuğu çemberin arka alt kısmında tutun; yukarıdan iterseniz çember yalpalar.",
+      "Çember yavaşladıkça devrilir; dönüşlerde bile hızınızı tamamen kesmeyin.",
+      "Dönmek için çubuğu döneceğiniz yönün tersindeki kenara hafifçe bastırın.",
+      "Telin kıvrık ucunu çemberin kalınlığından biraz geniş tutun; dar kıvrım çemberi sıkıştırır.",
+      "Yarıştan önce düz bir çizgi üzerinde yürüyerek sürmeyi deneyin; koşmak sonra kendiliğinden gelir."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Çember çevirme için ne gerekir?",
+        "answer": "Bir metal çember ve ucu kıvrık bir tel ya da çubuk yeterlidir. Eski bir bisiklet jantı en bilinen çemberdir."
+      },
+      {
+        "question": "Çember hula hop ile çevrilebilir mi?",
+        "answer": "Denenebilir ama plastik hula hop çok hafif olduğu için kolay devrilir. Ağır ve dar bir metal halka çok daha dengeli yuvarlanır."
+      },
+      {
+        "question": "Çember çevirme kaç kişiyle oynanır?",
+        "answer": "Tek başına oynanabilir. Yarış yapmak için en az iki kişi ve her oyuncu için ayrı bir çember gerekir."
+      },
+      {
+        "question": "Çember çevirme kaç yaş için uygundur?",
+        "answer": "Koşabilen ve çubuğu rahat tutabilen her çocuk oynayabilir; genellikle altı yaş ve üstü için uygundur. Çemberin boyu çocuğun beline yakın olmalıdır."
+      }
+    ]
+  },
+  {
+    "slug": "halat-cekme",
+    "name": "Halat Çekme",
+    "category": "Geleneksel Oyunlar",
+    "players": "6+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "İki takımın kalın bir halatın iki ucundan tutup birbirini orta çizginin kendi tarafına çekmeye çalıştığı güç ve uyum oyunu.",
+    "description": "Halat çekme, iki takımın karşı karşıya geçip aynı halatı zıt yönlere çektiği bir güç oyunudur. Şenliklerde, okul bahçelerinde, pikniklerde ve düğünlerde sıkça oynanır. Tek malzemesi sağlam ve uzun bir halattır.\n\nYere bir orta çizgi çizilir, halatın tam ortası da bir bez ya da bantla işaretlenir. Takımlar halatı kendi taraflarına çeker; karşı takımı ya da halattaki işareti kendi tarafına geçiren takım kazanır.\n\nOyun kaba güç gibi görünse de sonucu çoğu zaman uyum belirler. Aynı anda çeken, ayaklarını yere sağlam basan ve ağırlığını geriye veren takım, tek tek daha güçlü oyunculardan oluşan dağınık bir takımı yenebilir.",
+    "rules": [
+      "Yere bir orta çizgi çizin. Halatın tam ortasını renkli bir bez ya da bantla işaretleyin.",
+      "Oyuncular sayıca ve güççe dengeli iki takıma ayrılır.",
+      "Takımlar halatın iki ucuna, orta çizgiye eşit uzaklıkta tek sıra hâlinde dizilir. Halattaki işaret orta çizginin üzerine getirilir.",
+      "Hakem ya da oyun dışındaki biri işaret verince iki takım aynı anda çekmeye başlar.",
+      "Halattaki işareti ya da karşı takımın en öndeki oyuncusunu orta çizginin kendi tarafına geçiren takım o eli kazanır.",
+      "Yere oturmak, halatı bir yere bağlamak ya da bedene dolamak yasaktır. Halatı bırakan takım eli kaybeder.",
+      "Her elden sonra takımlar yer değiştirir. Oyun genellikle üç el üzerinden oynanır; iki el alan takım kazanır."
+    ],
+    "tips": [
+      "Kollarınızla değil bacaklarınızla çekin; gövdenizi geriye yatırıp topuklarınızı yere bastırın.",
+      "Takımdan biri ritim versin; herkes aynı anda çekince güç ikiye katlanır.",
+      "En ağır ve güçlü oyuncuyu sıranın en arkasına koyun; o, takımın çapasıdır.",
+      "Halatı asla elinize ya da bileğinize dolamayın; ani çekişte ciddi yaralanmaya yol açar.",
+      "Eldiven takın ya da pamuklu, kalın bir halat seçin; naylon ip avuç içini yakar."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Halat çekme kaç kişiyle oynanır?",
+        "answer": "Her takımda en az üç kişi olması önerilir. Halat yeterince uzunsa takımlar çok daha kalabalık olabilir; önemli olan iki tarafın dengeli olmasıdır."
+      },
+      {
+        "question": "Halat çekmede kazanan nasıl belirlenir?",
+        "answer": "Halatın ortasındaki işareti ya da karşı takımın ilk oyuncusunu orta çizginin kendi tarafına çeken takım eli alır. Çoğunlukla üç elin ikisini alan kazanır."
+      },
+      {
+        "question": "Halat çekmede nasıl bir halat kullanılmalı?",
+        "answer": "Elde rahat tutulan, kalın ve sağlam bir halat gerekir. İnce ip hem eli keser hem kopabilir."
+      },
+      {
+        "question": "Halat çekme hangi zeminde oynanmalı?",
+        "answer": "Çim ya da toprak en uygunudur; düşenler için yumuşaktır ve ayak tutar. Islak ve kaygan zeminde oynamayın."
+      }
+    ]
+  },
+  {
+    "slug": "ip-atlama",
+    "name": "İp Atlama",
+    "category": "Geleneksel Oyunlar",
+    "players": "1+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Dönen ipin üzerinden takılmadan zıplamaya dayanan, tek başına ya da iki kişinin çevirdiği uzun iple grup hâlinde oynanan oyun.",
+    "description": "İp atlama, hem tek başına hem grupla oynanabilen, yalnızca bir ip gerektiren bir oyundur. Tek kişilik atlamada oyuncu ipi kendi çevirir. Grup oyununda ise iki kişi uzun bir ipin uçlarından tutup çevirir, ötekiler sırayla ipin içine girip atlar.\n\nGrup oyununda amaç ipe takılmadan en çok sayıda atlamak ya da söylenen tekerleme bitene kadar içeride kalmaktır. İpe takılan oyuncu, çevirenlerden biriyle yer değiştirir.\n\nOyun tekerlemelerle, sayarak ya da hareket ekleyerek zenginleştirilir: tek ayakla atlama, dönerek atlama, yere dokunma, iki kişinin aynı anda atlaması gibi. Bu sayede aynı ip, farklı yaşlardaki çocuklara göre kolayca zorlaştırılıp kolaylaştırılabilir.",
+    "rules": [
+      "Uzun bir ip alın. İki oyuncu ipin uçlarından tutar ve ipi aynı yönde, yere her turda hafifçe değecek biçimde çevirir.",
+      "Kimin ilk çevireceği sayışmayla belirlenir. Öteki oyuncular ipin yanında sıraya girer.",
+      "Sırası gelen oyuncu ip yukarıdayken içeri girer ve ip her yere değdiğinde zıplar.",
+      "Oyuncu baştan kararlaştırılan sayıya ulaşınca ya da tekerleme bitince ipten çıkar ve sıra bir sonrakine geçer.",
+      "İpe takılan ya da ipi durduran oyuncu yanar ve çevirenlerden biriyle yer değiştirir.",
+      "Herkes bir turu tamamlayınca oyun zorlaştırılır: ip hızlandırılır, tek ayakla atlanır ya da iki kişi aynı anda girer.",
+      "Yarış biçiminde oynanıyorsa takılmadan en çok atlayan oyuncu kazanır."
+    ],
+    "tips": [
+      "İpe değil, ipi çevirenin eline bakın; el aşağı inerken zıplamaya hazırlanın.",
+      "Yüksek zıplamayın; ipin geçeceği kadar, birkaç santimetre yükselmek yeterlidir ve sizi yormaz.",
+      "Parmak uçlarınıza inin ve dizlerinizi hafif bükün; topuk üstüne inmek hem yorar hem dengenizi bozar.",
+      "İpi çevirirken kolunuzu omuzdan geniş bir daire çizerek hareket ettirin; küçük daire ipi dalgalandırır.",
+      "Tek kişilik ipin boyunu ayarlamak için ortasına basın; uçları koltuk altınıza kadar gelmelidir."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "İp atlama kaç kişiyle oynanır?",
+        "answer": "Tek başına atlanabilir. Uzun iple oynanan grup oyununda en az üç kişi gerekir: iki çeviren ve bir atlayan."
+      },
+      {
+        "question": "İp atlarken hangi tekerlemeler söylenir?",
+        "answer": "Sayı sayan ya da atlayana hareket yaptıran kısa tekerlemeler söylenir. Sözler yöreye ve kuşağa göre değişir; önemli olan ritmin ipin vuruşuyla uyuşmasıdır."
+      },
+      {
+        "question": "İp atlamada yanan oyuncu ne yapar?",
+        "answer": "İpe takılan oyuncu çevirenlerden biriyle yer değiştirir ve sıranın sonuna girene kadar ipi çevirir."
+      },
+      {
+        "question": "İp atlama hangi zeminde yapılmalı?",
+        "answer": "Düz ve kaymayan bir zemin gerekir. Toprak, tartan ya da ahşap zemin eklemler için betondan daha rahattır."
+      }
+    ]
+  },
+  {
+    "slug": "lastik-atlama",
+    "name": "Lastik Atlama",
+    "category": "Geleneksel Oyunlar",
+    "players": "3+ kişi",
+    "difficulty": "Orta",
+    "short_description": "İki kişinin bacaklarına gerdiği halka lastiğin üzerinde belirli hareketlerin sırayla yapıldığı, her turda lastiğin yükseldiği atlama oyunu.",
+    "description": "Lastik atlama, uçları birbirine düğümlenmiş uzun bir lastikle oynanır. İki oyuncu karşılıklı durup lastiği bacaklarına geçirir ve gerer; böylece iki paralel lastik çizgisi oluşur. Üçüncü oyuncu bu çizgilerin içinde, dışında ve üzerinde belirli bir sırayla zıplar.\n\nHareket dizisi hatasız tamamlanınca lastik bir üst seviyeye çıkarılır: ayak bileğinden dize, dizden kalçaya, kalçadan bele. Seviye yükseldikçe aynı hareketleri yapmak zorlaşır. Hata yapan oyuncu yanar ve lastiği tutanlardan biriyle yer değiştirir.\n\nHareketlerin sırası ve onlara eşlik eden sözler okuldan okula değişir. Oyunun güzel yanı da budur: her grup kendi dizisini oluşturur ve yeni gelenlere öğretir.",
+    "rules": [
+      "Üç dört metrelik bir lastiğin uçlarını düğümleyerek halka yapın.",
+      "İki oyuncu karşılıklı durur, lastiği ayak bileklerine geçirir ve bacaklarını omuz genişliğinde açarak lastiği gerer.",
+      "Atlayacak oyuncu sayışmayla seçilir. Oyundan önce hangi hareketlerin hangi sırayla yapılacağı kararlaştırılır.",
+      "Atlayan oyuncu diziyi sırayla yapar. Yaygın hareketler şunlardır: iki ayakla içeri atlamak, ayakları iki lastiğin dışına açmak, iki lastiğin üzerine basmak ve dışarı çıkmak.",
+      "Yanlış hareket yapan, lastiğe takılan ya da basması gereken lastiği kaçıran oyuncu yanar ve tutanlardan biriyle yer değiştirir.",
+      "Diziyi hatasız bitiren oyuncu için lastik bir üst seviyeye çıkarılır: önce dize, sonra kalçaya, sonra bele.",
+      "Yanan oyuncu, sırası yeniden geldiğinde kaldığı seviyeden devam eder.",
+      "Belirlenen son seviyeyi ilk tamamlayan oyuncu oyunu kazanır."
+    ],
+    "tips": [
+      "Yüksek seviyelerde lastiğe yandan yaklaşın ve önce bir ayağınızla lastiği aşağı bastırın; çoğu yerde buna izin verilir.",
+      "Hareketleri ritimle yapın; durup düşünmek dengeyi bozar.",
+      "Lastiği tutarken kıpırdamayın ve bacak açıklığını sabit tutun; aksi hâlde atlayan haksız yere yanar.",
+      "Don lastiği ya da örgülü oyun lastiği kullanın; ince paket lastikleri gerilince kopar.",
+      "İki kişiyseniz lastiğin bir ucunu sandalye ayaklarına geçirerek oynayabilirsiniz."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {
+        "question": "Lastik atlama kaç kişiyle oynanır?",
+        "answer": "En az üç kişi gerekir: iki kişi lastiği tutar, bir kişi atlar. Daha kalabalık gruplarda oyuncular sırayla atlar."
+      },
+      {
+        "question": "Lastik atlamada seviyeler nelerdir?",
+        "answer": "En yaygın sıra ayak bileği, diz, kalça ve beldir. Bazı gruplar koltuk altı ve boyun seviyelerini de ekler; bu seviyelerde lastiğe elle dokunmaya izin verilebilir."
+      },
+      {
+        "question": "Lastik atlamanın hareketleri her yerde aynı mı?",
+        "answer": "Hayır. İçeri atlama, açma ve lastiğe basma her yerde bilinir ama sıralama ve söylenen sözler okuldan okula değişir."
+      },
+      {
+        "question": "Lastik ne kadar uzun olmalı?",
+        "answer": "Düğümlenmeden önce üç dört metre yeterlidir. Tutanların arasında iki üç adımlık, gergin ama esneyebilen bir açıklık kalmalıdır."
+      }
+    ]
+  },
+  {
+    "slug": "elim-sende",
+    "name": "Elim Sende",
+    "category": "Geleneksel Oyunlar",
+    "players": "3+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Ebenin kovaladığı oyunculardan birine dokunup \"elim sende\" diyerek ebeliği devrettiği, hiçbir malzeme gerektirmeyen kovalamaca oyunu.",
+    "description": "Elim sende, kovalamaca oyunlarının en yalın hâlidir. Bir oyuncu ebe olur ve ötekileri kovalar. Birine eliyle dokunup \"elim sende\" dediği anda ebelik o oyuncuya geçer ve kovalayan artık odur.\n\nOyunun bir sonu ya da kazananı yoktur; oyuncular yorulana kadar sürer. Malzeme istemez, kuralı bir cümleyle anlatılır ve koşabilecek kadar yer olan her alanda oynanabilir. Bu yüzden çocukların ilk öğrendiği grup oyunlarından biridir.\n\nBasit yapısı sayesinde pek çok başka oyunun da temelidir. Yerden yüksek, dondurmaca ve zincirleme kovalamaca gibi oyunlar, elim sendeye birer kural eklenerek ortaya çıkmıştır. Bu oyunu bilen bir çocuk ötekileri de birkaç dakikada öğrenir.",
+    "rules": [
+      "Koşmaya uygun, sınırları belli bir alan seçin ve sınırları herkese gösterin.",
+      "İlk ebeyi sayışmayla belirleyin.",
+      "Ebe birkaç saniye sayarak ötekilerin dağılmasını bekler, sonra kovalamaya başlar.",
+      "Ebe bir oyuncuya eliyle dokunur ve \"elim sende\" der. Dokunulan oyuncu yeni ebe olur.",
+      "Yeni ebe, kendisini ebeleyen oyuncuya hemen geri dokunamaz; önce başka birini kovalamalıdır. Bu kural çoğu yerde uygulanır.",
+      "Sınırın dışına çıkan oyuncu ebe olur.",
+      "Oyun, oyuncular bırakmaya karar verene kadar bu şekilde sürer."
+    ],
+    "tips": [
+      "Ebeyken en hızlı oyuncunun peşine takılmayın; size en yakın ve o an dikkati dağınık olanı seçin.",
+      "Kaçarken düz koşmak yerine ani yön değiştirin; ebe hızını kesmek zorunda kalır.",
+      "Köşelere ve duvar diplerine sıkışmayın; kaçacak en az iki yönünüz olsun.",
+      "Dokunmak hafif bir temas olmalıdır; itmek ve çekmek oyunun dışındadır.",
+      "Kalabalık gruplarda iki ebeyle oynayın; kimse uzun süre boşta kalmaz."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Elim sende kaç kişiyle oynanır?",
+        "answer": "En az üç kişi gerekir. Beş ile on kişi arası en hareketli oyunu verir."
+      },
+      {
+        "question": "Elim sende oyununda ebe nasıl seçilir?",
+        "answer": "Genellikle bir sayışma tekerlemesiyle seçilir; tekerlemenin son hecesi kime gelirse o ebe olur. Yaş sırası ya da taş kâğıt makas da kullanılabilir."
+      },
+      {
+        "question": "Elim sende oyununu kim kazanır?",
+        "answer": "Oyunun bir kazananı yoktur. Amaç ebe olmamak ve ebe olunca ebeliği bir an önce devretmektir."
+      },
+      {
+        "question": "Elim sende evde oynanır mı?",
+        "answer": "Koşmalı bir oyun olduğu için açık alan daha uygundur. Kapalı alanda oynanacaksa spor salonu gibi geniş ve eşyasız bir yer seçilmelidir."
+      }
+    ]
+  },
+  {
+    "slug": "yerden-yuksek",
+    "name": "Yerden Yüksek",
+    "category": "Geleneksel Oyunlar",
+    "players": "4+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Ebenin, yerden yüksek bir yere çıkmış oyunculara dokunamadığı; kaçanların bir yükseltiden ötekine koşarak ebelenmemeye çalıştığı kovalamaca.",
+    "description": "Yerden yüksek, kovalamacaya tek bir kural ekleyen bir sokak oyunudur: ayakları yerden kesilmiş oyuncu ebelenemez. Kaldırım kenarı, basamak, bank, ağaç kütüğü ya da büyük bir taş, oyunda güvenli bölge sayılır.\n\nEbe, yerde yakaladığı oyuncuya dokunarak ebeliği devreder. Kaçanlar ise bir yükseltiden ötekine geçerken ebeye yakalanmamaya çalışır. Yüksekte sonsuza kadar beklemek oyunu bozacağı için çoğu yerde bir bekleme sınırı konur.\n\nOyunun tadı, yer değiştirme anlarındaki risktedir. Bu yüzden park, okul bahçesi ya da basamaklı bir sokak gibi çıkılacak yeri bol alanlarda en iyi sonucu verir. Çıkılacak yer azaldıkça oyun hızlanır ve ebenin işi kolaylaşır.",
+    "rules": [
+      "Oyun alanının sınırlarını ve hangi yerlerin yüksek sayılacağını baştan kararlaştırın.",
+      "İlk ebeyi sayışmayla seçin. Ebe sayarken öteki oyuncular dağılır.",
+      "Ebe, ayakları yerde olan oyuncuları kovalar. Dokunduğu oyuncu yeni ebe olur.",
+      "İki ayağı da yerden yüksek bir yerde duran oyuncuya ebe dokunamaz.",
+      "Oyuncular aynı yükseltide uzun süre kalamaz. Ebe yüksekteki oyuncunun karşısına geçip ona kadar sayabilir; sayma bitene kadar inmeyen oyuncu ebe olur.",
+      "Aynı yükseltiye ikinci bir oyuncu çıkarsa, çoğu yerde ilk çıkan oradan ayrılmak zorundadır.",
+      "Sınır dışına çıkan oyuncu ebe olur. Oyun, oyuncular bırakana kadar sürer."
+    ],
+    "tips": [
+      "Ebe başka birini kovalarken yer değiştirin; ebe size bakarken inmek yakalanmaktır.",
+      "Yükseltiden inmeden önce gideceğiniz yeri seçin; kararsız koşan oyuncu ortada kalır.",
+      "Ebeyken iki yükseltinin arasında bekleyin; geçiş yapan herkes yanınızdan geçmek zorunda kalır.",
+      "Sallanan, kaygan ya da dar yerlere çıkmayın; alçak ve sağlam yükseltiler yeterlidir.",
+      "Bekleme sayısını oyundan önce belirleyin; en sık tartışma buradan çıkar."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Yerden yüksek oyununda ne kadar yüksekte durmak gerekir?",
+        "answer": "Ayakların yere değmemesi yeterlidir; bir kaldırım kenarı bile sayılır. Hangi yerlerin geçerli olduğunu oyundan önce birlikte belirleyin."
+      },
+      {
+        "question": "Yüksekte ne kadar beklenebilir?",
+        "answer": "Sabit bir kural yoktur. En yaygın uygulama, ebenin ona kadar saymasıdır; sayma bitince oyuncu inmek zorundadır."
+      },
+      {
+        "question": "Yerden yüksek kaç kişiyle oynanır?",
+        "answer": "En az dört kişi önerilir. Çıkılacak yer sayısı oyuncu sayısından az olursa oyun daha hareketli geçer."
+      },
+      {
+        "question": "Yerden yüksek evde oynanabilir mi?",
+        "answer": "Koltuk ve sandalyelere çıkılarak oynanabilir ama düşme ve eşya devirme riski vardır. Açık alanda, alçak ve sağlam yükseltilerle oynamak daha güvenlidir."
+      }
+    ]
+  },
+  {
+    "slug": "kutu-kutu-pense",
+    "name": "Kutu Kutu Pense",
+    "category": "Geleneksel Oyunlar",
+    "players": "5+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "El ele tutuşup halka olan çocukların tekerleme söyleyerek döndüğü, adı söylenen oyuncunun sırtını halkaya çevirdiği okul öncesi oyunu.",
+    "description": "Kutu kutu pense, küçük çocukların en sevdiği halka oyunlarından biridir. Oyuncular el ele tutuşup bir çember oluşturur ve tekerlemeyi söyleyerek döner. Tekerlemede adı geçen çocuk, ellerini bırakmadan arkasını döner ve oyuna yüzü dışarı bakarak devam eder.\n\nHer turda başka bir çocuğun adı söylenir. Herkes arkasını döndüğünde halka tamamen dışa bakar hâle gelir. Oyunda kazanan ya da kaybeden yoktur; eğlence, sıranın kime geleceğini beklemekten ve ters dönmüş hâlde dönmeye çalışmaktan gelir.\n\nKuralı çok az olduğu için üç dört yaşındaki çocuklar bile kolayca öğrenir. Anaokullarında, doğum günlerinde ve bayram toplantılarında sıkça oynanır.",
+    "rules": [
+      "Oyuncular el ele tutuşup bir halka oluşturur ve hep birlikte aynı yöne doğru dönmeye başlar.",
+      "Dönerken tekerleme söylenir: \"Kutu kutu pense, elmayı yese, arkadaşım (isim), arkasını dönse.\"",
+      "İsim yerine halkadaki bir çocuğun adı söylenir. Adı söylenecek çocuğu oyunu yöneten kişi seçer ya da sırayla gidilir.",
+      "Adı söylenen çocuk ellerini bırakmadan arkasını döner; artık yüzü halkanın dışına bakar ve kolları çapraz durur.",
+      "Halka dönmeye devam eder ve tekerleme başka bir çocuğun adıyla yeniden söylenir.",
+      "Bütün çocuklar arkasını dönene kadar oyun sürer.",
+      "Herkes dışa döndükten sonra tekerleme \"önünü dönse\" diye söylenerek çocuklar sırayla yeniden içe çevrilebilir."
+    ],
+    "tips": [
+      "Halkayı geniş tutun; çocuklar birbirine çok yakınsa dönerken kolları sıkışır.",
+      "Yavaş dönün; arkası dönük çocuklar geri geri ya da yan yan yürüdüğü için hızlanınca düşebilirler.",
+      "Her çocuğun adının söylendiğinden emin olun; atlanan çocuk oyundan soğur.",
+      "Çok küçük çocuklarla oynarken bir yetişkin de halkaya girsin ve tempoyu o versin.",
+      "Oyunu canlandırmak için son turda tekerlemeyi giderek hızlanarak söyleyin."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Kutu kutu pense tekerlemesinin sözleri nedir?",
+        "answer": "En yaygın hâli şöyledir: \"Kutu kutu pense, elmayı yese, arkadaşım (isim), arkasını dönse.\" Sözlerde yöreye göre küçük farklar görülür."
+      },
+      {
+        "question": "Kutu kutu pense kaç kişiyle oynanır?",
+        "answer": "En az beş altı çocukla güzel bir halka kurulur. Üst sınır yoktur; kalabalık gruplarda halka büyütülür."
+      },
+      {
+        "question": "Kutu kutu pense kaç yaş için uygundur?",
+        "answer": "Üç yaşından itibaren oynanabilir. Daha çok okul öncesi ve ilkokulun ilk yıllarındaki çocuklar sever."
+      },
+      {
+        "question": "Kutu kutu pensede kazanan var mı?",
+        "answer": "Hayır, yarışmalı bir oyun değildir. Amaç herkesin sırayla arkasını dönmesi ve halkanın bozulmadan dönmeye devam etmesidir."
+      }
+    ]
+  },
+  {
+    "slug": "ac-kapiyi-bezirgan-basi",
+    "name": "Aç Kapıyı Bezirgan Başı",
+    "category": "Geleneksel Oyunlar",
+    "players": "8+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "İki oyuncunun kollarıyla kurduğu kapının altından tekerleme eşliğinde geçilen, sonunda iki takımın çekişmesiyle biten geleneksel oyun.",
+    "description": "Aç kapıyı bezirgan başı, tekerlemesiyle birlikte kuşaktan kuşağa aktarılmış bir grup oyunudur. İki oyuncu karşılıklı durup ellerini havada birleştirerek bir kapı kurar. Öteki oyuncular birbirinin belinden ya da omzundan tutarak sıra olur ve tekerlemeyi söyleyerek kapının altından geçer.\n\nTekerlemenin sonunda kapı kapanır ve o sırada altından geçen oyuncu yakalanır. Yakalanan oyuncuya kimsenin duymayacağı biçimde iki seçenekten biri sorulur; verdiği cevaba göre kapıyı kuranlardan birinin arkasına geçer.\n\nHerkes yakalandığında ortaya iki sıra çıkar. Oyun, bu iki sıranın birbirini çekmesiyle sona erer. Kalabalık gruplarda ve geniş alanlarda en iyi sonucu verir. Bezirgan, eski dilde tüccar demektir.",
+    "rules": [
+      "Sayışmayla iki oyuncu seçilir. Bu ikisi kenara çekilip gizlice birer ad alır; örneğin biri elma, öteki armut olur.",
+      "İki oyuncu karşılıklı durur, ellerini tutup havaya kaldırarak bir kapı yapar. Ötekiler tek sıra olur.",
+      "Sıradakiler kapının altından geçerken tekerleme söylenir: \"Aç kapıyı bezirgan başı, bezirgan başı. Kapı hakkı ne verirsin, ne verirsin? Arkamdaki yadigâr olsun, yadigâr olsun.\"",
+      "Tekerleme bitince kapıdakiler kollarını indirir ve o anda kapıdan geçen, çoğunlukla sıranın sonundaki oyuncuyu yakalar.",
+      "Yakalanan oyuncuya ötekilerin duymayacağı biçimde \"Elma mı, armut mu?\" diye sorulur. Oyuncu seçtiği adın sahibinin arkasına geçer ve belinden tutar.",
+      "Kapı yeniden açılır ve sıra tekerlemeyle geçmeye devam eder. Bu, sırada kimse kalmayana kadar sürer.",
+      "Sonunda iki sıra karşı karşıya gelir. Araya bir çizgi çizilir; baştaki iki oyuncu el ele tutuşur ve takımlar birbirini çeker.",
+      "Karşı takımı çizginin kendi tarafına geçiren ya da sırası kopmayan takım oyunu kazanır."
+    ],
+    "tips": [
+      "Seçilen adları gerçekten gizli tutun; kimin hangisi olduğu bilinirse oyuncular arkadaşının yanına gider ve takımlar dengesiz olur.",
+      "Kapıdan geçerken sırayı koparmayın; tekerlemenin temposuna uygun, sabit adımlarla yürüyün.",
+      "Çekişmede öndekinin belini sıkı tutun ve ağırlığınızı geriye verin.",
+      "Yumuşak zeminde oynayın; çekişme sırasında sıra çoğu zaman toplu hâlde yere düşer.",
+      "Her yeni oyunda kapıyı farklı iki oyuncu kursun ve adlar değişsin."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Aç kapıyı bezirgan başı tekerlemesinin sözleri nedir?",
+        "answer": "Yaygın hâli şöyledir: \"Aç kapıyı bezirgan başı, bezirgan başı. Kapı hakkı ne verirsin, ne verirsin? Arkamdaki yadigâr olsun, yadigâr olsun.\" Bazı yörelerde sonuna \"Bir sıçan, iki sıçan, üçüncüsü kapana kaçan\" dizesi de eklenir."
+      },
+      {
+        "question": "Bezirgan başı ne demek?",
+        "answer": "Bezirgan, eski dilde tüccar anlamına gelir. Bezirgan başı, kervanın ya da tüccarların başındaki kişidir; oyunda kapıdan geçmek isteyen sıranın başını temsil eder."
+      },
+      {
+        "question": "Aç kapıyı bezirgan başı kaç kişiyle oynanır?",
+        "answer": "En az sekiz kişi önerilir; iki kişi kapıyı kurar, kalanlar sıra olur. Oyuncu sayısı arttıkça sondaki çekişme daha eğlenceli olur."
+      },
+      {
+        "question": "Oyunun sonunda takımlar eşit olmazsa ne olur?",
+        "answer": "Takımlar seçimlere göre oluştuğu için sayılar çoğu zaman eşit çıkmaz ve oyun böyle oynanır. Fark çok büyükse bir sonraki oyunda yeni adlar seçilir."
+      }
+    ]
+  },
+  {
+    "slug": "yag-satarim-bal-satarim",
+    "name": "Yağ Satarım Bal Satarım",
+    "category": "Geleneksel Oyunlar",
+    "players": "6+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Halka olup oturan oyuncuların arkasında mendille dolaşan ebenin, mendili birinin arkasına gizlice bırakıp kaçtığı tekerlemeli kovalamaca.",
+    "description": "Yağ satarım bal satarım, bir mendil ve bir tekerlemeyle oynanan halka oyunudur. Oyuncular yüzleri içe dönük biçimde çember olup yere oturur ya da çömelir. Ebe elinde mendille halkanın dışında dolaşır ve hep birlikte tekerleme söylenir.\n\nEbe, mendili kimseye sezdirmeden bir oyuncunun arkasına bırakır. Mendili fark eden oyuncu kalkıp ebeyi kovalar; ebe ise bir tur atıp boşalan yere oturmaya çalışır.\n\nOyunda hem dikkat hem hız gerekir. Oturanlar arkalarına bakamadığı için ebenin adımlarını ve ötekilerin yüz ifadesini izleyerek mendilin nerede olduğunu anlamaya çalışır. Sınıfta, bahçede ve piknikte kolayca oynanır. Mendil bulunmazsa küçük bir bez parçası da aynı işi görür.",
+    "rules": [
+      "Oyuncular yüzleri içe bakacak biçimde halka olup yere oturur. Sayışmayla seçilen ebe eline bir mendil alır.",
+      "Ebe halkanın dışında dolaşırken herkes tekerlemeyi söyler: \"Yağ satarım, bal satarım, ustam ölmüş, ben satarım. Ustamın kürkü sarıdır, satsam on beş liradır. Zambak zumbak, dön arkana iyi bak.\"",
+      "Tekerleme sürerken oturanlar arkasına bakamaz. Ebe bu sırada mendili sessizce bir oyuncunun arkasına bırakır ve yürümeye devam eder.",
+      "Tekerleme bitince herkes arkasını yoklar. Mendili bulan oyuncu onu alıp kalkar ve ebeyi halkanın çevresinde kovalar.",
+      "Ebe yakalanmadan bir tur atıp kovalayanın boşalttığı yere oturursa kurtulur; mendili alan oyuncu yeni ebe olur.",
+      "Ebe yere oturamadan yakalanırsa yeniden ebe olur.",
+      "Oyuncu mendili fark etmez ve ebe bir turu tamamlayıp ona dokunursa o oyuncu ebe olur. Bazı yerlerde bu oyuncu ceza olarak halkanın ortasına oturtulur."
+    ],
+    "tips": [
+      "Ebeyken mendili bıraktıktan sonra adımlarınızı ve yüz ifadenizi değiştirmeyin; hızlanırsanız herkes anlar.",
+      "Mendili bırakıyormuş gibi birkaç kez eğilin; oturanlar hangisinin gerçek olduğunu kestiremez.",
+      "Otururken ellerinizi arkanızda yere yakın tutun; mendili bakmadan hissedebilirsiniz.",
+      "Karşınızda oturanların gözlerini izleyin; mendil arkanızdaysa size bakıp gülerler.",
+      "Hafif ve sessiz düşen bir kumaş mendil kullanın; kâğıt mendil hışırdar."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Yağ satarım bal satarım tekerlemesinin sözleri nedir?",
+        "answer": "En bilinen hâli şöyledir: \"Yağ satarım, bal satarım, ustam ölmüş, ben satarım. Ustamın kürkü sarıdır, satsam on beş liradır. Zambak zumbak, dön arkana iyi bak.\""
+      },
+      {
+        "question": "Yağ satarım bal satarım kaç kişiyle oynanır?",
+        "answer": "En az altı kişi önerilir. Halka büyüdükçe ebenin kaçacağı mesafe uzar ve oyun zorlaşır."
+      },
+      {
+        "question": "Mendili fark etmeyen oyuncuya ne olur?",
+        "answer": "En yaygın kurala göre ebe turunu tamamlayıp ona dokunur ve o oyuncu ebe olur. Bazı yörelerde bu oyuncu bir tur boyunca halkanın ortasında bekletilir."
+      },
+      {
+        "question": "Mendil yerine ne kullanılabilir?",
+        "answer": "Küçük bir bez parçası, eşarp ya da yumuşak bir oyuncak kullanılabilir. Sert ve ses çıkaran nesneler uygun değildir."
+      }
+    ]
+  },
+  {
+    "slug": "kulaktan-kulaga",
+    "name": "Kulaktan Kulağa",
+    "category": "Geleneksel Oyunlar",
+    "players": "5+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Bir cümlenin sırayla fısıldanarak aktarıldığı, son oyuncunun duyduğunu yüksek sesle söylemesiyle ortaya çıkan değişime gülünen oyun.",
+    "description": "Kulaktan kulağa, hiçbir malzeme gerektirmeyen bir dinleme oyunudur. Oyuncular yan yana ya da halka hâlinde oturur. İlk oyuncu aklından bir cümle tutar ve yanındakinin kulağına fısıldar. Cümle bu şekilde elden ele, daha doğrusu kulaktan kulağa sıranın sonuna kadar taşınır.\n\nSon oyuncu duyduğunu yüksek sesle söyler, ardından ilk oyuncu asıl cümleyi açıklar. İkisi arasındaki fark çoğu zaman şaşırtıcı ve komiktir.\n\nOyunda kazanan ya da kaybeden olmaz; amaç cümlenin yolda nasıl değiştiğini görmektir. Bu yanıyla sınıflarda dikkatli dinlemeyi ve bir bilginin aktarılırken nasıl bozulabildiğini göstermek için de kullanılır. Oyuncu sayısı arttıkça sonuç daha şaşırtıcı olur.",
+    "rules": [
+      "Oyuncular yan yana sıra olur ya da halka hâlinde oturur.",
+      "İlk oyuncu bir cümle belirler. Cümlenin sonradan karşılaştırılabilmesi için bir kâğıda yazılması iyi olur.",
+      "İlk oyuncu cümleyi yanındakinin kulağına, başkalarının duyamayacağı kadar alçak sesle fısıldar.",
+      "Cümle yalnızca bir kez söylenir. Dinleyen oyuncu tekrar isteyemez; ne anladıysa onu aktarır.",
+      "Her oyuncu duyduğunu sıradaki oyuncuya aynı şekilde fısıldar.",
+      "Son oyuncu duyduğu cümleyi yüksek sesle söyler. Ardından ilk oyuncu asıl cümleyi açıklar ve ikisi karşılaştırılır.",
+      "Yeni turda cümleyi başka bir oyuncu başlatır."
+    ],
+    "tips": [
+      "Çok kısa cümleler bozulmaz, çok uzunlar ise hiç taşınamaz; sekiz on kelimelik bir cümle idealdir.",
+      "Birbirine benzeyen sesler ve az duyulan kelimeler içeren cümleler daha eğlenceli sonuç verir.",
+      "Cümleyi bilerek değiştirmeyin; oyun, kendiliğinden oluşan yanlışlarla güzeldir.",
+      "Fısıldarken elinizi ağzınıza siper edin; yan taraftaki oyuncu duyarsa oyunun anlamı kalmaz.",
+      "Kalabalık gruplarda iki takım kurup aynı cümleyi verin; asıl cümleye daha yakın bitiren takım kazanır."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Kulaktan kulağa kaç kişiyle oynanır?",
+        "answer": "En az beş kişi önerilir. Oyuncu sayısı arttıkça cümlenin değişme olasılığı da artar."
+      },
+      {
+        "question": "Kulaktan kulağa oyununda cümle tekrar edilebilir mi?",
+        "answer": "Temel kurala göre hayır; cümle bir kez fısıldanır. Küçük çocuklarla oynarken bir tekrar hakkı tanınabilir."
+      },
+      {
+        "question": "Kulaktan kulağa için örnek cümle nasıl olmalı?",
+        "answer": "İçinde birkaç ayrıntı bulunan, günlük ama biraz beklenmedik bir cümle seçin. Örneğin \"Sarı kedi salı günü pazardan üç kilo salatalık aldı\" gibi."
+      },
+      {
+        "question": "Kulaktan kulağa oyununda kazanan nasıl belirlenir?",
+        "answer": "Tek grup hâlinde oynanırken kazanan yoktur. Takımlı oynanırsa asıl cümleyi en az hatayla sona ulaştıran takım kazanır."
+      }
+    ]
+  },
+  {
+    "slug": "sandalye-kapmaca",
+    "name": "Sandalye Kapmaca",
+    "category": "Geleneksel Oyunlar",
+    "players": "5+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Müzik eşliğinde sandalyelerin çevresinde dönülen, müzik durunca oturacak yer bulamayan oyuncunun elendiği parti ve sınıf oyunu.",
+    "description": "Sandalye kapmaca, doğum günlerinin, sınıf etkinliklerinin ve aile toplantılarının en bilinen oyunlarından biridir. Sandalyeler bir halka hâlinde dizilir; sayıları her zaman oyunculardan bir eksiktir.\n\nMüzik çalarken oyuncular sandalyelerin çevresinde döner. Müzik durduğu anda herkes boş bir sandalyeye oturmaya çalışır. Ayakta kalan oyuncu elenir, bir sandalye çıkarılır ve oyun yeniden başlar.\n\nSon turda iki oyuncu tek bir sandalye için yarışır ve oturan oyunu kazanır. Kuralı herkesçe bilindiği ve hazırlığı birkaç dakika sürdüğü için farklı yaşlardan oyuncuların birlikte oynayabildiği bir oyundur. Gereken tek şey sağlam sandalyeler, müzik çalacak bir cihaz ve müziği yönetecek, oyuna katılmayan bir kişidir.",
+    "rules": [
+      "Sandalyeleri oturma yerleri dışa bakacak biçimde halka hâlinde ya da sırt sırta iki sıra olarak dizin. Sandalye sayısı oyuncu sayısından bir eksik olmalıdır.",
+      "Bir kişi müziği yönetir ve oyunculara sırtı dönük durur; böylece müziği ne zaman durduracağı belli olmaz.",
+      "Müzik başlayınca oyuncular sandalyelerin çevresinde aynı yöne doğru yürür ya da dans eder.",
+      "Müzik çalarken sandalyelere dokunmak, durmak ya da ters yöne dönmek yasaktır.",
+      "Müzik durduğu anda herkes en yakın boş sandalyeye oturur. Ayakta kalan oyuncu elenir.",
+      "İki oyuncu aynı sandalyeye oturursa sandalyenin daha büyük kısmını kaplayan kalır; karar verilemezse o tur tekrarlanır.",
+      "Her turdan sonra bir sandalye çıkarılır ve müzik yeniden başlatılır.",
+      "Son turda tek sandalyeye oturan oyuncu oyunu kazanır."
+    ],
+    "tips": [
+      "Yürürken sandalyelere yakın durun ama tempoyu düşürmeyin; önünüzdekiyle aranızı açmak sizi iki sandalyeden de uzak bırakır.",
+      "Müzik durduğunda geri dönmeyin; çoğu zaman önünüzdeki sandalye arkadakinden daha yakındır.",
+      "Müziği yöneten kişi süreleri düzensiz tutsun: bazen üç saniye, bazen yarım dakika.",
+      "Sağlam ve kaymayan sandalyeler kullanın; tekerlekli ve katlanır sandalyeler devrilir.",
+      "Küçük çocuklarla oynarken sandalye yerine yere minder koyun."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Sandalye kapmaca kaç kişiyle oynanır?",
+        "answer": "En az beş kişi önerilir. Yeterli sandalye ve alan varsa otuz kişilik bir sınıfla da oynanabilir."
+      },
+      {
+        "question": "Sandalye kapmacada kaç sandalye olmalı?",
+        "answer": "Her turda oyuncu sayısından bir eksik sandalye bulunur. Altı oyuncu için beş sandalyeyle başlanır ve her turda bir sandalye azaltılır."
+      },
+      {
+        "question": "İki kişi aynı sandalyeye oturursa ne olur?",
+        "answer": "Sandalyeye önce oturan ya da daha büyük kısmını kaplayan oyuncu kalır. Karar verilemiyorsa tur yeniden oynanır."
+      },
+      {
+        "question": "Müzik olmadan sandalye kapmaca oynanır mı?",
+        "answer": "Evet. Bir kişi şarkı söyleyebilir, el çırpabilir ya da düdük çalabilir; ses kesildiğinde oturulur."
+      }
+    ]
+  },
+  {
+    "slug": "deve-cuce",
+    "name": "Deve Cüce",
+    "category": "Geleneksel Oyunlar",
+    "players": "4+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Oyun yöneticisinin \"deve\" deyince ayakta durulan, \"cüce\" deyince çömelinen; şaşıranın elendiği dikkat ve hızlı tepki oyunu.",
+    "description": "Deve cüce, iki komutla oynanan bir dikkat oyunudur. Oyunu yöneten kişi \"deve\" dediğinde oyuncular ayağa kalkar, \"cüce\" dediğinde çömelir. Yanlış hareket yapan ya da geç kalan oyuncu elenir.\n\nOyunun zorluğu yöneticinin oyunbazlığından gelir. Komutları hızlandırır, aynı komutu arka arkaya söyler ya da söylediğinin tersini kendi bedeniyle yapar. Oyuncuların göze değil kulağa güvenmesi gerekir.\n\nMalzeme gerektirmez, dar bir sınıfta bile oynanır ve bir tur birkaç dakikada biter. Bu yüzden öğretmenlerin ders arasında, ailelerin de kalabalık çocuk gruplarını toparlamak için sıkça başvurduğu oyunlardandır. Yaş sınırı yoktur; komutları anlayan her çocuk rahatça oynayabilir.",
+    "rules": [
+      "Bir oyuncu yönetici seçilir. Ötekiler yöneticiyi görebilecekleri biçimde, aralarında boşluk bırakarak ayakta dizilir.",
+      "Yönetici \"deve\" dediğinde herkes dik durur; \"cüce\" dediğinde herkes çömelir.",
+      "Ayaktayken \"deve\", çömelmişken \"cüce\" denirse oyuncular hareket etmemelidir.",
+      "Yönetici komutları istediği sırada ve hızda söyler. Oyuncuları şaşırtmak için söylediğinin tersini kendisi yapabilir.",
+      "Yanlış hareket yapan, tereddüt edip yarım kalan ya da belirgin biçimde geç kalan oyuncu elenir ve kenara çekilir.",
+      "Oyun tek bir oyuncu kalana kadar sürer; son kalan oyuncu kazanır.",
+      "Kazanan oyuncu bir sonraki turun yöneticisi olur."
+    ],
+    "tips": [
+      "Yöneticinin bedenine değil ağzından çıkan kelimeye odaklanın; en çok oyuncu, yöneticiyi taklit ederken elenir.",
+      "Yanınızdaki oyuncuya bakarak hareket etmeyin; o yanılırsa siz de yanılırsınız.",
+      "Yöneticiyken aynı komutu iki üç kez arka arkaya söyleyin; oyuncular alışkanlıkla hareket eder.",
+      "Komutların arasındaki süreyi düzensiz tutun; ritme kapılan oyuncu kolay şaşırır.",
+      "Küçük çocuklarla oynarken eleme yapmayın; yanılan bir tur bekleyip oyuna dönsün."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {
+        "question": "Deve cüce oyununda deve ve cüce ne anlama gelir?",
+        "answer": "Deve denince ayakta dik durulur, cüce denince çömelinir. Deve uzun, cüce kısa boyu temsil eder."
+      },
+      {
+        "question": "Deve cüce kaç kişiyle oynanır?",
+        "answer": "Bir yönetici ve en az üç oyuncuyla oynanır. Bütün bir sınıfla ya da kalabalık bir grupla da rahatça oynanabilir."
+      },
+      {
+        "question": "Deve cüce oyununda kim kazanır?",
+        "answer": "Hiç yanılmadan sona kalan oyuncu kazanır ve genellikle bir sonraki turu o yönetir."
+      },
+      {
+        "question": "Deve cüce çocuklara ne kazandırır?",
+        "answer": "Dikkatli dinleme, hızlı tepki verme ve gördüğü hareketi taklit etme dürtüsünü denetleme becerilerini geliştirir."
+      }
+    ]
+  },
+  {
+    "slug": "ortada-sican",
+    "name": "Ortada Sıçan",
+    "category": "Geleneksel Oyunlar",
+    "players": "3+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "İki oyuncunun birbirine attığı topu, ortada kalan oyuncunun kapmaya çalıştığı; topu kaptıranın ortaya geçtiği basit top oyunu.",
+    "description": "Ortada sıçan, bir top ve üç kişiyle oynanabilen en yalın top oyunlarından biridir. İki oyuncu karşılıklı durur ve topu birbirine atar. Aralarında duran üçüncü oyuncu, yani sıçan, topu havada yakalamaya ya da ele geçirmeye çalışır.\n\nSıçan topu kaptığında, topu en son atan oyuncuyla yer değiştirir. Böylece herkes sırayla hem atan hem ortada kalan olur. Oyunun belirli bir sonu yoktur; oyuncular istediği kadar sürdürür.\n\nKalabalık gruplarda oyuncular halka olur ve ortaya bir ya da iki sıçan girer. Yakar toptan farkı, ortadaki oyuncunun toptan kaçmaması, tersine topu yakalamaya çalışmasıdır. Bahçede, parkta ya da kumsalda, topun kaçmayacağı her yerde oynanabilir.",
+    "rules": [
+      "İki oyuncu birbirinden birkaç adım uzakta karşılıklı durur. Sayışmayla seçilen üçüncü oyuncu ikisinin arasına geçer.",
+      "Dıştaki oyuncular topu birbirine atar; top havadan, sektirilerek ya da yerden yuvarlanarak gönderilebilir.",
+      "Ortadaki oyuncu topu yakalamaya çalışır. Çoğu yerde topa dokunması bile yeterli sayılır.",
+      "Ortadaki oyuncu topu ele geçirirse, topu en son atan oyuncu ortaya geçer.",
+      "Top atılırken hatalı gider ve karşıdaki oyuncu tutamazsa, topa kim önce ulaşırsa o alır; ortadaki alırsa yine atanla yer değiştirir.",
+      "Dıştaki oyuncular topu elinde uzun süre tutamaz ve yerlerinden fazla uzaklaşamaz.",
+      "Kalabalık gruplarda oyuncular halka olur, ortaya bir ya da iki oyuncu girer ve top halkadaki herhangi birine atılabilir."
+    ],
+    "tips": [
+      "Atarken aldatmaca yapın: bir yöne bakıp öbür yöne ya da yukarı bakıp yerden atın.",
+      "Ortadayken topa değil atan oyuncunun gözlerine ve omuzlarına bakın; atışın yönünü onlar ele verir.",
+      "Ortadaki oyuncu atanın dibine girsin; yakın mesafede atış açısı daralır.",
+      "Yüksek toplar uzun boylu oyuncuya, yerden toplar çevik oyuncuya yarar; karşınızdakine göre atış seçin.",
+      "Mesafeyi oyuncuların yaşına göre ayarlayın; çok uzak mesafe ortadakine hiç şans bırakmaz."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Ortada sıçan kaç kişiyle oynanır?",
+        "answer": "En az üç kişi gerekir. Daha kalabalık gruplarda halka kurulur ve ortaya birden fazla oyuncu girebilir."
+      },
+      {
+        "question": "Ortada sıçan ile yakar top arasındaki fark nedir?",
+        "answer": "Yakar topta ortadaki oyuncular toptan kaçar ve vurulunca yanar. Ortada sıçanda ise ortadaki oyuncu topu yakalamaya çalışır."
+      },
+      {
+        "question": "Ortadaki oyuncu topa dokunursa yeterli mi?",
+        "answer": "Bu, oyundan önce kararlaştırılır. Küçük çocuklarla dokunmak yeterli sayılır; büyük oyuncularla topu tam yakalamak şartı konabilir."
+      },
+      {
+        "question": "Ortada sıçan için hangi top uygundur?",
+        "answer": "Voleybol topu ya da orta boy bir plastik top uygundur. Çok küçük toplar yakalamayı zorlaştırır, sert toplar ise can yakar."
+      }
+    ]
+  },
+  {
+    "slug": "cirit",
+    "name": "Cirit",
+    "category": "Geleneksel Oyunlar",
+    "players": "İki takım",
+    "difficulty": "Zor",
+    "short_description": "Atlı iki takımın karşılıklı dizilip birbirine ucu küt tahta sopalar attığı, isabetle sayı kazanılan geleneksel Türk atlı sporu.",
+    "description": "Cirit, kökeni Orta Asya'ya uzanan ve Anadolu'da yüzyıllardır oynanan bir atlı spordur. Osmanlı döneminde yaygın bir savaş talimi ve gösteri oyunuydu. Günümüzde özellikle Erzurum, Kars, Bayburt, Erzincan ve Uşak çevresinde kulüpler ve şenlikler aracılığıyla yaşatılır.\n\nİki atlı takım geniş bir alanın iki ucunda karşılıklı dizilir. Oyuncular sırayla karşı takıma doğru at sürer, cirit denilen ucu küt tahta sopayı bir rakibe fırlatır ve hemen geri döner. Rakip ise onu kovalayarak aynı şekilde karşılık verir.\n\nİyi binicilik, eğitimli bir at ve uzun süreli çalışma gerektirir. Bu yüzden seyredilerek öğrenilen, ustasından çırağına geçen bir spordur; koruyucu donanımsız ve gözetimsiz denenmemelidir.",
+    "rules": [
+      "Oyun geniş ve düz bir alanda oynanır. Eşit sayıda atlıdan oluşan iki takım alanın iki ucunda, yüzleri birbirine dönük dizilir.",
+      "Bir takımdan bir atlı öne çıkar, karşı takıma doğru at sürer ve elindeki ciridi rakiplerden birine fırlatır.",
+      "Atışını yapan oyuncu atını çevirip kendi takımına doğru kaçar. Karşı takımdan bir atlı onu kovalar ve ciridini ona atar.",
+      "Kovalayan oyuncu atışını yapınca geri döner; bu kez öteki takımdan bir atlı onun peşine düşer. Oyun bu karşılıklı akınlarla sürer.",
+      "Ciridi rakip oyuncuya isabet ettiren takım sayı kazanır.",
+      "Atılan ciridi havada tutmak ya da at üstünde eğilerek cirit isabetinden kurtulmak ustalık sayılır ve çoğu düzenlemede sayı kazandırır.",
+      "Ciridin ata isabet etmesi ve tehlikeli hareketler cezalandırılır; bu durumda takımdan sayı silinir.",
+      "Oyun belirli sürelere bölünmüş devreler hâlinde oynanır ve sonunda daha çok sayı toplayan takım kazanır. Takımdaki atlı sayısı ve puan ayrıntıları düzenlemeye göre değişir."
+    ],
+    "tips": [
+      "Cirit seyrederken atışı yapan kadar kaçan oyuncuyu da izleyin; atın üzerinde yana yatarak cirit savuşturmak oyunun en zor hünerlerindendir.",
+      "Bu sporu öğrenmek isteyenler önce temel biniciliği öğrenmeli, sonra bir cirit kulübünde usta bir binicinin yanında çalışmalıdır.",
+      "Günümüzde ciritler hafif ağaçtan yapılır ve uçları küt ya da kauçuk kaplıdır; başlık gibi koruyucu donanım kullanmak gerekir.",
+      "Cirit atı ani duruş ve dönüşlere alıştırılmış olmalıdır; eğitimsiz atla oyuna girmek hem binici hem at için tehlikelidir.",
+      "Cirit izlemek için doğudaki illerin yaz şenliklerini ve cirit kulüplerinin karşılaşmalarını takip edebilirsiniz."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Cirit oyunu nerede oynanır?",
+        "answer": "Türkiye'de en çok Erzurum, Kars, Bayburt, Erzincan ve Uşak çevresinde oynanır. Şenliklerde, bayramlarda ve kulüpler arası karşılaşmalarda izlenebilir."
+      },
+      {
+        "question": "Cirit sopası neyden yapılır?",
+        "answer": "Geleneksel olarak sert ağaçtan yapılırdı. Günümüzde yaralanmaları azaltmak için kavak gibi hafif ağaçlar kullanılır ve uçlar küt bırakılır ya da kauçukla kaplanır."
+      },
+      {
+        "question": "Cirit takımı kaç kişiden oluşur?",
+        "answer": "Takımlar eşit sayıda atlıdan oluşur; sayı düzenlemeye ve yöreye göre değişir. Resmî karşılaşmalarda ilgili federasyonun belirlediği sayı uygulanır."
+      },
+      {
+        "question": "Cirit tehlikeli bir spor mu?",
+        "answer": "Evet, at üstünde hızla oynandığı için risklidir. Bu yüzden küt uçlu hafif ciritler, koruyucu donanım ve ata isabeti cezalandıran kurallar kullanılır."
+      }
+    ]
+  },
+  {
+    "slug": "dondurmaca",
+    "name": "Dondurmaca",
+    "category": "Geleneksel Oyunlar",
+    "players": "5+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Ebenin dokunduğu oyuncunun olduğu yerde donup kaldığı, arkadaşı dokununca çözülüp oyuna döndüğü kovalamaca oyunu.",
+    "description": "Dondurmaca, kovalamacanın takım ruhu katılmış hâlidir. Ebe kimi yakalarsa o oyuncu ebe olmaz; bulunduğu yerde donar ve kıpırdamadan bekler. Donmamış oyunculardan biri ona dokunursa çözülür ve yeniden koşmaya başlar.\n\nEbenin amacı bütün oyuncuları dondurmaktır. Kaçanların amacı ise hem yakalanmamak hem de donan arkadaşlarını kurtarmaktır. Bu yüzden oyun, yalnızca en hızlı koşanın değil, arkadaşını kollayanın da öne çıktığı bir oyundur.\n\nMalzeme gerektirmez; okul bahçesi, park ya da spor salonu gibi sınırı belli her alanda oynanır. Kalabalık gruplarda ebe sayısı artırılarak denge sağlanır. Çözme biçimi ve yeni ebenin nasıl seçileceği gruptan gruba değişir.",
+    "rules": [
+      "Oyun alanının sınırlarını belirleyin ve sayışmayla bir ebe seçin. Sekiz on kişiden kalabalık gruplarda iki ebe olabilir.",
+      "Ebe sayarken öteki oyuncular alana dağılır; ardından ebe kovalamaya başlar.",
+      "Ebenin dokunduğu oyuncu olduğu yerde donar: kollarını iki yana açar ya da bacaklarını aralar ve kıpırdamadan bekler.",
+      "Donmamış bir oyuncu, donan arkadaşına eliyle dokunarak onu çözer. Bazı yerlerde çözmek için donan oyuncunun bacaklarının arasından geçmek gerekir.",
+      "Çözülen oyuncu hemen oyuna döner ve yeniden kaçmaya başlar.",
+      "Sınırın dışına çıkan oyuncu donmuş sayılır ve çıktığı yerin yakınında bekler.",
+      "Ebe bütün oyuncuları dondurursa turu kazanır. Yeni turda çoğunlukla ilk ya da son donan oyuncu ebe olur."
+    ],
+    "tips": [
+      "Ebeyken dondurduğunuz oyuncuların yakınında dolaşın; kurtarmaya gelen oyuncu ayağınıza kendisi gelir.",
+      "Kaçarken donan arkadaşlarınızdan uzaklaşmayın; biri ebeyi oyalarken öteki kurtarmaya gitsin.",
+      "Ebe size yaklaşırken donmuş bir arkadaşınızın yanından geçin ve geçerken ona dokunun.",
+      "Ebe uzun süre kimseyi bitiremiyorsa ikinci bir ebe ekleyin ya da alanı küçültün.",
+      "Turlara süre koyun; süre bitince en az bir kişi çözülmüş durumdaysa kaçanlar kazanmış sayılır."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Dondurmaca kaç kişiyle oynanır?",
+        "answer": "En az beş kişi önerilir. Oyuncu sayısı arttıkça ebenin işi zorlaşır; kalabalık gruplarda iki ya da üç ebe seçilir."
+      },
+      {
+        "question": "Dondurmacada donan oyuncu nasıl kurtulur?",
+        "answer": "Donmamış bir arkadaşının ona dokunmasıyla kurtulur. Bazı gruplarda dokunmak yerine bacak arasından geçme ya da el çakma kuralı uygulanır."
+      },
+      {
+        "question": "Dondurmacada ebe nasıl kazanır?",
+        "answer": "Aynı anda bütün oyuncuları dondurmayı başarırsa kazanır. Bu zor olduğu için oyuna süre sınırı ya da ikinci ebe eklemek yaygındır."
+      },
+      {
+        "question": "Dondurmaca ile elim sende arasındaki fark nedir?",
+        "answer": "Elim sendede dokunulan oyuncu ebe olur. Dondurmacada ebe değişmez; dokunulan oyuncu donar ve arkadaşları tarafından kurtarılabilir."
+      }
+    ]
+  },
+  {
+    "slug": "gazoz-kapagi-oyunu",
+    "name": "Gazoz Kapağı Oyunu",
+    "category": "Geleneksel Oyunlar",
+    "players": "2+ kişi",
+    "difficulty": "Kolay",
+    "short_description": "Biriktirilen gazoz kapaklarının yere dizilip belirli bir mesafeden taşla vurularak kazanıldığı, mahalle aralarının eski biriktirme oyunu.",
+    "description": "Gazoz kapağı oyunu, şişe kapaklarının çocuklar için küçük birer hazine olduğu yılların sokak oyunudur. Bakkallardan ve çay bahçelerinden toplanan kapaklar biriktirilir, takas edilir ve oyunda ortaya konur. Az bulunan markaların kapakları daha değerli sayılır.\n\nEn yaygın oynanışta her oyuncu ortaya eşit sayıda kapak koyar. Kapaklar bir çemberin içine ya da bir çizginin üzerine dizilir. Oyuncular sırayla, belirli bir uzaklıktan yassı bir taş atarak kapakları çemberin dışına çıkarmaya çalışır; çıkardığı kapak onun olur.\n\nMisket ve aşık oyunlarıyla aynı mantığı paylaşır. Kapakların fiskeyle vurulduğu ya da ters çevrilmeye çalışıldığı başka oynanışlar da vardır.",
+    "rules": [
+      "Yere küçük bir çember çizin ve çemberden birkaç adım uzağa atış çizgisi belirleyin.",
+      "Her oyuncu ortaya eşit sayıda kapak koyar. Kapaklar çemberin ortasına üst üste ya da yan yana dizilir.",
+      "Her oyuncu atış için yassı bir taş seçer. Atış sırası, taşların çizgiye doğru atılıp en yakın düşenin başlamasıyla belirlenir.",
+      "Sırası gelen oyuncu çizginin gerisinden taşını kapaklara atar.",
+      "Çemberin tamamen dışına çıkan kapaklar atışı yapanın olur. Çizginin üzerinde kalan kapak çıkmış sayılmaz.",
+      "Kapak çıkaran oyuncu bir atış daha yapar; çıkaramayan oyuncunun sırası biter.",
+      "Çemberde kapak kalmayınca tur sona erer. Oyuncular yeniden kapak koyarak yeni tura başlar; en çok kapak biriktiren oyuncu kazanır."
+    ],
+    "tips": [
+      "Avuç içi kadar, yassı ve ağır bir taş seçin; yuvarlak taş kapaklara çarpınca üstünden seker.",
+      "Taşı havadan değil yere yakın ve kaydırarak atın; sürtünerek giden taş bütün diziyi dağıtır.",
+      "Kapakları taşla ya da çekiçle düzleştirirseniz daha iyi dizilir ama kenarlarının keskinleşmesine dikkat edin.",
+      "Değer verdiğiniz kapakları ortaya koymayın; kaybedilen kapak geri alınmaz.",
+      "Oyundan sonra kapakları toplayın; yerde kalan metal kapaklar ayak keser."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Gazoz kapağı oyunu nasıl oynanır?",
+        "answer": "Oyuncular eşit sayıda kapağı bir çembere dizer ve sırayla taş atarak kapakları çemberin dışına çıkarmaya çalışır. Çıkan kapak, onu çıkaranın olur."
+      },
+      {
+        "question": "Gazoz kapağı oyunu kaç kişiyle oynanır?",
+        "answer": "İki kişiyle oynanabilir. Dört beş kişiyle oynandığında ortadaki kapak sayısı artar ve oyun daha çekişmeli geçer."
+      },
+      {
+        "question": "Gazoz kapağı oyununun başka oynanış biçimleri var mı?",
+        "answer": "Evet. Bazı mahallelerde kapaklar fiskeyle ilerletilip birbirine vurdurulur, bazılarında yere vurularak ters çevrilmeye çalışılır. Kurallar oynandığı yere göre değişir."
+      },
+      {
+        "question": "Gazoz kapağı bulamazsam ne kullanabilirim?",
+        "answer": "Her türlü metal şişe kapağı kullanılabilir. Plastik kapaklar hafif olduğu için taşla oynanan biçime pek uymaz, fiskeyle oynanan biçimlerde kullanılabilir."
+      }
+    ]
+  }
+]

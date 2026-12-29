@@ -1,0 +1,657 @@
+[
+  {
+    "slug": "returnal",
+    "name": "Returnal",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Zor",
+    "short_description": "Her ölümde başa döndüğünüz, bölümleri her denemede yeniden dizilen, üçüncü şahıs bakışlı hızlı bir bilimkurgu nişancı oyunu.",
+    "description": "Returnal, yabancı bir gezegene düşen kâşif Selene'i yönettiğiniz, roguelike yapıda bir üçüncü şahıs nişancı oyunudur. Öldüğünüzde gemi enkazının yanında yeniden uyanırsınız; odaların dizilişi, karşınıza çıkan silahlar ve eşyalar her döngüde değişir.\n\nOyun, ekranı dolduran mermi yağmurlarının arasından atılma hamlesiyle sıyrılmaya ve durmadan hareket etmeye dayanır. Düşmanlar ağır vurur, can kaynakları sınırlıdır; bu yüzden her oda dikkat ister ve aceleyle girilen bir çatışma bütün döngüye mal olabilir.\n\nDöngü sıfırlansa da her şey kaybolmaz. Bazı kalıcı ekipmanlar, açtığınız silah özellikleri ve eter adlı kaynak sizde kalır. Böylece her deneme hem oyuncu olarak sizi hem de Selene'i biraz daha ileri taşır.",
+    "rules": [
+      "Her döngü gemi enkazının yanında, basit bir tabancayla başlar. Amaç bölgeleri (biyomları) sırayla geçip her birinin sonundaki patronu yenmektir.",
+      "Bölgeler birbirine kapılarla bağlı odalardan oluşur; odaların sırası ve içeriği her döngüde yeniden dizilir. Haritada ana yol ile yan odalar farklı işaretlerle gösterilir.",
+      "Öldüğünüzde döngü biter ve başa dönersiniz. Silahlarınız, silah ustalık seviyeniz, topladığınız obolitler ve geçici güçlendirmeler sıfırlanır.",
+      "Kalıcı ekipmanlar, açtığınız silah özellikleri ve eter döngüler arasında korunur. Bir bölgenin patronunu bir kez yendiyseniz sonraki döngülerde onu yeniden yenmeden ilerleyebilirsiniz.",
+      "Hasar almadan art arda düşman öldürdükçe adrenalin seviyeniz yükselir ve her seviye bir avantaj açar. Tek bir darbe aldığınızda adrenalin sıfırlanır.",
+      "Sandıklar ve eşyalar temiz ya da habis (malignant) olabilir. Habis olanları almak arıza riski taşır; arıza, verilen küçük görevi tamamlayana dek size bir dezavantaj yükler.",
+      "Parazitler aynı anda bir yarar ve bir zarar verir. Obolitlerle bölgelerdeki üreticilerden eşya, can ve geliştirme satın alırsınız.",
+      "Çevrimiçi eşli modda ikinci bir oyuncu döngünüze katılabilir. Oyunu kapatmanız gerektiğinde döngüyü askıya alıp kaldığınız yerden sürdürebilirsiniz."
+    ],
+    "tips": [
+      "Sürekli hareket edin ve atılma hamlesini mermilerin içinden geçmek için kullanın; atılma sırasında kısa süre hasar almazsınız.",
+      "Canınız doluyken can eşyası toplamak azami canınızı artırır. Bu yüzden döngünün başında hasar almamaya özen gösterin.",
+      "Her silahın alternatif atışını unutmayın; bekleme süresi dolduğunda kalabalık odalarda ve patronlarda büyük fark yaratır.",
+      "Adrenalini korumak için yakın dövüşe gelen düşmanları kılıcı açtıktan sonra tek vuruşla temizleyin, riskli atılmalardan kaçının.",
+      "Habis eşyaları almadan önce eterle temizlemeyi ya da olası arızanın ne kadar zarar vereceğini tartın.",
+      "Yeni silah özelliklerini açmak için farklı silahları deneyin; açılan özellikler sonraki döngülerde de karşınıza çıkar."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Returnal'da ölünce her şey sıfırlanır mı?", "answer": "Hayır. Silahlar, obolitler ve geçici güçlendirmeler gider; kalıcı ekipmanlar, açılan silah özellikleri ve eter sizde kalır."},
+      {"question": "Returnal'da kayıt var mı?", "answer": "Klasik bir kayıt noktası yoktur ama döngüyü askıya alıp oyunu kapatabilir, sonra aynı yerden devam edebilirsiniz. Öldüğünüzde ise döngü baştan başlar."},
+      {"question": "Returnal iki kişi oynanır mı?", "answer": "Evet, çevrimiçi eşli modda iki oyuncu aynı döngüyü birlikte oynayabilir. Aynı ekranda yerel eşli oyun yoktur."},
+      {"question": "Returnal'da zorluk seviyesi seçilebilir mi?", "answer": "Hayır, oyunun tek bir zorluk seviyesi vardır. Zorluk, kalıcı açılımlar ve sizin deneyim kazanmanızla zamanla hafifler."}
+    ],
+    "platforms": ["PlayStation 5", "PC (Windows)"],
+    "store_query": "Returnal"
+  },
+  {
+    "slug": "ratchet-and-clank-rift-apart",
+    "name": "Ratchet & Clank: Rift Apart",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Kolay",
+    "short_description": "Boyutlar arasında gezegenden gezegene atladığınız, tuhaf silahlarla dolu, platform ve nişancılığı birleştiren renkli bir aksiyon macerası.",
+    "description": "Ratchet & Clank: Rift Apart, serinin iki kahramanı Ratchet ve Clank'in boyutlar arasındaki yırtıklar yüzünden ayrı düştüğü bir aksiyon platform oyunudur. Hikâye boyunca hem Ratchet'ı hem de başka bir boyuttan gelen Rivet'ı yönetirsiniz; ikisi de aynı silahları ve geliştirmeleri paylaşır.\n\nOyunun kalbi silahlardır. Düşmanları çalıya çeviren, mini robotlar çağıran ya da başka boyuttan nesne düşüren onlarca silah kullandıkça güçlenir. Çatışmalar arasında raylarda kayar, duvarlarda koşar ve yırtıklara tutunup savaş alanının öbür ucuna geçersiniz.\n\nSeriye yeni başlayanlar için uygundur: önceki oyunları bilmek gerekmez, zorluk seviyesi istenildiği an değiştirilebilir. Ana hikâye kısa sayılır; toplanabilirler ve arena mücadeleleri süreyi uzatır.",
+    "rules": [
+      "Hikâye gezegenlere ayrılır; her gezegende bir ana görev ve isteğe bağlı yan görevler vardır. Gezegenler arasında gemiyle seçim yaparak geçersiniz.",
+      "Oyun, hikâyenin gidişine göre sizi Ratchet ya da Rivet olarak oynatır. Silahlar, cıvatalar ve geliştirmeler iki karakter arasında ortaktır.",
+      "Düşmanlardan ve kırdığınız kasalardan cıvata toplarsınız. Cıvatalarla satıcı Bayan Zurkon'dan yeni silah alırsınız.",
+      "Silahlar kullandıkça seviye atlar ve güçlenir. Raritanyum adlı madenle her silahın geliştirme ağacından ek özellikler açarsınız.",
+      "Yırtık bağı (Rift Tether) ile sarı yırtıklara kendinizi çekip anında yer değiştirirsiniz; atılma hamlesi saldırılardan kaçmanızı sağlar.",
+      "Bazı bölümlerde Clank'le boyut bulmacaları çözer, küçük örümcek robot Glitch ile bilgisayar virüslerini temizlersiniz. Bu bölümler istenirse atlanabilir.",
+      "Öldüğünüzde yakındaki bir kontrol noktasından devam edersiniz; cıvata ya da ilerleme kaybetmezsiniz.",
+      "Hikâyeyi bitirince silahlarınızı koruyarak daha zor düşmanlarla baştan oynadığınız Meydan Okuma Modu açılır."
+    ],
+    "tips": [
+      "Tek silaha bağlanmayın; hepsini sırayla kullanmak hem cephane sorununu çözer hem de silahların daha çabuk seviye atlamasını sağlar.",
+      "Kalabalık çatışmalarda önce düşmanları oyalayan silahları (çalıya çeviren fıskiye, yardımcı robotlar) atın, sonra ağır silahlara geçin.",
+      "Cep boyutlarına girmeyi atlamayın; içlerindeki zırh parçaları kalıcı bonus verir ve bonuslar zırhı giymeseniz de geçerlidir.",
+      "Raritanyum'u önce en çok kullandığınız silahların geliştirme ağacına harcayın.",
+      "Arena mücadeleleri iyi cıvata ve ödül kaynağıdır; takıldığınız yerde güçlenmek için uğrayın."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Ratchet & Clank: Rift Apart için önceki oyunları oynamak gerekir mi?", "answer": "Hayır. Hikâye kendi içinde anlaşılır; eski oyunlara göndermeler vardır ama bilmeden de rahatça takip edilir."},
+      {"question": "Ratchet & Clank: Rift Apart kaç saat sürer?", "answer": "Ana hikâye yaklaşık 10-12 saatte biter. Tüm yan görevler ve toplanabilirlerle süre birkaç saat daha uzar."},
+      {"question": "Rift Apart iki kişi oynanır mı?", "answer": "Hayır, oyun yalnızca tek oyunculudur; eşli ya da çevrimiçi mod bulunmaz."},
+      {"question": "Rift Apart çocuklar için uygun mu?", "answer": "Çizgi film tadında bir anlatımı ve kolay zorluk seçenekleri vardır; genç oyuncular için uygun kabul edilir. Yine de yaş derecelendirmesine bakmanız iyi olur."}
+    ],
+    "platforms": ["PlayStation 5", "PC (Windows)"],
+    "store_query": "Ratchet & Clank: Rift Apart"
+  },
+  {
+    "slug": "death-stranding",
+    "name": "Death Stranding",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Parçalanmış bir ülkede sırtınızda yük taşıyarak yerleşimleri birbirine bağladığınız, yürümenin kendisinin oyun olduğu bir açık dünya macerası.",
+    "description": "Death Stranding, kurye Sam Porter Bridges'i yönettiğiniz bir açık dünya oyunudur. Göreviniz, büyük bir felaketten sonra birbirinden kopmuş yerleşimlere kargo taşımak ve onları ortak bir ağa bağlamaktır.\n\nOyunun asıl mücadelesi arazidir. Sırtınıza yüklediğiniz kargonun ağırlığı ve dengesi her adımı etkiler; dereler, kayalıklar ve dik yamaçlar plan yapmayı gerektirir. Merdiven, halat, köprü ve araçlarla kendinize yol açarsınız.\n\nÇevrimiçi bağlantı açıkken başka oyuncuların kurduğu yapılar sizin dünyanızda da belirir. Kimseyle doğrudan karşılaşmazsınız ama birinin bıraktığı köprü ya da merdiven yolunuzu kısaltabilir. Hikâye uzun ara sahnelerle ilerler ve sabırlı bir tempo ister; ilk saatler özellikle yavaştır, araçlar ve yeni ekipman sonradan açılır.",
+    "rules": [
+      "Terminallerden sipariş alır, kargoyu sırtınıza, giysinize ya da aracınıza yükleyip hedef yerleşime teslim edersiniz.",
+      "Yük ağırlaştıkça ve yükseldikçe denge bozulur. Dengeyi tetik tuşlarıyla sağlarsınız; düşerseniz kargo hasar görür.",
+      "Teslimatlar kargonun durumu, miktarı ve süre gibi ölçütlerle puanlanır. Puanlar hem Sam'in özelliklerini hem de yerleşimlerle bağınızı geliştirir.",
+      "Bir bölgeyi kiral ağa bağladığınızda orada yapı kurabilir ve başka oyuncuların kurduğu yapıları görebilirsiniz.",
+      "Zaman yağmuru değdiği kargo kaplarını ve yapıları yıpratır. Yağmurlu bölgelerde görünmez varlıklar (KV'ler) bulunur; onları tarayıcınızla sezip sessizce yanlarından geçersiniz.",
+      "KV'lere yakalanırsanız katranın içine çekilir ve büyük bir yaratıkla karşılaşırsınız; savaşabilir ya da alandan kaçabilirsiniz.",
+      "Bazı bölgelerde kargonuzu çalmaya çalışan insan düşmanlar vardır. Onlara karşı öldürücü olmayan silahlar ve gizlilik kullanmanız beklenir.",
+      "Dayanıklılık, bot aşınması ve araç bataryası tükenir; özel odalarda dinlenip ekipman üreterek yenilenirsiniz."
+    ],
+    "tips": [
+      "Yola çıkmadan önce haritada rota çizin ve eğim çizgilerine bakın; düz ama uzun yol çoğu zaman dik kestirmeden hızlıdır.",
+      "Yanınıza her zaman yedek bot, birkaç merdiven ve tırmanma kancası alın.",
+      "Yükü otomatik düzenle seçeneğiyle dengeleyin; ağır kapların altta olması düşme riskini azaltır.",
+      "Yolları onarmaya malzeme bağışlayın. Tamamlanan yollar araçla teslimatı çok hızlandırır.",
+      "Yerleşimlerle bağ seviyenizi yükseltmek yeni ekipmanlar açar; işinize yarayan ekipmanı veren yerlere öncelik verin.",
+      "KV bölgelerinde çömelerek ilerleyin ve yaklaşırken nefesinizi tutun."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Death Stranding nasıl bir oyun?", "answer": "Kargo taşımaya ve arazide yol bulmaya dayalı bir açık dünya oyunudur. Çatışma vardır ama oyunun büyük kısmı yürümek, planlamak ve yapı kurmakla geçer."},
+      {"question": "Death Stranding çevrimiçi mi oynanır?", "answer": "Tek oyunculudur. Çevrimiçi bağlantı yalnızca başka oyuncuların yapılarını, işaretlerini ve bıraktığı eşyaları dünyanıza getirir; kimseyle doğrudan karşılaşmazsınız."},
+      {"question": "Death Stranding kaç saat sürer?", "answer": "Ana hikâye yaklaşık 35-40 saat sürer. Yan teslimatlar ve yol yapımıyla bu süre rahatça ikiye katlanabilir."},
+      {"question": "Director's Cut sürümünün farkı nedir?", "answer": "Director's Cut, asıl oyuna yeni görevler, ek teslimat araçları, yeni yapılar ve bir yarış pisti gibi içerikler ekleyen genişletilmiş sürümdür."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "DEATH STRANDING DIRECTOR'S CUT"
+  },
+  {
+    "slug": "final-fantasy-7-rebirth",
+    "name": "Final Fantasy VII Rebirth",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Final Fantasy VII yeniden yapım üçlemesinin ikinci oyunu: geniş bölgeleri keşfettiğiniz, gerçek zamanlı aksiyonu komutlarla birleştiren bir rol yapma oyunu.",
+    "description": "Final Fantasy VII Rebirth, klasik rol yapma oyununun üç parçalı yeniden yapımının ikinci bölümüdür. Cloud ve arkadaşları Midgar şehrinden çıkıp dünyaya açılır; oyun, her biri kendi görevleri ve gizli köşeleri olan geniş bölgelerde geçer.\n\nSavaşlar gerçek zamanlıdır ama strateji komut menüsünde döner. Saldırdıkça dolan ATB çubuklarıyla yetenek, büyü ve eşya kullanırsınız. Üç kişilik takımınızda karakterler arasında anında geçiş yapar, ikili sinerji hamleleriyle güçlerini birleştirirsiniz.\n\nAna hikâyenin yanında bölge keşifleri, chocobo'lar, Queen's Blood adlı kart oyunu ve pek çok mini oyun bulunur. Hikâye bir önceki oyun olan Remake'in bittiği yerden devam eder.",
+    "rules": [
+      "Hikâye bölümler halinde ilerler. Her yeni bölgede ana görevi sürdürürken yan görevleri ve keşif noktalarını dilediğiniz sırayla yapabilirsiniz.",
+      "Savaşta üç karakter yer alır ve aralarında istediğiniz an geçiş yaparsınız. Temel saldırılar ATB çubuğunu doldurur; yetenek, büyü ve eşya kullanmak ATB harcar.",
+      "Düşmanların zayıf noktalarına vurmak onları önce baskı altına, sonra sersemleme (stagger) durumuna sokar. Sersemlemiş düşman çok daha fazla hasar alır.",
+      "Sinerji becerileri ATB harcamadan iki karakterin birlikte yaptığı hamlelerdir. Komut kullandıkça dolan sinerji yetenekleri ise güçlü ortak saldırılar açar.",
+      "Materia adlı küreleri silah ve zırh yuvalarına takarak büyü ve pasif özellik kazanırsınız. Materia kullandıkça seviye atlar.",
+      "Karakterler seviye atladıkça beceri puanı kazanır; bu puanları folyo ağacında yeni yetenek ve sinerjilere harcarsınız. Her silahın öğrenilebilen kendine ait bir yeteneği vardır.",
+      "Bölgelerde kuleleri etkinleştirmek haritadaki etkinlikleri açar. Chocobo yakalamak her bölgede daha hızlı ve farklı biçimde gezmenizi sağlar.",
+      "Savaşta tüm takım düşerse savaşın başından ya da öncesinden yeniden deneyebilirsiniz. Zorluk seviyesi ayarlardan değiştirilebilir."
+    ],
+    "tips": [
+      "Yeni bir düşman türü gördüğünüzde Değerlendir (Assess) materia'sını kullanın; zayıflıkları ve nasıl baskı altına alınacağı yazar.",
+      "Her silahın yeteneğini kalıcı olarak öğrenene kadar o silahla savaşın, sonra daha güçlü olana geçin.",
+      "Takımda en az bir iyileştirme ve farklı elementlerde saldırı materia'sı bulundurun.",
+      "Yönetmediğiniz karakterlerin ATB'si yavaş dolar; sık sık karakter değiştirip çubukları kendiniz doldurun.",
+      "Bölgelerdeki keşif görevleri yeni materia ve geliştirme kazandırır; ana hikâyede zorlanırsanız önce bunlara dönün."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Rebirth'ten önce Final Fantasy VII Remake oynamak şart mı?", "answer": "Şart değil ama önerilir. Hikâye Remake'in devamıdır; oyunun içinde önceki olayları özetleyen bir video bulunur."},
+      {"question": "Final Fantasy VII Rebirth kaç saat sürer?", "answer": "Ana hikâye yaklaşık 40-50 saat sürer. Yan görevler ve mini oyunlarla süre 80-100 saate çıkabilir."},
+      {"question": "Rebirth sıra tabanlı mı?", "answer": "Hayır, savaşlar gerçek zamanlıdır. Komut menüsünü açtığınızda zaman çok yavaşlar; ayrıca aksiyonu oyuna bırakıp yalnızca komut verdiğiniz bir Klasik mod da vardır."},
+      {"question": "Rebirth hikâyenin sonu mu?", "answer": "Hayır. Rebirth üçlemenin ikinci oyunudur ve hikâye üçüncü oyunda tamamlanacak şekilde tasarlanmıştır."}
+    ],
+    "platforms": ["PlayStation 5", "PC (Windows)"],
+    "store_query": "FINAL FANTASY VII REBIRTH"
+  },
+  {
+    "slug": "stellar-blade",
+    "name": "Stellar Blade",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Yıkılmış bir Dünya'da savaşçı Eve'i yönettiğiniz, zamanlamaya dayalı savuşturma ve kaçınma üzerine kurulu, bilimkurgu temalı bir aksiyon oyunu.",
+    "description": "Stellar Blade, insanlığın terk etmek zorunda kaldığı Dünya'ya gönderilen Eve'in hikâyesini anlatan bir üçüncü şahıs aksiyon oyunudur. Karşınızda Naytiba adı verilen yaratıklar vardır ve her biri kendi saldırı düzenine sahiptir.\n\nDövüş sistemi hızlı tuş basmaktan çok düşmanı okumaya dayanır. Saldırıyı tam anında savuşturmak ya da son anda kaçınmak hem sizi korur hem de güçlü karşılıkların önünü açar. Doğru zamanlama, oyunun en önemli becerisidir.\n\nOyun, çizgisel bölümlerle yan görevlerin bulunduğu geniş açık alanlar arasında gidip gelir. Kamp noktalarında dinlenir, becerilerinizi geliştirir ve kaydedersiniz. Hikâye, yaptığınız seçimlere göre farklı sonlara ulaşabilir; bitirdikten sonra ilerlemenizi koruyarak yeniden başlayabilirsiniz.",
+    "rules": [
+      "Bölümlerde ilerleyip Naytiba'ları yenerek ana görevleri tamamlarsınız. Bazı bölgeler çizgisel, bazıları yan görevli geniş alanlardır.",
+      "Hafif ve ağır saldırıları dizerek kombolar yaparsınız. Savunma tuşuna tam anında basmak kusursuz savuşturma, son anda kaçınmak kusursuz kaçınma sayılır.",
+      "Kusursuz savuşturmalar düşmanın denge puanını düşürür. Denge sıfırlandığında güçlü bir karşı saldırı (Retribution) yapabilirsiniz.",
+      "Saldırdıkça ve savuşturdukça Beta enerjisi dolar; bununla özel Beta becerilerini kullanırsınız. Kusursuz kaçınmalarla dolan Burst enerjisi daha ağır hamleler açar.",
+      "Düşmanların renkli parlamayla işaret ettiği özel saldırılar savuşturulamaz; her renk için ayrı bir kaçınma hamlesi gerekir.",
+      "Kamplarda dinlenmek canınızı ve iyileştirme eşyalarınızı yeniler ama yenilen sıradan düşmanları geri getirir. Kamplardan beceri açar, bazılarından alışveriş ve hızlı seyahat yaparsınız.",
+      "Kazandığınız beceri puanlarıyla beceri ağaçlarını, bulduğunuz malzemelerle silahınızı ve drone'unuzu geliştirirsiniz. Exospine ve teçhizat parçaları oyun tarzınızı belirler.",
+      "Öldüğünüzde son dinlendiğiniz kamptan ya da kontrol noktasından devam edersiniz; kazandıklarınızı kaybetmezsiniz."
+    ],
+    "tips": [
+      "Yeni düşmanla karşılaştığınızda önce saldırmadan izleyin; savuşturma zamanlamasını öğrenmek uzun vadede en çok kazandıran şeydir.",
+      "Beceri ağacında önce savuşturma ve kaçınma zamanlamasını kolaylaştıran becerileri açın.",
+      "Beta enerjisini biriktirip saklamayın; düşmanın saldırısını kesen beceriler zor anlarda sizi kurtarır.",
+      "Uzak düşmanlar ve patlayan yaratıklar için drone'un ateşli silah modunu kullanın.",
+      "Şehirdeki yan görevler ve açık alanlardaki sandıklar azami canı ve Beta enerjisini artıran parçalar verir; atlamayın.",
+      "Zorlanırsanız Hikâye Modu'na geçebilirsiniz; bu mod zamanlamada size yardımcı olur."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Stellar Blade soulslike mı?", "answer": "Kamp sistemi ve desen okumaya dayalı dövüşü o türü andırır ama ölünce kaynak kaybetmezsiniz ve zorluk seçeneği vardır. Daha çok kombolu bir aksiyon oyunudur."},
+      {"question": "Stellar Blade kaç saat sürer?", "answer": "Ana hikâye yaklaşık 20-25 saat sürer. Yan görevler ve keşifle 35-40 saate uzayabilir."},
+      {"question": "Stellar Blade'de birden fazla son var mı?", "answer": "Evet. Hikâyedeki bazı seçimler ve oyun boyunca yaptıklarınız hangi sonu göreceğinizi belirler."},
+      {"question": "Stellar Blade açık dünya mı?", "answer": "Tam anlamıyla değil. Çizgisel bölümlerin yanında serbestçe dolaşılan birkaç geniş alan ve bir merkez şehir vardır."}
+    ],
+    "platforms": ["PlayStation 5", "PC (Windows)"],
+    "store_query": "Stellar Blade"
+  },
+  {
+    "slug": "persona-5-royal",
+    "name": "Persona 5 Royal",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Gündüz Tokyo'da lise öğrencisi, gece insanların kalbini çalan bir hırsız olduğunuz; takvime bağlı ilerleyen sıra tabanlı bir rol yapma oyunu.",
+    "description": "Persona 5 Royal, Tokyo'ya yeni taşınan bir lise öğrencisinin bir okul yılını oynadığınız Japon rol yapma oyunudur. Kahraman ve arkadaşları, yozlaşmış yetişkinlerin zihninde oluşan saraylara girip onların çarpık arzularını çalan Hayalet Hırsızlar'ı kurar.\n\nOyun iki yarıdan oluşur. Bir yanda zindanları keşfedip sıra tabanlı savaşlar yaparsınız; öbür yanda derse girer, işte çalışır, arkadaşlarınızla vakit geçirirsiniz. Her gün sınırlı sayıda iş yapabildiğiniz için zamanı nasıl kullandığınız asıl stratejidir.\n\nRoyal, asıl oyunun genişletilmiş sürümüdür: yeni karakterler, ek bir dönem ve pek çok kolaylık içerir. Uzun bir oyundur; hikâyesi ve günlük yaşam düzeni acele etmeden oynanmak üzere kurulmuştur.",
+    "rules": [
+      "Oyun takvim üzerinde gün gün ilerler. Çoğu günde okuldan sonra ve akşam olmak üzere iki serbest zaman diliminiz vardır.",
+      "Her saray için bir son tarih verilir. O tarihe kadar sarayın sonuna ulaşıp hazineyi çalmazsanız oyun biter ve geriye sarılır.",
+      "Saraylarda gizlenerek ilerler, düşmanlara arkadan saldırıp savaşa avantajlı başlarsınız. Güvenli odalar kayıt ve hızlı geçiş noktasıdır.",
+      "Savaşlar sıra tabanlıdır. Düşmanın zayıf olduğu elemente vurmak onu yere düşürür ve size fazladan bir hamle (One More) kazandırır.",
+      "Tüm düşmanlar yere düştüğünde onları kuşatırsınız. Toplu saldırı yapabilir ya da konuşarak para, eşya isteyebilir veya düşmanı Persona olarak kendinize katabilirsiniz.",
+      "Kahraman birden çok Persona taşıyabilir. Kadife Oda'da Persona'ları birleştirerek daha güçlülerini yaratırsınız.",
+      "Serbest zamanda sırdaşlarınızla (Confidant) vakit geçirmek onların seviyesini yükseltir; her seviye savaşta ya da günlük yaşamda yeni bir yetenek açar.",
+      "Bilgi, Cesaret, Beceri, Nezaket ve Çekicilik adlı beş sosyal özelliği ders çalışmak, kitap okumak, işe gitmek gibi etkinliklerle geliştirirsiniz. Bazı sırdaşlar belli özellik seviyeleri ister.",
+      "Mementos adlı rastgele üretilen zindanda yan istekleri yerine getirir ve seviye kasarsınız."
+    ],
+    "tips": [
+      "Bir sarayı mümkün olduğunca az günde bitirmeye çalışın; kalan günler sırdaşlara ve sosyal özelliklere kalır.",
+      "Sırdaşla buluşmadan önce onun arkanasına uyan bir Persona taşıyın; ilişki daha hızlı ilerler.",
+      "Zindanda büyü puanı (SP) çabuk biter. SP yenileyen eşya ve aksesuarları erkenden edinmek saray süresini kısaltır.",
+      "Sınıfta sorulan sorulara doğru cevap vermek ve sınavlarda iyi sonuç almak Bilgi ve Çekicilik kazandırır.",
+      "Birleştirme yaparken yeni Persona'ya hangi becerilerin aktarılacağını seçin; zayıflık kapatan beceriler çok değerlidir.",
+      "Ek dönemi görmek istiyorsanız Royal ile eklenen sırdaşların ilişkilerini yılın sonuna bırakmadan ilerletin."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Persona 5 Royal kaç saat sürer?", "answer": "Ana hikâye yaklaşık 100 saat sürer. Her şeyi yapmaya çalışırsanız bu süre daha da uzar."},
+      {"question": "Persona 5 ile Persona 5 Royal arasındaki fark nedir?", "answer": "Royal, asıl oyunun genişletilmiş sürümüdür. Yeni karakterler, ek bir dönem, yeni mekânlar ve savaşla günlük yaşamı kolaylaştıran düzenlemeler içerir; tek başına yeterlidir."},
+      {"question": "Persona 5 Royal için önceki Persona oyunlarını oynamak gerekir mi?", "answer": "Hayır. Her Persona oyununun hikâyesi ve karakterleri kendine aittir; doğrudan bu oyundan başlayabilirsiniz."},
+      {"question": "Persona 5 Royal'da zaman yetmezse ne olur?", "answer": "Saray son tarihini kaçırırsanız oyun biter ve sizi yaklaşık bir hafta öncesine döndürür. Sırdaş ve özellik eksikleri ise oyunu bitirmenize engel olmaz, yalnızca bazı içerikleri kaçırırsınız."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S", "Nintendo Switch", "PC (Windows)"],
+    "store_query": "Persona 5 Royal"
+  },
+  {
+    "slug": "street-fighter-6",
+    "name": "Street Fighter 6",
+    "category": "Konsol Oyunları",
+    "players": "1-2 kişi + çevrimiçi",
+    "difficulty": "Orta",
+    "short_description": "İki dövüşçünün bire bir karşılaştığı, Drive sistemi ve yeni başlayanlara uygun kontrol seçenekleriyle öne çıkan dövüş oyunu.",
+    "description": "Street Fighter 6, iki karakterin yan yana bir sahnede dövüştüğü klasik dövüş serisinin altıncı ana oyunudur. Amaç, rakibin can çubuğunu süre dolmadan bitirmek ve maç için gereken raunt sayısını kazanmaktır.\n\nOyunun merkezinde Drive çubuğu vardır. Bu tek kaynak hem saldırı hem savunma hamlelerini besler; tükenirse karakteriniz bir süre savunmasız kalır. Ne zaman harcayıp ne zaman biriktireceğiniz maçın gidişini belirler.\n\nÜç ana bölüm bulunur: klasik modların toplandığı Fighting Ground, kendi karakterinizle gezdiğiniz hikâyeli World Tour ve çevrimiçi buluşma alanı Battle Hub. Tek tuşla özel hamle yaptıran Modern kontrol şeması, türe yeni girenlerin işini kolaylaştırır.",
+    "rules": [
+      "Maçlar bire birdir ve varsayılan olarak iki raunt kazanan maçı alır. Her raunt 99 saniyelik bir sayaçla oynanır.",
+      "Rakibin canını bitiren raundu kazanır. Süre dolarsa canı daha fazla olan kazanır.",
+      "Hafif, orta ve ağır olmak üzere üçer yumruk ve tekme tuşu vardır. Geri yöne basılı tutmak savunma yapar; alçak saldırılar çömelerek, havadan gelenler ayakta karşılanır.",
+      "Drive çubuğu raunda dolu başlar. Drive Impact, Drive Parry, Drive Rush, Overdrive hamleleri ve Drive Reversal bu çubuktan harcar.",
+      "Drive çubuğu sıfırlanırsa Burnout durumuna girersiniz: Drive hamleleri kapanır, savunmada dezavantajlı kalırsınız ve köşede yenen Drive Impact sizi sersemletir.",
+      "Vurdukça ve hasar aldıkça dolan Super Art çubuğu üç seviyelidir. Seviye yükseldikçe daha güçlü bitirici hamleler kullanırsınız.",
+      "Kontrol şemasını seçersiniz: Klasik tüm tuşları elle kullanır, Modern özel hamleleri tek tuşa indirir ama bazı hamleleri ve bir miktar hasarı kısar. Dinamik şema dereceli maçlarda kullanılamaz.",
+      "Çevrimiçi dereceli maçlarda kazandıkça lig puanı toplar ve liglerde yükselirsiniz; gündelik maçlar ve Battle Hub lobileri puanı etkilemez."
+    ],
+    "tips": [
+      "Tek bir karakter seçip onun birkaç temel hamlesini ve bir basit kombosunu öğrenin; karakter değiştirmek ilerlemeyi yavaşlatır.",
+      "Rakibin Drive Impact'ine kendi Drive Impact'inizle hemen karşılık verin. Antrenman modunda buna tepki vermeyi çalışmak ilk büyük gelişmedir.",
+      "Zıplayarak gelen rakibi karşılayan hava savunma hamlenizi öğrenin; yeni oyuncuların çoğu sürekli zıplar.",
+      "Drive çubuğunu sıfıra indirmemeye özen gösterin; Burnout'ta kaybedilen rauntlar çok olur.",
+      "Karakter rehberi ve kombo denemeleri oyunun içindedir; maça girmeden önce bunlara göz atın.",
+      "Kaybettiğiniz maçların tekrarını izleyin ve hangi hamleye sürekli yakalandığınıza bakın."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {"question": "Street Fighter 6 yeni başlayanlar için uygun mu?", "answer": "Evet. Modern kontrol şeması, ayrıntılı eğitimler ve tek oyunculu World Tour modu, dövüş oyunlarına ilk kez başlayanlar düşünülerek hazırlanmıştır."},
+      {"question": "Modern ve Klasik kontrol arasındaki fark nedir?", "answer": "Klasikte altı saldırı tuşu ve hamle girişleri elle yapılır. Modernde özel hamleler tek tuşla çıkar, karşılığında bazı hamleler eksiktir ve tek tuşla yapılan hamleler biraz daha az hasar verir."},
+      {"question": "Street Fighter 6'da platformlar arası oyun var mı?", "answer": "Evet, farklı platformlardaki oyuncular çevrimiçi maçlarda birbirleriyle eşleşebilir."},
+      {"question": "Street Fighter 6 tek başına oynanır mı?", "answer": "Evet. World Tour hikâye modu, Arcade modu ve bilgisayara karşı maçlar çevrimiçi oynamadan da uzun süre oyalar."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "Street Fighter 6"
+  },
+  {
+    "slug": "monster-hunter-wilds",
+    "name": "Monster Hunter Wilds",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu + çevrimiçi 4 kişiye kadar eşli",
+    "difficulty": "Zor",
+    "short_description": "Dev canavarları avlayıp parçalarından daha iyi silah ve zırh ürettiğiniz, tek başına ya da dört kişiye kadar eşli oynanan aksiyon rol yapma oyunu.",
+    "description": "Monster Hunter Wilds, büyük canavarları izleyip avladığınız bir aksiyon rol yapma oyunudur. Karakterinizin seviyesi yoktur; gücünüz, avladığınız canavarların parçalarından ürettiğiniz silah ve zırhtan gelir. Daha güçlü ekipman, daha zorlu canavarların kapısını açar.\n\nOn dört silah türünün her biri neredeyse ayrı bir oyun gibidir. Ağır ve yavaş büyük kılıçtan hızlı çift bıçaklara, yaydan av borusuna kadar her silahın kendi hamle düzeni vardır.\n\nAvlar, hava koşulları değişen geniş ve birbirine bağlı bölgelerde geçer. Seikret adlı binek hayvanınızla hızla yol alır, ikinci bir silah taşırsınız. Tek başınıza, yapay zekâ destek avcılarıyla ya da çevrimiçi dört kişiye kadar oynayabilirsiniz.",
+    "rules": [
+      "Bir görev alır ya da sahada karşılaştığınız canavara saldırarak avı başlatırsınız. Amaç hedef canavarı öldürmek ya da yakalamaktır.",
+      "Görevlerin süre sınırı ve bayılma hakkı vardır. Takımın toplam bayılma sayısı sınırı aşarsa (çoğunlukla üç) görev başarısız olur.",
+      "Bayıldığınızda kampa taşınır ve ava geri dönersiniz. Canavarın aldığı hasar korunur.",
+      "Av sonunda canavardan parça kazanırsınız. Kuyruk kesmek, boynuz kırmak gibi belirli bölgeleri parçalamak ek ödül verir.",
+      "Demircide bu parçalarla silah ve zırh üretir ya da geliştirirsiniz. Zırh parçalarındaki beceriler birikerek karakterinizi şekillendirir.",
+      "Aynı bölgeye üst üste vurmak canavarda yara açar. Odak Modu ile yaralara nişan alıp Odak Vuruşu yaparak büyük hasar verir ve yarayı kapatırsınız.",
+      "Seikret'iniz ikinci bir silah taşır; av sırasında binip silah değiştirebilir, eşya kullanabilir ve bileme yapabilirsiniz.",
+      "Avdan önce yemek yemek can ve dayanıklılığı artırır. Sahada bitki, maden ve böcek toplayıp iksir, tuzak ve cephane üretirsiniz.",
+      "İşaret fişeği (SOS) atarak avınıza başka oyuncuları ya da destek avcılarını çağırabilirsiniz. Hikâyeyi bitirdikten sonra daha güçlü canavarların bulunduğu Yüksek Kademe açılır."
+    ],
+    "tips": [
+      "Birkaç silahı eğitim alanında deneyip elinize oturan birini seçin ve bir süre onunla devam edin.",
+      "Saldırıya doymayın: bir iki vuruş yapıp çekilmek, uzun komboya girip darbe yemekten iyidir.",
+      "Canavar topallayıp yuvasına kaçtığında zayıflamıştır. Tuzak ve sakinleştirici bombayla yakalamak avı kısaltır.",
+      "Zırh seçerken yalnızca savunma değerine değil canavarın elementine karşı dirence de bakın.",
+      "Kesici silahlarda keskinliği takip edin; köreldiğinde vuruşlar sekmeye başlar, fırsat bulunca bileyin.",
+      "İkinci silah olarak ana silahınızın zayıf kaldığı durumu kapatan bir tür taşıyın, örneğin yakın dövüş silahının yanına menzilli bir silah."
+    ],
+    "play_time_minutes": 20,
+    "faq": [
+      {"question": "Monster Hunter Wilds tek başına oynanır mı?", "answer": "Evet. Tüm hikâye tek başına oynanabilir; isterseniz yapay zekâ destek avcılarını ya da çevrimiçi oyuncuları çağırabilirsiniz."},
+      {"question": "Monster Hunter Wilds kaç kişi oynanır?", "answer": "Bir avda en fazla dört avcı bulunur. Platformlar arası oyun desteklenir."},
+      {"question": "Seriye Monster Hunter Wilds ile başlanır mı?", "answer": "Evet. Hikâyesi bağımsızdır ve oyunun başındaki görevler temel sistemleri adım adım öğretir."},
+      {"question": "Monster Hunter Wilds'ta hangi silahla başlamalı?", "answer": "Kılıç ve kalkan, uzun kılıç ile çift bıçak öğrenmesi görece kolay silahlardır. Yine de en iyi seçim, eğitim alanında denediğinizde hoşunuza gidendir."}
+    ],
+    "platforms": ["PlayStation 5", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "Monster Hunter Wilds"
+  },
+  {
+    "slug": "lies-of-p",
+    "name": "Lies of P",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Pinokyo masalından esinlenen, kuklaların çıldırdığı karanlık Krat şehrinde geçen, zamanlamaya dayalı zorlu bir soulslike aksiyon oyunu.",
+    "description": "Lies of P, Pinokyo masalını karanlık bir dünyada yeniden yorumlayan bir aksiyon rol yapma oyunudur. Kukla P olarak, makinelerin insanlara saldırdığı Krat şehrinde yaratıcınız Geppetto'yu ararsınız.\n\nOyun soulslike türündedir: düşmanlar ağır vurur, her kaynak sayılıdır ve patron savaşları defalarca denemeyi gerektirir. Dövüşün temeli, saldırıyı tam anında karşılayan kusursuz savunmadır. Silahların namlu ve kabzasını ayırıp birbirine takarak kendi silahınızı kurabilirsiniz.\n\nHikâye boyunca size sorulan bazı sorulara doğruyu ya da yalanı söylemeyi seçersiniz. Bu seçimler P'nin ne kadar insanlaştığını ve oyunun hangi sonla biteceğini etkiler. Çevrimiçi öğe yoktur; oyun baştan sona tek başına oynanır ve bölümler büyük ölçüde çizgisel ilerler.",
+    "rules": [
+      "Bölümleri sırayla geçip her birinin sonundaki patronu yenerek ilerlersiniz. Stargazer adlı noktalar hem kontrol noktası hem hızlı seyahat aracıdır.",
+      "Düşmanlardan Ergo kazanırsınız. Ergo hem seviye atlamak hem alışveriş için kullanılır; seviyeyi merkez üs olan Hotel Krat'ta atlarsınız.",
+      "Öldüğünüzde taşıdığınız Ergo öldüğünüz yerin yakınında kalır. Geri alana kadar hasar aldıkça içindeki miktar azalır.",
+      "Stargazer'da dinlenmek canınızı ve iyileştirme haklarınızı yeniler, yenilen sıradan düşmanları geri getirir.",
+      "Normal savunmada kaybettiğiniz canın bir kısmı geri kazanılabilir halde kalır; hemen karşı saldırıya geçerek onu geri alırsınız. Tam anında yapılan kusursuz savunma hiç hasar aldırmaz ve düşmanı sersemlemeye yaklaştırır.",
+      "Düşmanın can çubuğu beyaz çerçeveyle parladığında yüklü bir ağır saldırı onu sersemletir; ardından ölümcül bir vuruş yaparsınız.",
+      "Çoğu silah namlu ve kabza olarak ikiye ayrılır ve parçalar serbestçe birleştirilir. Sol kolunuzdaki Lejyon Kolu kanca, kalkan, alev gibi ek araçlar sunar.",
+      "İyileştirme haklarınız bittiğinde düşmana vurdukça bir hak yeniden dolar. Silahlar kullandıkça körelir; kolunuzdaki bileyiciyle onarırsınız.",
+      "Patron kapılarının önünde Yıldız Parçası harcayarak yapay zekâ bir yardımcı çağırabilirsiniz."
+    ],
+    "tips": [
+      "Kusursuz savunmayı erken öğrenmeye çalışın; tutturamasanız bile normal savunma ve hemen ardından vuruş canınızı büyük ölçüde geri getirir.",
+      "Kırmızı parlayan öfke saldırıları kaçınılarak atlatılamaz; kusursuz savunma yapın ya da menzilden çıkın.",
+      "Bir kabzanın hangi özelliğe (Motivite, Teknik) göre ölçeklendiğine bakın ve puanlarınızı ona göre dağıtın.",
+      "Kuvars bulduğunuzda P-Organ'dan önce iyileştirme hakkını artıran ve kaçınmayı geliştiren yükseltmeleri açın.",
+      "Patronların ikinci aşamaları için iyileştirme ve atılabilir eşya saklayın; atılabilirler bu oyunda şaşırtıcı derecede etkilidir.",
+      "Uzun dövüşlerde silahın dayanıklılığını gözden kaçırmayın; patron geri çekildiği anda bileyin."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Lies of P çok zor mu?", "answer": "Türün zorlu örneklerindendir ve patronlar sabır ister. Sonradan eklenen zorluk seçenekleri ve çağrılabilen yardımcılar oyunu daha erişilebilir kılar."},
+      {"question": "Lies of P kaç saat sürer?", "answer": "İlk oynayışta ana hikâye yaklaşık 30 saat sürer; bu süre patronlarda ne kadar takıldığınıza göre değişir."},
+      {"question": "Lies of P'de yalan söylemek neyi değiştirir?", "answer": "Yalan ve doğru seçimleri P'nin insanlığını etkiler; bu da bazı sahneleri, ödülleri ve oyunun sonunu belirler."},
+      {"question": "Lies of P'de çevrimiçi ya da eşli mod var mı?", "answer": "Hayır. Oyun tamamen tek oyunculudur; patronlarda yalnızca yapay zekâ yardımcı çağrılabilir."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "Lies of P"
+  },
+  {
+    "slug": "armored-core-6",
+    "name": "Armored Core VI: Fires of Rubicon",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu + çevrimiçi PvP",
+    "difficulty": "Zor",
+    "short_description": "Parça parça kendi savaş robotunuzu kurup paralı asker olarak görevlere çıktığınız, hızlı ve zorlu bir mecha aksiyon oyunu.",
+    "description": "Armored Core VI: Fires of Rubicon, Armored Core (AC) adı verilen dev savaş robotlarını yönettiğiniz bir aksiyon oyunudur. Rubicon gezegeninde değerli bir enerji kaynağı için çatışan şirketlere çalışan bir paralı askeri oynarsınız.\n\nOyun görev tabanlıdır. Her görevden önce robotunuzu garajda baştan kurabilirsiniz: bacak tipi, gövde, kollar, jeneratör, itici ve dört silah yuvası oynanışı kökten değiştirir. Bir patronda takılmak çoğu zaman farklı bir kurulum denemenin işaretidir.\n\nÇatışmalar üç boyutludur; havada süzülür, ani atılmalarla mermilerden kaçar, dört silahı aynı anda kullanırsınız. Hikâye, seçtiğiniz görevlere göre dallanır ve farklı sonlara ulaşır; hepsini görmek için oyunu birden çok kez bitirmek gerekir.",
+    "rules": [
+      "Görev listesinden bir görev seçip tamamlarsınız. Görev sonunda ödül kredisi alır, harcadığınız cephane ve onarım masrafı bu ödülden düşülür.",
+      "Kredilerle dükkândan parça ve silah alırsınız. Parçalar alış fiyatına geri satılabildiği için denemek zarar ettirmez.",
+      "Garajda robotunuzu kurarsınız: kafa, gövde, kollar, bacaklar, itici, atış kontrol sistemi, jeneratör ve iki el ile iki omuz silahı. Toplam ağırlık ve enerji yükü sınırları aşılamaz.",
+      "Düşmana isabet ettirdikçe onun darbe (ACS) çubuğu dolar. Çubuk dolunca düşman kısa süre sersemler ve çok daha fazla hasar alır; aynı kural sizin için de geçerlidir.",
+      "Her göreve sınırlı sayıda onarım kitiyle çıkarsınız. Uzun görevlerde ara ikmal noktaları cephane ve kitleri yeniler.",
+      "Öldüğünüzde son kontrol noktasından devam edersiniz ve bu ekranda robotunuzun parçalarını değiştirebilirsiniz.",
+      "Arena'da başka AC pilotlarıyla bire bir dövüşürsünüz. Kazandığınız çiplerle kalıcı işletim sistemi geliştirmeleri açarsınız.",
+      "Bazı noktalarda iki görevden birini seçmeniz gerekir; seçimler hikâyenin yönünü belirler. Oyunu bitirdikten sonraki turlarda yeni görevler ve sonlar açılır.",
+      "Çevrimiçi Nest modunda başka oyuncularla bire bir ya da üçe üç karşılaşırsınız."
+    ],
+    "tips": [
+      "Bir patronda takılırsanız aynı kurulumla ısrar etmeyin; silahları ve bacak tipini değiştirmek çoğu zaman beceriden daha çok fark yaratır.",
+      "Darbe çubuğunu hızlı dolduran silahlarla sersemletin, sersemleyince yüksek hasarlı silahı boşaltın. İki işi yapan silahları birlikte taşıyın.",
+      "Enerji çubuğunu sıfırlamayın; havada enerji biterse düşer ve kolay hedef olursunuz. Jeneratör seçimi buna doğrudan etki eder.",
+      "Atış kontrol sistemini dövüştüğünüz mesafeye göre seçin; yakın dövüş kurulumunda uzun menzil sistemi nişanı zayıflatır.",
+      "İşletim sistemi geliştirmelerinde önce onarım kiti verimini ve hasar azaltmayı açın.",
+      "Görevleri yeniden oynayıp kredi biriktirebilirsiniz; yeni parça almak için sıkışırsanız bunu kullanın."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Armored Core VI için önceki oyunları oynamak gerekir mi?", "answer": "Hayır. Hikâye bağımsızdır ve seriye bu oyunla başlanabilir."},
+      {"question": "Armored Core VI soulslike mı?", "answer": "Hayır. Aynı stüdyonun elinden çıksa da görev tabanlı, hızlı bir robot aksiyon oyunudur; açık dünya, ölünce kaynak kaybı ya da karakter seviyesi yoktur."},
+      {"question": "Armored Core VI kaç saat sürer?", "answer": "İlk bitiriş yaklaşık 20 saat sürer. Tüm sonları görmek için oyunu üç kez bitirmek gerekir; sonraki turlar daha kısa sürer."},
+      {"question": "Armored Core VI'da eşli mod var mı?", "answer": "Hikâye görevleri tek oyunculudur. Çevrimiçi kısım yalnızca oyuncuların birbirine karşı dövüştüğü moddan oluşur."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "ARMORED CORE VI FIRES OF RUBICON"
+  },
+  {
+    "slug": "devil-may-cry-5",
+    "name": "Devil May Cry 5",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Üç farklı iblis avcısıyla gösterişli kombolar yapıp stil puanı topladığınız, bölüm bölüm ilerleyen hızlı bir aksiyon oyunu.",
+    "description": "Devil May Cry 5, iblislerle savaşırken yalnızca kazanmanın değil, bunu ne kadar şık yaptığınızın da ölçüldüğü bir aksiyon oyunudur. Saldırılarınızı çeşitlendirip hasar almadan sürdürdükçe stil dereceniz D'den SSS'ye doğru yükselir.\n\nÜç oynanabilir karakter vardır ve her biri ayrı bir oyun tarzı sunar. Nero kılıcı, tabancası ve değiştirilebilir mekanik kollarıyla dövüşür. Dante dört dövüş stili ve geniş silah cephaneliği arasında anında geçiş yapar. V ise kendisi geride durup çağırdığı üç yaratığı yönetir.\n\nOyun, sonunda puanlandığınız görevlere bölünmüştür. Bir kez bitirmek başlangıçtır; daha yüksek zorluklar ve daha iyi dereceler oyunun asıl uzun ömürlü kısmıdır.",
+    "rules": [
+      "Hikâye sırayla oynanan görevlerden oluşur. Çoğu görevde karakter oyun tarafından belirlenir, bazılarında seçim size bırakılır.",
+      "Her görevde düşman dolu alanları temizleyip ilerler, çoğunlukla sonda bir patronla karşılaşırsınız.",
+      "Stil derecesi farklı hamleleri art arda kullandıkça yükselir. Aynı hamleyi tekrarlamak dereceyi durdurur, hasar almak düşürür.",
+      "Görev sonunda stil puanınız, topladığınız küreler ve kullandığınız devam haklarına göre D ile S arasında bir derece alırsınız.",
+      "Düşmanlardan ve çevreden kırmızı küre toplarsınız. Görev aralarında ve bölümlerdeki heykellerde bu kürelerle yeni hamle ve yetenek satın alırsınız.",
+      "Nero'nun Devil Breaker kolları tek kullanımlıktır; darbe alınca ya da bilerek patlatılınca kırılır ve sıradaki kola geçilir. Göreve hangi kolları hangi sırayla götüreceğinizi siz seçersiniz.",
+      "V'nin yaratıkları düşmanları yalnızca etkisiz hale getirir. Öldürücü vuruşu V'nin kendisi bastonuyla yapmak zorundadır.",
+      "Öldüğünüzde altın küre ya da kırmızı küre harcayarak olduğunuz yerde dirilebilir veya kontrol noktasından devam edebilirsiniz.",
+      "Oyunu bitirmek daha yüksek zorluk seviyelerini, ilerlemek ise dalga dalga düşmanla savaştığınız Bloody Palace modunu açar."
+    ],
+    "tips": [
+      "Önce her karakterin hava kombosunu ve düşmanı havaya kaldıran hamlesini açın; havadaki düşman size vuramaz.",
+      "Nero'da Exceed sistemini çalışın: vuruştan hemen sonra gaz tuşuna basmak kılıcı ateşler ve sonraki saldırıyı güçlendirir.",
+      "Düşmana kilitlenip alay hareketi yapmak stil derecesini korur; kombo arasında boşluk doldurmak için kullanın.",
+      "Dante'de bütün stilleri aynı anda öğrenmeye çalışmayın; önce iki stil ve iki silahla rahatlayın.",
+      "Antrenman alanı (The Void) yeni aldığınız hamleleri denemek için idealdir.",
+      "Kırmızı küreleri dirilmeye harcamak yerine yeni yeteneklere saklayın."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Devil May Cry 5 için önceki oyunları oynamak gerekir mi?", "answer": "Şart değil. Oyunun içinde serinin geçmişini özetleyen bir video vardır; yine de eski oyunları bilenler göndermelerden daha çok keyif alır."},
+      {"question": "Devil May Cry 5 kaç saat sürer?", "answer": "İlk bitiriş yaklaşık 10-12 saat sürer. Yüksek zorluklar ve Bloody Palace bu süreyi çok uzatır."},
+      {"question": "Devil May Cry 5'te Vergil ile oynanır mı?", "answer": "Evet. Vergil, Special Edition sürümünde oyuna dahildir; diğer sürümlerde ek içerik olarak alınır."},
+      {"question": "Devil May Cry 5 eşli oynanır mı?", "answer": "Oyun tek oyunculudur. Bazı görevlerde başka oyuncuların oynayışı arka planda görünür, ama gerçek anlamda birlikte oynanan görev sayısı çok azdır."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "Devil May Cry 5"
+  },
+  {
+    "slug": "resident-evil-village",
+    "name": "Resident Evil Village",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Karlı bir dağ köyünde kızını arayan Ethan Winters'ı oynadığınız, aksiyon ile gerilimi dengeleyen birinci şahıs bakışlı hayatta kalma korku oyunu.",
+    "description": "Resident Evil Village, serinin sekizinci ana oyunudur ve Resident Evil 7'nin kahramanı Ethan Winters'ın hikâyesini sürdürür. Kaçırılan kızının peşine düşen Ethan, kendini tuhaf yaratıkların kol gezdiği ıssız bir köyde bulur.\n\nKöy oyunun merkezidir; şatoya, eve, göle ve fabrikaya açılan yollar buradan ayrılır. Her bölgenin havası farklıdır: biri saklanmaya ve kaçmaya, öbürü yoğun çatışmaya dayanır. Bölgeleri bitirdikçe köyde yeni kapılar açılır.\n\nCephane ve iyileştirici sınırlıdır ama bir önceki oyuna göre aksiyon ağırlığı daha fazladır. Dük adlı gezgin tüccardan silah alır, geliştirir ve bulduğunuz hazineleri satarsınız. Oyun varsayılan olarak birinci şahıs bakışla oynanır.",
+    "rules": [
+      "Amaç, köyü ve ona bağlı bölgeleri sırayla keşfedip hikâyeyi ilerletmektir. Kilitli kapılar ve bulmacalar için anahtar eşyalar bulmanız gerekir.",
+      "Silah, cephane ve iyileştiriciler çantanızdaki ızgarada yer kaplar; yer açmak için eşyaları döndürüp düzenlersiniz. Anahtar eşyalar ve üretim malzemeleri yer tutmaz.",
+      "Bulduğunuz bitki, barut, hurda gibi malzemelerle menüden iyileştirici ve cephane üretirsiniz. Yeni tarifleri Dük'ten satın alırsınız.",
+      "Düşmanlardan ve çevreden Lei adlı para ile hazineler toplarsınız. Dük'e hazine satıp silah, çanta genişletmesi ve silah geliştirmesi alırsınız.",
+      "Avladığınız hayvanların etini Dük'e götürürseniz pişirdiği yemekler can ve savunma gibi özellikleri kalıcı olarak artırır.",
+      "Savunma tuşuyla gelen darbeyi karşılamak hasarı belirgin biçimde azaltır ve düşmanı itmenize olanak verir.",
+      "Oyun otomatik kayıt yapar; daktilolarda elle de kaydedebilirsiniz. Öldüğünüzde son kayıt noktasından devam edersiniz.",
+      "Hikâyeyi bitirmek, süreye karşı düşman temizlediğiniz Mercenaries modunu ve kazandığınız puanlarla alınan ek silahları açar."
+    ],
+    "tips": [
+      "Haritada kırmızı görünen odalarda toplanmamış eşya vardır; oda maviye döndüğünde orası temizdir.",
+      "Kafaya nişan alın ve sersemleyen düşmana yaklaşmak yerine mesafenizi koruyun; cephane sayılıdır.",
+      "Parayı çok sayıda silaha dağıtmak yerine bir tabanca, bir pompalı ve bir keskin nişancı tüfeğini geliştirmeye yoğunlaşın.",
+      "Birleştirilebilen hazineleri ayrı ayrı satmayın; parçaları birleştirdiğinizde çok daha değerli olurlar.",
+      "Tavandaki ve çatılardaki parlayan kristalleri ve kuş kafeslerini vurun; içlerinden para ve eşya düşer.",
+      "Köye her dönüşünüzde yeni açılan yolları ve daha önce giremediğiniz evleri kontrol edin."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Resident Evil Village için önceki oyunları oynamak gerekir mi?", "answer": "Resident Evil 7'yi oynamış olmak hikâyeyi anlamayı kolaylaştırır ama şart değildir; oyun başında önceki olayların kısa bir özeti sunulur."},
+      {"question": "Resident Evil Village kaç saat sürer?", "answer": "İlk oynayışta ana hikâye yaklaşık 10 saat sürer. Tüm hazineleri toplamak süreyi birkaç saat uzatır."},
+      {"question": "Resident Evil Village üçüncü şahıs oynanır mı?", "answer": "Varsayılan görünüm birinci şahıstır. Üçüncü şahıs modu Winters' Expansion ek paketiyle gelir; bu paket Gold Edition sürümüne dahildir."},
+      {"question": "Resident Evil Village çok korkutucu mu?", "answer": "Bir önceki oyuna göre aksiyonu daha fazladır, ancak özellikle bir bölgesi yoğun biçimde gerilim üzerine kuruludur. Zorluk seviyesi korku düzeyini değil, düşman gücünü değiştirir."}
+    ],
+    "platforms": ["PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "Resident Evil Village"
+  },
+  {
+    "slug": "silent-hill-2",
+    "name": "Silent Hill 2",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Sisle kaplı Silent Hill kasabasında geçen psikolojik korku klasiğinin 2024 yeniden yapımı: keşif, bulmaca ve kıt kaynaklı dövüş.",
+    "description": "Silent Hill 2, aynı adlı psikolojik korku oyununun baştan yapılmış sürümüdür. James Sunderland, yıllar önce ölen eşinden geldiği anlaşılan bir mektubun ardından Silent Hill kasabasına gelir ve sisin içinde onu aramaya başlar.\n\nOyun omuz üstü kamerayla oynanır ve üç şeye dayanır: karanlık binaları oda oda keşfetmek, bulmaca çözmek ve az cephaneyle hayatta kalmak. Korku ani sıçramalardan çok ses, belirsizlik ve atmosferle kurulur.\n\nSerinin diğer oyunlarından bağımsız bir hikâye anlatır; önceki oyunu bilmek gerekmez. Oyun boyunca nasıl davrandığınız, fark ettirmeden, hikâyenin hangi sonla biteceğini etkiler. Ağır ve yetişkinlere yönelik temalar içerir.",
+    "rules": [
+      "Kasabanın sokaklarında ve apartman, hastane gibi büyük binalarda ilerlersiniz. Her binada kilitli kapıları açacak anahtar ve eşyaları bulmanız gerekir.",
+      "Bir bölgenin haritasını bulduğunuzda James üzerine not alır: kilitli kapılar, çıkmazlar, çözülmemiş bulmacalar haritada işaretlenir.",
+      "Yaratıklar yaklaştığında cebinizdeki radyo cızırdar. Bu ses, sisin ve karanlığın içinde en güvenilir uyarınızdır.",
+      "Yakın dövüş silahınız ve sınırlı cephaneli ateşli silahlarınız vardır. Kaçınma hamlesiyle saldırılardan sıyrılır, yere düşen yaratığı bitirirsiniz.",
+      "Sağlık içeceği ve şırınga dışında iyileşme yolu yoktur; canınızın azaldığını ekranın kenarlarındaki kızarmadan anlarsınız.",
+      "Duvarlardaki kırmızı kareler kayıt noktasıdır. Öldüğünüzde son kayıttan ya da otomatik kayıttan devam edersiniz.",
+      "Dövüş zorluğu ile bulmaca zorluğu ayrı ayrı seçilir. Bulmaca zorluğu ipuçlarının açıklığını ve çözümleri değiştirir.",
+      "Hikâyenin birden çok sonu vardır. Hangisini göreceğiniz tek bir seçime değil, oyun boyunca yaptıklarınıza bağlıdır."
+    ],
+    "tips": [
+      "Her odayı gezin ve haritayı sık sık açın; James bir kapıyı denediğinde durumunu haritaya işler.",
+      "Tek tük yaratıklarda cephane harcamayın; yakın dövüş silahı ve kaçınma çoğu zaman yeter.",
+      "Camı kırılabilen arabaların ve vitrinlerin içine bakın; sağlık eşyası ve cephane buralarda saklıdır.",
+      "Bulduğunuz notları okuyun. Bulmacaların ipuçları çoğunlukla bu yazılarda ve çevredeki ayrıntılardadır.",
+      "Kulaklıkla oynayın; yaratıkların yeri sesten anlaşılır ve atmosferin büyük kısmı ses tasarımından gelir.",
+      "Dar koridorda kalabalığa yakalanmak yerine geri çekilip düşmanları tek tek karşılayın."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Silent Hill 2 için ilk oyunu oynamak gerekir mi?", "answer": "Hayır. Silent Hill 2 kendi karakterleri ve hikâyesiyle bağımsız bir oyundur; yalnızca kasaba ortaktır."},
+      {"question": "Silent Hill 2 kaç saat sürer?", "answer": "İlk oynayışta yaklaşık 15-18 saat sürer; bulmacalarda ve keşifte harcadığınız zamana göre değişir."},
+      {"question": "Yeniden yapım ile eski oyun arasında ne fark var?", "answer": "Hikâye aynıdır. Kamera omuz üstüne alınmış, dövüş yenilenmiş, mekânlar genişletilmiş ve bulmacalar baştan düzenlenmiştir."},
+      {"question": "Silent Hill 2'de kaç son var?", "answer": "Birden çok son vardır ve hangisine ulaşacağınızı oyun boyunca davranışlarınız belirler. Bazı ek sonlar oyunu bir kez bitirdikten sonraki turda açılır."}
+    ],
+    "platforms": ["PlayStation 5", "PC (Windows)"],
+    "store_query": "SILENT HILL 2"
+  },
+  {
+    "slug": "star-wars-jedi-survivor",
+    "name": "Star Wars Jedi: Survivor",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Jedi Cal Kestis'in hikâyesini sürdüren, ışın kılıcı dövüşünü gezegen keşfi ve platform bölümleriyle birleştiren tek oyunculu aksiyon macerası.",
+    "description": "Star Wars Jedi: Survivor, Jedi: Fallen Order'ın devamıdır. İmparatorluk'tan kaçarak yaşayan Jedi Cal Kestis ile droidi BD-1'i yönetir, birkaç gezegen arasında yolculuk edersiniz.\n\nDövüş, savuşturma ve zamanlamaya dayanır; soulslike türünden öğeler taşır ama zorluk seviyesi serbestçe ayarlanabilir. Beş farklı ışın kılıcı duruşu vardır ve aynı anda ikisini kuşanırsınız. Güç yetenekleriyle düşmanları iter, çeker ya da havaya kaldırırsınız.\n\nGezegenler, yeni yetenek kazandıkça açılan yollarla doludur. Duvarlarda koşar, kancayla sallanır, bineklerle dolaşırsınız. En büyük gezegen olan Koboh, yan görevlerin ve dükkânların bulunduğu yarı açık bir merkez işlevi görür. Oyun tamamen tek oyunculudur ve hikâye ağırlıklıdır.",
+    "rules": [
+      "Ana görevleri izleyerek gezegenler arasında yolculuk edersiniz. Keşfederken sandık, yetenek puanı ve can ya da Güç artıran özler bulursunuz.",
+      "Meditasyon noktaları kontrol noktasıdır. Burada dinlenmek canınızı ve iyileştirme haklarınızı yeniler ama yenilen düşmanları geri getirir. Açtığınız noktalar arasında hızlı seyahat edebilirsiniz.",
+      "Savunma tuşunu basılı tutmak saldırıları karşılar ama savunma çubuğunuzu tüketir. Tam anında basmak savuşturma sayılır ve düşmanın savunma çubuğunu kırar.",
+      "Kırmızı parlayan saldırılar engellenemez; kaçınmanız ya da üzerinden atlamanız gerekir.",
+      "Beş kılıç duruşundan ikisini kuşanırsınız: tek kılıç, çift uçlu kılıç, çift kılıç, kılıç ve silah, çapraz muhafızlı kılıç. Duruşları meditasyon noktalarında ve tezgâhlarda değiştirirsiniz.",
+      "Düşman yenerek ve keşfederek deneyim kazanırsınız; dolan her çubuk bir yetenek puanı verir. Puanları kılıç, Güç ve hayatta kalma ağaçlarına harcarsınız.",
+      "Öldüğünüzde son meditasyon noktasına dönersiniz ve biriktirdiğiniz deneyim sizi öldüren düşmanda kalır. O düşmana bir kez vurduğunuzda deneyiminiz geri gelir, canınız ve Gücünüz dolar.",
+      "BD-1 sınırlı sayıda iyileştirme kapsülü taşır; yeni kapsüller keşifle bulunur. Avantaj (perk) yuvalarına pasif bonuslar takarsınız.",
+      "Hikâyeyi bitirdikten sonra yeteneklerinizi koruyarak baştan oynadığınız Yeni Oyun+ açılır."
+    ],
+    "tips": [
+      "İki duruşu birbirini tamamlayacak şekilde seçin: kalabalıklar için çift uçlu kılıç, tek ve güçlü düşmanlar için tek kılıç ya da çapraz muhafız iyi bir başlangıçtır.",
+      "Düşmanın savunma çubuğunu kırmadan can çubuğuna yüklenmeye çalışmayın; savuşturma bu işi en hızlı yapan araçtır.",
+      "Kalabalık çatışmalarda önce menzilli düşmanları Güç ile çekip etkisiz hale getirin.",
+      "Ulaşamadığınız yerlerde ısrar etmeyin; büyük olasılıkla ileride kazanacağınız bir yetenek gerekiyordur. Harita bu noktaları işaretler.",
+      "Koboh'taki söylentileri (yan görevleri) takip edin; iyileştirme kapsülü ve avantaj yuvası gibi ödüller çoğunlukla buralardadır.",
+      "Zorluk seviyesi istediğiniz an değiştirilebilir; hikâye için oynuyorsanız düşürmekten çekinmeyin."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Jedi: Survivor'dan önce Fallen Order oynamak gerekir mi?", "answer": "Şart değil ama önerilir. Oyun önceki hikâyenin kısa bir özetini sunar; karakter ilişkilerini tam anlamak için ilk oyunu oynamak daha iyidir."},
+      {"question": "Star Wars Jedi: Survivor kaç saat sürer?", "answer": "Ana hikâye yaklaşık 20-25 saat sürer. Yan görevler ve keşifle 40 saatin üzerine çıkabilir."},
+      {"question": "Jedi: Survivor açık dünya mı?", "answer": "Tek bir açık dünya yoktur. Birkaç gezegen vardır; bunlardan bazıları geniş ve serbestçe dolaşılan alanlar, diğerleri daha çizgisel bölümlerdir."},
+      {"question": "Jedi: Survivor'da zorluk seviyeleri neler?", "answer": "Hikâye odaklı en kolay seviyeden Jedi Büyük Ustası'na kadar beş seviye vardır. Seviyeler savuşturma zamanlamasını, düşman saldırganlığını ve alınan hasarı değiştirir."}
+    ],
+    "platforms": ["PlayStation 5", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "STAR WARS Jedi: Survivor"
+  },
+  {
+    "slug": "cuphead",
+    "name": "Cuphead",
+    "category": "Konsol Oyunları",
+    "players": "1-2 kişi",
+    "difficulty": "Orta",
+    "short_description": "1930'ların çizgi filmlerini andıran, elle çizilmiş görselleriyle tanınan; art arda patron savaşlarına dayanan zorlu bir koş ve vur oyunu.",
+    "description": "Cuphead, neredeyse tamamı patron savaşlarından oluşan iki boyutlu bir aksiyon oyunudur. Şeytan'la kumar oynayıp kaybeden Cuphead ile kardeşi Mugman, borçlarını ödemek için adaları dolaşıp Şeytan'a borcu olanların ruh sözleşmelerini toplar.\n\nOyun, eski çizgi filmler gibi elle çizilmiş görüntüleri ve caz müziğiyle ayırt edilir. Görünüşü sevimli olsa da zorluğuyla bilinir: patronlar birkaç aşamalıdır, canınız azdır ve savaş ortasında kontrol noktası yoktur.\n\nHer deneme kısa sürer ve hemen yeniden başlar; öğrenmek deneme yanılmayla olur. Oyunun tamamı tek başına ya da aynı ekranda iki kişi oynanabilir. Kazandığınız paralarla aldığınız yeni atışlar ve tılsımlar, takıldığınız patrona farklı bir yoldan yaklaşmanızı sağlar.",
+    "rules": [
+      "Dünya haritasında dolaşıp bir bölüme girersiniz. Bölümlerin çoğu patron savaşıdır; azı sağa doğru ilerlediğiniz koş ve vur bölümleridir.",
+      "Varsayılan olarak üç can puanınız vardır. Üçü de bittiğinde bölüm baştan başlar; savaş içinde can yenilenmez.",
+      "Ateş eder, zıplar ve atılma hamlesiyle kaçınırsınız. Pembe renkli nesnelere havadayken zıplama tuşuna basarak savuşturma yaparsınız.",
+      "İsabet ettirdikçe ve savuşturdukça süper çubuğundaki kartlar dolar. Bir kart güçlü bir EX atışına, beş kart süper hamleye harcanır.",
+      "Koş ve vur bölümlerinde ve haritada altın para toplarsınız. Dükkânda paralarla yeni atış türleri ve tılsımlar alırsınız.",
+      "Bölüme girmeden önce iki atış türü, bir tılsım ve bir süper hamle kuşanırsınız.",
+      "Patronlar Basit ve Normal zorlukta oynanabilir. Hikâyenin sonuna gitmek için her patronu Normal zorlukta yenip sözleşmesini almanız gerekir.",
+      "İki kişilik oyunda düşen oyuncunun ruhu yukarı süzülür; arkadaşı ruha savuşturma yaparak onu tek canla geri getirebilir.",
+      "Bölüm sonunda süre, kalan can, savuşturma sayısı gibi ölçütlerle harf notu alırsınız."
+    ],
+    "tips": [
+      "İlk paralarınızla atılma sırasında hasar almamanızı sağlayan Duman Bombası tılsımını almayı düşünün; pek çok saldırının içinden geçmenizi sağlar.",
+      "Ateş tuşunu hiç bırakmayın; hasar vermek için durmanız gerekmez, dikkatinizi kaçınmaya verin.",
+      "Patronun her aşamasının saldırı düzenini öğrenmek için ilk birkaç denemeyi gözlem sayın.",
+      "Atış türünü patrona göre seçin: uzak durmanız gereken savaşlarda güdümlü atış, yakına girebildiğiniz yerlerde yayılan atış işe yarar.",
+      "EX atışlarını biriktirmek yerine kullanın; süper hamleyi beklerken çoğu zaman savaş biter.",
+      "İki kişi oynarken patronların canı artar; oyunu kolaylaştırmak için değil, birlikte eğlenmek için tercih edin."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Cuphead iki kişi oynanır mı?", "answer": "Evet, aynı ekranda iki kişi oynanır; ikinci oyuncu Mugman'i yönetir. Oyunun kendi içinde çevrimiçi eşli modu yoktur."},
+      {"question": "Cuphead çok mu zor?", "answer": "Zorluğuyla tanınır ama denemeler kısadır ve patronların düzenleri ezberlenebilir. Basit zorluk patronları öğrenmek için iyidir, ancak oyunu bitirmek için Normal zorluk gerekir."},
+      {"question": "Cuphead kaç saat sürer?", "answer": "Beceriye göre çok değişir; çoğu oyuncu ana oyunu yaklaşık 10-15 saatte bitirir."},
+      {"question": "The Delicious Last Course nedir?", "answer": "Oyunun ek paketidir. Yeni bir ada, yeni patronlar, yeni atışlar ve oynanabilir üçüncü karakter Ms. Chalice'i ekler."}
+    ],
+    "platforms": ["PlayStation 4", "Xbox One", "Nintendo Switch", "PC (Windows)"],
+    "store_query": "Cuphead"
+  },
+  {
+    "slug": "assassins-creed-shadows",
+    "name": "Assassin's Creed Shadows",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Feodal Japonya'da geçen, gizlilik ustası shinobi Naoe ile güçlü samuray Yasuke arasında geçiş yaptığınız açık dünya aksiyon rol yapma oyunu.",
+    "description": "Assassin's Creed Shadows, serinin Japonya'da, savaşan beylikler döneminin sonlarında geçen oyunudur. İki ana karakter vardır ve oyunun büyük bölümünde aralarında serbestçe geçiş yaparsınız.\n\nNaoe çevik bir shinobidir: çatılara tırmanır, kancalı ipiyle sallanır, gölgelerde saklanıp sessizce suikast yapar. Yasuke ise ağır zırhlı bir samuraydır; gizlenmekte zayıftır ama açık dövüşte kapıları kırıp düşman gruplarını karşısına alabilir. Aynı kaleye iki karakterle bambaşka biçimde girersiniz.\n\nAçık dünya mevsimlere göre değişir; bitki örtüsü, hava ve su yüzeyleri gizlenme olanaklarını etkiler. Hedeflerinizi ipuçlarını izleyerek bulur, saklanma üssünüzü geliştirirsiniz. Oyun tek oyunculudur ve uzun soluklu bir rol yapma yapısına sahiptir: seviye, teçhizat ve beceri ağaçları ilerlemenin temelidir.",
+    "rules": [
+      "Hikâye, hedef panosundaki kişileri bulup ortadan kaldırmak üzerine kuruludur. Hedeflerin çoğuna istediğiniz sırayla gidebilirsiniz.",
+      "Giriş bölümlerinden sonra Naoe ve Yasuke arasında menüden ya da hızlı seyahat sırasında geçiş yaparsınız. Bazı görevler belirli bir karakterle oynanır.",
+      "Görevler çoğunlukla tam yeri göstermez, ipucu verir. Bölgeyi kendiniz arar ya da gözcülerinizi gönderip hedefin yerini haritada daralttırırsınız.",
+      "Gizlilikte ışık ve gölge önemlidir: karanlıkta daha zor fark edilirsiniz, meşale ve fenerleri söndürebilirsiniz. Naoe yere yatıp sürünebilir.",
+      "Dövüşte hafif ve ağır saldırı, savuşturma ve kaçınma kullanılır. Düşmanların zırhını kırmak onları savunmasız bırakır.",
+      "İki karakterin silahları ve beceri ağaçları ayrıdır. Seviye atladıkça ustalık puanı kazanır; kaleler, tapınaklar gibi yerlerdeki etkinliklerle bilgi seviyenizi yükseltip ağaçların üst basamaklarını açarsınız.",
+      "Teçhizat seviyeli ve nadirlik derecelidir. Saklanma üssünüzdeki demircide geliştirilir; üsse yeni binalar kurmak ek olanaklar sağlar.",
+      "Mevsimler oyun ilerledikçe değişir. Mevsim geçişinde gözcüleriniz yenilenir ve dünyadaki bazı koşullar değişir.",
+      "Öldüğünüzde ya da görev koşulunu bozduğunuzda son kontrol noktasından devam edersiniz."
+    ],
+    "tips": [
+      "Kalabalık ve iyi korunan kalelere önce Naoe ile girip nöbetçileri azaltın; açık dövüş kaçınılmazsa Yasuke'ye geçin.",
+      "Bölgeye girmeden önce yüksek bir yerden gözlem yapıp düşmanları ve ganimeti işaretleyin.",
+      "Bölgenizin seviyesinin çok üstündeki düşmanlara tek vuruşla suikast işlemeyebilir; seviye önerilerine bakın.",
+      "Bilgi puanı veren etkinlikleri erken yapın; beceri ağaçlarının güçlü üst basamakları bunlara bağlıdır.",
+      "Gözcüleri yalnızca hedef aramaya değil, kalelerdeki kaynak yığınlarını üssünüze taşıtmaya da kullanın.",
+      "Seçimlerle uğraşmak istemezseniz diyalog kararlarını oyunun kendisinin verdiği Kanon Modu'nu açabilirsiniz."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "Assassin's Creed Shadows için önceki oyunları oynamak gerekir mi?", "answer": "Hayır. Naoe ve Yasuke'nin hikâyesi bağımsızdır; serinin genel kurgusuna dair göndermeler bilmeden de anlaşılır."},
+      {"question": "Naoe ile Yasuke arasındaki fark nedir?", "answer": "Naoe hızlı ve sessizdir, tırmanır ve suikast yapar ama az hasar kaldırır. Yasuke dayanıklı ve güçlüdür, açık dövüşte üstündür ama tırmanma ve gizlilikte sınırlıdır."},
+      {"question": "Assassin's Creed Shadows kaç saat sürer?", "answer": "Ana hikâye yaklaşık 35-40 saat sürer. Yan içeriklerle birlikte 60-80 saate ulaşabilir."},
+      {"question": "Oyunun tamamı tek karakterle oynanabilir mi?", "answer": "Büyük ölçüde evet; çoğu görevde dilediğiniz karakteri kullanırsınız. Ancak bazı hikâye görevleri ve kişisel görevler belirli bir karakteri zorunlu kılar."}
+    ],
+    "platforms": ["PlayStation 5", "Xbox Series X|S", "PC (Windows)"],
+    "store_query": "Assassin's Creed Shadows"
+  },
+  {
+    "slug": "nba-2k26",
+    "name": "NBA 2K26",
+    "category": "Konsol Oyunları",
+    "players": "1-4 kişi + çevrimiçi",
+    "difficulty": "Orta",
+    "short_description": "NBA takımları ve oyuncularıyla maç yaptığınız, kendi oyuncunuzu yaratıp kariyer kurabildiğiniz ya da takım yönetebildiğiniz basketbol simülasyonu.",
+    "description": "NBA 2K26, her yıl yenilenen basketbol simülasyonu serisinin bir oyunudur. Gerçek NBA ve WNBA takımlarıyla maç yapabilir, kendi oyuncunuzu yaratıp kariyerini oynayabilir ya da bir kulübün yönetimini üstlenebilirsiniz.\n\nSaha içi oyun gerçek basketbolun temposuna yakındır. Şutlar zamanlamaya dayanır, oyuncuların özellikleri ve rozetleri neyi ne kadar iyi yapacaklarını belirler. Rastgele tuşa basmak yerine set oyunu kurmak ve doğru oyuncuya doğru şutu attırmak gerekir.\n\nModların ağırlığı farklıdır: MyCAREER tek bir oyuncuya, MyTEAM kart toplamaya, MyNBA yöneticiliğe odaklanır. Oyun içi para birimi olan VC, bazı modlarda ilerlemeyi hızlandırmak için gerçek parayla da satın alınabilir.",
+    "rules": [
+      "Maçlar NBA kurallarıyla, dört çeyrek halinde oynanır. Çeyrek süresi ve zorluk seviyesi çevrimdışı modlarda ayarlardan değiştirilebilir.",
+      "Hızlı Maç modunda iki takım seçip bilgisayara ya da aynı konsoldaki arkadaşlarınıza karşı oynarsınız.",
+      "Şut atmak için şut tuşunu basılı tutup doğru anda bırakırsınız. Zamanlama, oyuncunun şut özelliği ve savunmanın yakınlığı isabeti belirler.",
+      "Sağ analog çubuk top sürme hareketlerini ve gelişmiş şut ile turnike seçeneklerini yönetir. Savunmada rakibin önünde kalmak, top çalmaya atlamaktan daha önemlidir.",
+      "MyCAREER'da pozisyonunu, fiziğini ve özellik sınırlarını seçerek bir oyuncu yaratırsınız. Maç oynadıkça VC ve rozet ilerlemesi kazanır, VC ile özelliklerinizi yükseltirsiniz.",
+      "Kariyer oyuncunuzla çevrimiçi ortak alana girip başka oyuncularla sokak maçları ve takım maçları yapabilirsiniz.",
+      "MyTEAM'de oyuncu kartları toplayıp kendi kadronuzu kurar, tek oyunculu ve çevrimiçi maçlarla yeni kart ve ödül kazanırsınız.",
+      "MyNBA'da bir takımın genel menajeri olursunuz: takas, draft, sözleşme ve kadro kararlarını verir, sezonları oynar ya da simüle edersiniz."
+    ],
+    "tips": [
+      "Önce eğitim modunda (2KU) şut zamanlamasını ve temel savunmayı çalışın; maçlarda en çok bu ikisi fark yaratır.",
+      "Kariyer oyuncusu yaratırken her şeyi yapan biri yerine belirgin bir rol seçin; özellik sınırları sonradan değiştirilemez.",
+      "Zor şut zorlamayın. Perdeleme çağırıp boşa çıkan oyuncuya pas vermek isabet oranını çok artırır.",
+      "Savunmada sürekli top çalma tuşuna basmak faul getirir; rakibin önünde durup şutuna elinizi kaldırmak yeterlidir.",
+      "VC'yi önce oyuncunuzun rolüne uyan özelliklere harcayın; kıyafet ve süs eşyaları sahada bir şey kazandırmaz.",
+      "Şut göstergesini ve zamanlama ayarlarını deneyin; size uyan ayar isabetinizi belirgin biçimde etkiler."
+    ],
+    "play_time_minutes": 30,
+    "faq": [
+      {"question": "NBA 2K26 iki kişi aynı konsolda oynanır mı?", "answer": "Evet. Hızlı Maç gibi modlarda aynı konsolda arkadaşlarınızla karşılıklı ya da aynı takımda oynayabilirsiniz."},
+      {"question": "NBA 2K26'da VC nedir?", "answer": "VC, oyun içi para birimidir. Maç oynayarak kazanılır ya da gerçek parayla satın alınır; kariyer oyuncusunu geliştirmek ve kart paketi almak gibi işlerde kullanılır."},
+      {"question": "NBA 2K26 internet olmadan oynanır mı?", "answer": "Hızlı Maç ve MyNBA gibi modlar çevrimdışı oynanabilir. MyCAREER'ın ortak alanı ve MyTEAM gibi modlar internet bağlantısı ister."},
+      {"question": "NBA 2K26'da hangi modla başlamalı?", "answer": "Basketbol oynamayı öğrenmek için Hızlı Maç ve eğitim modu uygundur. Uzun soluklu oynamak isteyenler MyCAREER ya da MyNBA'ya geçebilir."}
+    ],
+    "platforms": ["PlayStation 5", "PlayStation 4", "Xbox Series X|S", "Xbox One", "Nintendo Switch", "PC (Windows)"],
+    "store_query": "NBA 2K26"
+  },
+  {
+    "slug": "crash-bandicoot-n-sane-trilogy",
+    "name": "Crash Bandicoot N. Sane Trilogy",
+    "category": "Konsol Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "İlk üç Crash Bandicoot oyununun baştan yapılmış hallerini tek pakette toplayan, zıplama ve zamanlamaya dayalı üç boyutlu platform oyunu.",
+    "description": "Crash Bandicoot N. Sane Trilogy, platform serisinin ilk üç oyununu yenilenmiş görsellerle bir araya getirir: Crash Bandicoot, Cortex Strikes Back ve Warped. Üç oyun menüden ayrı ayrı seçilir ve istediğinizden başlayabilirsiniz.\n\nBölümler dar ve çizgisel koridorlardan oluşur. Kamera kimi zaman Crash'in arkasında, kimi zaman önünde ya da yanında durur. Çukurların üzerinden atlar, düşmanlara dönerek vurur, kasaları kırarsınız. Kurallar basittir ama özellikle ilk oyun hassas zıplamalar ister.\n\nBölümü bitirmek işin yarısıdır. Tüm kasaları kırarak kazanılan mücevherler ve süreye karşı koşulan zaman denemeleri, oyunu tamamen bitirmek isteyenler için asıl zorluğu oluşturur. Oyun tek oyunculudur ve her yaştan oyuncuya hitap eder.",
+    "rules": [
+      "Her bölümde amaç, düşmanları ve tuzakları aşıp bölümün sonuna ulaşmaktır. Crash zıplar ve kendi etrafında dönerek saldırır.",
+      "Tek darbede ölürsünüz. Aku Aku maskesi taşıyorsanız bir darbeyi o karşılar; üç maske toplayınca kısa süre dokunulmaz olursunuz.",
+      "Ölünce bir can kaybeder ve son kırdığınız kontrol noktası kasasından devam edersiniz. Canlar bittiğinde bölüme baştan başlarsınız.",
+      "Kasalardan Wumpa meyvesi çıkar; yüz meyve bir can verir. TNT kasaları üstüne zıplayınca geri sayıp patlar, Nitro kasaları dokunur dokunmaz patlar.",
+      "İlk oyunda bölümler bir harita üzerinde sırayla açılır. İkinci ve üçüncü oyunda beşer bölümlük merkez odalar vardır; bölümleri istediğiniz sırayla oynarsınız.",
+      "İkinci ve üçüncü oyunda her bölümde bir kristal toplanır. Odadaki beş kristali topladığınızda patron savaşı açılır.",
+      "Bir bölümdeki tüm kasaları kırmak mücevher kazandırır. Renkli mücevherler başka bölümlerdeki gizli yolları açar.",
+      "Bölümü bitirdikten sonra zaman denemesine girip süreye göre safir, altın ya da platin kalıntı kazanabilirsiniz.",
+      "Üçüncü oyunda yendiğiniz her patron çift zıplama gibi kalıcı yeni bir yetenek verir; ayrıca araçlı ve hayvan sırtında bölümler bulunur."
+    ],
+    "tips": [
+      "Seriye yeniyseniz ikinci ya da üçüncü oyundan başlamayı düşünün; ilk oyun üçü içinde en affetmez olanıdır.",
+      "Zıplamalarda Crash'in gölgesine bakın; nereye ineceğinizi en doğru gölge gösterir.",
+      "Zıplama tuşuna ne kadar uzun basarsanız o kadar yükseğe çıkarsınız; kısa aralıklarda tuşa hafifçe dokunun.",
+      "Mücevher peşindeyseniz bölümün sonundaki kasa sayacına bakın ve eksik kalanlar için yan yolları arayın.",
+      "Zaman denemelerini, üçüncü oyunda hızlı koşma yeteneğini açtıktan sonraya bırakmak işinizi kolaylaştırır.",
+      "Kayan köprülerde ve dar platformlarda yön tuşları analog çubuğa göre daha hassas kontrol sağlayabilir."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {"question": "N. Sane Trilogy'de hangi oyunlar var?", "answer": "Serinin ilk üç oyunu bulunur: Crash Bandicoot, Crash Bandicoot 2: Cortex Strikes Back ve Crash Bandicoot: Warped."},
+      {"question": "Crash Bandicoot N. Sane Trilogy iki kişi oynanır mı?", "answer": "Hayır, üç oyun da tek oyunculudur. Sırayla oynamak dışında eşli bir mod yoktur."},
+      {"question": "Crash Bandicoot N. Sane Trilogy kaç saat sürer?", "answer": "Üç oyunu yalnızca bitirmek toplamda yaklaşık 15-20 saat sürer. Tüm mücevher ve kalıntıları toplamak bu süreyi kat kat artırır."},
+      {"question": "Oyunda Coco ile oynanabilir mi?", "answer": "Evet. Crash'in kız kardeşi Coco, üç oyunun da çoğu bölümünde seçilebilir; oynanışı Crash ile aynıdır."}
+    ],
+    "platforms": ["PlayStation 4", "Xbox One", "Nintendo Switch", "PC (Windows)"],
+    "store_query": "Crash Bandicoot N. Sane Trilogy"
+  }
+]

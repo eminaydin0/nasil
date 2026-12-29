@@ -1,0 +1,915 @@
+[
+  {
+    "slug": "subway-surfers",
+    "name": "Subway Surfers",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu",
+    "difficulty": "Kolay",
+    "short_description": "Tren raylarında müfettişten kaçarken engelleri aşıp altın topladığınız, parmak kaydırmayla oynanan sonsuz koşu oyunu.",
+    "description": "Subway Surfers, karakterinizin tren raylarında durmadan koştuğu bir sonsuz koşu oyunudur. Duvara grafiti yaparken yakalanan karakter, müfettiş ve köpeğinden kaçar; siz de parmağınızı kaydırarak onu trenlerin, bariyerlerin ve tünellerin arasından geçirirsiniz.\n\nOyunun bir sonu yoktur. Koşu ilerledikçe hız artar, amaç bir engele çarpmadan olabildiğince uzağa gidip en yüksek puanı yapmaktır. Yolda topladığınız altınlarla güçlendirmeleri geliştirir, yeni karakter ve kaykaylar açarsınız.\n\nKontroller dört hareketten ibarettir, bu yüzden birkaç dakikada öğrenilir ve her yaştan oyuncu rahatça oynayabilir. Zorluk tamamen hızdan ve reflekslerden gelir. Oyun ücretsizdir; uygulama içi satın alma ve reklam içerir.",
+    "rules": [
+      "Karakter üç şeritli rayda kendiliğinden koşar; siz yalnızca yön verirsiniz.",
+      "Parmağınızı sola ya da sağa kaydırarak şerit değiştirir, yukarı kaydırarak zıplar, aşağı kaydırarak yerde yuvarlanırsınız.",
+      "Alçak bariyerlerin üzerinden zıplayın, yüksek bariyerlerin altından yuvarlanarak geçin; rampalı vagonlardan trenlerin üstüne çıkabilirsiniz.",
+      "Bir engele yandan sürtünür ya da takılırsanız müfettiş arkanıza yaklaşır; kısa süre içinde ikinci kez takılırsanız yakalanırsınız.",
+      "Bir trene ya da bariyere doğrudan çarparsanız koşu hemen biter.",
+      "Yolda çıkan jetpack, süper ayakkabı, mıknatıs ve puan çarpanı gibi güçlendirmeler kısa süreliğine avantaj sağlar.",
+      "Ekrana iki kez dokunarak kaykaya binersiniz; kaykay üzerindeyken çarparsanız koşu bitmez, yalnızca kaykayı kaybedersiniz.",
+      "Koşu bittiğinde anahtar harcayarak kaldığınız yerden devam edebilir ya da puanınızı kaydedip yeni koşuya başlayabilirsiniz.",
+      "Görev setlerini tamamladıkça kalıcı puan çarpanınız yükselir; yüksek skorun asıl yolu budur."
+    ],
+    "tips": [
+      "Mümkün oldukça trenlerin üstünden koşun; yukarıdan önünüzdeki şeritleri daha iyi görürsünüz ve engel daha azdır.",
+      "Havadayken aşağı kaydırırsanız karakter hemen yere iner; yanlış zamanlanmış bir zıplamayı böyle düzeltebilirsiniz.",
+      "Altınlarınızı önce jetpack ve mıknatıs gibi güçlendirmelerin süresini uzatmaya harcayın.",
+      "Hız çok arttığında kaykayı açın; hata yaptığınızda koşunuzu kurtaran bir sigorta gibi çalışır.",
+      "Skor peşindeyseniz önce görevleri bitirip çarpanınızı yükseltin; aynı mesafe çok daha fazla puan getirir."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {
+        "question": "Subway Surfers'ın sonu var mı?",
+        "answer": "Hayır. Oyun sonsuz koşu türündedir; yakalanana ya da çarpana kadar devam eder ve amaç kendi rekorunuzu geçmektir."
+      },
+      {
+        "question": "Subway Surfers internetsiz oynanır mı?",
+        "answer": "Evet, koşu kısmı çevrimdışı oynanabilir. Etkinlikler, sıralama tabloları ve bazı ödüller için internet bağlantısı gerekir."
+      },
+      {
+        "question": "Subway Surfers'ta kaykay ne işe yarar?",
+        "answer": "Ekrana çift dokunarak açtığınız kaykay kısa bir süre boyunca sizi tek bir çarpmadan korur. Çarptığınızda kaykay kaybolur ama koşu sürer."
+      },
+      {
+        "question": "Subway Surfers'ta puan çarpanı nasıl artar?",
+        "answer": "Görev setlerini tamamladıkça kalıcı çarpanınız birer birer yükselir. Yolda bulduğunuz çarpan güçlendirmesi ise bunu kısa süreliğine ikiye katlar."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Subway Surfers"
+  },
+  {
+    "slug": "candy-crush-saga",
+    "name": "Candy Crush Saga",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu",
+    "difficulty": "Kolay",
+    "short_description": "Yan yana şekerlerin yerini değiştirip en az üçlü eşleşmeler kurarak sınırlı hamlede bölüm hedefini tamamladığınız eşleştirme oyunu.",
+    "description": "Candy Crush Saga, üçlü eşleştirme türünün en bilinen örneklerinden biridir. Tahtadaki iki komşu şekerin yerini değiştirir, aynı renkten en az üç şekeri yan yana ya da alt alta getirirsiniz. Eşleşen şekerler patlar, üstten yenileri düşer.\n\nHer bölümün ayrı bir hedefi vardır: belli bir puana ulaşmak, jöleleri temizlemek, malzemeleri tahtanın altına indirmek ya da istenen şekerleri toplamak gibi. Bunu çoğunlukla sınırlı sayıda hamleyle yapmanız gerekir. Hamleler bitmeden hedefe ulaşamazsanız bir can kaybedersiniz.\n\nOyun bir harita üzerinde bölüm bölüm ilerler ve giderek zorlaşır. Ücretsiz oynanır; ek hamle, can ve güçlendirici için uygulama içi satın alma sunar.",
+    "rules": [
+      "Yan yana duran iki şekerin yerini, yalnızca bu değişim en az üçlü bir eşleşme oluşturuyorsa değiştirebilirsiniz.",
+      "Aynı renkten üç ya da daha fazla şeker yatay ya da dikey hizalandığında patlar ve üstteki şekerler aşağı kayar.",
+      "Bölüme başlarken ekranda gösterilen hedefi, size verilen hamle sayısı bitmeden tamamlamanız gerekir.",
+      "Dört şekeri sıralı eşleştirirseniz çizgili şeker, L ya da T biçiminde beş şeker eşleştirirseniz paketli şeker, beş şekeri tek sırada eşleştirirseniz renk bombası oluşur.",
+      "Çizgili şeker bir satırı ya da sütunu, paketli şeker çevresindeki alanı, renk bombası ise yerini değiştirdiğiniz şekerin rengindeki bütün şekerleri temizler.",
+      "İki özel şekeri birbiriyle değiştirirseniz etkileri birleşir ve tahtanın çok daha büyük bir kısmı temizlenir.",
+      "Hedefi tamamlayamazsanız bir can kaybedersiniz; canlar zamanla kendiliğinden dolar.",
+      "Bölümü geçtiğinizde puanınıza göre bir ile üç arasında yıldız alır ve haritada bir sonraki bölüme ilerlersiniz."
+    ],
+    "tips": [
+      "İlk gördüğünüz eşleşmeyi yapmayın; önce tahtaya bakıp dörtlü ya da beşli kurma fırsatı arayın.",
+      "Tahtanın alt kısmında yapılan eşleşmeler daha fazla şekeri hareket ettirir ve zincirleme patlama ihtimalini artırır.",
+      "Hamle sayarken hedefe odaklanın; hedefe katkısı olmayan gösterişli eşleşmeler hamle israfıdır.",
+      "Çizgili şekerle paketli şekeri ya da renk bombasıyla çizgili şekeri birleştirmek zor bölümlerin en güvenilir çözümüdür.",
+      "Köşelerdeki ve kenarlardaki jöleler en zor temizlenenlerdir; onları sona bırakmayın."
+    ],
+    "play_time_minutes": 3,
+    "faq": [
+      {
+        "question": "Candy Crush Saga'da canlar nasıl dolar?",
+        "answer": "Canlar belirli aralıklarla kendiliğinden dolar. Beklemek istemezseniz arkadaşlarınızdan can isteyebilir ya da satın alabilirsiniz."
+      },
+      {
+        "question": "Candy Crush Saga internetsiz oynanır mı?",
+        "answer": "Evet, bölümler çevrimdışı oynanabilir. İlerlemenizi cihazlar arasında eşitlemek ve etkinliklere katılmak için internet gerekir."
+      },
+      {
+        "question": "Renk bombası nasıl yapılır?",
+        "answer": "Aynı renkten beş şekeri tek bir yatay ya da dikey sırada eşleştirdiğinizde renk bombası oluşur."
+      },
+      {
+        "question": "Candy Crush Saga ücretli mi?",
+        "answer": "Oyun ücretsiz indirilir ve para harcamadan ilerlenebilir. Ek hamle, can ve güçlendirici gibi kolaylıklar uygulama içi satın almayla sunulur."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Candy Crush Saga"
+  },
+  {
+    "slug": "clash-of-clans",
+    "name": "Clash of Clans",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu + çevrimiçi klan",
+    "difficulty": "Orta",
+    "short_description": "Kendi köyünüzü kurup savunduğunuz, ordu eğitip diğer oyuncuların köylerine saldırdığınız ve klan savaşlarına katıldığınız strateji oyunu.",
+    "description": "Clash of Clans, köy kurma ile baskın yapmayı birleştiren bir strateji oyunudur. Bir yandan altın ve iksir üreten binalar, depolar ve savunma yapılarıyla köyünüzü büyütür; öte yandan asker eğitip başka oyuncuların köylerine saldırarak kaynak ve kupa kazanırsınız.\n\nİlerlemenin merkezinde Köy Binası vardır. Onu yükselttikçe yeni binalar, askerler ve savunmalar açılır. Yükseltmeler gerçek zamanda sürer ve inşaatçı sayınızla sınırlıdır; oyun bu yüzden günde birkaç kısa oturumla oynanacak biçimde tasarlanmıştır.\n\nBir klana katıldığınızda asker bağışı alıp verebilir, klan savaşlarında takım olarak mücadele edersiniz. Oyun ücretsizdir; beklemeleri kısaltan taşlar uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Köyünüzde altın madeni ve iksir toplayıcı gibi üretim binaları kaynak biriktirir; bu kaynaklarla bina kurar, yükseltir ve ordu eğitirsiniz.",
+      "Her inşaat ve yükseltme bir inşaatçıyı belirli bir süre meşgul eder; boşta inşaatçınız yoksa yeni işe başlayamazsınız.",
+      "Köy Binası'nı yükseltmek yeni bina, asker ve savunma seçeneklerini açar; diğer binaların azami seviyesi de ona bağlıdır.",
+      "Saldırı için kışlada asker eğitir, ardından size gösterilen rakip köye saldırıp saldırmamaya karar verirsiniz.",
+      "Saldırıda askerleri köyün çevresine siz yerleştirirsiniz; yerleştikten sonra askerler kendi hedef önceliklerine göre hareket eder, onları yönetemezsiniz.",
+      "Saldırı süre sınırlıdır ve en çok üç yıldızla ölçülür: köyün yarısını yıkmak bir, Köy Binası'nı yıkmak bir, köyün tamamını yıkmak üçüncü yıldızı getirir.",
+      "Kazandığınız saldırılar kupa ve yağmalanan kaynak getirir; köyünüz saldırıya uğradığında ise kaynak kaybeder ve bir süre kalkanla korunursunuz.",
+      "Klan savaşlarında her üye sınırlı sayıda saldırı hakkı kullanır; toplamda daha çok yıldız toplayan klan savaşı kazanır."
+    ],
+    "tips": [
+      "Köy Binası'nı yükseltmeden önce mevcut savunmalarınızı ve askerlerinizi geliştirin; aceleyle atlanan seviyeler sizi daha güçlü rakiplerle eşleştirir.",
+      "İnşaatçılarınızı hiç boş bırakmayın; oyundan çıkmadan önce her birine uzun bir yükseltme verin.",
+      "Saldırmadan önce rakip köyü inceleyin: hava savunmalarının, tuzak olabilecek boşlukların ve depoların yerine bakın.",
+      "Depolarınızı ve Köy Binası'nı surların içine, savunmaların menziline alın; toplayıcılar dışarıda kalabilir.",
+      "Erkenden aktif bir klana girin; bağışlanan güçlü askerler hem saldırıda hem savunmada büyük fark yaratır.",
+      "Taşlarınızı beklemeleri hızlandırmaya değil, önce ek inşaatçı kulübesi almaya harcayın."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Clash of Clans'ta üç yıldız nasıl alınır?",
+        "answer": "Rakip köyün yarısını yıkmak bir yıldız, Köy Binası'nı yıkmak bir yıldız, köyün tamamını yıkmak üçüncü yıldızı verir. Üç yıldız için köyde tek bina bırakmamanız gerekir."
+      },
+      {
+        "question": "Clash of Clans internetsiz oynanır mı?",
+        "answer": "Hayır. Köyünüz sunucuda tutulduğu için oyun sürekli internet bağlantısı ister."
+      },
+      {
+        "question": "Clash of Clans'ta kalkan ne işe yarar?",
+        "answer": "Köyünüz ağır bir saldırıya uğradığında otomatik olarak kalkan kazanırsınız ve kalkan süresince başka oyuncular size saldıramaz. Kendiniz saldırırsanız kalkan süreniz kısalır."
+      },
+      {
+        "question": "Clash of Clans para harcamadan oynanır mı?",
+        "answer": "Evet. Bütün binalar ve askerler oynayarak açılır; satın alma yalnızca bekleme sürelerini kısaltır ve ilerlemeyi hızlandırır."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Clash of Clans"
+  },
+  {
+    "slug": "mobile-legends-bang-bang",
+    "name": "Mobile Legends: Bang Bang",
+    "category": "Mobil Oyunlar",
+    "players": "5v5 çevrimiçi",
+    "difficulty": "Orta",
+    "short_description": "Beşer kişilik iki takımın üç koridorlu haritada kuleleri yıkıp rakip üssü ele geçirmeye çalıştığı, kısa maçlı mobil MOBA oyunu.",
+    "description": "Mobile Legends: Bang Bang, telefon için tasarlanmış bir MOBA oyunudur. Beş kişilik iki takım, üç koridor ve aralarındaki ormandan oluşan bir haritada karşılaşır. Her oyuncu bir kahraman seçer; amaç koridorlardaki kuleleri sırayla yıkıp rakibin ana üssünü yok etmektir.\n\nMaç boyunca minyon ve orman canavarı keserek altın ve deneyim kazanır, altınla eşya alıp kahramanınızı güçlendirirsiniz. Her maç sıfırdan başlar; önceki maçtan eşya ya da seviye taşınmaz.\n\nSol başparmakla hareket eder, sağdaki düğmelerle saldırır ve yetenek kullanırsınız. Maçlar bilgisayar MOBA'larına göre kısadır. Oyun ücretsizdir; kahramanlar oyun içi parayla ya da satın almayla açılır, görünümler ise ücretlidir.",
+    "rules": [
+      "Maç öncesinde her oyuncu bir kahraman ve bir savaş büyüsü seçer; dereceli maçlarda takımlar sırayla seçim ve yasaklama yapar.",
+      "Kahramanlar tank, dövüşçü, suikastçı, büyücü, nişancı ve destek gibi rollere ayrılır; dengeli bir takım bu rollerin karışımından oluşur.",
+      "Takım üç koridora ve ormana dağılır; koridorlardan düzenli aralıklarla çıkan minyonlar rakip kulelere doğru yürür.",
+      "Minyonlara son vuruşu yapmak, orman canavarlarını ve rakip kahramanları öldürmek altın ve deneyim kazandırır.",
+      "Kazandığınız altınla maç sırasında eşya satın alırsınız; seviye atladıkça yetenekleriniz güçlenir.",
+      "Kuleler yakınında dost minyon yokken çok hasar verir; kuleye minyon dalgasıyla birlikte saldırmanız gerekir.",
+      "Öldüğünüzde kısa bir süre sonra üssünüzde yeniden doğarsınız; maç ilerledikçe bu bekleme uzar.",
+      "Haritadaki Kaplumbağa takıma altın ve deneyim verir; Lord ise öldürüldüğünde takımınızın yanında bir koridordan rakip üsse yürür.",
+      "Rakibin ana üssünü yıkan takım maçı kazanır; öldürme sayısı tek başına sonucu belirlemez."
+    ],
+    "tips": [
+      "Öldürme kovalamak yerine minyon ve kule altınını aksatmayın; eşya farkı çoğu maçı belirler.",
+      "Küçük haritaya sık bakın; rakip kahramanlar haritada görünmüyorsa size doğru geliyor olabilir.",
+      "Kazandığınız bir takım savaşından sonra geri dönmek yerine kule, Kaplumbağa ya da Lord alın.",
+      "Önce bir iki kahramanı iyice öğrenin; her maç farklı kahraman denemek gelişimi yavaşlatır.",
+      "Eşyalarınızı rakip takıma göre ayarlayın: karşıda büyü hasarı ağırlıktaysa büyü savunması, can çalan rakip varsa iyileşmeyi azaltan eşya alın."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {
+        "question": "Mobile Legends kaç kişiyle oynanır?",
+        "answer": "Ana mod beşe beş oynanır. Tek başınıza girip rastgele takım arkadaşlarıyla eşleşebilir ya da arkadaşlarınızla grup kurabilirsiniz."
+      },
+      {
+        "question": "Mobile Legends'ta bir maç ne kadar sürer?",
+        "answer": "Maçların çoğu yaklaşık 10-20 dakika sürer. Dengeli geçen maçlar daha uzayabilir."
+      },
+      {
+        "question": "Mobile Legends'ta Lord ne işe yarar?",
+        "answer": "Lord'u öldüren takımın yanında güçlü bir Lord bir koridordan rakip üsse yürür ve kulelere ağır hasar verir. Maçı bitirmek için en etkili hedeftir."
+      },
+      {
+        "question": "Mobile Legends'ta kahramanlar ücretli mi?",
+        "answer": "Kahramanların çoğu oynayarak kazanılan oyun içi parayla açılabilir. Gerçek parayla alınan görünümler yalnızca görseldir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Mobile Legends: Bang Bang"
+  },
+  {
+    "slug": "call-of-duty-mobile",
+    "name": "Call of Duty: Mobile",
+    "category": "Mobil Oyunlar",
+    "players": "5v5 çevrimiçi + battle royale",
+    "difficulty": "Orta",
+    "short_description": "Kısa takım maçlarını ve geniş haritalı battle royale modunu tek uygulamada sunan, dokunmatik kontrollü birinci şahıs nişancı oyunu.",
+    "description": "Call of Duty: Mobile, serinin bilinen haritalarını ve modlarını telefona taşıyan bir nişancı oyunudur. İki ana bölümden oluşur: küçük haritalarda oynanan takım maçları ve çok sayıda oyuncunun büyük bir haritaya indiği battle royale.\n\nÇok oyunculu kısımda maça girmeden önce silah, eklenti, bomba ve yeteneklerden oluşan donanımlar hazırlarsınız. Silahları kullandıkça seviyeleri artar ve yeni eklentiler açılır. Battle royale'de ise herkes eli boş iner, silahını haritadan toplar.\n\nKontroller ekrandaki sanal çubuk ve düğmelerle yapılır; düzeni ve ateş etme biçimini ayarlardan değiştirebilirsiniz. Oyun ücretsizdir; silah görünümleri ve savaş bileti gibi içerikler uygulama içi satın almayla sunulur.",
+    "rules": [
+      "Çok oyunculu modda iki takım küçük bir haritada karşılaşır; mod hedefini önce tamamlayan ya da süre bittiğinde önde olan takım kazanır.",
+      "Takım Ölüm Maçı'nda hedef öldürme sayısına ulaşmak, Hakimiyet'te bölgeleri elde tutmak, Ara ve Yok Et'te bombayı kurmak ya da engellemek gerekir.",
+      "Çoğu modda öldüğünüzde birkaç saniye sonra yeniden doğarsınız; Ara ve Yok Et'te ise raunt bitene kadar beklersiniz.",
+      "Maçtan önce hazırladığınız donanımda ana silah, yan silah, bombalar, avantajlar ve bir operatör yeteneği bulunur.",
+      "Ölmeden ya da puan toplayarak ilerledikçe insansız hava aracı ve hava saldırısı gibi skor serisi ödüllerini kullanırsınız.",
+      "Battle royale'de uçaktan atlayıp haritaya iner, silah, zırh ve malzeme toplarsınız; tek başınıza ya da takım halinde oynayabilirsiniz.",
+      "Güvenli bölge zamanla daralır; bölgenin dışında kalan oyuncu sürekli can kaybeder.",
+      "Battle royale'de hayatta kalan son oyuncu ya da takım kazanır; takım arkadaşlarınız düşen oyuncuyu kaldırabilir.",
+      "Dereceli maçlarda kazandıkça puan toplar ve üst kademelere çıkarsınız."
+    ],
+    "tips": [
+      "İlk iş olarak ayarlardan hassasiyeti ve düğme düzenini kendinize göre ayarlayın; varsayılan ayar çoğu oyuncuya uymaz.",
+      "Koşarak köşe dönmeyin; nişan almış halde dönen oyuncu neredeyse her zaman ilk mermiyi atar.",
+      "Bir iki silahta ustalaşıp eklentilerini açın; geri tepmesini bildiğiniz silah kâğıt üstünde güçlü olandan iyidir.",
+      "Hedefli modlarda öldürme sayısına değil hedefe oynayın; bölge tutan takım kazanır.",
+      "Battle royale'de kalabalık bölgelere inmek yerine kenarda bir yere inip donanımınızı tamamlayın, sonra bölgeye doğru ilerleyin."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Call of Duty: Mobile ücretsiz mi?",
+        "answer": "Evet, oyun ücretsiz indirilir ve oynanır. Görünümler ve savaş bileti gibi içerikler için uygulama içi satın alma vardır."
+      },
+      {
+        "question": "Call of Duty: Mobile kol ile oynanır mı?",
+        "answer": "Evet, oyun desteklenen oyun kollarıyla oynanabilir. Kol kullanan oyuncular genellikle kendi aralarında eşleştirilir."
+      },
+      {
+        "question": "Call of Duty: Mobile internetsiz oynanır mı?",
+        "answer": "Hayır. Bütün modlar çevrimiçidir ve sürekli internet bağlantısı gerektirir."
+      },
+      {
+        "question": "Call of Duty: Mobile'da hangi modlar var?",
+        "answer": "Takım Ölüm Maçı, Hakimiyet ve Ara ve Yok Et gibi çok oyunculu modlar ile battle royale kalıcı modlardır. Bunların yanında dönemsel modlar da eklenir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Call of Duty: Mobile"
+  },
+  {
+    "slug": "free-fire",
+    "name": "Free Fire",
+    "category": "Mobil Oyunlar",
+    "players": "Tek, çift ya da 4 kişilik takım, çevrimiçi",
+    "difficulty": "Orta",
+    "short_description": "Bir adaya paraşütle inip silah topladığınız ve daralan güvenli bölgede son kalan olmaya çalıştığınız, kısa maçlı battle royale oyunu.",
+    "description": "Free Fire, telefonlar için tasarlanmış bir battle royale oyunudur. Oyuncular bir adaya paraşütle iner, yerden silah ve malzeme toplar ve hayatta kalan son kişi ya da takım olmaya çalışır. Maçlar türün diğer örneklerine göre daha az oyuncuyla ve daha kısa oynanır.\n\nOyunu benzerlerinden ayıran yanı karakter sistemidir. Her karakterin maça etki eden bir yeteneği vardır ve yanınıza küçük yardımcı evcil hayvanlar alabilirsiniz. Battle royale dışında, iki küçük takımın rauntlar halinde karşılaştığı Clash Squad modu da kalıcıdır.\n\nDüşük donanımlı telefonlarda da çalışacak biçimde hazırlanmıştır. Oyun ücretsizdir; karakter, görünüm ve benzeri içerikler uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Maç başında bütün oyuncular uçakla adanın üzerinden geçer; istediğiniz noktada atlayıp paraşütle inersiniz.",
+      "Yere indiğinizde elinizde silah yoktur; binalardan ve yerden silah, mermi, yelek, kask ve sağlık çantası toplarsınız.",
+      "Güvenli bölge belirli aralıklarla daralır; bölgenin dışında kaldığınız sürece canınız azalır.",
+      "Tek, çift ya da dört kişilik takım olarak oynayabilirsiniz; takım modlarında yere düşen arkadaşınızı süresi dolmadan kaldırabilirsiniz.",
+      "Haritaya düşen ikmal sandıkları güçlü silahlar içerir ama yerleri herkese göründüğü için çatışma çeker.",
+      "Maça seçtiğiniz karakterin yeteneğiyle girersiniz; bazı yetenekler kendiliğinden çalışır, bazılarını siz etkinleştirirsiniz.",
+      "Hayatta kalan son oyuncu ya da takım maçı kazanır.",
+      "Clash Squad modunda iki takım rauntlar halinde karşılaşır; her raunt başında kazandığınız parayla silah satın alırsınız ve çoğu raundu alan takım kazanır."
+    ],
+    "tips": [
+      "İnişte uçak rotasının tam altındaki büyük yerleşimlerden kaçının; biraz uzağa inmek donanım toplamanız için zaman kazandırır.",
+      "Açık alanda durarak ateş etmeyin; ağaç, kaya ya da duvar gibi bir siperin yanında kalın.",
+      "Bölge daralmadan önce hareket edin; son anda koşan oyuncu bölgenin içinde bekleyenlere kolay hedef olur.",
+      "Yelek ve kaskınızı bulduğunuz daha yüksek seviyelilerle hemen değiştirin; hasarı ciddi biçimde azaltırlar.",
+      "Takım oyununda arkadaşlarınızdan uzaklaşmayın; düştüğünüzde sizi kaldırabilecek biri yakında olmalıdır."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {
+        "question": "Free Fire'da bir maç kaç kişiyle oynanır?",
+        "answer": "Klasik battle royale maçına 50'ye kadar oyuncu katılır. Clash Squad modunda ise iki küçük takım karşılaşır."
+      },
+      {
+        "question": "Free Fire'da bir maç ne kadar sürer?",
+        "answer": "Battle royale maçı sonuna kadar kalırsanız yaklaşık 10 dakika sürer. Erken elenirseniz hemen yeni maça girebilirsiniz."
+      },
+      {
+        "question": "Free Fire ile Free Fire MAX arasındaki fark nedir?",
+        "answer": "İkisi aynı oyundur ve aynı hesapla, birbirleriyle oynanır. MAX sürümü daha yüksek grafik kalitesi sunar ve daha güçlü cihaz ister."
+      },
+      {
+        "question": "Free Fire internetsiz oynanır mı?",
+        "answer": "Hayır. Bütün modlar çevrimiçidir ve internet bağlantısı gerektirir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Free Fire"
+  },
+  {
+    "slug": "pokemon-go",
+    "name": "Pokémon GO",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Kolay",
+    "short_description": "Gerçek dünyada yürüyerek haritada beliren Pokémon'ları yakaladığınız, salonlarda ve baskınlarda savaştığınız konum tabanlı mobil oyun.",
+    "description": "Pokémon GO, telefonunuzun konumunu kullanan bir oyundur. Ekrandaki harita bulunduğunuz yerin gerçek haritasıdır; siz yürüdükçe karakteriniz de yürür ve çevrenizde Pokémon'lar belirir. Onlara dokunup Poké Topu fırlatarak yakalarsınız.\n\nParklar, anıtlar ve benzeri noktalar oyunda PokéStop ya da Salon olarak görünür. PokéStop'lardan eşya toplar, Salonlarda takımınız adına savaşır, diğer oyuncularla birleşip baskınlarda güçlü Pokémon'larla karşılaşırsınız. Yakaladıklarınızı şeker ve yıldız tozuyla güçlendirir, evrimleştirirsiniz.\n\nOyun dışarı çıkıp hareket etmeye dayanır; evde oturarak ilerlemek zordur. Yumurta çatlatmak gibi birçok hedef doğrudan yürüdüğünüz mesafeye bağlıdır. Ücretsizdir; top, baskın bileti ve çanta alanı gibi şeyler uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Haritada beliren bir Pokémon'a dokunduğunuzda yakalama ekranı açılır; Poké Topu'nu parmağınızla ona doğru fırlatırsınız.",
+      "Pokémon toptan kaçabilir ya da tamamen uzaklaşabilir; meyve vermek ve daha iyi bir top kullanmak yakalama şansını artırır.",
+      "PokéStop'lara yaklaşıp fotoğraf diskini çevirerek top, iksir, yumurta ve benzeri eşyalar alırsınız.",
+      "Her yakalama o türe ait şeker ve yıldız tozu kazandırır; bunlarla Pokémon'unuzu güçlendirir ya da evrimleştirirsiniz.",
+      "Belirli bir seviyeye geldiğinizde üç takımdan birini seçersiniz; Salonlara takımınız adına Pokémon yerleştirir, rakip takımın Salonlarına saldırırsınız.",
+      "Salonlarda süreli olarak beliren baskın patronlarını diğer oyuncularla birlikte yenerseniz o Pokémon'u yakalama fırsatı kazanırsınız.",
+      "Savaşlarda ekrana dokunarak hızlı saldırı yapar, enerji dolunca güçlü saldırıyı kullanır, kaydırarak kaçınırsınız.",
+      "Yumurtalar kuluçka makinesine konur ve belirli bir mesafe yürüdüğünüzde çatlar.",
+      "Arkadaş eklediğiniz oyuncularla hediye gönderebilir, yakınınızdayken Pokémon takas edebilirsiniz."
+    ],
+    "tips": [
+      "Topu fırlatmadan önce parmağınızla çevirip kavisli atın; kavisli atış hem yakalama şansını hem kazanılan deneyimi artırır.",
+      "Hedef halkası küçükken ve topu halkanın içine isabet ettirdiğinizde yakalama şansı yükselir.",
+      "Yıldız tozunu her Pokémon'a dağıtmayın; değerleri iyi olan birkaç Pokémon'a yatırın.",
+      "Savaşlarda tür üstünlüğü belirleyicidir; rakibin türüne karşı etkili saldırıları olan Pokémon'ları seçin.",
+      "Yürürken telefona değil çevrenize bakın; oyun bir Pokémon belirdiğinde titreşimle haber verir.",
+      "Uygulama kapalıyken de adımlarınızın sayılması için Macera Eşitleme ayarını açın."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Pokémon GO evden oynanır mı?",
+        "answer": "Kısmen. Evinizin çevresinde beliren Pokémon'ları yakalayabilir ve uzaktan baskın biletiyle baskınlara katılabilirsiniz, ama oyunun büyük bölümü yürümeyi gerektirir."
+      },
+      {
+        "question": "Pokémon GO internetsiz oynanır mı?",
+        "answer": "Hayır. Oyun hem internet bağlantısı hem de konum erişimi ister."
+      },
+      {
+        "question": "Pokémon GO'da takım değiştirilebilir mi?",
+        "answer": "Evet, mağazadan alınan özel bir eşyayla takım değiştirilebilir, ancak bu eşya sık kullanılamaz. Seçimi baştan düşünerek yapmanız iyi olur."
+      },
+      {
+        "question": "Pokémon GO'da parlak Pokémon nedir?",
+        "answer": "Parlak Pokémon, normalinden farklı renkte olan nadir bir çeşittir. Güç bakımından farkı yoktur; değeri nadirliğinden gelir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Pokémon GO"
+  },
+  {
+    "slug": "8-ball-pool",
+    "name": "8 Ball Pool",
+    "category": "Mobil Oyunlar",
+    "players": "1v1 çevrimiçi",
+    "difficulty": "Kolay",
+    "short_description": "Gerçek rakiplerle bire bir sekiz top bilardo oynadığınız, masaya jeton yatırıp kazananın ortadaki ödülü aldığı çevrimiçi mobil oyun.",
+    "description": "8 Ball Pool, sekiz top bilardonun çevrimiçi oynanan bir mobil uyarlamasıdır. Bir masa seçer, giriş ücretini jetonla öder ve gerçek bir rakiple eşleşirsiniz. Maçı kazanan iki tarafın yatırdığı jetonu alır.\n\nKurallar klasik sekiz topla aynıdır: toplar düz renkli ve çizgili olarak ikiye ayrılır, kendi grubunuzdaki yedi topu soktuktan sonra siyah sekiz numarayı sokan kazanır. Oyun nişan çizgisiyle topun gideceği yönü gösterir; üst seviye masalarda bu yardım kısalır.\n\nKazandıkça seviye atlar, daha yüksek girişli masalara ve turnuvalara erişirsiniz. Güç, nişan, falso ve süre özellikleri farklı ıstakalar alabilirsiniz. Oyun ücretsizdir; jeton ve ıstakalar uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Bir masa seçip giriş ücretini jetonla ödersiniz; rakibiniz de aynı tutarı yatırır ve kazanan toplamı alır.",
+      "Açılış vuruşunu yapan oyuncu üçgen dizili toplara vurur; açılıştan sonra top sokan oyuncunun grubu düz ya da çizgili olarak belirlenir.",
+      "Sıranız geldiğinde ıstakayı sürükleyerek nişan alır, güç çubuğunu çekip bırakarak vurursunuz; her vuruş için süre sınırı vardır.",
+      "Kendi grubunuzdan top soktuğunuz sürece vurmaya devam edersiniz; sokamazsanız sıra rakibe geçer.",
+      "Beyaz topu sokmak, önce rakibin topuna ya da siyaha vurmak ya da hiçbir topa değmemek fauldür; rakip beyaz topu masada istediği yere koyar.",
+      "Grubunuzdaki yedi topu bitirdikten sonra siyah sekiz numarayı sokarsınız; birçok masada siyah için deliği önceden seçmeniz gerekir.",
+      "Siyahı erken sokan, yanlış deliğe sokan ya da siyahla birlikte beyazı sokan oyuncu maçı kaybeder.",
+      "Süreniz içinde vurmazsanız faul sayılır ve sıra rakibe geçer."
+    ],
+    "tips": [
+      "Topu sokmakla yetinmeyin; beyaz topun vuruştan sonra nerede duracağını düşünerek güç ayarlayın.",
+      "Beyaz topun üzerindeki falso ayarını öğrenin; alttan vuruş beyazı geri çeker, üstten vuruş ileri yürütür.",
+      "Her vuruşa tam güç vermeyin; yumuşak vuruşlarda top deliğe daha kolay girer ve beyaz daha az savrulur.",
+      "Jetonunuzun tamamını tek bir yüksek masaya yatırmayın; birkaç maç kaybetmeyi kaldıracak kadar pay bırakın.",
+      "Sokamayacağınız bir pozisyonda beyazı rakibin kolay vuramayacağı bir yere bırakmak çoğu zaman en doğru hamledir."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {
+        "question": "8 Ball Pool'da siyah top erken girerse ne olur?",
+        "answer": "Kendi grubunuzdaki topları bitirmeden siyah sekiz numarayı sokarsanız maçı doğrudan kaybedersiniz."
+      },
+      {
+        "question": "8 Ball Pool arkadaşla oynanır mı?",
+        "answer": "Evet. Arkadaş listenizdeki bir oyuncuya meydan okuyarak özel maç yapabilirsiniz."
+      },
+      {
+        "question": "8 Ball Pool'da jeton biterse ne olur?",
+        "answer": "Oyun belirli aralıklarla ücretsiz jeton verir; günlük ödüller ve çarkla da toplayabilirsiniz. Beklemek istemeyenler için satın alma seçeneği vardır."
+      },
+      {
+        "question": "8 Ball Pool internetsiz oynanır mı?",
+        "answer": "Rakipli maçlar için internet gerekir. Oyunda çevrimdışı antrenman yapabileceğiniz bir alıştırma modu bulunur."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "8 Ball Pool"
+  },
+  {
+    "slug": "head-ball-2",
+    "name": "Head Ball 2",
+    "category": "Mobil Oyunlar",
+    "players": "1v1 çevrimiçi",
+    "difficulty": "Kolay",
+    "short_description": "Koca kafalı karakterlerle küçük bir sahada bire bir oynanan, kafa ve ayak vuruşlarıyla gol atmaya dayalı kısa süreli çevrimiçi futbol oyunu.",
+    "description": "Head Ball 2, futbolu en yalın haline indiren bir bire bir oyundur. Saha yandan görünür ve tek ekrana sığar; iki kalenin önünde birer büyük kafalı karakter durur. Karakterinizi sağa sola yürütür, zıplatır, topa kafayla ya da ayakla vurursunuz.\n\nMaçlar gerçek rakiplere karşı oynanır ve çok kısa sürer. Top sürekli havada sektiği için oyun tempoludur; skor birkaç saniyede değişebilir. Maça yanınızda götürdüğünüz süper güçler rakibi dondurmak ya da kalenizi kapatmak gibi anlık etkiler yaratır.\n\nKazandıkça lig atlar, karakter ve aksesuar açar, bunları geliştirirsiniz. Oyun Türkiye'de geliştirilmiştir. Ücretsizdir; paket ve oyun içi para uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Bir karakter seçip maça girersiniz; oyun sizi benzer seviyede gerçek bir rakiple eşleştirir.",
+      "Ekrandaki ok düğmeleriyle sağa sola hareket eder, zıplama düğmesiyle sıçrar, ayrı düğmelerle kafa ve ayak vuruşu yaparsınız.",
+      "Top rakip kale çizgisini geçtiğinde gol olur ve oyun ortadan yeniden başlar.",
+      "Maç süre sınırlıdır; süre dolduğunda daha çok gol atan oyuncu kazanır.",
+      "Maça seçtiğiniz süper güçlerle girersiniz; her güç maç içinde sınırlı kez kullanılır ve kısa süre etkili olur.",
+      "Kazandığınız maçlar puan ve taraftar getirir; yeterince topladığınızda bir üst lige çıkarsınız.",
+      "Maçlardan ve paketlerden çıkan kartlarla karakterlerinizin hız, şut, zıplama gibi özelliklerini yükseltirsiniz.",
+      "Bir takıma katılarak takım maçlarına ve etkinliklerine girebilirsiniz."
+    ],
+    "tips": [
+      "Kalenizden fazla uzaklaşmayın; top üzerinizden aşarsa geri dönmeye vaktiniz olmaz.",
+      "Havadan gelen toplara zıplayıp kafa vurmak, yerde beklemekten çok daha sert ve isabetli şut çıkarır.",
+      "Süper güçleri maçın başında harcamayın; skorun yakın olduğu son saniyelere saklayın.",
+      "Rakip süper güç kullandığında savunmaya çekilin; etkisi kısa sürer, geçmesini bekleyin.",
+      "Yükseltmelerde önce en çok oynadığınız tek karaktere yatırım yapın."
+    ],
+    "play_time_minutes": 2,
+    "faq": [
+      {
+        "question": "Head Ball 2 arkadaşla oynanır mı?",
+        "answer": "Evet. Arkadaş eklediğiniz oyuncularla özel maç yapabilirsiniz; bunun için ikinizin de çevrimiçi olması gerekir."
+      },
+      {
+        "question": "Head Ball 2'de bir maç ne kadar sürer?",
+        "answer": "Maçlar yaklaşık bir buçuk dakika sürer. Eşleşme ve sonuç ekranıyla birlikte bir maç iki üç dakikada biter."
+      },
+      {
+        "question": "Head Ball 2 internetsiz oynanır mı?",
+        "answer": "Hayır. Maçlar gerçek rakiplere karşı oynandığı için internet bağlantısı gerekir."
+      },
+      {
+        "question": "Head Ball 2 Türk yapımı mı?",
+        "answer": "Evet, oyun Türkiye merkezli bir stüdyo olan Masomo tarafından geliştirilmiştir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Head Ball 2"
+  },
+  {
+    "slug": "royal-match",
+    "name": "Royal Match",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu",
+    "difficulty": "Kolay",
+    "short_description": "Sınırlı hamlede üçlü eşleşmeler yaparak bölüm geçtiğiniz, kazandığınız yıldızlarla Kral Robert'ın şatosunu döşediğiniz bulmaca oyunu.",
+    "description": "Royal Match, üçlü eşleştirme bulmacalarını şato dekorasyonuyla birleştirir. Bölümlerde aynı renkteki taşları eşleştirip kutu, çim, zincir gibi engelleri temizlersiniz. Her bölümde belirli bir hedef ve sınırlı sayıda hamle vardır.\n\nGeçtiğiniz her bölüm bir yıldız verir. Yıldızları Kral Robert'ın şatosundaki bir odayı döşemek için harcarsınız; oda tamamlanınca yeni bir alan açılır. Dekorasyon kısmı seçim gerektirmez, ilerlemenin görsel karşılığıdır.\n\nOyunun eşleştirme tarafı hızlıdır: taşlar düşerken bile hamle yapabilirsiniz. Dört ve daha fazla taşla kurulan eşleşmeler güçlendirici oluşturur ve bölümlerin çoğu bunları birleştirerek çözülür. Oyun ücretsizdir; ek hamle ve güçlendirici için uygulama içi satın alma sunar.",
+    "rules": [
+      "Yan yana iki taşın yerini değiştirerek aynı renkten en az üç taşı yatay ya da dikey hizalarsınız.",
+      "Her bölümde ekranın üstünde gösterilen hedefi, hamleleriniz bitmeden tamamlamanız gerekir.",
+      "Dört taşı sıralı eşleştirmek roket, dört taşı kare biçiminde eşleştirmek pervane, L ya da T biçiminde eşleştirmek TNT, beş taşı tek sırada eşleştirmek ışık topu oluşturur.",
+      "Roket bir satırı ya da sütunu, TNT çevresini temizler; pervane hedefe uygun bir kareye uçar, ışık topu seçtiğiniz renkteki bütün taşları yok eder.",
+      "İki güçlendiriciyi yan yana getirip birbiriyle değiştirirseniz etkileri birleşir.",
+      "Hamleler bittiğinde hedef tamamlanmamışsa bir can kaybedersiniz; jetonla ek hamle alıp devam etmek de mümkündür.",
+      "Canlar zamanla kendiliğinden dolar; bir takıma katılırsanız takım arkadaşlarınızdan can isteyebilirsiniz.",
+      "Geçtiğiniz her bölüm bir yıldız verir; yıldızlarla şatodaki görevleri tamamlar ve yeni alanlar açarsınız."
+    ],
+    "tips": [
+      "Kare biçimli dörtlü eşleşmeleri gözden kaçırmayın; pervane ulaşamadığınız köşedeki engeller için en pratik araçtır.",
+      "Işık topunu tek başına kullanmak yerine bir roket ya da TNT ile birleştirin; tahtanın büyük kısmını tek hamlede açar.",
+      "Bölüme başlamadan önce engellerin yerine bakın ve hamlelerinizi en zor erişilen bölgeye yöneltin.",
+      "Jetonlarınızı ek hamleye yalnızca hedefe bir iki hamle kala harcayın; uzak kaldığınız bölümü baştan oynamak daha ucuzdur.",
+      "Üst üste bölüm geçtikçe verilen başlangıç güçlendiricilerini korumak için zor bölümlerde acele etmeyin."
+    ],
+    "play_time_minutes": 3,
+    "faq": [
+      {
+        "question": "Royal Match internetsiz oynanır mı?",
+        "answer": "Evet, bölümler çevrimdışı oynanabilir. Takım özellikleri, etkinlikler ve ilerlemenin yedeklenmesi için internet gerekir."
+      },
+      {
+        "question": "Royal Match'te canlar nasıl dolar?",
+        "answer": "Canlar bekledikçe kendiliğinden dolar. Bir takıma üyeyseniz takım arkadaşlarınızdan can isteyebilirsiniz."
+      },
+      {
+        "question": "Royal Match'te ışık topu nasıl yapılır?",
+        "answer": "Aynı renkten beş taşı tek bir yatay ya da dikey sırada eşleştirdiğinizde ışık topu oluşur."
+      },
+      {
+        "question": "Royal Match'in sonu var mı?",
+        "answer": "Oyuna düzenli olarak yeni bölümler ve şato alanları eklenir. Mevcut bölümleri bitiren oyuncular yenileri gelene kadar özel etkinlik bölümlerini oynar."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Royal Match"
+  },
+  {
+    "slug": "hay-day",
+    "name": "Hay Day",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu + çevrimiçi mahalle",
+    "difficulty": "Kolay",
+    "short_description": "Ekin ekip hayvan beslediğiniz, ürünlerinizi işleyip sipariş teslim ederek ve diğer oyunculara satarak büyüttüğünüz çiftlik oyunu.",
+    "description": "Hay Day, kendi çiftliğinizi işlettiğiniz sakin tempolu bir oyundur. Tarlaya ekin eker, olgunlaşınca hasat edersiniz; tavuk, inek ve diğer hayvanları yemleyip yumurta, süt gibi ürünler alırsınız. Bu ham ürünleri fırın, mandıra gibi üretim binalarında ekmek, peynir ve benzeri mallara dönüştürürsünüz.\n\nÜrettiklerinizi kamyon ve tekne siparişlerine teslim ederek ya da yol kenarındaki tezgâhınızda diğer oyunculara satarak para ve deneyim kazanırsınız. Seviye atladıkça yeni ekinler, hayvanlar ve binalar açılır.\n\nOyunda kaybetmek yoktur; ekinler kurumaz, hayvanlar ölmez. Her üretim gerçek zamanda sürdüğü için gün içinde kısa kısa girilerek oynanır. Ücretsizdir; beklemeleri atlatan elmaslar uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Boş tarlaya dokunup bir ekini sürükleyerek ekersiniz; her ekinin olgunlaşma süresi farklıdır ve hasatta ektiğinizin iki katını alırsınız.",
+      "Hayvanları yem değirmeninde ürettiğiniz yemle beslersiniz; bir süre sonra yumurta, süt, yün gibi ürünlerini toplarsınız.",
+      "Üretim binalarına ham ürünleri koyarak işlenmiş mallar üretirsiniz; her binanın sınırlı bir üretim kuyruğu vardır.",
+      "Ürünler ambarda ve siloda saklanır; depo dolduğunda hasat ya da üretim toplayamazsınız, bu yüzden depoları genişletmeniz gerekir.",
+      "Sipariş panosundaki kamyon siparişlerini ve iskeledeki tekne siparişlerini doldurarak para ve deneyim puanı kazanırsınız.",
+      "Yol kenarındaki tezgâha ürün koyup fiyatını siz belirlersiniz; diğer oyuncular gazete üzerinden görüp satın alabilir.",
+      "Deneyim puanı biriktikçe seviye atlarsınız; her seviye yeni ekin, hayvan, bina ya da süsleme açar.",
+      "Bir mahalleye katılarak diğer oyuncularla yardımlaşabilir ve mahalleler arası derbi yarışına girebilirsiniz."
+    ],
+    "tips": [
+      "Bir ekinin tamamını asla harcamayın; elinizde tohumluk kalmazsa yeniden ekmek için satın almanız gerekir.",
+      "Oyundan çıkmadan önce uzun süren ekinleri ekip üretim kuyruklarını doldurun; kısa süreli olanları oyundayken çevirin.",
+      "Elmaslarınızı beklemeleri atlamaya harcamayın; üretim binalarına ek kuyruk yeri açmak kalıcı fayda sağlar.",
+      "Depo genişletme malzemelerini satmayın; ambar ve silo kapasitesi oyunun en büyük darboğazıdır.",
+      "Kârı düşük ya da elinizde olmayan ürün isteyen kamyon siparişlerini silin; yerine yenisi gelir.",
+      "Gazeteyi sık kontrol edin; ihtiyacınız olan malzemeyi başka oyuncuların tezgâhında ucuza bulabilirsiniz."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Hay Day internetsiz oynanır mı?",
+        "answer": "Hayır. Çiftliğiniz sunucuda saklandığı için oyun internet bağlantısı ister."
+      },
+      {
+        "question": "Hay Day'de ekinler bozulur mu?",
+        "answer": "Hayır. Olgunlaşan ekinler siz hasat edene kadar tarlada bekler ve hayvanlar aç kalsa da ölmez; yalnızca ürün vermezler."
+      },
+      {
+        "question": "Hay Day'de elmas nasıl kazanılır?",
+        "answer": "Seviye atlayarak, başarımları tamamlayarak ve çiftlikte çıkan sandıklardan az miktarda elmas kazanırsınız. İsterseniz uygulama içinden satın da alabilirsiniz."
+      },
+      {
+        "question": "Hay Day'de ambar nasıl büyütülür?",
+        "answer": "Ambar ve silo, cıvata, tahta, vida gibi genişletme malzemeleriyle büyütülür. Bu malzemeler hasat ve üretim sırasında rastgele çıkar ya da diğer oyunculardan satın alınır."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Hay Day"
+  },
+  {
+    "slug": "stumble-guys",
+    "name": "Stumble Guys",
+    "category": "Mobil Oyunlar",
+    "players": "32 kişiye kadar çevrimiçi",
+    "difficulty": "Kolay",
+    "short_description": "Onlarca oyuncunun engelli parkurlarda aynı anda yarıştığı, her turda bir kısmının elendiği ve tek kişinin kazandığı parti oyunu.",
+    "description": "Stumble Guys, kalabalık bir oyuncu grubunun eleme usulü yarıştığı bir parti oyunudur. Sevimli, sakar karakterler dönen çubuklar, kayan zeminler, sallanan toplar gibi engellerle dolu parkurlara aynı anda bırakılır. Her turun sonunda yalnızca belirli sayıda oyuncu bir sonrakine geçer.\n\nHaritalar her maçta rastgele seçilir. Bazıları bitiş çizgisine koşulan yarışlardır, bazılarında süre dolana kadar platformda kalmanız gerekir, bazıları da takım oyunudur. Son turda tek bir oyuncu kazanır.\n\nKontroller yürüme, zıplama ve havada ileri atılmadan ibarettir. Fizik bilerek biraz sakardır; itiş kakış ve beklenmedik düşüşler oyunun parçasıdır. Oyun ücretsizdir; karakter görünümleri gibi kozmetik içerikler uygulama içi satın almayla sunulur.",
+    "rules": [
+      "Maça tek başınıza ya da arkadaşlarınızla grup kurarak girersiniz; lobi dolduğunda ilk harita rastgele seçilir.",
+      "Sol taraftaki sanal çubukla hareket eder, zıplama düğmesiyle sıçrarsınız; havadayken düğmeye yeniden basarsanız karakter ileri doğru atılır.",
+      "Yarış haritalarında bitiş çizgisini geçen ilk oyuncular tur atlar; kontenjan dolduğunda geride kalanlar elenir.",
+      "Parkurdan düşerseniz elenmezsiniz, son geçtiğiniz kontrol noktasından devam edersiniz; yalnızca zaman kaybedersiniz.",
+      "Hayatta kalma haritalarında düşen ya da engele yakalanan oyuncu doğrudan elenir; süre bitene ya da yeterli sayıda oyuncu elenene kadar dayanmanız gerekir.",
+      "Takım haritalarında oyuncular gruplara ayrılır ve kaybeden takımın tamamı elenir.",
+      "Maç birkaç tur sürer ve her turda oyuncu sayısı azalır.",
+      "Final turunu kazanan tek oyuncu maçın galibi olur ve taç kazanır."
+    ],
+    "tips": [
+      "Havada ileri atılma hareketini öğrenin; uzun boşlukları geçmenin ve bitiş çizgisinde birkaç adım kazanmanın yolu budur.",
+      "Kalabalığın ortasında koşmayın; itişme sizi engellere doğru savurur, kenardan gitmek çoğu zaman daha hızlıdır.",
+      "İlk turlarda birinci olmaya çalışmayın; amaç tur atlamaktır, riskli kestirmeleri finale saklayın.",
+      "Dönen ve sallanan engellerde önünüzdeki oyuncuyu izleyin; zamanlamayı ondan okuyabilirsiniz.",
+      "Haritaları tanımak en büyük avantajdır; aynı parkuru birkaç kez oynadıktan sonra kestirmeleri fark edersiniz."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {
+        "question": "Stumble Guys arkadaşla oynanır mı?",
+        "answer": "Evet. Arkadaşlarınızı gruba davet ederek aynı maça girebilir ya da yalnızca sizin olduğunuz özel bir oda kurabilirsiniz."
+      },
+      {
+        "question": "Stumble Guys internetsiz oynanır mı?",
+        "answer": "Hayır. Oyun tamamen çevrimiçi oynanır ve internet bağlantısı gerektirir."
+      },
+      {
+        "question": "Stumble Guys'ta bir maç kaç kişilik?",
+        "answer": "Klasik modda bir maça 32'ye kadar oyuncu katılır ve turlar ilerledikçe sayı azalır."
+      },
+      {
+        "question": "Stumble Guys ücretsiz mi?",
+        "answer": "Evet, oyun ücretsizdir. Satın alınan içerikler karakter görünümü ve hareket gibi kozmetik ögelerdir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Stumble Guys"
+  },
+  {
+    "slug": "ea-sports-fc-mobile",
+    "name": "EA Sports FC Mobile",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu + 1v1 çevrimiçi",
+    "difficulty": "Orta",
+    "short_description": "Lisanslı futbolcu kartlarıyla kendi kadronuzu kurup geliştirdiğiniz, kısa atak maçları ve tam maçlar oynadığınız mobil futbol oyunu.",
+    "description": "EA Sports FC Mobile, gerçek lig, kulüp ve futbolcuların yer aldığı bir mobil futbol oyunudur. Oyunun merkezinde kendi kadronuz vardır: futbolcu kartları toplar, bunları antrenmanla geliştirir ve mevkilerine göre sahaya dizersiniz.\n\nKadronuzla farklı modlarda oynarsınız. Atak ağırlıklı kısa modda yalnızca hücum pozisyonlarını oynar, sınırlı sürede rakibinizden çok gol atmaya çalışırsınız. Tam maç modunda on bire on bir, baştan sona gerçek zamanlı oynarsınız. Maçı kendiniz oynamak yerine taktik verip izlediğiniz bir menajer modu da bulunur.\n\nSanal çubuk ve düğmelerle ya da ekrana dokunup çizerek oynayabilirsiniz. Oyun ücretsizdir; futbolcu paketleri ve oyun içi para uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Oyuna başlangıç kadrosuyla girersiniz; maçlardan, etkinliklerden ve paketlerden yeni futbolcu kartları kazanırsınız.",
+      "Her futbolcunun bir genel reytingi ve mevkisi vardır; kadronuzun toplam gücü eşleşmelerde ve zorlukta belirleyicidir.",
+      "Futbolcuları antrenman ve kademe yükseltmeyle geliştirirsiniz; istemediğiniz kartları transfer pazarında satabilir ya da takasta kullanabilirsiniz.",
+      "Atak modunda size ve rakibinize sırayla hücum pozisyonları verilir; süre bittiğinde daha çok gol atan kazanır.",
+      "Tam maç modunda iki oyuncu gerçek zamanlı karşılaşır; hem hücumu hem savunmayı siz yönetirsiniz.",
+      "Sanal çubukla oyuncuyu yönlendirir, düğmelerle pas, şut, depar ve savunma yaparsınız; düğmeyi basılı tutmak vuruşun gücünü artırır.",
+      "Dereceli maçlarda kazandıkça kademe atlar ve sezon sonunda kademenize göre ödül alırsınız.",
+      "Dönemsel etkinlikler görevler karşılığında özel kartlar ve geliştirme malzemeleri verir."
+    ],
+    "tips": [
+      "Futbolcuları kendi mevkilerinde oynatın; mevki dışı dizilen oyuncu kadro gücünü düşürür.",
+      "Geliştirme kaynaklarını bütün kadroya dağıtmak yerine uzun süre kullanacağınız birkaç oyuncuya yatırın.",
+      "Atak modunda her pozisyonu şutla bitirmeye çalışmayın; boştaki arkadaşa atılan bir pas daha kolay gol getirir.",
+      "Savunmada sürekli kayarak müdahale etmeyin; pozisyon alıp pas yolunu kapatmak daha az açık verir.",
+      "Günlük görevleri ve etkinlikleri aksatmayın; ücretsiz oyuncular kadrolarını büyük ölçüde buradan kurar."
+    ],
+    "play_time_minutes": 5,
+    "faq": [
+      {
+        "question": "EA Sports FC Mobile, FIFA Mobile ile aynı oyun mu?",
+        "answer": "Evet. Oyun daha önce FIFA Mobile adıyla yayınlanıyordu; isim değişikliğinden sonra aynı uygulama EA Sports FC Mobile olarak devam etti."
+      },
+      {
+        "question": "EA Sports FC Mobile internetsiz oynanır mı?",
+        "answer": "Hayır. Kadronuz ve ilerlemeniz sunucuda tutulduğu için oyun internet bağlantısı ister."
+      },
+      {
+        "question": "EA Sports FC Mobile arkadaşla oynanır mı?",
+        "answer": "Evet, arkadaş listenizdeki oyuncularla dostluk maçı yapabilirsiniz."
+      },
+      {
+        "question": "EA Sports FC Mobile para harcamadan oynanır mı?",
+        "answer": "Evet. Etkinlikler ve görevlerle güçlü bir kadro kurulabilir; satın alma bu süreci hızlandırır."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "EA SPORTS FC Football Mobile"
+  },
+  {
+    "slug": "honkai-star-rail",
+    "name": "Honkai: Star Rail",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Uzay treniyle dünyadan dünyaya yolculuk ettiğiniz, dört kişilik ekibinizle sıra tabanlı savaşlar yaptığınız hikâye ağırlıklı rol yapma oyunu.",
+    "description": "Honkai: Star Rail, sıra tabanlı savaşlara dayanan bir rol yapma oyunudur. Astral Ekspres adlı uzay treninin yolcusu olarak farklı dünyalara gider, her birinde ayrı bir hikâyeyi takip edersiniz. Bölgeleri serbestçe gezer, sandık açar, bulmaca çözer ve gördüğünüz düşmanlara vurarak savaşı başlatırsınız.\n\nSavaşlarda dört karakterlik bir ekip yönetirsiniz. Her karakterin bir elementi ve savaştaki rolünü belirleyen bir Yolu vardır. Düşmanların zayıf olduğu elementlerle vurarak dayanıklılıklarını kırmak sistemin temelidir.\n\nHikâye tek başınıza oynanır. Karakterler ve onlara takılan Işık Konileri şansa dayalı bir çekiliş sistemiyle elde edilir. Oyun ücretsizdir; çekiliş hakları uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Haritada dolaşırken bir düşmana ilk siz vurursanız savaşa avantajlı başlarsınız; düşman size önce vurursa avantaj ona geçer.",
+      "Savaşa en çok dört karakterle girersiniz; kimin ne zaman oynayacağını hız değeri belirler ve sıra ekranın kenarında gösterilir.",
+      "Sırası gelen karakter ya temel saldırı yapar ya da yeteneğini kullanır; temel saldırı ekibin ortak yetenek puanını bir artırır, yetenek ise bir puan harcar.",
+      "Karakterler saldırdıkça ve hasar aldıkça enerji biriktirir; enerji dolduğunda nihai yeteneği sıra beklemeden istediğiniz an kullanabilirsiniz.",
+      "Düşmanların can çubuğunun üstünde bir dayanıklılık çubuğu ve zayıf oldukları elementler görünür; yalnızca bu elementlerle vurmak dayanıklılığı azaltır.",
+      "Dayanıklılık sıfırlandığında düşman Zayıflık Kırılması yaşar: ek hasar alır, sırası gecikir ve bir süre daha çok hasar görür.",
+      "Karakterleri seviye, iz, Işık Konisi ve kalıntılarla güçlendirirsiniz; bu malzemeleri veren bölümler zamanla dolan Öncü Gücü'nü harcar.",
+      "Yeni karakterler ve Işık Konileri, oyun içi parayla yapılan çekilişlerden çıkar; belirli sayıda çekilişte nadir bir ödül garantidir.",
+      "Hikâye dışında Simüle Evren ve Unutulmuş Salon gibi tekrar oynanabilen zorlu modlar bulunur."
+    ],
+    "tips": [
+      "Ekibinizi rollere göre kurun: bir ana hasar verici, bir ya da iki destek ve mutlaka bir şifacı ya da kalkan veren karakter.",
+      "Yetenek puanlarını ana hasar vericinize saklayın; destek karakterler çoğu turda temel saldırı yaparak puan üretsin.",
+      "Savaşa girmeden önce düşmanın zayıflıklarına bakın ve ekibinizde o elementlerden en az birini bulundurun.",
+      "Nihai yetenekleri hemen kullanmak yerine doğru ana saklayın; düşmanın güçlü saldırısından hemen önce kırılma yaşatmak o saldırıyı geciktirir.",
+      "Öncü Gücü zamanla dolar ve üst sınırı vardır; boşa gitmemesi için her gün harcayın.",
+      "Çekiliş paranızı her karaktere dağıtmayın; istediğiniz karakter gelene kadar biriktirin."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Honkai: Star Rail çok oyunculu mu?",
+        "answer": "Hayır. Hikâye ve savaşlar tek başınıza oynanır; diğer oyuncularla etkileşim arkadaş listesi ve destek karakteri ödünç almakla sınırlıdır."
+      },
+      {
+        "question": "Honkai: Star Rail hangi platformlarda oynanır?",
+        "answer": "Oyun Android ve iOS'un yanında bilgisayarda ve PlayStation 5'te de oynanabilir. Aynı hesapla ilerlemenizi cihazlar arasında taşıyabilirsiniz."
+      },
+      {
+        "question": "Honkai: Star Rail para harcamadan oynanır mı?",
+        "answer": "Evet. Hikâyenin tamamı ücretsiz verilen karakterlerle ve oynayarak kazanılan çekilişlerle bitirilebilir."
+      },
+      {
+        "question": "Honkai: Star Rail, Genshin Impact ile bağlantılı mı?",
+        "answer": "İkisi de aynı yapımcıya aittir ama hikâyeleri ayrıdır. Star Rail açık dünya aksiyonu değil, sıra tabanlı savaşlı bir oyundur."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Honkai: Star Rail"
+  },
+  {
+    "slug": "wild-rift",
+    "name": "League of Legends: Wild Rift",
+    "category": "Mobil Oyunlar",
+    "players": "5v5 çevrimiçi",
+    "difficulty": "Zor",
+    "short_description": "League of Legends'ın mobil için baştan tasarlanmış hali: beşer kişilik takımlar üç koridorlu haritada rakip Nexus'u yıkmaya çalışır.",
+    "description": "League of Legends: Wild Rift, bilgisayardaki League of Legends'ın telefona göre yeniden yapılmış sürümüdür. Beş kişilik iki takım, üç koridor ve aralarındaki ormandan oluşan bir haritada karşılaşır. Her oyuncu bir şampiyon seçer; amaç kuleleri aşıp rakip üssün ortasındaki Nexus'u yıkmaktır.\n\nMaç boyunca minyon ve canavar keserek altın kazanır, altınla eşya alırsınız. Ejderha ve Baron gibi tarafsız hedefler alan takıma güçlendirme verir. Harita daha küçük, maçlar bilgisayar sürümüne göre kısadır ve kontroller çift sanal çubuğa göre uyarlanmıştır.\n\nYetenekleri elle nişan aldığınız, harita bilgisinin ve takım oyununun belirleyici olduğu bir oyundur; öğrenmesi zaman alır. Ücretsizdir; şampiyonlar oynayarak açılabilir, kostümler ise uygulama içi satın almayla alınır.",
+    "rules": [
+      "Maç öncesinde her oyuncu bir şampiyon, rün ve sihirdar büyüsü seçer; dereceli maçlarda takımlar sırayla seçim ve yasaklama yapar.",
+      "Takım beş role dağılır: Baron koridoru, orta koridor, orman ve Ejderha koridorunda birlikte duran nişancı ile destek.",
+      "Koridorlardan düzenli olarak minyon dalgaları çıkar; minyonlara son vuruşu yapmak tam altın kazandırır.",
+      "Ormancı koridora gitmez; orman canavarlarını keserek gelişir ve koridorlara baskın yaparak takım arkadaşlarına yardım eder.",
+      "Altınla üste eşya alırsınız; seviye atladıkça yeteneklerinizi geliştirir ve belirli seviyelerde ulti yeteneğinizi açarsınız.",
+      "Kuleler minyon desteği olmadan girildiğinde şampiyonlara ağır hasar verir; bir koridorda ilerlemek için kuleleri sırayla yıkmanız gerekir.",
+      "Ejderhalar takıma kalıcı güçlendirme, Baron ise minyonları güçlendiren geçici bir etki verir; bu hedefler için yapılan savaşlar maçın dönüm noktalarıdır.",
+      "Öldüğünüzde bir süre sonra üssünüzde yeniden doğarsınız; bekleme süresi maç ilerledikçe uzar.",
+      "Rakip Nexus'u yıkan takım kazanır; açık farkla geride kalan takım oylamayla teslim olabilir."
+    ],
+    "tips": [
+      "Önce tek bir role ve iki üç şampiyona odaklanın; oyunu öğrenirken sürekli şampiyon değiştirmek ilerlemeyi yavaşlatır.",
+      "Minyonlara son vuruş çalışın; düzenli minyon altını çoğu zaman öldürme altınından daha fazlasını getirir.",
+      "Küçük haritaya bakmayı alışkanlık edinin; rakip ormancının nerede göründüğü koridorda ne kadar ileri çıkabileceğinizi söyler.",
+      "Görüş totemlerini çalılara ve ejderha çukuru çevresine koyun; baskınların çoğu görüş eksikliğinden yenir.",
+      "Bir takım savaşını kazandıktan sonra kovalamayı bırakıp kule, ejderha ya da Baron alın; maçı hedefler bitirir."
+    ],
+    "play_time_minutes": 18,
+    "faq": [
+      {
+        "question": "Wild Rift ile League of Legends aynı oyun mu?",
+        "answer": "Temel işleyiş aynıdır ama Wild Rift ayrı bir oyundur. Haritası daha küçük, maçları daha kısadır ve hesap, ilerleme ile satın almalar bilgisayar sürümüyle ortak değildir."
+      },
+      {
+        "question": "Wild Rift'te bir maç ne kadar sürer?",
+        "answer": "Maçların çoğu yaklaşık 15-20 dakika sürer."
+      },
+      {
+        "question": "Wild Rift'te şampiyonlar ücretli mi?",
+        "answer": "Şampiyonlar oynayarak kazanılan oyun içi parayla açılabilir. Gerçek parayla alınan kostümler güce etki etmez."
+      },
+      {
+        "question": "Wild Rift bilgisayardaki oyuncularla oynanır mı?",
+        "answer": "Hayır. Wild Rift oyuncuları yalnızca birbirleriyle eşleşir; bilgisayardaki League of Legends ile çapraz oyun yoktur."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "League of Legends: Wild Rift"
+  },
+  {
+    "slug": "car-parking-multiplayer",
+    "name": "Car Parking Multiplayer",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu + çevrimiçi çok oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Park etme bölümlerini açık dünyada serbest sürüş, araç modifiyesi ve diğer oyuncularla araba alım satımıyla birleştiren sürüş simülasyonu.",
+    "description": "Car Parking Multiplayer, adından beklenenden geniş bir sürüş oyunudur. Bir yanda aracı dubalara ve duvarlara çarpmadan işaretli alana yerleştirdiğiniz park bölümleri vardır. Öbür yanda şehir, otoyol ve benzeri haritalarda serbestçe gezdiğiniz açık dünya bulunur.\n\nÇevrimiçi modda aynı haritayı gerçek oyuncularla paylaşırsınız. Birlikte gezebilir, yarışabilir, araçtan inip yürüyebilir ve arabalarınızı birbirinize satabilirsiniz. Oyunun topluluğu büyük ölçüde bu buluşma ve alım satım kısmı etrafında döner.\n\nAraçlar ayrıntılı biçimde değiştirilebilir: motor, süspansiyon, jant, kaplama ve çıkartmalar ayarlanır. Vites, debriyaj ve direksiyon seçenekleri simülasyona yakın bir sürüş sunar. Oyun ücretsizdir; oyun içi para ve bazı araçlar uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Park modunda her bölümde aracı gösterilen park alanına, çizgilerin içine ve doğru yönde yerleştirmeniz istenir.",
+      "Dubalara, duvarlara ya da diğer araçlara çarparsanız bölüm başarısız sayılır ve baştan başlarsınız.",
+      "Aracı direksiyon, ok tuşları ya da telefonu eğerek yönlendirebilir; otomatik ya da manuel vites arasında seçim yapabilirsiniz.",
+      "Bölümleri tamamladıkça oyun içi para kazanır, bu parayla yeni araç satın alır ya da mevcut aracınızı geliştirirsiniz.",
+      "Serbest sürüş modunda haritada sınırsız dolaşırsınız; araçtan inip yürüyebilir, benzin istasyonu ve oto yıkama gibi noktaları kullanabilirsiniz.",
+      "Çevrimiçi modda bir odaya katılır ya da oda kurarsınız; haritadaki diğer araçlar gerçek oyunculardır.",
+      "Çevrimiçi odalarda diğer oyuncularla yarışabilir, sesli ya da yazılı sohbet edebilir ve araç takası yapabilirsiniz.",
+      "Garajda motor, şanzıman, süspansiyon ve fren gibi parçaları yükseltir, aracın dış görünümünü dilediğiniz gibi düzenlersiniz."
+    ],
+    "tips": [
+      "Park bölümlerinde gaza az basın ve kamera açısını değiştirin; üstten görünüm dar alanlarda hizalamayı kolaylaştırır.",
+      "Geri geri park ederken aynaları ve dış kamerayı birlikte kullanın; yalnızca iç kamerayla arka köşeleri göremezsiniz.",
+      "İlk paranızı pahalı bir araca değil, sık kullandığınız aracın motor ve fren yükseltmelerine harcayın.",
+      "Araç takasında acele etmeyin; onaylamadan önce karşı tarafın teklif ettiği aracı ve tutarı kontrol edin.",
+      "Hesap ya da bedava para vaat eden oyunculara bilgilerinizi vermeyin; bu tür teklifler hesap kaybıyla sonuçlanır."
+    ],
+    "play_time_minutes": null,
+    "faq": [
+      {
+        "question": "Car Parking Multiplayer internetsiz oynanır mı?",
+        "answer": "Evet, park bölümleri ve tek kişilik serbest sürüş çevrimdışı oynanabilir. Diğer oyuncularla buluşmak ve araç takası için internet gerekir."
+      },
+      {
+        "question": "Car Parking Multiplayer'da araba nasıl satılır?",
+        "answer": "Çevrimiçi bir odada aracınızı satışa çıkarıp fiyat belirlersiniz; başka bir oyuncu teklifi kabul ettiğinde araç ona geçer ve para hesabınıza eklenir."
+      },
+      {
+        "question": "Car Parking Multiplayer arkadaşla oynanır mı?",
+        "answer": "Evet. Çevrimiçi modda oda kurup arkadaşlarınızı davet edebilir, aynı haritada birlikte sürebilirsiniz."
+      },
+      {
+        "question": "Car Parking Multiplayer'da para nasıl kazanılır?",
+        "answer": "Park bölümlerini ve görevleri tamamlayarak, günlük ödülleri toplayarak ve araç satarak para kazanırsınız."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Car Parking Multiplayer"
+  },
+  {
+    "slug": "geometry-dash",
+    "name": "Geometry Dash",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Müziğin ritmine göre dizilmiş engelleri tek dokunuşla aştığınız, tek hatada bölümün başına döndüğünüz ritim tabanlı platform oyunu.",
+    "description": "Geometry Dash, tek parmakla oynanan bir ritim platform oyunudur. Küçük bir küp ekranda kendiliğinden ilerler; siz yalnızca doğru anda dokunarak onu dikenlerin ve boşlukların üzerinden geçirirsiniz. Engeller arka plandaki müziğin ritmine göre yerleştirilmiştir.\n\nOyunun acımasız tarafı şudur: herhangi bir engele değdiğiniz anda bölüm en baştan başlar. İlerleme, aynı bölümü defalarca deneyip dizilimi ezberleyerek sağlanır. Bölüm içindeki geçitler küpü gemi, top, UFO, dalga gibi farklı kontrol edilen biçimlere dönüştürür.\n\nResmî bölümlerin yanında oyunun bir bölüm düzenleyicisi vardır ve oyuncuların hazırladığı çok sayıda bölüm çevrimiçi oynanabilir. Tam sürüm ücretlidir; daha az içerikli ücretsiz bir Lite sürümü de bulunur.",
+    "rules": [
+      "Karakter sabit hızla sağa doğru kendiliğinden ilerler; siz yalnızca ekrana dokunarak zıplatırsınız.",
+      "Bir dikene, duvara ya da başka bir engele değdiğinizde bölüm hemen en baştan başlar; normal modda kontrol noktası yoktur.",
+      "Bölümün sonuna tek seferde, hiç çarpmadan ulaştığınızda bölüm tamamlanmış sayılır.",
+      "Geçitler karakterin biçimini değiştirir: küp zıplar, gemi basılı tuttukça yükselir, top her dokunuşta yer çekimini ters çevirir, dalga basılıyken çapraz yukarı gider.",
+      "Başka geçitler yer çekimini tersine çevirir, karakteri küçültür ya da hızını değiştirir; sarı zıplama yastıkları ve halkalar ek sıçrama sağlar.",
+      "Alıştırma modunda kontrol noktası bırakabilirsiniz; çarptığınızda son noktadan devam edersiniz, ancak bu modda bölüm tamamlanmış sayılmaz.",
+      "Resmî bölümlerde gizlenmiş üçer jeton vardır; bunları toplayıp bölümü bitirirseniz jetonlar hesabınıza işlenir.",
+      "Bölüm bitirerek kazandığınız yıldız ve jetonlar yeni simgeler ve renkler açar.",
+      "Düzenleyiciyle kendi bölümünüzü yapıp yayınlayabilir, diğer oyuncuların bölümlerini çevrimiçi oynayabilirsiniz."
+    ],
+    "tips": [
+      "Yeni bir bölümü önce alıştırma modunda baştan sona oynayın; dizilimi görmeden normal modda denemek zaman kaybıdır.",
+      "Müziği açık tutun; engeller ritme oturduğu için kulak, zamanlamada gözden daha güvenilirdir.",
+      "Takıldığınız kısmı alıştırma modunda kontrol noktasıyla üst üste çalışın, sonra bölümün tamamına dönün.",
+      "Gemi ve dalga kısımlarında uzun basmak yerine kısa ve sık dokunuşlarla dengede kalın.",
+      "Resmî bölümleri sırayla oynayın; her biri sonrakilerde gerekecek yeni bir biçim ya da mekaniği öğretir.",
+      "Üst üste çok hata yapmaya başladığınızda ara verin; yorgun parmaklarla ezber bozulur."
+    ],
+    "play_time_minutes": 2,
+    "faq": [
+      {
+        "question": "Geometry Dash ücretli mi?",
+        "answer": "Tam sürüm tek seferlik ücretle satılır. Daha az bölüm içeren ve çevrimiçi bölümlere erişimi kısıtlı olan Geometry Dash Lite ise ücretsizdir."
+      },
+      {
+        "question": "Geometry Dash internetsiz oynanır mı?",
+        "answer": "Evet, resmî bölümler çevrimdışı oynanabilir. Oyuncuların yaptığı bölümleri indirmek ve hesabınızı yedeklemek için internet gerekir."
+      },
+      {
+        "question": "Geometry Dash'te alıştırma modu ne işe yarar?",
+        "answer": "Alıştırma modunda bölüm içine kontrol noktaları bırakabilir, çarptığınızda oradan devam edebilirsiniz. Bölümü öğrenmek içindir; bitirmek normal modda sayılır."
+      },
+      {
+        "question": "Geometry Dash'te Demon bölüm nedir?",
+        "answer": "Demon, oyuncu yapımı bölümlere verilen en yüksek zorluk derecesidir. Bu bölümler çok hassas zamanlama ve uzun ezber gerektirir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Geometry Dash"
+  },
+  {
+    "slug": "hill-climb-racing-2",
+    "name": "Hill Climb Racing 2",
+    "category": "Mobil Oyunlar",
+    "players": "Tek oyunculu + çevrimiçi yarış",
+    "difficulty": "Kolay",
+    "short_description": "Yalnızca gaz ve fren pedalıyla engebeli parkurlarda aracınızı devirmeden sürdüğünüz, fizik tabanlı iki boyutlu yarış oyunu.",
+    "description": "Hill Climb Racing 2, yandan görünen engebeli parkurlarda geçen bir sürüş oyunudur. Ekranda iki pedal vardır: gaz ve fren. Tepeleri tırmanır, rampalardan uçar ve aracı ters çevirmeden ilerlemeye çalışırsınız. Bütün zorluk aracın ağırlığını ve dengesini bu iki pedalla yönetmekten gelir.\n\nİki ana mod bulunur. Kupalarda kısa parkurlarda diğer oyuncuların sürüşlerine karşı yarışır, sıralamanıza göre puan alırsınız. Macera modunda ise yakıtınız bitene ya da kaza yapana kadar olabildiğince uzağa gitmeye çalışırsınız.\n\nKazandığınız parayla araçların motor, lastik, süspansiyon gibi parçalarını yükseltir, yeni araçlar açarsınız. Oyun ücretsizdir; para, sandık ve görünümler uygulama içi satın almayla da alınabilir.",
+    "rules": [
+      "Sağdaki pedal gaz, soldaki pedal frendir; direksiyon yoktur, araç yalnızca ileri ve geri hareket eder.",
+      "Araç havadayken gaza basmak burnunu yukarı, frene basmak burnunu aşağı çevirir; inişi bu şekilde dengelersiniz.",
+      "Araç ters dönüp sürücünün kafası yere çarparsa sürüş biter.",
+      "Kupa modunda birkaç kısa yarıştan oluşan bir seriye girersiniz; her yarıştaki sıranıza göre puan alırsınız ve toplam puan kupadaki derecenizi belirler.",
+      "Kupalarda kazandıkça rütbeniz yükselir; yeni rütbeler yeni parkur, araç ve ödüller açar.",
+      "Macera modunda süre sınırı yoktur ama yakıt azalır; yoldaki yakıt bidonlarını toplayarak devam edersiniz.",
+      "Macerada yakıtınız biterse ya da kaza yaparsanız sürüş sona erer ve gittiğiniz mesafe rekor olarak kaydedilir.",
+      "Takla atmak, havada uzun kalmak gibi hareketler ek para kazandırır.",
+      "Kazandığınız parayla aracın parçalarını yükseltir, sandıklardan çıkan ayar parçalarını takarak aracı parkura göre uyarlarsınız."
+    ],
+    "tips": [
+      "Dik yokuşlarda gazı sonuna kadar basılı tutmayın; ön tekerlek kalkıp araç arkaya devrilir. Gazı kesik kesik verin.",
+      "Rampadan çıkarken havada aracı iniş yüzeyinin eğimine paralel getirin; dört tekerlek birden inerse hız kaybetmezsiniz.",
+      "Yükseltmelerde önce tek bir araca odaklanın; yarım yükseltilmiş birçok araç yerine tam yükseltilmiş bir araç daha çok yarış kazandırır.",
+      "Macera modunda yakıt bidonlarını kaçırmayın ve yokuş aşağı gazdan ayağınızı çekin; yakıt yalnızca gaza bastıkça hızlı tükenir.",
+      "Her araç her parkura uymaz; tırmanışlı haritalarda çekişi yüksek, düz ve hızlı haritalarda hafif araçları seçin."
+    ],
+    "play_time_minutes": 3,
+    "faq": [
+      {
+        "question": "Hill Climb Racing 2 internetsiz oynanır mı?",
+        "answer": "Macera modu çevrimdışı oynanabilir. Kupalar, etkinlikler ve takım özellikleri için internet bağlantısı gerekir."
+      },
+      {
+        "question": "Hill Climb Racing 2'de rakipler gerçek oyuncu mu?",
+        "answer": "Kupalardaki rakipler, diğer oyuncuların aynı parkurdaki kayıtlı sürüşleridir. Yarış eşzamanlı değildir, bu yüzden rakiple çarpışmazsınız."
+      },
+      {
+        "question": "Hill Climb Racing 2 arkadaşla oynanır mı?",
+        "answer": "Evet. Arkadaşlarınıza meydan okuyup onların sürüşüne karşı yarışabilir, bir takıma katılarak takım etkinliklerine girebilirsiniz."
+      },
+      {
+        "question": "Hill Climb Racing 2'de en iyi araç hangisi?",
+        "answer": "Tek bir en iyi araç yoktur; uygun araç parkura göre değişir. Başlangıçta açılan araçlardan birini tam yükseltmek, sürekli araç değiştirmekten daha verimlidir."
+      }
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "store_query": "Hill Climb Racing 2"
+  }
+]

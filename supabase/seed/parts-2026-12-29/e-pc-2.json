@@ -1,0 +1,810 @@
+[
+  {
+    "slug": "garrys-mod",
+    "name": "Garry's Mod",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi",
+    "difficulty": "Kolay",
+    "short_description": "Belirli bir hedefi olmayan, nesneleri çağırıp birbirine bağlayarak istediğinizi kurduğunuz ve topluluk modlarıyla oynanan fizik tabanlı kum havuzu oyunu.",
+    "description": "Garry's Mod, Source oyun motoru üzerine kurulu bir kum havuzudur. Oyunun kendi içinde bir hikâye ya da kazanma koşulu yoktur: bir haritaya girer, menüden nesne, karakter ve araç çağırır, bunları fizik kurallarına göre istediğiniz gibi birleştirirsiniz.\n\nİki temel aletiniz vardır. Fizik silahı nesneleri tutup taşımanızı, döndürmenizi ve havada dondurmanızı sağlar. Alet silahı ise nesneleri kaynaklamak, halatla bağlamak, tekerlek ya da itici takmak gibi işler için kullanılır.\n\nOyunu asıl uzun ömürlü yapan şey topluluk içeriğidir. Sunucularda oynanan saklambaç, hain bulma ve rol yapma gibi oyun modları, kum havuzundan tamamen farklı kurallara sahiptir. Atölye üzerinden harita, model ve eklenti indirerek oyunu dilediğiniz yöne çekebilirsiniz.",
+    "rules": [
+      "Ana menüden tek oyunculu ya da çok oyunculu bir oturum başlatın, bir harita ve oyun modu seçin. Varsayılan mod kum havuzudur.",
+      "Kum havuzunda çağırma menüsünü açın (varsayılan tuş Q) ve listeden nesne, karakter, araç ya da silah seçerek haritaya yerleştirin.",
+      "Fizik silahıyla nesneleri tutup taşıyın, döndürün ve sağ tıkla havada sabitleyin. Sabitlenen nesne siz çözene kadar yerinde kalır.",
+      "Alet silahını seçip menüden bir araç belirleyin: kaynak, halat, aks, tekerlek, itici, düğme gibi araçlarla nesneleri birbirine bağlayıp çalışan düzenekler kurun.",
+      "Kum havuzunda puan, görev ya da bitiş yoktur. Ölürseniz hemen yeniden doğarsınız; kurduklarınız haritada kalır.",
+      "Çok oyunculu sunucularda sunucunun oyun modu geçerlidir. Hain bulma, saklambaç ya da rol yapma gibi modların her birinin kendi kuralları ve kazanma koşulu vardır.",
+      "Atölyeden abone olduğunuz harita, model ve eklentiler oyuna otomatik eklenir. Bir sunucuya bağlanırken o sunucunun kullandığı içerik de indirilir.",
+      "Yaptıklarınızı kayıt ya da kopya olarak saklayabilir, sonraki oturumlarda yeniden çağırabilirsiniz."
+    ],
+    "tips": [
+      "Haritalarda mor siyah kareli yüzeyler ya da kırmızı HATA yazıları görüyorsanız, o harita başka bir Source oyununun dosyalarını istiyordur; ilgili oyunun kurulu olması gerekir.",
+      "Büyük bir yapı kurarken parçaları önce havada sabitleyin, sonra kaynaklayın; serbest nesneleri hizalamak çok daha zordur.",
+      "Çok sayıda eklenti yüklemek açılış süresini uzatır ve çakışmalara yol açabilir. Kullanmadıklarınızın aboneliğini kaldırın.",
+      "Bir oyun modunu ilk kez deneyecekseniz sunucunun kural sayfasını okuyun; özellikle rol yapma sunucularında kural ihlali uzaklaştırmayla sonuçlanabilir.",
+      "Yanlış yerleştirdiğiniz son nesneyi geri alma tuşuyla (varsayılan Z) silebilirsiniz."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "macOS",
+      "Linux"
+    ],
+    "store_query": "Garry's Mod",
+    "faq": [
+      {
+        "question": "Garry's Mod'un amacı nedir?",
+        "answer": "Oyunun kendisinde bir amaç yoktur; nesneleri çağırıp birleştirerek istediğinizi kurarsınız. Hedefli oynamak isterseniz topluluk sunucularındaki oyun modlarına katılabilirsiniz."
+      },
+      {
+        "question": "Garry's Mod oynamak için başka oyun gerekir mi?",
+        "answer": "Oyun tek başına çalışır. Ancak bazı haritalar ve eklentiler başka Source oyunlarının dosyalarını kullanır; bunlar yoksa eksik doku ve model görürsünüz."
+      },
+      {
+        "question": "Garry's Mod tek başına oynanır mı?",
+        "answer": "Evet, kum havuzunu tek oyunculu olarak açabilirsiniz. Yine de oyun modlarının çoğu çok oyunculu sunucular için tasarlanmıştır."
+      },
+      {
+        "question": "Garry's Mod'da en çok hangi modlar oynanır?",
+        "answer": "Hain bulma (Trouble in Terrorist Town), nesne kılığında saklambaç (Prop Hunt), rol yapma (DarkRP) ve Murder yaygın oynanan modlar arasındadır."
+      }
+    ]
+  },
+  {
+    "slug": "ark-survival-evolved",
+    "name": "ARK: Survival Evolved",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi",
+    "difficulty": "Zor",
+    "short_description": "Dinozorlarla dolu bir adada çıplak elle başlayıp kaynak topladığınız, üs kurduğunuz ve yaratıkları evcilleştirdiğiniz açık dünya hayatta kalma oyunu.",
+    "description": "ARK: Survival Evolved'da hiçbir eşyanız olmadan, tarih öncesi yaratıkların yaşadığı bir adanın kıyısında uyanırsınız. Açlık, susuzluk, sıcaklık ve yırtıcılarla baş ederken taş, odun ve lif toplayarak ilk aletlerinizi yaparsınız.\n\nOyunun ayırt edici yanı evcilleştirmedir. Yaratıkları bayıltıp besleyerek ya da bazılarını elden yem vererek kendinize bağlarsınız. Evcil hayvanlar binek, yük taşıyıcı, kaynak toplayıcı ve savaşçı olarak işinizi büyük ölçüde kolaylaştırır.\n\nOyunu tek başınıza, arkadaşlarınızla özel bir sunucuda ya da kalabalık resmi sunucularda oynayabilirsiniz. Oyuncuların birbirine saldırabildiği sunucularla yalnızca çevreye karşı oynanan sunucular ayrıdır. Uzun vadeli hedef, haritadaki eserleri toplayıp patron dövüşlerine çıkmaktır.",
+    "rules": [
+      "Karakterinizi oluşturup haritada bir başlangıç bölgesi seçin. Bölgelerin tehlike düzeyi farklıdır; kolay olarak işaretlenenler yeni başlayanlar içindir.",
+      "Elle ya da aletle taş, odun, saz ve lif toplayın; envanterden kazma, balta, mızrak ve basit bir barınak üretin.",
+      "Kaynak toplamak, üretmek ve avlanmak deneyim kazandırır. Seviye atladıkça bir özelliğinizi yükseltir ve kazandığınız puanlarla yeni üretim tariflerini (engram) açarsınız.",
+      "Açlık, su, dayanıklılık ve vücut ısınızı izleyin. Yemek pişirin, su kabı taşıyın, hava koşuluna uygun giyinin.",
+      "Bir yaratığı evcilleştirmek için çoğu türde onu bayıltıcı silahlarla bayıltmanız, ardından envanterine sevdiği yiyeceği koyup uyanmadan evcilleşmesini beklemeniz gerekir. Bazı türler bayıltılmadan, elden beslenerek evcilleşir.",
+      "Evcil yaratıklara eyer takıp binebilir, yük taşıtabilir, kaynak toplatabilir ve üssünüzü korutabilirsiniz. Aynı türün dişi ve erkeğini çiftleştirerek yavru yetiştirebilirsiniz.",
+      "Ölürseniz yatağınızda ya da rastgele bir noktada yeniden doğarsınız. Üzerinizdeki eşyalar öldüğünüz yerde bir süre kalır; zamanında dönmezseniz kaybolur.",
+      "Başka oyuncularla kabile kurarak yapıları ve evcil hayvanları ortak kullanabilirsiniz.",
+      "Mağaralardan eserleri toplayıp dikilitaşlarda patronları çağırırsınız; patronları yenmek oyunun son aşamasına giden yolu açar."
+    ],
+    "tips": [
+      "İlk işiniz bir yatak yapmak olsun; ölünce eşyalarınıza yakın bir yerde doğmak büyük zaman kazandırır.",
+      "Erken dönemde otçul ve yük taşıyabilen bir yaratık evcilleştirmek kaynak toplamayı belirgin biçimde hızlandırır.",
+      "Bayılttığınız yaratığın bilinç değerini izleyin ve gerektiğinde uyuşturucu meyve ya da narkotik verin; yoksa evcilleşme bitmeden uyanır.",
+      "Tek oyunculu ya da özel sunucuda evcilleştirme ve toplama hızlarını ayarlardan yükseltebilirsiniz; varsayılan hızlar oldukça yavaştır.",
+      "Oyuncuya karşı sunucularda üssünüzü göz önünde olmayan bir yere kurun ve değerli eşyaları tek bir sandıkta toplamayın."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "store_query": "ARK: Survival Evolved",
+    "faq": [
+      {
+        "question": "ARK: Survival Evolved tek başına oynanır mı?",
+        "answer": "Evet, tek oyunculu modda çevrimdışı oynayabilirsiniz. Bu modda hızları ve zorluk ayarlarını kendinize göre değiştirebilirsiniz."
+      },
+      {
+        "question": "ARK'ta dinozor nasıl evcilleştirilir?",
+        "answer": "Çoğu yaratığı önce bayıltır, sonra envanterine sevdiği yiyeceği koyup evcilleşme çubuğunun dolmasını beklersiniz. Bazı türler ise bayıltılmadan elden beslenir."
+      },
+      {
+        "question": "ARK'ta ölünce eşyalar gider mi?",
+        "answer": "Eşyalarınız öldüğünüz yerde bir süre durur. Süre dolmadan cesedinize ya da çantanıza ulaşırsanız geri alırsınız."
+      },
+      {
+        "question": "PvE ve PvP sunucu farkı nedir?",
+        "answer": "PvE sunucularda oyuncular birbirine ve yapılarına zarar veremez, tehlike yalnızca çevredir. PvP sunucularda diğer kabileler size saldırabilir ve üssünüzü yağmalayabilir."
+      }
+    ]
+  },
+  {
+    "slug": "dayz",
+    "name": "DayZ",
+    "category": "PC Oyunları",
+    "players": "Çevrimiçi çok oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Salgın sonrası bir ülkede açlık, hastalık, enfekteler ve diğer oyunculara karşı tek canla hayatta kalmaya çalıştığınız çevrimiçi açık dünya oyunu.",
+    "description": "DayZ, görev ya da hikâye sunmayan sert bir hayatta kalma oyunudur. Geniş bir haritanın kıyısında neredeyse eşyasız başlarsınız; tek hedefiniz olabildiğince uzun yaşamaktır.\n\nKarakterinizin açlığını, susuzluğunu, vücut ısısını, kan değerini ve sağlığını takip etmeniz gerekir. Kirli su içmek, çiğ et yemek ya da açık yarayı sarmamak hastalığa yol açar. Yerleşim yerlerinde enfekteler dolaşır, ama çoğu zaman asıl tehlike diğer oyunculardır.\n\nKarşılaştığınız biri size yardım da edebilir, eşyalarınız için sizi öldürebilir de; bunu belirleyen bir kural yoktur. Ölüm kalıcıdır: karakteriniz ve taşıdığınız her şey gider, kıyıda yeni bir karakterle baştan başlarsınız. Oyunun gerilimi bu kayıp riskinden gelir.",
+    "rules": [
+      "Bir sunucu seçip bağlanın. Karakteriniz haritanın kıyı bölgesinde, üzerinde yalnızca temel birkaç eşyayla doğar.",
+      "Evleri, ahırları ve diğer binaları arayarak yiyecek, su, giysi, çanta ve alet toplayın. Eşyalar sunucu genelinde rastgele dağılır ve zamanla yenilenir.",
+      "Ekrandaki göstergelerden açlık, susuzluk, sıcaklık, kan ve sağlık durumunuzu izleyin. Bu değerlerden biri uzun süre düşük kalırsa karakteriniz zayıflar ve ölür.",
+      "Yaralandığınızda kanamayı sargıyla durdurun. Kirli su, bozuk yiyecek ve kirli sargı hastalık yapar; suyu arıtın, eti pişirin.",
+      "Enfekteler sesinizi duyunca ya da sizi görünce saldırır. Eğilerek yürümek ve ateş etmemek dikkat çekmenizi azaltır.",
+      "Diğer oyuncularla konuşabilir, takas yapabilir, ekip kurabilir ya da çatışabilirsiniz. Oyun dostu düşmandan ayıran bir işaret göstermez.",
+      "İç bölgelerdeki askeri alanlarda daha iyi silah ve donanım çıkar, ancak buralarda silahlı oyuncularla karşılaşma olasılığı da yüksektir.",
+      "Ölürseniz karakteriniz kalıcı olarak gider. Yeni bir karakterle kıyıda yeniden doğarsınız; eski cesedinizdeki eşyalar bir süre yerinde kalır.",
+      "Çıkış yaptığınızda karakteriniz kaydedilir ve aynı sunucuya ya da aynı karakter havuzunu paylaşan sunuculara döndüğünüzde kaldığınız yerden devam edersiniz."
+    ],
+    "tips": [
+      "İlk hedefiniz silah değil, su kaynağı, yiyecek ve bıçak olsun. Bıçakla balık ve av eti hazırlayabilir, ateş için malzeme kesebilirsiniz.",
+      "Köy çeşmelerinden çıkan su güvenlidir; dere ve göl suyunu arıtmadan içmeyin.",
+      "Açık arazide koşmak yerine ağaç hattını izleyin ve bir binaya girmeden önce çevresini bir süre gözleyin.",
+      "Ateş etmek çevredeki hem enfekteleri hem oyuncuları üzerinize çeker; enfekteleri mümkünse yakın dövüş silahıyla halledin.",
+      "Çıkış yapmadan önce kapalı ve gözden uzak bir yere geçin; karakteriniz çıkıştan sonra kısa bir süre dünyada kalır.",
+      "Eşyalarınıza fazla bağlanmayın. Oyunu öğrenmenin yolu birkaç karakteri kaybetmekten geçer."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "store_query": "DayZ",
+    "faq": [
+      {
+        "question": "DayZ'nin amacı nedir?",
+        "answer": "Oyunun belirlenmiş bir sonu ya da görevi yoktur. Amaç hayatta kalmak, donanım toplamak ve diğer oyuncularla yaşadığınız karşılaşmalardan sağ çıkmaktır."
+      },
+      {
+        "question": "DayZ'de ölünce ne olur?",
+        "answer": "Karakteriniz ve üzerindeki her şey kalıcı olarak kaybedilir. Kıyıda yeni bir karakterle başlarsınız; eski cesedinize zamanında ulaşırsanız eşyaları geri alabilirsiniz."
+      },
+      {
+        "question": "DayZ tek başına oynanır mı?",
+        "answer": "Oyun çevrimiçi sunucularda oynanır, ama bir ekibe katılmadan tek başınıza da hayatta kalabilirsiniz. Az kişili sunucular öğrenmek için daha rahattır."
+      },
+      {
+        "question": "DayZ'de arkadaşımı nasıl bulurum?",
+        "answer": "Doğuş noktası rastgele seçilir ve oyun içi harita varsayılan olarak yanınızda gelmez. Yol tabelalarındaki yer adlarına bakıp ortak bir buluşma noktası belirlemeniz gerekir."
+      }
+    ]
+  },
+  {
+    "slug": "rainbow-six-siege",
+    "name": "Tom Clancy's Rainbow Six Siege",
+    "category": "PC Oyunları",
+    "players": "5v5 çevrimiçi",
+    "difficulty": "Zor",
+    "short_description": "Saldıran ve savunan beşer kişilik takımların yıkılabilir duvarlı kapalı haritalarda raunt raunt karşılaştığı taktik nişancı oyunu.",
+    "description": "Rainbow Six Siege, hızlı reflekslerden çok bilgi toplamaya ve plana dayanan bir takım nişancısıdır. Her maçta bir takım binayı savunur, diğeri içeri girip hedefi ele geçirmeye çalışır; rauntlar ilerledikçe taraflar değişir.\n\nOyuncular operatör adı verilen karakterlerden birini seçer. Her operatörün kendine özgü bir aleti vardır: duvar delen patlayıcılar, tuzaklar, kameralar, kalkanlar gibi. Takımın seçtiği operatörlerin birbirini tamamlaması sonucu doğrudan etkiler.\n\nHaritalardaki pek çok duvar, zemin ve tavan yıkılabilir. Bu sayede savunma kendi açılarını açar, saldırı ise beklenmedik yerlerden girer. Rauntta ölen oyuncu yeniden doğmaz; bu yüzden her hamle dikkatle yapılır ve ses, kamera görüntüsü gibi bilgiler büyük değer taşır.",
+    "rules": [
+      "Maçlar beşe beş oynanır ve rauntlardan oluşur. Bir takım saldırır, diğeri savunur; belirli sayıda raunttan sonra taraflar yer değiştirir.",
+      "Her raundun başında bir operatör seçersiniz. Saldırı ve savunma operatörleri ayrıdır ve aynı operatörü bir takımda yalnızca bir kişi alabilir.",
+      "Hazırlık evresinde savunanlar duvarları güçlendirir, barikat ve tuzak kurar. Saldıranlar ise küçük tekerlekli dronlarla binayı tarayıp hedefin yerini ve savunmanın düzenini öğrenir.",
+      "Aksiyon evresinde saldıranlar binaya girer. Kapı ve pencerelerdeki barikatları kırabilir, yıkılabilir duvarları ve zeminleri patlayıcıyla açabilirsiniz.",
+      "En yaygın modda saldıranlar iki bomba noktasından birine çözücü cihazı yerleştirip süre dolana kadar korumaya çalışır. Savunanlar cihazı yerleştirilmeden engellemeye ya da yerleştirildiyse etkisiz hale getirmeye uğraşır.",
+      "Bir takımın tüm oyuncuları elenirse raunt karşı tarafa gider. Süre dolduğunda hedef tamamlanmamışsa raundu savunanlar kazanır.",
+      "Raunt içinde yeniden doğma yoktur. Ölen oyuncu kameralar ve dronlar üzerinden takımına bilgi vermeye devam edebilir.",
+      "Belirlenen raunt sayısına önce ulaşan takım maçı kazanır. Dereceli maçlarda sonuca göre sıralama puanınız artar ya da azalır."
+    ],
+    "tips": [
+      "Hazırlık evresinde dronunuzu harcamayın; hedefi bulduktan sonra güvenli bir köşeye saklayın ki aksiyon evresinde girmeden önce tekrar bakabilesiniz.",
+      "Koşmak ve barikat kırmak yüksek ses çıkarır. Kulaklıkla oynayın ve rakibin adım sesinden hangi katta olduğunu çıkarmaya çalışın.",
+      "Savunmada hedef odasının iki noktası arasındaki duvarı açmak, takımın dönüş yapmasını kolaylaştırır.",
+      "Önce haritaları öğrenin. Oda adlarını bilmek takımınıza \"mutfakta\", \"merdivende\" gibi kısa ve net bilgi vermenizi sağlar.",
+      "Güçlendirilmiş duvarı yalnızca belirli operatörler delebilir. Takımınızda böyle bir operatör yoksa plan baştan zora girer.",
+      "Yeni başlarken aleti basit olan operatörleri seçin; karmaşık aletler harita bilgisi gerektirir."
+    ],
+    "play_time_minutes": 30,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "store_query": "Tom Clancy's Rainbow Six Siege",
+    "faq": [
+      {
+        "question": "Rainbow Six Siege tek başına oynanır mı?",
+        "answer": "Oyun çevrimiçi takım maçları üzerine kuruludur. Tek başınıza sıraya girip rastgele takım arkadaşlarıyla eşleşebilirsiniz, ancak hikâye modu yoktur."
+      },
+      {
+        "question": "Rainbow Six Siege'de ölünce yeniden doğulur mu?",
+        "answer": "Standart modlarda hayır. Raunt bitene kadar izleyici olursunuz ve kameralarla takımınıza bilgi verebilirsiniz."
+      },
+      {
+        "question": "Operatör nedir?",
+        "answer": "Operatörler, her birinin kendine özgü bir aleti ve silah seçeneği olan oynanabilir karakterlerdir. Saldırı ve savunma için ayrı operatör havuzları vardır."
+      },
+      {
+        "question": "Rainbow Six Siege yeni başlayanlar için zor mu?",
+        "answer": "Öğrenme eğrisi diktir, çünkü harita bilgisi ve operatör aletleri sonucu çok etkiler. Dereceli maçlara geçmeden önce dereceli olmayan modlarda haritaları öğrenmek işinizi kolaylaştırır."
+      }
+    ]
+  },
+  {
+    "slug": "war-thunder",
+    "name": "War Thunder",
+    "category": "PC Oyunları",
+    "players": "Çevrimiçi takım savaşları",
+    "difficulty": "Zor",
+    "short_description": "Farklı dönemlere ait uçak, tank ve gemileri kullanarak takım halinde savaştığınız, araç araştırma ağacıyla ilerleyen çevrimiçi savaş oyunu.",
+    "description": "War Thunder, hava, kara ve deniz araçlarını tek oyunda buluşturan bir araç savaşı oyunudur. Bir ülke seçer, o ülkenin araç ağacında erken dönem araçlardan başlayıp savaşlardan kazandığınız puanlarla daha yeni araçları araştırırsınız.\n\nOyunda can çubuğu yoktur. Hasar, aracın içindeki parçalara ve mürettebata göre hesaplanır: mermi motoru vurursa araç durur, cephaneliği vurursa patlar, nişancıyı vurursa ateş edemezsiniz. Bu yüzden rakip aracın zayıf noktalarını bilmek önemlidir.\n\nSavaşlar üç gerçekçilik düzeyinde oynanır. Atari modu en bağışlayıcı olanıdır ve nişan yardımı sunar. Gerçekçi modda yardımlar azalır, uçuş ve hasar modeli sertleşir. Simülatör modu ise kokpit ya da nişangâh görüşüyle oynanır.",
+    "rules": [
+      "Bir ülke ve araç türü (uçak, kara aracı, gemi) seçin. Her ülkenin araç ağacı kademelere ayrılır ve en alttan başlar.",
+      "Savaşa girmeden önce mürettebat yuvalarınıza araç yerleştirerek bir dizilim kurun. Savaşta kullanabileceğiniz araçlar bu dizilimdekilerdir.",
+      "Oynamak istediğiniz modu seçin: Atari, Gerçekçi ya da Simülatör. Eşleştirme, dizilimdeki araçların savaş derecesine göre benzer güçte rakipler bulur.",
+      "Savaşlarda amaç haritaya göre değişir: bölgeleri ele geçirip tutmak, yer hedeflerini yok etmek ya da rakip takımın biletlerini sıfırlamak gibi.",
+      "Araçlar parça parça hasar alır. Motor, palet, top, yakıt tankı ve mürettebat ayrı ayrı vurulabilir; mürettebatın büyük kısmı etkisiz kalırsa ya da cephane patlarsa araç yok olur.",
+      "Atari modunda aracınız yok olunca dizilimdeki başka bir araçla geri dönebilirsiniz. Gerçekçi modda geri dönüş hakkı sınırlıdır; hava savaşlarında genellikle tek aracınız olur.",
+      "Savaş sonunda araştırma puanı ve oyun parası kazanırsınız. Araştırma puanı seçtiğiniz bir sonraki aracı ve parça geliştirmelerini açar, oyun parasıyla aracı satın alır ve onarırsınız.",
+      "Bir kademede yeterli sayıda araç açtığınızda sonraki kademe erişilebilir hale gelir."
+    ],
+    "tips": [
+      "Tanklarda rakibe gövdenizi hafif açılı gösterin; açılı zırh mermiyi sektirme olasılığını artırır.",
+      "Hangar içindeki zırh ve hasar inceleme ekranından rakip araçların cephane ve mürettebat yerleşimine bakın, nereye nişan alacağınızı öğrenin.",
+      "Uçakla dönüş kavgasına girmeden önce irtifa kazanın. Yükseklik hıza çevrilebilen bir avantajdır.",
+      "Tek bir aracı ilerletmek yerine benzer savaş derecesinde birkaç araçlık bir dizilim kurun; tek araçla yüksek dereceli maça girmek erken elenmenize yol açar.",
+      "Oyunu öğrenmek için önce bir ülkeye ve bir araç türüne odaklanın; aynı anda birçok ağaca dağılmak ilerlemeyi yavaşlatır."
+    ],
+    "play_time_minutes": 15,
+    "platforms": [
+      "PC (Windows)",
+      "macOS",
+      "Linux",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "store_query": "War Thunder",
+    "faq": [
+      {
+        "question": "War Thunder'da Atari ve Gerçekçi mod farkı nedir?",
+        "answer": "Atari modunda nişan yardımı, daha kolay kontroller ve birden fazla araçla geri dönüş vardır. Gerçekçi modda bu yardımlar azalır, araçlar gerçeğe daha yakın davranır ve hatalar daha pahalıya patlar."
+      },
+      {
+        "question": "War Thunder'da savaş derecesi nedir?",
+        "answer": "Her aracın gücünü gösteren bir sayıdır. Eşleştirme sistemi diziliminizdeki araçlara bakarak sizi yakın dereceli rakiplerle aynı maça koyar."
+      },
+      {
+        "question": "War Thunder'a hangi ülkeyle başlanmalı?",
+        "answer": "Kesin bir doğru yoktur; ülkelerin araçları farklı oyun tarzlarına yatkındır. İlk kademelerde birkaç ülkeyi deneyip size uyanı seçmeniz en sağlıklı yoldur."
+      },
+      {
+        "question": "War Thunder'da araçların can çubuğu var mı?",
+        "answer": "Hayır. Hasar, vurulan parçaya ve mürettebata göre hesaplanır; doğru noktaya isabet eden tek bir mermi aracı yok edebilir."
+      }
+    ]
+  },
+  {
+    "slug": "subnautica",
+    "name": "Subnautica",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Okyanusla kaplı yabancı bir gezegene düştükten sonra su altında kaynak toplayıp üs ve araç kurarak kurtulmaya çalıştığınız keşif ve hayatta kalma oyunu.",
+    "description": "Subnautica'da uzay geminiz neredeyse tamamı okyanus olan bir gezegene düşer ve siz bir kurtarma kapsülünde yalnız kalırsınız. Oyun size yapılacaklar listesi vermez; telsizden gelen mesajları ve bulduğunuz kayıtları izleyerek gezegende neler olduğunu kendiniz çözersiniz.\n\nİlerleme derinlikle ölçülür. Başta yalnızca sığ sulara dalabilirsiniz, çünkü oksijeniniz kısıtlıdır. Enkazlardaki parçaları tarayarak yeni tarifler öğrenir, daha büyük oksijen tüpleri, denizaltılar ve su altı üsleri kurarsınız. Her yeni araç bir önceki sınırın ötesine geçmenizi sağlar.\n\nOyunda klasik anlamda silah yok denecek kadar azdır. Derinlerdeki büyük yaratıklarla savaşmak yerine onlardan kaçınmayı öğrenirsiniz; gerilimin kaynağı da budur. Hikâyeyi bitirmek yaklaşık 25-30 saat sürer.",
+    "rules": [
+      "Yeni oyun başlatırken bir mod seçin: Hayatta Kalma (açlık ve susuzluk açık), Özgür (açlık ve susuzluk kapalı), Zorlu (tek can) ya da Yaratıcı (tehlike ve maliyet yok).",
+      "Kurtarma kapsülünden çıkıp çevredeki sığ sularda titanyum, bakır, kuvars gibi hammaddeleri toplayın ve kapsüldeki üreticide temel aletleri yapın.",
+      "Dalarken oksijen göstergesini izleyin; bitmeden yüzeye ya da hava bulunan bir yere dönmeniz gerekir. Hayatta Kalma modunda ayrıca balık pişirip su üreterek açlık ve susuzluğu karşılarsınız.",
+      "Tarayıcıyla enkazlardaki parçaları tarayın. Bir aracın ya da üs modülünün yeterli parçasını taradığınızda tarifi açılır.",
+      "Yapı aletiyle deniz tabanına üs kurun. Üs, enerji kaynağına bağlandığında oksijen sağlar; içine üretici, depolama ve araç geliştirme istasyonları yerleştirirsiniz.",
+      "Küçük denizaltı, büyük denizaltı ve zırhlı dalış giysisi gibi araçları sırayla üretip derinlik modülleriyle geliştirin; daha derin bölgeler ancak bunlarla ulaşılabilir hale gelir.",
+      "Telsiz mesajlarındaki konumlara gidip kayıtları okuyarak hikâyeyi ilerletin. Hikâye sizi adım adım gezegenin en derin bölgelerine yönlendirir.",
+      "Ölürseniz son girdiğiniz kapsülde ya da üste yeniden doğarsınız ve oradan çıktıktan sonra topladığınız eşyaların bir kısmını kaybedersiniz. Zorlu modda ölüm kaydı siler.",
+      "Oyun otomatik kaydetmez; duraklatma menüsünden elle kaydetmeniz gerekir."
+    ],
+    "tips": [
+      "Erken dönemde tarayıcı, yüzgeç ve ikinci oksijen tüpünü yapın; keşif menziliniz hemen artar.",
+      "Bulduğunuz her yeni yere bir işaret şamandırası bırakın. Su altında yön bulmak zordur ve harita yoktur.",
+      "Büyük yaratıkların sesini duyduğunuzda durup yönünü kestirin; çoğu belirli bölgelerde dolaşır ve o bölgelerin kenarından geçmek genellikle güvenlidir.",
+      "Sık sık elle kaydedin, özellikle uzun bir derin dalıştan önce ve sonra.",
+      "Üssünüzü birkaç farklı ortamın kesiştiği bir noktaya kurmak hammadde için gidip gelmeyi kısaltır.",
+      "Sığ sudaki bazı balıklar doğrudan su ve yiyecek kaynağıdır; tuz ile pişirilen yiyecek bozulmadığı için uzun yolculuklara uygundur."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "macOS",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S",
+      "Nintendo Switch"
+    ],
+    "store_query": "Subnautica",
+    "faq": [
+      {
+        "question": "Subnautica çok oyunculu mu?",
+        "answer": "Hayır, Subnautica yalnızca tek oyunculudur. Oyunun resmi bir eşli modu yoktur."
+      },
+      {
+        "question": "Subnautica'nın sonu var mı?",
+        "answer": "Evet. Hikâyeyi takip edip gereken aracı inşa ettiğinizde oyun bir sonla biter. İsterseniz hikâyeyi bırakıp serbestçe keşfe de devam edebilirsiniz."
+      },
+      {
+        "question": "Subnautica korku oyunu mu?",
+        "answer": "Resmi türü hayatta kalma ve keşiftir, ancak karanlık derinlikler ve büyük yaratıklar yüzünden gerilimi yüksektir. Derin sudan çekinen oyuncular için zorlayıcı olabilir."
+      },
+      {
+        "question": "Subnautica'da hangi modla başlamalı?",
+        "answer": "İlk oyun için Hayatta Kalma modu oyunun tasarlandığı deneyimi verir. Açlık ve susuzlukla uğraşmak istemiyorsanız Özgür modu seçebilirsiniz."
+      }
+    ]
+  },
+  {
+    "slug": "raft",
+    "name": "Raft",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Kolay",
+    "short_description": "Uçsuz bucaksız bir okyanusta küçük bir salla başlayıp kancayla enkaz toplayarak salınızı büyüttüğünüz, tek başına ya da eşli oynanan hayatta kalma oyunu.",
+    "description": "Raft'ta birkaç tahtadan oluşan bir salın üzerinde, elinizde plastik bir kancayla denizin ortasında başlarsınız. Akıntı çevrenizden tahta, plastik, palmiye yaprağı ve fıçı sürükler; bunları kancayla çekip salınızı genişletir, alet ve eşya üretirsiniz.\n\nSal zamanla yüzen bir eve dönüşür: su arıtıcı, ızgara, ekim sandıkları, yelken, depolar ve katlar eklersiniz. Bu sırada bir köpekbalığı salın çevresinde dolaşır ve ara ara kenar parçalarını ısırıp koparır.\n\nOyunun bir de hikâyesi vardır. Alıcı ve anten kurduğunuzda radyo sinyalleri sizi büyük adalara ve terk edilmiş yapılara yönlendirir. Buralarda bulduğunuz notlar ve planlar hem dünyanın başına geleni anlatır hem de motor, dümen gibi yeni parçaların yolunu açar.",
+    "rules": [
+      "Yeni dünya kurarken bir zorluk seçin. Zorluk, açlık ve susuzluğun hızını, düşmanların gücünü ve ölünce neler kaybedeceğinizi belirler.",
+      "Kancayı fırlatıp suda yüzen tahta, plastik, yaprak ve fıçıları salınıza çekin. Fıçılar birden fazla malzeme ve bazen yiyecek içerir.",
+      "Yapı çekiciyle salınıza yeni zemin parçaları ekleyin. İlk üretmeniz gerekenler su arıtıcı, bardak, ızgara ve olta olur; açlık ve susuzluk sürekli azalır.",
+      "Köpekbalığı salın kenar parçalarına saldırır. Mızrakla vurarak uzaklaştırabilir ya da kenarları sonradan güçlendirebilirsiniz; suya girdiğinizde size de saldırır.",
+      "Araştırma masasına yeni bulduğunuz malzemeleri koyarak tarif açın. Tarifler daha iyi aletlere, toplama ağlarına, yelkene ve ekim sandıklarına uzanır.",
+      "Küçük adalara rastladığınızda çapa atıp durun; adalardan meyve, tohum ve çiçek, çevrelerindeki sığ sulardan kum, kil, maden ve deniz yosunu toplayın.",
+      "Alıcı ve üç anten kurup sinyal kodlarını izleyerek hikâye bölgelerine gidin. Her bölge bir sonrakinin kodunu ve yeni planlar verir.",
+      "Eşli oyunda yere düşen oyuncuyu arkadaşı yatağa taşıyarak ayağa kaldırabilir. Tek başınayken ölünce yeniden doğarsınız, ancak zorluğa göre eşyalarınızın bir kısmını ya da tamamını kaybedersiniz."
+    ],
+    "tips": [
+      "Toplama ağlarını salın akıntıya bakan ön tarafına dizin; kanca atmadan malzeme birikmeye başlar.",
+      "Salınız sürüklenirken suya atlamayın; sal sizden hızlı uzaklaşabilir. Adaya çıkmadan önce mutlaka çapa atın.",
+      "Köpekbalığının eti iyi bir yiyecektir ve öldürdüğünüzde bir süre ortalıkta olmaz; su altında malzeme toplamak için bu aralığı kullanın.",
+      "Patates ve pancar gibi sebzeleri yemek yerine birkaçını ekin; ekim sandıkları yiyecek sorununu kalıcı olarak hafifletir.",
+      "Martılar ekinlerinizi yer. Ekim sandıklarının yanına korkuluk koyun ya da üstlerini kapatın.",
+      "Salın altındaki temel parçalarını güçlendirdiğinizde köpekbalığı o parçaları koparamaz."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "store_query": "Raft",
+    "faq": [
+      {
+        "question": "Raft tek başına oynanır mı?",
+        "answer": "Evet, oyun tek oyunculu olarak baştan sona oynanabilir. Eşli oyunda işler bölüşüldüğü için ilerleme daha hızlıdır."
+      },
+      {
+        "question": "Raft'ın sonu var mı?",
+        "answer": "Evet. Radyo sinyallerini izleyerek gittiğiniz hikâye bölgeleri bir sona ulaşır. Hikâye bittikten sonra da salınızı geliştirmeye devam edebilirsiniz."
+      },
+      {
+        "question": "Raft'ta köpekbalığından nasıl kurtulunur?",
+        "answer": "Mızrakla yeterince vurursanız ölür, ancak bir süre sonra yenisi gelir. Zorluk ayarlarında köpekbalığının saldırmadığı bir seçenek de bulunur."
+      },
+      {
+        "question": "Raft'ta sal nasıl yönlendirilir?",
+        "answer": "Başta sal akıntıyla sürüklenir. Yelken rüzgâr yönünde hız ve sınırlı yön verir; tam kontrol için ilerleyen bölümlerde açılan dümen ve motoru kurmanız gerekir."
+      }
+    ]
+  },
+  {
+    "slug": "dont-starve-together",
+    "name": "Don't Starve Together",
+    "category": "PC Oyunları",
+    "players": "1-6 kişi çevrimiçi",
+    "difficulty": "Zor",
+    "short_description": "El çizimi karanlık bir dünyada açlık, akıl sağlığı, mevsimler ve canavarlarla boğuşarak arkadaşlarınızla birlikte hayatta kalmaya çalıştığınız eşli oyun.",
+    "description": "Don't Starve Together, tek kişilik Don't Starve'ın çok oyunculu sürümüdür. Rastgele üretilen bir dünyaya düşersiniz ve oyun size neredeyse hiçbir şey açıklamaz: neyin yenebildiğini, neyin tehlikeli olduğunu deneyerek öğrenirsiniz.\n\nÜç temel değeri dengelemeniz gerekir: sağlık, açlık ve akıl sağlığı. Akıl sağlığı düştükçe ekran bozulur ve gölge yaratıklar gerçek bir tehdide dönüşür. Gece tamamen karanlıktır ve ışıksız kalmak ölümcüldür.\n\nHer karakterin kendine özgü bir üstünlüğü ve zaafı vardır. Dünya mevsimlerle değişir: kış dondurur, yaz yakar, ilkbaharda yağmur ıslatır. Her mevsim farklı bir hazırlık ister ve mevsimlere özgü dev yaratıklar üssünüze kadar gelebilir. Ekip halinde iş bölümü yapmak hayatta kalmayı kolaylaştırır.",
+    "rules": [
+      "Bir dünya kurun ya da var olan bir sunucuya katılın ve bir karakter seçin. Karakterlerin başlangıç eşyaları, güçlü ve zayıf yanları birbirinden farklıdır.",
+      "Gündüz dal, ot, çakmaktaşı ve yiyecek toplayın; balta ve kazma yapıp odun ve taş çıkarın.",
+      "Hava kararmadan önce bir ateş yakın ya da meşale hazırlayın. Tam karanlıkta kalan oyuncu görünmeyen bir yaratığın saldırısına uğrar.",
+      "Sağlık, açlık ve akıl sağlığı göstergelerini izleyin. Açlık sıfıra inerse sağlığınız erimeye başlar; akıl sağlığı çok düşerse gölge yaratıklar size saldırır.",
+      "Bilim makinesi ve sonraki araştırma istasyonlarının yanında durarak yeni tarifleri deneyin; bir eşyayı bir kez ürettiğinizde tarifi kalıcı olarak öğrenirsiniz.",
+      "Kalıcı bir üs kurun: ateş çukuru, sandıklar, güveç kabı, kurutma askıları ve tarla ya da tuzaklarla düzenli yiyecek kaynağı oluşturun.",
+      "Mevsimlere hazırlanın. Kışın ısıtan giysi ve ısı taşı, yazın serinletici önlemler ve yangına karşı tedbir, yağmurda ıslanmayı önleyen eşyalar gerekir.",
+      "Ölen oyuncu hayalete dönüşür. Dünyadaki dokunma taşlarıyla, arkadaşlarının ürettiği kalp eşyasıyla ya da canlandırıcı muskayla geri dönebilir.",
+      "Dünya kuralları sunucu ayarına bağlıdır: bazı ayarlarda herkes hayalet olursa dünya sıfırlanır, bazılarında başlangıç kapısından dilediğiniz kadar dirilebilirsiniz."
+    ],
+    "tips": [
+      "İlk günlerde bir yere yerleşmeden haritayı gezin; üssü bizon sürüsü, domuz köyü ve kayalık gibi kaynaklara yakın bir noktaya kurmak ilerisi için çok şey değiştirir.",
+      "Güveç kabı yiyeceği çiğ halinden çok daha doyurucu yapar. Köfte gibi basit tarifler erken dönemde açlık sorununu büyük ölçüde çözer.",
+      "Kış gelmeden önce ısı taşı, kışlık şapka ve bol yiyecek stoğu hazırlayın; kışın bitkiler büyümez.",
+      "Akıl sağlığını çiçek toplayarak, pişmiş yeşil mantar yiyerek ya da uyuyarak yükseltebilirsiniz.",
+      "Ekipte iş bölümü yapın: biri yiyecek, biri kaynak, biri keşif ile ilgilenirse dünya çok daha hızlı açılır.",
+      "Tanımadığınız büyük bir yaratığa saldırmadan önce hareketlerini izleyin; çoğu düşmanın saldırısı arasında vurup çekilebileceğiniz bir boşluk vardır."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "macOS",
+      "Linux",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "store_query": "Don't Starve Together",
+    "faq": [
+      {
+        "question": "Don't Starve Together tek başına oynanır mı?",
+        "answer": "Evet, kendi dünyanızı kurup tek başınıza oynayabilirsiniz. Ancak oyun eşli oynanış düşünülerek dengelenmiştir ve bazı patronlar tek kişiyle hayli zordur."
+      },
+      {
+        "question": "Don't Starve ile Don't Starve Together farkı nedir?",
+        "answer": "Don't Starve tek oyunculudur. Don't Starve Together çok oyunculu ayrı bir oyundur; kendi içerik güncellemeleri, ek patronları ve hayalet olarak dirilme sistemi vardır."
+      },
+      {
+        "question": "Don't Starve Together'da ölünce ne olur?",
+        "answer": "Hayalete dönüşürsünüz ve dünyada dolaşabilirsiniz. Dirilmenin birkaç yolu vardır; hangilerinin açık olduğu sunucu ayarına bağlıdır."
+      },
+      {
+        "question": "Don't Starve Together kaç kişiyle oynanır?",
+        "answer": "Varsayılan sunucu ayarı altı kişiye kadar izin verir. Sunucu sahibi bu sayıyı ayarlardan değiştirebilir."
+      }
+    ]
+  },
+  {
+    "slug": "project-zomboid",
+    "name": "Project Zomboid",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Zor",
+    "short_description": "Zombi salgınının ortasında sıradan bir insanı yönettiğiniz, kurtuluşun olmadığı ve amacın olabildiğince uzun yaşamak olduğu izometrik hayatta kalma oyunu.",
+    "description": "Project Zomboid, zombi salgınını bir aksiyon oyunu gibi değil, bir hayatta kalma simülasyonu gibi ele alır. Oyun daha açılışta sonucu söyler: karakteriniz ölecektir. Soru, o güne kadar ne kadar dayanacağınızdır.\n\nKarakteriniz acıkır, susar, yorulur, paniğe kapılır, sıkılır ve hastalanır. Bir süre sonra şebeke suyu ve elektrik kesilir; yağmur suyu toplamanız, jeneratör çalıştırmanız, yiyecek yetiştirmeniz gerekir. Ses çok önemlidir: silah sesi, kırılan cam ya da çalan bir alarm geniş bir alandaki zombileri üzerinize çeker.\n\nVarsayılan ayarlarda zombi ısırığı her zaman ölümcüldür. Tek bir dikkatsizlik haftalarca süren bir oyunu bitirebilir. Kum havuzu ayarlarıyla zombi sayısından enfeksiyon kurallarına kadar neredeyse her şeyi değiştirebilirsiniz.",
+    "rules": [
+      "Bir oyun modu ve başlangıç kasabası seçin. Hazır zorluk ayarlarından birini kullanabilir ya da kum havuzunda her kuralı tek tek belirleyebilirsiniz.",
+      "Karakterinize bir meslek ve özellikler verin. Olumlu özellikler puan harcar, olumsuz özellikler puan kazandırır; toplamın dengede olması gerekir.",
+      "Oyuna rastgele bir evde başlarsınız. Çevredeki evleri arayarak yiyecek, su, silah, alet ve ilaç toplayın.",
+      "Zombiler görerek ve duyarak sizi bulur. Eğilerek yürümek, perdeleri kapatmak ve gürültüden kaçınmak dikkat çekmenizi azaltır.",
+      "Yakın dövüşte yorgunluğunuzu ve çevrenizdeki zombi sayısını izleyin. Çizik ve yırtıklar enfeksiyon riski taşır; varsayılan ayarlarda ısırık kesin olarak ölümle sonuçlanır.",
+      "Açlık, susuzluk, yorgunluk, panik, sıkıntı ve vücut ısısı gibi durumları ekrandaki simgelerden takip edin; her biri karakterin becerilerini etkiler.",
+      "Bir süre sonra elektrik ve su kesilir. Jeneratör, yağmur fıçısı, çiftçilik, balıkçılık ve tuzakçılık gibi kalıcı çözümlere geçmeniz gerekir.",
+      "Marangozluk, aşçılık, mekanik gibi beceriler yaptıkça gelişir. Beceri kitaplarını önceden okumak öğrenme hızını artırır.",
+      "Karakter öldüğünde oyun o karakter için biter. Aynı dünyada yeni bir karakterle devam edebilir, eski üssünüzü ve zombiye dönüşmüş eski karakterinizi bulabilirsiniz."
+    ],
+    "tips": [
+      "Zombileri teker teker karşılayın. Geri çekilip grubun dağılmasını beklemek, kalabalığın ortasında dövüşmekten her zaman daha güvenlidir.",
+      "Bir eve girmeden önce pencereden bakın ve kapıyı açtıktan sonra bir an bekleyin; kapı arkasında bekleyen zombi en sık ölüm nedenlerindendir.",
+      "Silah sesi çok geniş bir alanı uyarır. Ateşli silahları acil durumlar ve kaçış yolunuz hazırken kullanın.",
+      "İlk günlerde bozulacak taze yiyecekleri yiyin, konserveleri elektrik kesintisinden sonrasına saklayın.",
+      "Üs olarak ikinci katı olan bir bina seçip merdiveni kontrol altına alın; çarşaftan ip yaparak pencereden kaçış yolu hazırlayın.",
+      "Araç kullanırken yavaş gidin. Çarpışma hem aracı bozar hem karakteri yaralar, motor sesi de zombileri çeker."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "macOS",
+      "Linux"
+    ],
+    "store_query": "Project Zomboid",
+    "faq": [
+      {
+        "question": "Project Zomboid'in sonu var mı?",
+        "answer": "Hayır. Oyunda kurtarılma ya da salgını bitirme gibi bir son yoktur; amaç karakterinizi olabildiğince uzun yaşatmaktır."
+      },
+      {
+        "question": "Project Zomboid'de ısırılınca ne olur?",
+        "answer": "Varsayılan ayarlarda ısırık karakteri kesin olarak enfekte eder ve birkaç gün içinde öldürür; tedavisi yoktur. Bu kural kum havuzu ayarlarından değiştirilebilir."
+      },
+      {
+        "question": "Project Zomboid arkadaşlarla oynanır mı?",
+        "answer": "Evet, çevrimiçi sunucularda arkadaşlarınızla aynı dünyada oynayabilirsiniz. Tek oyunculu mod da eksiksiz bir deneyim sunar."
+      },
+      {
+        "question": "Project Zomboid yeni başlayanlar için çok mu zor?",
+        "answer": "İlk karakterlerinizi hızlıca kaybetmeniz olağandır. Daha az zombili hazır ayarlarla ya da kum havuzunda kuralları yumuşatarak başlamak öğrenmeyi kolaylaştırır."
+      }
+    ]
+  },
+  {
+    "slug": "crusader-kings-3",
+    "name": "Crusader Kings III",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi",
+    "difficulty": "Zor",
+    "short_description": "Orta Çağ'da bir hükümdarı ve ondan sonra gelen varislerini yöneterek hanedanınızı evlilik, entrika ve savaşla yüzyıllar boyunca ayakta tuttuğunuz strateji oyunu.",
+    "description": "Crusader Kings III'te bir ülkeyi değil, bir kişiyi ve onun soyunu yönetirsiniz. Karakteriniz yaşlanır, hastalanır, ölür; ardından varisiniz olarak oynamaya devam edersiniz. Oyun, hanedanınızdan oynanabilir bir varis kaldığı sürece sürer.\n\nHarita Avrupa'dan Asya'nın ve Afrika'nın geniş bölümlerine uzanır. Küçük bir kontla da güçlü bir imparatorla da başlayabilirsiniz. Savaş önemlidir ama oyunun kalbi karakter ilişkileridir: vasallarınızın size bakışı, evlilikle kurulan ittifaklar, taht üzerindeki hak iddiaları ve perde arkasındaki komplolar.\n\nBelirlenmiş bir kazanma koşulu yoktur. Hedefinizi kendiniz koyarsınız: bir imparatorluk kurmak, bir dini yeniden şekillendirmek ya da yalnızca soyunuzu sona kadar taşımak. Her oyun kendi hikâyesini üretir.",
+    "rules": [
+      "Bir başlangıç tarihi ve haritadan oynanabilir bir hükümdar seçin. Yeni başlayanlar için önerilen karakterler başlangıç ekranında işaretlidir.",
+      "Oyun gerçek zamanlı akar; dilediğiniz an duraklatabilir ve hızı ayarlayabilirsiniz. Kararların çoğunu duraklatılmış halde verirsiniz.",
+      "Karakterinizin beş temel becerisi (diplomasi, savaş, idare, entrika, öğrenim) ve kişilik özellikleri vardır. Bir yaşam tarzı seçerek o alanda yetenek ağaçlarını açarsınız.",
+      "Topraklarınızın bir kısmını doğrudan yönetir, kalanını vasallara verirsiniz. Vasalların size bakışı düşerse hizipler kurup isyan edebilirler.",
+      "Savaş ilan etmek için geçerli bir gerekçe gerekir. Gerekçeler hak iddiasından, dinden, kültürden ya da sahte belge düzenletmekten doğar.",
+      "Evlilikler ittifak kurar ve çocuklara hak iddiası ile özellik aktarır. Kendi evliliğinizi ve saray mensuplarınızın evliliklerini siz ayarlarsınız.",
+      "Karakteriniz öldüğünde veraset yasasına göre belirlenen varis olarak devam edersiniz. Başlangıçtaki paylaşımlı veraset, topraklarınızı çocuklar arasında böler.",
+      "Karakterinizin kişiliğine aykırı kararlar stres biriktirir; yüksek stres zihinsel çöküşlere yol açar.",
+      "Hanedanınızdan oynanabilir bir varis kalmazsa ya da oyun bitiş tarihine ulaşırsa oyun sona erer."
+    ],
+    "tips": [
+      "İlk oyununuzda öğretici bölümdeki önerilen küçük hükümdarla başlayın; küçük bir ülke sistemi öğrenmek için daha rahattır.",
+      "Savaşa girmeden önce rakibin ittifaklarına bakın. Asker sayısı kadar kiminle evlilik bağı kurduğu da sonucu belirler.",
+      "Varisinizin eğitimini ve eşini erkenden düşünün; iyi özellikli bir varis bir sonraki kuşağı kolaylaştırır.",
+      "Doğrudan yönettiğiniz toprak sayısını sınırın üzerinde tutmayın; fazlası gelir ve asker cezası getirir.",
+      "Veraset yüzünden toprak bölünmesini önlemek için uygun yasaları açmayı ve fazladan unvanları ölmeden önce dağıtmayı planlayın.",
+      "Güçlü vasallarınızı konseye almak ve aralarında güç dengesini korumak hizip kurmalarını zorlaştırır."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "macOS",
+      "Linux",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "store_query": "Crusader Kings III",
+    "faq": [
+      {
+        "question": "Crusader Kings III'te oyun nasıl kazanılır?",
+        "answer": "Belirlenmiş bir zafer koşulu yoktur. Hedefi siz koyarsınız; oyun, hanedanınız sürdüğü sürece bitiş tarihine kadar devam eder."
+      },
+      {
+        "question": "Crusader Kings III'te karakter ölünce ne olur?",
+        "answer": "Veraset yasasının belirlediği varis olarak oynamaya devam edersiniz. Hanedanınızdan unvan sahibi bir varis kalmamışsa oyun biter."
+      },
+      {
+        "question": "Crusader Kings III öğrenmesi zor mu?",
+        "answer": "Sistemleri çoktur ve ilk saatler kafa karıştırabilir. Oyunun öğretici bölümü ve imleci terimlerin üzerine getirince açılan açıklamalar öğrenmeyi belirgin biçimde kolaylaştırır."
+      },
+      {
+        "question": "Crusader Kings III çok oyunculu oynanır mı?",
+        "answer": "Evet, çevrimiçi olarak birden fazla oyuncu aynı haritada farklı hükümdarları yönetebilir. Oyun tek oyunculu olarak da eksiksiz oynanır."
+      }
+    ]
+  },
+  {
+    "slug": "schedule-1",
+    "name": "Schedule I",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Orta",
+    "short_description": "Kurgusal bir kasabada küçük çaplı bir satıcı olarak başlayıp üretim, dağıtım ve mülk ağınızı büyüttüğünüz, yetişkinlere yönelik işletme simülasyonu.",
+    "description": "Schedule I, yasa dışı bir işi sıfırdan büyütmeyi konu alan, karikatür tarzı görsellere sahip bir işletme ve suç simülasyonudur. Hyland Point adlı kurgusal bir kasabaya parasız gelirsiniz ve küçük bir üretimle başlarsınız. Teması nedeniyle yetişkinlere yöneliktir.\n\nOyunun döngüsü üretmek, paketlemek, satmak ve kazancı yeniden işe yatırmaktır. Müşteriler telefonla sipariş verir; siz teslim edersiniz. İşler büyüdükçe sizin adınıza satış yapan satıcılarla anlaşır, üretim işlerini üstlenen çalışanlar tutar ve daha büyük mülkler alırsınız.\n\nPolis devriyeleri, gece sokağa çıkma yasağı ve rakip gruplar işi zorlaştırır. Oyun erken erişimde geliştirilmektedir; içerik ve denge güncellemelerle değişebilir. Tek başınıza ya da arkadaşlarınızla eşli oynayabilirsiniz.",
+    "rules": [
+      "Oyunun açılış bölümü size temel adımları öğretir: ekipman almak, üretmek, paketlemek ve ilk müşterilere satmak.",
+      "Mağazalardan tohum, toprak, saksı ve benzeri malzemeleri alıp kiraladığınız ya da satın aldığınız mekânda üretim yapın. Bakımı ihmal ederseniz verim düşer.",
+      "Ürünleri karıştırma istasyonunda çeşitli malzemelerle birleştirerek yeni etkilere sahip türler oluşturabilirsiniz. Farklı etkiler ürünün değerini ve müşterilerin ilgisini değiştirir.",
+      "Müşteriler telefonunuza mesajla sipariş gönderir. Teklifi kabul edip belirlenen yer ve saat aralığında teslimatı yaparsınız.",
+      "Yeni müşteri kazanmak için kasabadaki kişilere numune verirsiniz. Müşterilerle ilişkiniz geliştikçe bölgedeki satıcılar ve tedarikçilerle tanışırsınız.",
+      "Deneyim kazandıkça rütbeniz yükselir; yeni ekipmanlar, ürün türleri, mülkler ve kasabanın yeni bölgeleri açılır.",
+      "Nakit kazancı bankaya doğrudan yatıramazsınız; yüksek tutarlar için satın aldığınız yasal işletmeler üzerinden para aklamanız gerekir.",
+      "Polis sizi suçüstü yakalarsa ya da üstünüzü ararsa ceza alır, üzerinizdeki ürünü kaybedersiniz. Gece sokağa çıkma yasağında dışarıda görülmek de takip başlatır.",
+      "İlerleme kayıt dosyasında tutulur. Eşli oyunda bir oyuncu dünyayı açar, diğerleri onun dünyasına katılır."
+    ],
+    "tips": [
+      "Kazancınızı önce üretim kapasitesine ve daha iyi ekipmana yatırın; gösterişli harcamalar erken dönemde ilerlemeyi yavaşlatır.",
+      "Teslimata çıkarken üzerinizde yalnızca o sipariş için gereken kadar ürün taşıyın; aranırsanız kaybınız küçük olur.",
+      "Karışımları deneyip en iyi fiyatı getiren tarifi not edin ve üretimi o tarif üzerine kurun.",
+      "Çalışan tuttuğunuzda onlara yatak ve net görevler atayın, ücretlerini düzenli ödeyin; aksi halde çalışmazlar.",
+      "Sokağa çıkma yasağı saatlerinde teslimat kabul etmeden önce güzergâhtaki devriyeleri düşünün."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)"
+    ],
+    "store_query": "Schedule I",
+    "faq": [
+      {
+        "question": "Schedule I kaç kişiyle oynanır?",
+        "answer": "Tek başınıza ya da çevrimiçi eşli olarak arkadaşlarınızla oynayabilirsiniz. Eşli oyunda herkes aynı işletmeyi birlikte büyütür."
+      },
+      {
+        "question": "Schedule I'in sonu var mı?",
+        "answer": "Oyun erken erişimdedir ve hikâye ile içerik güncellemelerle genişlemektedir. Mevcut içeriği bitirdikten sonra işletmenizi büyütmeye devam edebilirsiniz."
+      },
+      {
+        "question": "Schedule I çocuklar için uygun mu?",
+        "answer": "Hayır. Oyun uyuşturucu üretimi ve satışı temasını işlediği için yetişkinlere yöneliktir."
+      },
+      {
+        "question": "Schedule I'de polise yakalanınca ne olur?",
+        "answer": "Para cezası alır ve üzerinizdeki yasa dışı eşyaları kaybedersiniz. İlerlemeniz silinmez, ancak kayıp büyük bir teslimatta ciddi olabilir."
+      }
+    ]
+  },
+  {
+    "slug": "overwatch",
+    "name": "Overwatch",
+    "category": "PC Oyunları",
+    "players": "5v5 çevrimiçi",
+    "difficulty": "Orta",
+    "short_description": "Her biri farklı yeteneklere sahip kahramanlardan birini seçip takımınızla hedefleri ele geçirmeye çalıştığınız, rol dağılımına dayalı takım nişancı oyunu.",
+    "description": "Overwatch, nişan becerisi kadar yetenek kullanımına ve takım uyumuna dayanan bir kahraman nişancısıdır. Her kahramanın kendine özgü silahı, birkaç yeteneği ve maç içinde dolan güçlü bir ulti yeteneği vardır.\n\nKahramanlar üç role ayrılır. Tanklar öne çıkıp alan açar ve hasarı üzerine çeker. Hasar kahramanları rakipleri elemeye odaklanır. Destekler takım arkadaşlarını iyileştirir ve güçlendirir. Dengeli bir takım, tek tek iyi oynayan oyunculardan daha etkilidir.\n\nMaçlar öldürme sayısıyla değil, hedefle kazanılır: bir noktayı tutmak, bir yükü hedefe kadar götürmek ya da bir robotu rakip tarafa itmek gibi. Maç sırasında yeniden doğarken kahraman değiştirebilirsiniz; rakibin dizilimine göre uyum sağlamak oyunun önemli bir parçasıdır.",
+    "rules": [
+      "Hızlı oyun ya da rekabetçi sıraya girin. Rol sırası modunda maçtan önce tank, hasar ya da destek rolünü seçersiniz; açık sırada herkes dilediği rolü oynar.",
+      "Maç başında rolünüze uygun bir kahraman seçin. Her kahramanın ana silahı, bekleme süreli yetenekleri ve bir ulti yeteneği vardır.",
+      "Kontrol modunda takımlar haritanın ortasındaki bir noktayı ele geçirip yüzde yüze ulaşana kadar tutmaya çalışır ve maç birkaç raunt sürer.",
+      "Eskort modunda saldıran takım bir yükün yanında durarak onu yol boyunca ilerletir, savunan takım süre dolana kadar durdurmaya çalışır. Karma modda önce bir nokta ele geçirilir, ardından yük taşınır.",
+      "İtme modunda iki takım ortadaki robotun kontrolü için savaşır; robot, yanında olan takımın bariyerini rakip tarafa doğru iter.",
+      "Hasar vermek ve iyileştirmek ulti yeteneğinizi doldurur. Ultiler çatışmanın sonucunu değiştirebilecek güçtedir ve takımla birlikte kullanıldığında en etkili olur.",
+      "Elendiğinizde kısa bir beklemenin ardından başlangıç odasında yeniden doğarsınız. Burada kahraman değiştirebilirsiniz.",
+      "Rekabetçi modda kazandıkça sıralamanız yükselir, kaybettikçe düşer; eşleştirme sizi benzer seviyedeki oyuncularla buluşturur."
+    ],
+    "tips": [
+      "Tek tek savaşa girmeyin. Elendiyseniz takımınızı bekleyip birlikte dönün; parça parça gelen takım her seferinde sayıca az kalır.",
+      "Hedefin üzerinde durmak çoğu zaman bir eleme almaktan daha değerlidir; uzatma süresi hedefe dokunan biri oldukça devam eder.",
+      "Her rolden en az bir iki kahraman öğrenin; rakibin dizilimine karşı değişiklik yapabilmek büyük avantajdır.",
+      "Rakibin ultilerini aklınızda tutun. Güçlü bir ulti kullanıldığını gördüğünüzde hangilerinin hâlâ beklediğini tahmin edebilirsiniz.",
+      "Destek oynarken konumunuzu tankınızı görebileceğiniz, ama rakip kanatçıların kolay ulaşamayacağı bir yerde seçin.",
+      "Sağlık paketlerinin haritadaki yerlerini öğrenin; destekleriniz meşgulken hayatta kalmanızı sağlar."
+    ],
+    "play_time_minutes": 15,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S",
+      "Nintendo Switch"
+    ],
+    "store_query": "Overwatch",
+    "faq": [
+      {
+        "question": "Overwatch'ta roller nelerdir?",
+        "answer": "Üç rol vardır: alan açan ve hasarı karşılayan tank, rakipleri eleyen hasar ve takımı iyileştirip güçlendiren destek."
+      },
+      {
+        "question": "Overwatch'ta maç sırasında kahraman değiştirilebilir mi?",
+        "answer": "Evet. Başlangıç odasındayken, genellikle yeniden doğduktan sonra, kendi rolünüz içinde başka bir kahramana geçebilirsiniz."
+      },
+      {
+        "question": "Overwatch tek başına oynanır mı?",
+        "answer": "Sıraya tek başınıza girebilirsiniz; sistem sizi rastgele takım arkadaşlarıyla eşleştirir. Oyun çevrimiçi maçlar üzerine kuruludur."
+      },
+      {
+        "question": "Overwatch yeni başlayanlar için uygun mu?",
+        "answer": "Temel işleyişi öğrenmek kolaydır ve basit kullanımlı kahramanlar vardır. Kahraman sayısı ve yetenek etkileşimleri nedeniyle ustalaşmak zaman alır."
+      }
+    ]
+  },
+  {
+    "slug": "path-of-exile-2",
+    "name": "Path of Exile 2",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Zor",
+    "short_description": "Karanlık bir fantastik dünyada düşman sürüleriyle savaşıp eşya topladığınız, çok geniş yetenek ağacı ve beceri taşlarıyla karakter kurduğunuz aksiyon rol yapma oyunu.",
+    "description": "Path of Exile 2, yukarıdan bakışlı bir aksiyon rol yapma oyunudur. Bir sınıf seçer, bölümler halinde ilerleyen hikâyede canavarları ve patronları yener, düşen eşyalarla karakterinizi güçlendirirsiniz.\n\nOyunu türdeşlerinden ayıran şey karakter kurmadaki derinliktir. Beceriler sınıfa değil, taşlara bağlıdır: beceri taşları size saldırı ve büyüleri verir, destek taşları ise bu becerilerin davranışını değiştirir. Bunlara çok büyük bir pasif yetenek ağacı eklenir. Aynı sınıftan iki oyuncu tamamen farklı biçimde oynayabilir.\n\nDövüş, yuvarlanarak kaçınma hareketi sayesinde konum almaya ve zamanlamaya dayanır; patronlar saldırı düzenlerini öğrenmenizi ister. Hikâye bittikten sonra oyun, rastgele üretilen ve giderek zorlaşan bölgelerden oluşan bir oyun sonu haritasında devam eder.",
+    "rules": [
+      "Bir sınıf seçip karakter oluşturun. Sınıf, pasif yetenek ağacında nereden başladığınızı ve ileride açılan uzmanlık seçeneklerini belirler.",
+      "Hikâye bölümlerinde bölgeleri geçin, görevleri tamamlayın ve bölüm sonu patronlarını yenin. Kasabalar tüccarların ve sandığınızın bulunduğu güvenli alanlardır.",
+      "Beceri taşlarıyla saldırı ve büyüleri seçin, destek taşlarıyla bunları güçlendirin ya da davranışlarını değiştirin. Taşları dilediğiniz zaman değiştirebilirsiniz.",
+      "Seviye atladıkça kazandığınız puanları pasif yetenek ağacına dağıtın. Ağaçtaki yollar hasar, savunma ve özel mekanikler arasında tercih yapmanızı gerektirir.",
+      "Düşmanlardan düşen eşyaların nadirlik düzeyleri ve rastgele özellikleri vardır. Çeşitli küreleri eşyaların üzerinde kullanarak özelliklerini değiştirebilir ya da yükseltebilirsiniz; bu küreler aynı zamanda oyuncular arası takasta kullanılır.",
+      "Dövüşte yuvarlanarak saldırılardan kaçının. Can ve mana şişeleri düşman öldürdükçe ya da belirli noktalarda yeniden dolar.",
+      "Ölürseniz bölgenin başındaki ya da en son ulaştığınız kontrol noktasından devam edersiniz; bölgedeki düşmanlar yenilenir. Kalıcı ölümlü modda ölen karakter o moddan çıkar.",
+      "Hikâyeden sonra oyun sonu haritası açılır. Buradaki bölgeler ek zorluklar ve ödüller içerir; daha zor bölgeler daha iyi eşya düşürür.",
+      "Arkadaşlarınızla parti kurup aynı bölgelerde birlikte oynayabilirsiniz."
+    ],
+    "tips": [
+      "İlk karakterinizde savunmayı ihmal etmeyin. Can, dirençler ve zırh ya da kaçınma olmadan en yüksek hasar bile bölüm patronlarında yetmez.",
+      "Element dirençlerinizi her bölümde kontrol edin; ilerledikçe dirençlere ceza gelir ve eşyalarla kapatmanız gerekir.",
+      "Bir iki ana beceri seçip destek taşlarını ve pasif puanları onlara yoğunlaştırın; her şeyden biraz almak karakteri zayıf bırakır.",
+      "Patron dövüşlerinde önce saldırı düzenini izleyin. Çoğu güçlü saldırının öncesinde açık bir işaret vardır.",
+      "İlk oyununuzda hazır bir rehber yapısını izlemek, sistemleri öğrenirken karakterin tıkanmasını önler.",
+      "Değerli küreleri erken bölümlerde düşük seviyeli eşyalara harcamayın; ilerleyen bölümlerde çok daha fazla işe yararlar."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "store_query": "Path of Exile 2",
+    "faq": [
+      {
+        "question": "Path of Exile 2 oynamak için ilk oyunu bilmek gerekir mi?",
+        "answer": "Hayır. Path of Exile 2 kendi hikâyesi, sınıfları ve sistemleri olan ayrı bir oyundur; ilk oyunu oynamadan başlayabilirsiniz."
+      },
+      {
+        "question": "Path of Exile 2 tek başına oynanır mı?",
+        "answer": "Evet, tüm hikâye ve oyun sonu içerikleri tek başına oynanabilir. Oyun çevrimiçi bağlantı gerektirir ve isterseniz arkadaşlarınızla parti kurabilirsiniz."
+      },
+      {
+        "question": "Path of Exile 2'de yanlış dağıtılan yetenek puanları geri alınır mı?",
+        "answer": "Evet, pasif puanları oyun içi bir bedel karşılığında geri alıp yeniden dağıtabilirsiniz. Bedel karakter seviyesiyle birlikte artar."
+      },
+      {
+        "question": "Path of Exile 2 zor mu?",
+        "answer": "Türün zorlayıcı oyunlarındandır. Patronlar saldırı düzenlerini öğrenmenizi ister ve karakter kurma sistemleri derindir; sabırla ve gerekirse bir rehberle ilerlemek işi kolaylaştırır."
+      }
+    ]
+  },
+  {
+    "slug": "warframe",
+    "name": "Warframe",
+    "category": "PC Oyunları",
+    "players": "1-4 kişi çevrimiçi eşli",
+    "difficulty": "Orta",
+    "short_description": "Özel yeteneklere sahip savaş zırhlarını kullanarak güneş sistemi boyunca görevlere çıktığınız, eşya üretmeye ve geliştirmeye dayalı eşli bilim kurgu aksiyon oyunu.",
+    "description": "Warframe, hızlı hareket ve yakın uzak dövüş karışımına dayanan üçüncü şahıs bir aksiyon oyunudur. Tenno adı verilen bir savaşçı olarak, her biri dört yeteneğe sahip Warframe zırhlarından birini kuşanır ve gezegenler arasında görevlere çıkarsınız.\n\nGörevler kısadır ve çoğunlukla dört kişiye kadar eşli oynanır: düşmanları temizlemek, bir noktayı savunmak, veri çalmak, hayatta kalmak gibi türler vardır. Görevlerden kaynak, plan ve mod kartları toplarsınız.\n\nOyunun asıl derinliği geliştirme tarafındadır. Yeni zırhları ve silahları planlarını bulup dökümhanede üreterek edinirsiniz. Mod kartları ekipmanın hasarını, dayanıklılığını ve yeteneklerini belirgin biçimde değiştirir. İçerik çok geniştir ve oyun her şeyi açıkça anlatmaz; bu yüzden topluluk kaynaklarına bakmak yaygındır.",
+    "rules": [
+      "Açılış görevinde üç başlangıç zırhından birini ve ilk silahlarınızı seçersiniz. Diğer zırhları sonradan üretebilirsiniz.",
+      "Yıldız haritasından bir görev düğümü seçip tek başınıza ya da eşleştirmeyle en fazla dört kişilik bir ekiple göreve girin.",
+      "Her görev türünün hedefi farklıdır: tüm düşmanları yok etmek, bir nesneyi dalgalar boyunca savunmak, belirli süre hayatta kalmak, bir hedefi ele geçirmek ya da gizlice veri çalmak gibi.",
+      "Bir gezegendeki düğümleri tamamlayıp geçit görevinin koşullarını yerine getirdiğinizde sonraki gezegen açılır. Ana hikâye görevleri de bu ilerlemeyle birlikte açılır.",
+      "Görevlerden kazandığınız mod kartlarını zırh ve silahlarınıza takın. Modları birleştirerek seviyelerini yükseltirsiniz; ekipmanın kapasitesi takabileceğiniz mod miktarını sınırlar.",
+      "Yeni zırh ve silahlar için planları marketten ya da görev ödüllerinden edinin, gereken kaynakları toplayın ve geminizdeki dökümhanede üretin. Üretim gerçek zamanlı bir bekleme süresi alır.",
+      "Ekipmanları kullanarak seviyelerini yükseltmek ustalık puanı kazandırır. Ustalık rütbeniz arttıkça yeni silahlara ve içeriklere erişirsiniz.",
+      "Görevde yere düşerseniz takım arkadaşlarınız sizi kaldırabilir. Kimse kaldıramazsa sınırlı sayıdaki kendi diriliş hakkınızı kullanırsınız; haklar biterse görev başarısız olur.",
+      "Oyuncular arası takasta ve markette kullanılan ücretli para birimi, başka oyunculara eşya satarak da kazanılabilir."
+    ],
+    "tips": [
+      "Mermi atlayışı (eğilip zıplama) oyunun temel hareketidir; haritada hızlı ilerlemek için erkenden alışın.",
+      "Ücretli para biriminizin başlangıç miktarını kozmetiğe değil, zırh ve silah yuvalarına harcayın; yuvalar uzun vadede en çok ihtiyaç duyulan şeydir.",
+      "Önce can, kalkan ve temel hasar modlarını yükseltin. Düşük seviyeli modlarla zor gezegenlerde tıkanırsınız.",
+      "Yıldız haritasını ve hikâye görevlerini sırayla açmaya öncelik verin; oyunun birçok sistemi hikâye ilerledikçe kullanılabilir hale gelir.",
+      "Bir eşyanın nereden düştüğünü oyun içi kodekste ve topluluk vikisinde arayın; tahminle aramak çok zaman kaybettirir.",
+      "Seviyesi sonuna gelmiş ve bir daha kullanmayacağınız silahları satmadan önce başka bir silahın üretiminde gerekip gerekmediğine bakın."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S",
+      "Nintendo Switch"
+    ],
+    "store_query": "Warframe",
+    "faq": [
+      {
+        "question": "Warframe tek başına oynanır mı?",
+        "answer": "Evet, eşleştirmeyi tek kişilik moda alarak görevlerin büyük çoğunluğunu yalnız oynayabilirsiniz. Oyun çevrimiçi bağlantı gerektirir."
+      },
+      {
+        "question": "Warframe'de yeni zırh nasıl alınır?",
+        "answer": "Zırhın ana planını ve parça planlarını görevlerden ya da marketten edinir, kaynakları toplar ve dökümhanede üretirsiniz. Zırhların çoğu oynayarak elde edilebilir."
+      },
+      {
+        "question": "Warframe'e hangi zırhla başlanmalı?",
+        "answer": "Üç başlangıç zırhı da oyunu rahatça ilerletecek güçtedir. Seçmedikleriniz daha sonra oyun içinde üretilebildiği için bu karar kalıcı bir kayıp yaratmaz."
+      },
+      {
+        "question": "Warframe yeni başlayanlar için karmaşık mı?",
+        "answer": "Sistem sayısı fazladır ve oyun bunların hepsini açıklamaz. Yıldız haritasını sırayla izlemek ve takıldığınız yerde topluluk kaynaklarına bakmak en rahat yoldur."
+      }
+    ]
+  },
+  {
+    "slug": "destiny-2",
+    "name": "Destiny 2",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Orta",
+    "short_description": "Üç sınıftan birini seçip Muhafız olarak görevlere, altı kişilik baskınlara ve oyuncuya karşı maçlara çıktığınız, eşya toplamaya dayalı çevrimiçi bilim kurgu nişancısı.",
+    "description": "Destiny 2, birinci şahıs nişancı oynanışını çevrimiçi rol yapma oyunlarının eşya ve ilerleme yapısıyla birleştirir. Muhafız adı verilen, yeteneklerle donatılmış bir savaşçıyı yönetirsiniz ve güneş sistemindeki çeşitli mekânlarda görevlere çıkarsınız.\n\nÜç sınıf vardır: dayanıklı Titan, çevik Avcı ve yetenek odaklı Büyücü. Her sınıf farklı element türlerine bağlı alt sınıflar kullanır; alt sınıf el bombanızı, yakın dövüş yeteneğinizi ve süper yeteneğinizi belirler.\n\nOyun, tekrar tekrar oynanan etkinlikler üzerine kuruludur. Bu etkinliklerden düşen silah ve zırhlar güç seviyenizi yükseltir ve yeni yapılar denemenize olanak tanır. İçeriğin bir bölümü tek başına oynanabilir, ancak baskın ve zindan gibi en zorlu etkinlikler koordineli bir ekip ister.",
+    "rules": [
+      "Titan, Avcı ya da Büyücü sınıflarından birini seçip karakterinizi oluşturun. Aynı hesapta birden fazla karakter açabilirsiniz.",
+      "Açılış görevleri temel kontrolleri, yetenekleri ve merkez alanı tanıtır. Merkez alanda satıcılar, kasanız ve diğer oyuncular bulunur.",
+      "Üç silah yuvanız ve beş zırh parçanız vardır. Kuşandığınız eşyaların ortalaması güç seviyenizi belirler; etkinliklerin önerilen bir güç seviyesi bulunur.",
+      "Alt sınıf ekranından elementinizi, el bombanızı, yakın dövüş ve süper yeteneğinizi seçin. Zırh modları ve nadir özel eşyalar bu yetenekleri güçlendirir.",
+      "Hikâye görevleri ve açık alanlardaki devriyeler tek başına oynanabilir. Üç kişilik eşli görevlerde sistem sizi diğer oyuncularla eşleştirir.",
+      "Oyuncuya karşı modda takımlar çeşitli kurallarla karşılaşır: bölge tutma, eleme sayısı ya da tek canlı rauntlar gibi.",
+      "Zindanlar üç, baskınlar altı kişilik ekiplerle oynanır. Bu etkinlikler mekanik çözmeyi ve sesli ya da yazılı iletişimi gerektirir; çoğunda ekibinizi kendiniz kurarsınız.",
+      "Ölürseniz çoğu etkinlikte kısa bir sürenin ardından yeniden doğarsınız. Yeniden doğmanın kısıtlandığı bölümlerde tüm ekip ölürse karşılaşma baştan başlar ve bir takım arkadaşınız sizi diriltebilir.",
+      "Etkinliklerden düşen eşyalar rastgele özelliklerle gelir. Aynı silahın daha iyi özellikli bir kopyasını aramak oyunun uzun vadeli döngüsüdür."
+    ],
+    "tips": [
+      "Güç seviyenizi yükseltirken düşen daha yüksek seviyeli eşyayı beğenmeseniz de kuşanın ya da gücünü sevdiğiniz eşyaya aktarın; sonraki düşüşler mevcut ortalamanıza göre gelir.",
+      "Düşman kalkanlarının rengi elementini gösterir. Aynı elementten bir silahla vurmak kalkanı çok daha hızlı kırar.",
+      "Kasanızı düzenli tutun ve benzer işi gören silahlardan yalnızca en iyi özelliklileri saklayın.",
+      "İlk baskınınıza girmeden önce ekibinize yeni olduğunuzu söyleyin; öğretmeye istekli gruplar deneyimi çok daha rahat hale getirir.",
+      "Oyun içi ekip bulma aracını ya da topluluk gruplarını kullanarak eşleştirme olmayan etkinlikler için takım kurabilirsiniz.",
+      "Her sınıfı denemek isterseniz silahlarınız karakterler arasında kasa üzerinden paylaşılır; zırhlar ise sınıfa özeldir."
+    ],
+    "play_time_minutes": null,
+    "platforms": [
+      "PC (Windows)",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "store_query": "Destiny 2",
+    "faq": [
+      {
+        "question": "Destiny 2 tek başına oynanır mı?",
+        "answer": "Hikâye görevleri ve açık alan etkinlikleri tek başına oynanabilir. Baskınlar ve zindanlar gibi üst düzey etkinlikler için bir ekip gerekir; oyun sürekli çevrimiçi bağlantı ister."
+      },
+      {
+        "question": "Destiny 2'de hangi sınıf seçilmeli?",
+        "answer": "Üç sınıf da tüm içerikleri oynayabilir. Titan dayanıklılığa, Avcı çevikliğe, Büyücü yeteneklere ve desteğe yatkındır; hoşunuza giden oynanışı seçmeniz yeterlidir."
+      },
+      {
+        "question": "Destiny 2'de baskın nedir?",
+        "answer": "Altı kişilik ekiplerle oynanan, birkaç karşılaşmadan ve bulmaca benzeri mekaniklerden oluşan en kapsamlı eşli etkinliktir. Ekip içi iletişim gerektirir."
+      },
+      {
+        "question": "Destiny 2'ye başlamak için ilk oyunu oynamak gerekir mi?",
+        "answer": "Hayır. Hikâyenin geçmişini bilmek bağlamı zenginleştirir, ancak oyun yeni oyuncular için bir giriş bölümü sunar ve ilk oyun olmadan oynanabilir."
+      }
+    ]
+  }
+]

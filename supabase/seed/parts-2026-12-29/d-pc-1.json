@@ -1,0 +1,552 @@
+[
+  {
+    "slug": "helldivers-2",
+    "name": "Helldivers 2",
+    "category": "PC Oyunları",
+    "players": "1-4 kişi çevrimiçi eşli",
+    "difficulty": "Orta",
+    "short_description": "Dört kişilik takımların gezegenlere inip böcek, robot ve uzaylı ordularına karşı görev yaptığı, dost ateşi hep açık olan eşli nişancı oyunu.",
+    "description": "Helldivers 2, üçüncü şahıs kamerasıyla oynanan eşli bir nişancı oyunudur. Süper Dünya adına savaşan bir askeri yönetir, en fazla dört kişilik bir ekiple gezegenlere iner, görevleri tamamlar ve tahliye mekiğine binip ayrılmaya çalışırsınız.\n\nOyunun ayırt edici yanı stratejemlerdir: yön tuşlarıyla kısa bir kod girip yere bir işaret topu atarak hava saldırısı, destek silahı, taret ya da ikmal çağırırsınız. Dost ateşi her zaman açıktır; kendi bombanız da takım arkadaşınızın mermisi de sizi öldürebilir.\n\nBütün oyuncular ortak bir Galaktik Savaş haritasında ilerler. Tamamlanan her görev, o gezegenin kurtarılmasına küçük bir katkı sağlar ve topluluğa verilen büyük emirler savaşın yönünü belirler.",
+    "rules": [
+      "Geminizdeki Galaktik Savaş haritasından bir gezegen, bir operasyon ve bir zorluk seviyesi seçersiniz; zorluk arttıkça düşmanlar ve ödüller de artar.",
+      "İnişten önce silahlarınızı, zırhınızı, güçlendiricinizi ve göreve götüreceğiniz stratejemleri belirlersiniz.",
+      "Kapsülle haritaya indikten sonra ana hedefi tamamlamanız gerekir; yan hedefler ve düşman üsleri isteğe bağlıdır ama ek ödül kazandırır.",
+      "Stratejem çağırmak için ekrandaki yön kodunu girer ve işaret topunu istediğiniz noktaya atarsınız; her stratejemin bir bekleme süresi ya da kullanım sınırı vardır.",
+      "Dost ateşi kapatılamaz: silahlar, patlayıcılar, taretler ve hava saldırıları takım arkadaşlarına da hasar verir.",
+      "Ölen oyuncu, bir takım arkadaşı takviye stratejemini çağırdığında yeni bir kapsülle geri döner; takviye hakkı takımca ortaktır ve sınırlıdır.",
+      "Görev süresi dolmadan tahliye noktasına gidip mekiği çağırır, gelene kadar bölgeyi savunur ve mekiğe binersiniz.",
+      "Haritada toplanan numuneler ancak onları taşıyan oyuncu mekiğe binerse kazanılır; ölen oyuncunun numuneleri öldüğü yere düşer ve geri alınabilir.",
+      "Görevlerden kazanılan kaynaklarla yeni stratejemler, gemi modülleri ve savaş bonosu sayfalarındaki silah ve zırhlar açılır."
+    ],
+    "tips": [
+      "Stratejem topunu atmadan önce takımın nerede durduğuna bakın; kırmızı ışın saldırı, mavi ışın destek anlamına gelir.",
+      "Her çatışmaya girmek zorunda değilsiniz; devriyelerin çevresinden dolaşmak cephaneyi ve takviye hakkını korur.",
+      "Düşmanın takviye çağırmasını engellemeye çalışın: böceklerde turuncu duman çıkaranı, robotlarda işaret fişeği atanı önce vurun.",
+      "Takımda en az bir kişinin zırh delen bir destek silahı taşıması ağır düşmanlara karşı işleri çok kolaylaştırır.",
+      "Numuneleri taşıyan oyuncu tahliye sırasında geride durmalı ve mekiğe ilk binenlerden olmalıdır.",
+      "İkmal kapsülündeki dört paketi paylaşın; tek kişinin hepsini alması takımı cephanesiz bırakır."
+    ],
+    "play_time_minutes": 30,
+    "platforms": ["PC (Windows)", "PlayStation 5", "Xbox Series X|S"],
+    "store_query": "HELLDIVERS 2",
+    "faq": [
+      {"question": "Helldivers 2 tek başına oynanır mı?", "answer": "Evet, görevlere tek başınıza inebilirsiniz, ancak oyun dört kişilik takımlara göre tasarlanmıştır ve yüksek zorluklarda yalnız oynamak hayli güçleşir. Çevrimdışı modu yoktur; internet bağlantısı gerekir."},
+      {"question": "Helldivers 2'de dost ateşi kapatılabilir mi?", "answer": "Hayır, dost ateşi oyunun temel bir parçasıdır ve hiçbir zorlukta kapatılamaz. Bazı zırh özellikleri patlama hasarını azaltmaya yardımcı olur."},
+      {"question": "Helldivers 2'de platformlar arası oyun var mı?", "answer": "Evet, farklı platformlardaki oyuncular aynı takımda birlikte oynayabilir."},
+      {"question": "Helldivers 2'de görev başarısız olursa ne olur?", "answer": "Ana hedef tamamlanmadan takviye hakkı biter ve herkes ölürse görev başarısız sayılır. Ana hedef tamamlandıysa tahliye olamasanız bile görev başarılı sayılır, ancak taşıdığınız numuneleri kaybedersiniz."}
+    ]
+  },
+  {
+    "slug": "hades",
+    "name": "Hades",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Yeraltı dünyasından kaçmaya çalışan Zagreus'u yönettiğiniz, her ölümde baştan başlayıp biraz daha güçlendiğiniz aksiyon ağırlıklı roguelike oyunu.",
+    "description": "Hades, Yunan mitolojisinde geçen, yukarıdan bakışlı bir aksiyon oyunudur. Hades'in oğlu Zagreus olarak yeraltı dünyasının katlarını aşıp yüzeye çıkmaya çalışırsınız. Odalar ve ödüller her denemede yeniden dizilir, bu yüzden hiçbir kaçış bir öncekiyle aynı olmaz.\n\nYol boyunca Olimpos tanrıları size lütuf adı verilen güçler sunar. Saldırınıza şimşek ekleyen, atılmanızı hasar verir hale getiren bu lütufları birleştirerek her denemede farklı bir yapı kurarsınız.\n\nÖldüğünüzde Hades'in Evi'ne dönersiniz. Bu bir ceza gibi görünse de hikâye tam burada ilerler: karakterlerle konuşur, topladığınız kaynaklarla kalıcı güçlendirmeler açar ve yeniden yola çıkarsınız. Böylece başarısız bir deneme bile sizi bir adım ileri taşır.",
+    "rules": [
+      "Her kaçış denemesine Hades'in Evi'nden başlar, avludaki silahlardan birini seçip yola çıkarsınız.",
+      "Bir odadaki bütün düşmanları yendiğinizde ödülünüzü alırsınız; çıkış kapılarının üzerindeki simge bir sonraki odanın ödülünü gösterir.",
+      "Tanrı simgeli odalar üç lütuftan birini seçtirir; lütuflar saldırı, özel saldırı, büyü, atılma ve yardım çağrısı gibi yeteneklerinizi değiştirir ve yalnızca o deneme boyunca geçerlidir.",
+      "Yeraltı dünyası Tartarus, Asphodel, Elysium ve Styx Tapınağı olmak üzere dört bölgeden oluşur; her bölgenin sonunda bir boss vardır.",
+      "Canınız odalar arasında kendiliğinden dolmaz; çeşmeler, yiyecekler ve bazı lütuflarla iyileşirsiniz.",
+      "Canınız bittiğinde Ölüme Meydan Okuma hakkınız varsa bir kez dirilirsiniz; hak kalmadıysa deneme biter ve Ev'e dönersiniz.",
+      "Topladığınız Karanlık ile odanızdaki Gece Aynası'ndan kalıcı yetenekler açar, anahtarlarla yeni silahların kilidini kaldırırsınız.",
+      "İlk başarılı kaçıştan sonra Ceza Anlaşması açılır; buradan kendi seçtiğiniz zorlaştırıcı koşulları ekleyerek yeni ödüller kazanırsınız.",
+      "Hikâyenin asıl sonuna ulaşmak için birden çok kez kaçmanız gerekir."
+    ],
+    "tips": [
+      "Atılma sırasında kısa bir an hasar almazsınız; düşman saldırılarının içinden geçmek için bunu kullanın.",
+      "İlk Karanlıklarınızı Gece Aynası'ndaki Ölüme Meydan Okuma'ya yatırmak denemelerinizi belirgin biçimde uzatır.",
+      "Tek bir saldırı türüne odaklanan lütuflar toplamak, her şeyden biraz almaktan genellikle daha güçlü sonuç verir.",
+      "Ev'deki karakterlere nektar hediye edin; karşılığında denemeye takarak götürdüğünüz hatıra eşyaları verirler.",
+      "Oyun zor geliyorsa ayarlardan Tanrı Modu'nu açabilirsiniz; her ölümde hasar direnciniz biraz artar ve hikâyeden bir şey kaybetmezsiniz.",
+      "Duvara çarptırılan düşmanlar ek hasar alır, tuzaklar da düşmanlara zarar verir; odayı lehinize kullanın."
+    ],
+    "play_time_minutes": 40,
+    "platforms": ["PC (Windows)", "macOS", "Nintendo Switch", "PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S"],
+    "store_query": "Hades",
+    "faq": [
+      {"question": "Hades'te ölünce ilerleme kaybolur mu?", "answer": "O denemede aldığınız lütuflar ve altın kaybolur. Karanlık, anahtar, nektar gibi kaynaklar, açtığınız kalıcı yetenekler ve hikâye ilerlemesi ise sizde kalır."},
+      {"question": "Hades kaç saatte biter?", "answer": "İlk başarılı kaçış çoğu oyuncu için yaklaşık 15-25 saat sürer. Hikâyenin asıl sonu için birden fazla kaçış gerektiğinden toplam süre bunun epey üzerine çıkar."},
+      {"question": "Hades'te Türkçe dil desteği var mı?", "answer": "Dil desteği sürüme ve platforma göre değişebilir; güncel dil listesini mağaza sayfasından kontrol etmeniz en doğrusudur."},
+      {"question": "Hades'e başlamak için hangi silah iyi?", "answer": "Başlangıç kılıcı dengeli ve öğrenmesi kolaydır. Uzaktan oynamayı sevenler yayı, hata payı arayanlar ise savunma yapabilen kalkanı tercih edebilir."}
+    ]
+  },
+  {
+    "slug": "hollow-knight",
+    "name": "Hollow Knight",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Yıkılmış böcek krallığı Hallownest'i keşfettiğiniz, yeni yeteneklerle haritanın kapalı yerlerini açtığınız elle çizilmiş iki boyutlu aksiyon macera oyunu.",
+    "description": "Hollow Knight, metroidvania türünde iki boyutlu bir aksiyon macera oyunudur. İsimsiz küçük bir şövalyeyi yönetir, yeraltındaki Hallownest krallığının birbirine bağlı bölgelerinde dolaşırsınız. Oyun nereye gideceğinizi pek söylemez; yolu kendiniz bulursunuz.\n\nİlerleme yeni yeteneklere bağlıdır. Atılma, duvara tırmanma ya da çift zıplama gibi hareketleri kazandıkça daha önce ulaşamadığınız yerlere dönüp yeni yollar açarsınız.\n\nDövüş basit görünür ama dikkat ister: çivi adı verilen kılıcınızla vurur, düşmanlardan topladığınız ruhla iyileşir ya da büyü yaparsınız. Hikâye doğrudan anlatılmaz; karakterlerin sözlerinden ve çevredeki izlerden parça parça ortaya çıkar. Elle çizilmiş görselleri ve sakin müzikleri, oyunun hüzünlü havasını baştan sona taşır.",
+    "rules": [
+      "Çivinizle düşmanlara vurarak ruh toplarsınız; ruh, ekranın sol üstündeki kapta birikir.",
+      "Ruhu yerinizde durup odaklanarak cana çevirebilir ya da büyü olarak harcayabilirsiniz; odaklanırken hasar alırsanız iyileşme yarıda kalır.",
+      "Banklara oturmak canınızı doldurur, oyunu kaydeder ve yeniden doğacağınız noktayı belirler.",
+      "Yeni bir bölgenin haritasını o bölgedeki haritacı Cornifer'den satın alırsınız; harita ancak tüy kalem aldıktan sonra ve bir banka oturduğunuzda güncellenir.",
+      "Bulduğunuz tılsımları banklarda takarsınız; her tılsım belirli sayıda yuva kaplar ve yuva sayınız sınırlıdır.",
+      "Öldüğünüzde son oturduğunuz bankta doğarsınız; bütün paranız (Geo) öldüğünüz yerde bir gölge olarak kalır ve ruh kabınızın bir kısmı kırılır.",
+      "Gölgenizi bulup yenerseniz paranızı geri alırsınız; ona ulaşmadan bir kez daha ölürseniz o para tümüyle kaybolur.",
+      "Boss'ları yenerek ve gizli alanları bularak yeni hareketler, büyüler, çivi geliştirmeleri ve ek can parçaları kazanırsınız.",
+      "Oyunun birden fazla sonu vardır; hangisine ulaşacağınız ne kadar keşif yaptığınıza bağlıdır."
+    ],
+    "tips": [
+      "İlk paranızla haritayı, tüy kalemi ve pusula tılsımını alın; pusula haritada nerede olduğunuzu gösterir.",
+      "Aşağı doğru vurarak düşmanların ve dikenlerin üzerinde sekebilirsiniz; bu hareket hem dövüşte hem platformlarda çok işe yarar.",
+      "Üzerinizde çok para varken riskli bir bölgeye girmeyin; önce harcayın ya da bankaya yatırın.",
+      "Bir boss'ta takılırsanız başka bir yöne gidin; çoğu zaman keşfedilecek başka bir bölge ve sizi güçlendirecek bir şey vardır.",
+      "İyileşmek için boss'un uzun süren saldırılarından sonraki boşlukları kollayın, acele etmeyin.",
+      "Tılsımları duruma göre değiştirin; keşif için takılanlarla boss dövüşü için takılanlar aynı olmak zorunda değildir."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "Nintendo Switch", "PlayStation 4", "Xbox One"],
+    "store_query": "Hollow Knight",
+    "faq": [
+      {"question": "Hollow Knight kaç saat sürer?", "answer": "Ana hikâyeyi bitirmek çoğu oyuncu için yaklaşık 25-35 saat sürer. Bütün bölgeleri, boss'ları ve ek içerikleri tamamlamak bu süreyi kolayca ikiye katlar."},
+      {"question": "Hollow Knight zor bir oyun mu?", "answer": "Evet, özellikle bazı boss'lar ve platform bölümleri sabır ister. Zorluk seçeneği yoktur, ancak keşfederek can, çivi ve tılsım geliştirmeleri bulmak oyunu belirgin biçimde kolaylaştırır."},
+      {"question": "Hollow Knight'ta ölünce ne kaybedilir?", "answer": "Üzerinizdeki bütün para öldüğünüz yerdeki gölgenizde kalır. Gölgeyi yenerseniz geri alırsınız; ona varmadan tekrar ölürseniz para kaybolur."},
+      {"question": "Hollow Knight'ın ek paketleri ücretli mi?", "answer": "Hayır, oyuna sonradan eklenen içerik paketleri ana oyuna ücretsiz olarak dahildir."}
+    ]
+  },
+  {
+    "slug": "sekiro-shadows-die-twice",
+    "name": "Sekiro: Shadows Die Twice",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Sengoku dönemi Japonya'sında tek kollu bir şinobiyi yönettiğiniz, saldırıları tam zamanında savuşturmaya dayanan zorlu aksiyon macera oyunu.",
+    "description": "Sekiro: Shadows Die Twice, FromSoftware'in geliştirdiği tek oyunculu bir aksiyon macera oyunudur. Kurt adlı şinobi olarak kaçırılan genç efendinizi kurtarmaya çalışırsınız. Karakter oluşturma, sınıf seçimi ya da çevrimiçi oyun yoktur; herkes aynı kılıçla aynı yolu yürür.\n\nDövüşün merkezinde duruş çubuğu bulunur. Düşmanın saldırılarını tam zamanında savuşturup üzerine giderek duruşunu kırar, ardından tek hamlelik bir ölüm darbesi indirirsiniz. Geri çekilip beklemek çoğu zaman işe yaramaz, çünkü düşmanın duruşu zamanla toparlanır.\n\nKanca ipiyle çatılara tırmanabilir, düşmanlara gizlice yaklaşıp sessizce indirebilirsiniz. Öldüğünüzde bir kez olduğunuz yerde dirilme hakkınız vardır; oyunun adı da buradan gelir.",
+    "rules": [
+      "Her düşmanın bir can çubuğu ve bir duruş çubuğu vardır; duruşu dolan ya da canı biten düşmana ölüm darbesi vurabilirsiniz.",
+      "Savunma tuşuna saldırı size değmeden hemen önce basarsanız saldırıyı savuşturursunuz; bu, düşmanın duruşunu doldurur ve sizin duruşunuzu korur.",
+      "Kırmızı işaretle gelen tehlikeli saldırılar normal savunmayla durdurulamaz: süpürme saldırılarının üzerinden zıplanır, saplama saldırıları savuşturulur ya da Mikiri karşılığıyla ezilir, tutuşlardan kaçılır.",
+      "Fark edilmeden arkadan ya da yukarıdan yaklaştığınız düşmana doğrudan ölüm darbesi indirebilirsiniz; boss'lar ve ara boss'lar birden fazla ölüm darbesi ister.",
+      "Heykeltıraş putları kayıt noktalarıdır; dinlendiğinizde canınız ve iyileştirme kabağınız dolar, ama sıradan düşmanlar da geri gelir.",
+      "Öldüğünüzde dirilme hakkınız varsa olduğunuz yerde kalkabilirsiniz; hakkınız yoksa son puta dönersiniz ve paranızın ve yetenek deneyiminizin yarısını kaybedersiniz.",
+      "Sık ölmek, tanıştığınız karakterlere Ejder Çürüğü hastalığını bulaştırır ve ölümde kayıp yaşamama şansınızı düşürür; hastalık oyun içinde bir eşyayla iyileştirilebilir.",
+      "Saldırı gücünüz yalnızca boss'lardan gelen anılarla, canınız ve duruşunuz ise ara boss'lardan toplanan dua boncuklarıyla artar.",
+      "Protez kolunuza taktığınız aletler ruh amblemi harcar; amblemler düşmanlardan düşer ya da putlardan satın alınır."
+    ],
+    "tips": [
+      "Kaçmak yerine savuşturmayı öğrenin; savunma tuşunu basılı tutmak bile hiç savunmamaktan iyidir, çünkü duruşunuzu daha hızlı toparlar.",
+      "Mikiri karşılığı yeteneğini erkenden açın; saplama saldırılarını en güvenli ve en etkili biçimde bununla cezalandırırsınız.",
+      "Bir boss'a girmeden önce çevredeki sıradan düşmanları gizlice temizleyin; çoğu ara boss'un ilk ölüm darbesi de gizlice alınabilir.",
+      "Düşmanın canını azaltmak duruşunun toparlanmasını yavaşlatır; duruşu bir türlü dolmuyorsa önce birkaç vuruşla canını düşürün.",
+      "Protez aletlerin çoğu belirli düşmanlara karşı çok etkilidir: fişekler hayvanları ürkütür, balta kalkanları kırar.",
+      "Üzerinizde çok para varsa bir satıcıdan para kesesi alın; keseler ölünce kaybolmaz."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "PlayStation 4", "Xbox One"],
+    "store_query": "Sekiro: Shadows Die Twice",
+    "faq": [
+      {"question": "Sekiro'da zorluk seviyesi seçilebilir mi?", "answer": "Hayır, kolaylaştırıcı bir zorluk ayarı yoktur. Oyun içinde yalnızca işleri daha da zorlaştıran isteğe bağlı seçenekler bulunur."},
+      {"question": "Sekiro çevrimiçi ya da eşli oynanır mı?", "answer": "Hayır, Sekiro tümüyle tek oyunculudur; yardım çağırma ya da başka oyuncuların dünyasına girme gibi özellikler bulunmaz."},
+      {"question": "Sekiro kaç saat sürer?", "answer": "İlk oynayışta ana hikâye çoğu oyuncu için yaklaşık 30-40 saat sürer; süre, boss'larda ne kadar takıldığınıza göre epey değişir."},
+      {"question": "Sekiro'nun kaç sonu var?", "answer": "Oyunun dört farklı sonu vardır. Hangisine ulaşacağınız hikâyedeki bir karara ve tamamladığınız yan görev zincirlerine bağlıdır."}
+    ]
+  },
+  {
+    "slug": "dark-souls-3",
+    "name": "Dark Souls III",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Zor",
+    "short_description": "Lothric krallığında ateşi sürdürmek için Kül Lordları'nın peşine düştüğünüz, sabır ve dikkat isteyen dövüşleriyle bilinen aksiyon rol yapma oyunu.",
+    "description": "Dark Souls III, FromSoftware'in üçüncü şahıs kamerasıyla oynanan aksiyon rol yapma oyunudur. Küllerinden kalkmış bir savaşçı olarak tahtlarını terk eden Kül Lordları'nı bulup geri getirmeye çalışırsınız. Hikâye açıkça anlatılmaz; eşya açıklamalarından ve karakterlerin sözlerinden çıkarılır.\n\nDövüş, dayanıklılık çubuğunu yönetmeye dayanır. Saldırmak, yuvarlanmak ve kalkanla karşılamak dayanıklılık harcar; düşmanın hareketlerini öğrenip doğru anda vurmanız gerekir. Sıradan bir düşman bile dikkatsiz oyuncuyu öldürebilir.\n\nBaşlangıçta bir sınıf seçersiniz, ama bu yalnızca ilk özelliklerinizi ve eşyalarınızı belirler. Seviye atladıkça karakterinizi ağır zırhlı bir şövalyeden büyücüye kadar istediğiniz yöne çekebilirsiniz. İsterseniz başka oyuncuları yardıma çağırarak zorlu bölümleri birlikte geçersiniz.",
+    "rules": [
+      "Karakterinizi oluştururken bir başlangıç sınıfı ve bir cenaze hediyesi seçersiniz; sınıf sonradan geliştireceğiniz yönü kısıtlamaz.",
+      "Şenlik ateşleri kayıt noktalarıdır; dinlendiğinizde canınız ve Estus şişeleriniz dolar, ama boss'lar dışındaki düşmanlar geri gelir.",
+      "Düşmanlardan kazandığınız ruhlar hem para hem deneyimdir; seviye atlamak için Firelink Tapınağı'ndaki Ateş Bekçisi'ne gidersiniz.",
+      "Öldüğünüzde son dinlendiğiniz ateşe dönersiniz ve bütün ruhlarınız öldüğünüz yerde kalır; oraya varmadan tekrar ölürseniz o ruhlar kaybolur.",
+      "Estus şişeleri can, Küllü Estus şişeleri odak puanı yeniler; toplam şişe hakkınızı ikisi arasında demirciye giderek paylaştırırsınız.",
+      "Kor kullandığınızda ya da bir boss yendiğinizde azami canınız artar ve başka oyuncuları yardıma çağırabilirsiniz; bu durumda dünyanız istilalara da açık hale gelir.",
+      "Silahlar demircide titanit parçalarıyla güçlendirilir; her silahın verdiği hasar, belirli özelliklerinizle birlikte artar.",
+      "Bölge sonlarındaki boss'ları yenerek ilerlersiniz; Kül Lordları'nın küllerini tahtlarına döndürdüğünüzde oyunun sonuna giden yol açılır.",
+      "Oyunu bitirdikten sonra aynı karakterle, düşmanların güçlendiği yeni bir tura başlayabilirsiniz."
+    ],
+    "tips": [
+      "İlk seviyelerinizi cana ve dayanıklılığa verin; hata payınız artar ve oyunu öğrenmek kolaylaşır.",
+      "Taşıdığınız yük azami yük kapasitenizin yüzde yetmişini geçmesin; üstünde yuvarlanmanız yavaşlar ve kısalır.",
+      "Açgözlü davranmayın: bir boşlukta bir ya da iki vuruş yapıp geri çekilmek, üçüncü vuruş için ölmekten iyidir.",
+      "Çok ruh biriktirdiyseniz boss'a girmeden önce harcayın; seviye atlayın ya da eşya alın.",
+      "Estus parçalarını ve ölümsüz kemik parçalarını arayın; ilki şişe sayınızı, ikincisi her şişenin iyileştirdiği miktarı artırır.",
+      "Bir boss'ta çok zorlanıyorsanız kor kullanıp kapının önündeki çağırma işaretlerinden yardım alabilirsiniz."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "PlayStation 4", "Xbox One"],
+    "store_query": "DARK SOULS III",
+    "faq": [
+      {"question": "Dark Souls III'ü oynamak için önceki oyunları bilmek gerekir mi?", "answer": "Hayır, oyun kendi başına oynanabilir. Önceki oyunlara göndermeler vardır, ancak bunları bilmemek oynanışı ya da ana hikâyeyi takip etmeyi engellemez."},
+      {"question": "Dark Souls III arkadaşla birlikte oynanır mı?", "answer": "Evet, çağırma işaretleriyle arkadaşınızı dünyanıza çağırabilir, parola belirleyerek yalnızca onunla eşleşebilirsiniz. Çağrılan oyuncu, bölgenin boss'u yenilene ya da biriniz ölene kadar yanınızda kalır."},
+      {"question": "Dark Souls III'te zorluk ayarı var mı?", "answer": "Hayır, zorluk seçeneği yoktur. Oyunu kolaylaştırmanın yolu seviye atlamak, silah güçlendirmek, büyü kullanmak ya da başka oyunculardan yardım çağırmaktır."},
+      {"question": "Dark Souls III kaç saat sürer?", "answer": "İlk oynayışta ana oyun çoğu oyuncu için yaklaşık 30-40 saat sürer; isteğe bağlı bölgeler ve ek paketler bu süreyi uzatır."}
+    ]
+  },
+  {
+    "slug": "civilization-6",
+    "name": "Sid Meier's Civilization VI",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi çok oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Bir uygarlığı ilk şehrinden uzay çağına taşıdığınız; bilim, kültür, din, diplomasi ya da fetihle kazanılan sıra tabanlı strateji oyunu.",
+    "description": "Sid Meier's Civilization VI, altıgen karolardan oluşan bir haritada oynanan sıra tabanlı bir strateji oyunudur. Tarihten bir lider ve uygarlık seçer, tek bir yerleşimciyle başlayıp şehirler kurar, teknoloji geliştirir ve rakip uygarlıklarla yarışırsınız.\n\nBu oyunu serinin önceki oyunlarından ayıran şey bölgelerdir. Kampüs, liman, sanayi bölgesi gibi yapılar şehrin merkezine değil, çevresindeki karolara kurulur ve yanlarındaki araziye göre bonus alır. Bu yüzden şehri nereye kurduğunuz ve karoları nasıl kullandığınız çok önemlidir.\n\nTek bir kazanma yolu yoktur. Bütün başkentleri ele geçirerek de, uzay yarışını tamamlayarak da, kültürünüzle turist çekerek de zafere ulaşabilirsiniz.",
+    "rules": [
+      "Bir lider seçip harita ayarlarını belirleyerek başlarsınız; her liderin ve uygarlığın kendine özgü yeteneği, birimi ve yapısı vardır.",
+      "Oyun sıralarla ilerler: her sırada birimlerinizi hareket ettirir, şehirlerinize üretim emri verir, araştırma seçer ve sırayı bitirirsiniz.",
+      "Yerleşimcilerle yeni şehirler kurarsınız; şehirler çevrelerindeki karolardan yiyecek, üretim, altın, bilim, kültür ve inanç toplar.",
+      "Bölgeler ve harikalar şehrin çevresindeki karolara yerleştirilir; bir şehrin kurabileceği bölge sayısı nüfusuna bağlıdır ve bölgeler komşu karolara göre bonus kazanır.",
+      "İki ayrı ağaçta ilerlersiniz: bilim puanıyla teknolojileri, kültür puanıyla toplumsal fikirleri açarsınız; fikirler yönetim biçimlerini ve politika kartlarını getirir.",
+      "Oyun içindeki belirli işleri yapmak ilgili teknolojinin ya da fikrin araştırma süresini kısaltır.",
+      "İnşaatçılar karoları sınırlı sayıda geliştirebilir; hakları bitince haritadan kalkarlar.",
+      "Diğer uygarlıklarla ticaret yapabilir, ittifak kurabilir ya da savaşabilir; şehir devletlerine elçi göndererek onların desteğini alabilirsiniz.",
+      "Zafer koşullarından birini ilk sağlayan kazanır: fetih, bilim, kültür, din, ek paketle gelen diplomasi ya da sıra sınırı dolduğunda en yüksek puan."
+    ],
+    "tips": [
+      "İlk sıralarda bir kaşif, bir sapancı ve bir yerleşimci üretmek güvenli bir başlangıçtır; barbar kamplarını erkenden temizleyin.",
+      "Erken genişleyin; ilk yüz sıra içinde kurduğunuz şehir sayısı oyunun geri kalanını büyük ölçüde belirler.",
+      "Kampüsü dağların ve resiflerin, kutsal alanı dağların ve doğal harikaların yanına kurmak belirgin bonus verir; yerleştirmeden önce haritaya bakın.",
+      "Baştan bir zafer türü seçip bölgelerinizi ona göre kurun; her şeyi birden yapmaya çalışmak hepsinde geride bırakır.",
+      "Ticaret yolları hem altın getirir hem de geçtiği karolara yol döşer; ticaret kapasitenizi boş bırakmayın.",
+      "Kazanmaya yaklaşan rakibi takip edin; zafer ekranı kimin hangi yolda ne kadar ilerlediğini gösterir."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "Nintendo Switch", "PlayStation 4", "Xbox One", "iOS", "Android"],
+    "store_query": "Sid Meier's Civilization VI",
+    "faq": [
+      {"question": "Civilization VI'da bir oyun ne kadar sürer?", "answer": "Standart hızda ve orta boy haritada tek bir oyun genellikle 8-15 saat sürer. Oyun hızı ve harita boyutu ayarlarıyla bu süre kısaltılabilir ya da uzatılabilir."},
+      {"question": "Civilization VI'da yeni başlayanlar için hangi zafer türü kolay?", "answer": "Bilim ve fetih zaferleri en anlaşılır olanlardır, çünkü hedefleri açıktır: uzay projelerini tamamlamak ya da bütün başkentleri ele geçirmek."},
+      {"question": "Civilization VI arkadaşlarla oynanır mı?", "answer": "Evet, çevrimiçi çok oyunculu mod ve aynı cihazda sırayla oynanan mod bulunur. Çok oyunculu oyunlar uzun sürdüğü için hızlı oyun ayarı tercih edilir."},
+      {"question": "Civilization VI'nın ek paketleri gerekli mi?", "answer": "Ana oyun tek başına eksiksiz oynanır. Ek paketler yeni uygarlıklar, doğal afetler, diplomasi zaferi gibi sistemler ekler; oyunu sevdikten sonra alınması daha mantıklıdır."}
+    ]
+  },
+  {
+    "slug": "cities-skylines",
+    "name": "Cities: Skylines",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Orta",
+    "short_description": "Boş bir araziye yollar çizip bölgeler ayırarak kasabanızı büyük bir metropole dönüştürdüğünüz, trafik yönetimiyle öne çıkan şehir kurma oyunu.",
+    "description": "Cities: Skylines, belediye başkanı koltuğuna oturduğunuz bir şehir kurma simülasyonudur. Otoyol bağlantısı olan boş bir araziyle başlar; yolları çizer, konut, ticaret ve sanayi bölgelerini ayırır, su ve elektrik şebekesini kurarsınız. Binaları siz yapmazsınız; koşullar uygunsa bölgeler kendiliğinden dolar.\n\nŞehir büyüdükçe işler karmaşıklaşır. Okul, hastane, itfaiye, çöp toplama ve toplu taşıma gibi hizmetleri dengelemeniz, bütçeyi ve vergileri ayarlamanız gerekir. Oyunun en uğraştırıcı yanı trafiktir, çünkü her vatandaş ve her kamyon gerçekten bir yerden bir yere gider.\n\nBir kazanma koşulu yoktur. Şehri istediğiniz gibi büyütür, isterseniz sınırsız para seçeneğiyle yalnızca tasarıma odaklanırsınız.",
+    "rules": [
+      "Bir harita seçip otoyol çıkışından şehre giren ilk yolu çizerek başlarsınız.",
+      "Yolların kenarındaki alanları konut, ticaret, sanayi ya da ofis bölgesi olarak boyarsınız; talep çubukları hangisine ihtiyaç olduğunu gösterir.",
+      "Her binanın elektriğe ve suya bağlı olması gerekir: santral kurar, su pompası ve kanalizasyon çıkışı yerleştirip boruları döşersiniz.",
+      "Nüfus belirli eşikleri aştıkça yeni hizmetler, yol tipleri ve binalar açılır; ayrıca komşu arazi parçalarını satın alarak şehrin sınırını genişletebilirsiniz.",
+      "Çöp, sağlık, itfaiye, polis, eğitim ve cenaze hizmetlerini sağlamanız gerekir; hizmet araçları binalara yollardan ulaşır, yani trafik tıkanırsa hizmetler de aksar.",
+      "Gelir vergilerden gelir, gider hizmet bütçelerinden çıkar; vergileri ve bütçeleri bölge türüne göre ayrı ayrı ayarlayabilirsiniz.",
+      "Şehrin bir kısmını ilçe olarak boyayıp ona özel politikalar ve sanayi uzmanlıkları belirleyebilirsiniz.",
+      "Para eksiye düşerse borç alabilirsiniz; uzun süre toparlanamayan şehir iflasa gider. Oyun istediğiniz an kaydedilir ve duraklatılıp hızlandırılabilir."
+    ],
+    "tips": [
+      "Su pompasını nehrin yukarısına, kanalizasyon çıkışını aşağısına koyun; tersini yaparsanız şehre kirli su pompalarsınız.",
+      "Sanayi bölgesini konutlardan uzağa ve otoyol çıkışına yakın kurun; kamyon trafiği konut sokaklarına girmesin.",
+      "Yavaş büyüyün; talep çubukları dolmadan geniş alanları bölgelendirmek ve hizmet binalarını erken dikmek bütçeyi hızla eritir.",
+      "Kavşakları birbirine çok yakın yapmayın ve yol hiyerarşisi kurun: otoyoldan ana caddeye, ana caddeden ara sokağa.",
+      "Dönel kavşaklar ve tek yönlü yollar erken dönemde trafiği ışıklı kavşaklardan çok daha iyi akıtır.",
+      "Toplu taşıma hatlarını konutlardan iş ve alışveriş bölgelerine kısa ve doğrudan çizin; uzun dolambaçlı hatlar boş kalır."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "PlayStation 4", "Xbox One", "Nintendo Switch"],
+    "store_query": "Cities: Skylines",
+    "faq": [
+      {"question": "Cities: Skylines'ta çok oyunculu mod var mı?", "answer": "Hayır, oyun resmi olarak yalnızca tek oyunculudur."},
+      {"question": "Cities: Skylines'ta binalar neden terk ediliyor?", "answer": "En yaygın nedenler hizmetlerin binaya ulaşamaması, eğitimli işçi eksikliği, sanayiye hammadde ya da mağazalara mal gelmemesi ve kirliliktir. Binanın üzerindeki simge sorunun ne olduğunu gösterir."},
+      {"question": "Cities: Skylines'ta trafik nasıl çözülür?", "answer": "Sanayi trafiğini konut trafiğinden ayırın, otoyol bağlantılarını çoğaltın, kavşak sayısını azaltın ve toplu taşıma ile yük treni kullanın. Trafik görünümü tıkanan noktaları kırmızıyla gösterir."},
+      {"question": "Cities: Skylines ek paketler olmadan oynanır mı?", "answer": "Evet, ana oyun tek başına eksiksiz bir şehir kurma deneyimi sunar. Ek paketler toplu taşıma, sanayi, parklar gibi belirli alanları derinleştirir."}
+    ]
+  },
+  {
+    "slug": "factorio",
+    "name": "Factorio",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Zor",
+    "short_description": "Yabancı bir gezegende maden çıkarıp üretim hatları kurduğunuz, elle yaptığınız her işi adım adım otomatiğe bağladığınız fabrika kurma oyunu.",
+    "description": "Factorio, yukarıdan bakışlı iki boyutlu bir fabrika kurma ve otomasyon oyunudur. Yabancı bir gezegene düşmüş bir mühendis olarak elinizde bir kazmayla başlar, maden çıkarır, eritir ve ilk makinelerinizi kurarsınız. Hedef, bir roket fırlatacak kadar büyük bir sanayi kurmaktır.\n\nOyunun özü şudur: elle yaptığınız her işi bir makineye devretmek. Taşıyıcı bantlar malzemeyi taşır, robot kollar bantla makine arasında aktarır, montaj makineleri parçaları birleştirir. Üretim büyüdükçe darboğazlar ortaya çıkar ve asıl bulmaca hatları yeniden düzenlemektir.\n\nFabrikanız kirlilik üretir ve bu, gezegenin yerli yaratıklarını üzerinize çeker. Bu yüzden üretimle birlikte savunmayı da kurmanız gerekir.",
+    "rules": [
+      "Demir, bakır, kömür ve taş yataklarına maden matkapları kurar, cevheri fırınlarda eriterek levhaya çevirirsiniz.",
+      "Taşıyıcı bantlar malzemeyi taşır; robot kollar malzemeyi bantlardan alıp makinelere, makinelerden alıp bantlara ya da sandıklara koyar.",
+      "Montaj makinelerine bir tarif seçersiniz; gerekli girdiler geldikçe o ürünü kendiliğinden üretirler.",
+      "Makinelerin çoğu elektrik ister; önce buhar makineleriyle, ilerledikçe güneş panelleri ve nükleer santrallerle güç üretirsiniz.",
+      "Araştırma için bilim paketleri üretip laboratuvarlara beslersiniz; her yeni teknoloji farklı renkte ve daha karmaşık bilim paketleri gerektirir.",
+      "Fabrikanın yaydığı kirlilik yerli yaratıkların yuvalarına ulaştığında saldırılar başlar; duvar ve taretlerle savunma kurar ya da yuvaları temizlersiniz.",
+      "İlerledikçe petrol işleme, tren ağları ve sizin yerinize inşa edip taşıyan robotlar açılır; planlarla hazır tasarımları tek seferde yerleştirirsiniz.",
+      "Ana oyunda hedef roket silosunu kurup roketi fırlatmaktır; oyun bundan sonra da sürdürülebilir. Ek paket bu hedefi başka gezegenlere doğru genişletir.",
+      "Öldüğünüzde başlangıç noktasında yeniden doğarsınız; üzerinizdeki eşyalar öldüğünüz yerde kalır ve geri alınabilir."
+    ],
+    "tips": [
+      "Fabrikayı sıkışık kurmayın; hatlar arasında bol boşluk bırakmak sonradan genişletmeyi çok kolaylaştırır.",
+      "Sık kullandığınız ara ürünleri, özellikle dişli, devre ve bant gibi parçaları erkenden otomatiğe bağlayın.",
+      "Temel malzemeleri yan yana bantlarla taşıyan bir ana hat kurmak, ilk fabrikanız için anlaşılır ve genişletilebilir bir düzendir.",
+      "Bir ürün yetmiyorsa önce onun girdilerine bakın; darboğaz çoğu zaman bir iki adım geridedir.",
+      "Savunmayı kirlilik bulutunun ulaştığı yöne kurun; harita görünümündeki kirlilik katmanı bunu gösterir.",
+      "Savaşla uğraşmak istemiyorsanız dünya ayarlarından düşmanları barışçıl yapabilir ya da tümüyle kapatabilirsiniz."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "Nintendo Switch"],
+    "store_query": "Factorio",
+    "faq": [
+      {"question": "Factorio kaç saatte biter?", "answer": "İlk oynayışta roketi fırlatmak çoğu oyuncu için yaklaşık 40-60 saat sürer. Fabrikayı büyütmeye devam etmek isteyenler için bir üst sınır yoktur."},
+      {"question": "Factorio arkadaşlarla oynanır mı?", "answer": "Evet, aynı fabrikayı birlikte kurduğunuz çevrimiçi eşli mod vardır. Bir oyuncu oyunu açar, diğerleri katılır ya da ortak bir sunucu kullanılır."},
+      {"question": "Factorio yeni başlayanlar için zor mu?", "answer": "Temel mekanikler basittir ve oyun içi eğitim bölümleri bunları öğretir. Zorluk, fabrika büyüdükçe üretim oranlarını ve lojistiği planlamaktan gelir."},
+      {"question": "Factorio'da düşmanlar kapatılabilir mi?", "answer": "Evet, yeni dünya oluştururken düşmanları tümüyle kaldırabilir ya da siz saldırmadıkça saldırmayan barışçıl moda alabilirsiniz."}
+    ]
+  },
+  {
+    "slug": "rimworld",
+    "name": "RimWorld",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu",
+    "difficulty": "Zor",
+    "short_description": "Uzak bir gezegene düşen birkaç kişinin kolonisini yönettiğiniz, olayları yapay zekâ anlatıcının belirlediği hikâye üreten koloni simülasyonu.",
+    "description": "RimWorld, yukarıdan bakışlı bir koloni yönetim oyunudur. Varsayılan senaryoda gemi kazasından kurtulan üç kişiyle ıssız bir gezegende başlarsınız. Onlara barınak yaptırır, yiyecek ektirir, araştırma yaptırır ve saldırılara karşı savunma kurarsınız.\n\nKolonicileri doğrudan yönetmezsiniz; işlere öncelik verirsiniz, onlar da becerilerine ve ruh hallerine göre çalışır. Her birinin geçmişi, karakter özellikleri, ilişkileri ve ihtiyaçları vardır. Morali çok düşen bir kolonici sinir krizi geçirip işi bırakabilir ya da daha kötüsünü yapabilir.\n\nOlayları bir anlatıcı yapay zekâ seçer: baskınlar, hastalıklar, tüccarlar, soğuk dalgaları. Oyun bir zafer yarışından çok, koloninizin başına gelenlerin hikâyesidir. Kötü biten bir koloni bile çoğu zaman anlatmaya değer bir öykü bırakır.",
+    "rules": [
+      "Bir senaryo, bir anlatıcı ve bir zorluk seçer, gezegende bir iniş bölgesi belirler ve başlangıç kolonicilerinizi seçersiniz.",
+      "İnşaat, madencilik, ekim ve üretim işlerini siz planlarsınız; koloniciler bu işleri iş sekmesinde verdiğiniz önceliklere göre kendileri yapar.",
+      "Her kolonicinin açlık, dinlenme, eğlence, konfor gibi ihtiyaçları ve bunlara bağlı bir ruh hali vardır; ruh hali eşiğin altına düşerse sinir krizi geçirir.",
+      "Anlatıcı belirli aralıklarla olay gönderir; baskınların gücü büyük ölçüde koloninizin toplam servetine göre artar.",
+      "Savaşta kolonicileri askere alıp doğrudan yönetirsiniz; yaralanmalar vücut bölgesine göre işlenir, tedavi edilmeyen yaralar enfeksiyon kapabilir ve kalıcı iz bırakabilir.",
+      "Araştırma tezgâhında yeni teknolojiler açarsınız: elektrik, klima, ilaç üretimi, gelişmiş silahlar ve protezler gibi.",
+      "Koloniye yeni üyeler esirleri ikna ederek, sığınmacıları kabul ederek ya da olaylarla katılır; tüccarlarla ve diğer topluluklarla ticaret yapabilirsiniz.",
+      "Oyunun klasik bitişi bir uzay gemisi inşa edip gezegenden ayrılmaktır, ama bu zorunlu değildir; koloniyi dilediğiniz kadar sürdürebilirsiniz.",
+      "Normal modda istediğiniz an kaydedip eski kayda dönebilirsiniz; kararlılık modunda tek kayıt vardır ve olanlar geri alınamaz."
+    ],
+    "tips": [
+      "İlk gün herkese bir yatak ve üstü kapalı bir oda yapın, ardından yiyecek için hemen bir tarla açın.",
+      "Yiyeceği bozulmadan saklamak için elektriği açar açmaz bir soğuk oda kurun.",
+      "İş önceliklerini elle ayarlayın; hasta bakımı, yangın söndürme ve yatakta dinlenme her zaman en üstte olsun.",
+      "Gereksiz değerli eşya biriktirmeyin; servet arttıkça baskınlar da büyür, savunmanız buna yetişmelidir.",
+      "Üs girişine baskıncıların açıkta kalacağı, sizinkilerin siper arkasında duracağı bir savunma hattı hazırlayın.",
+      "Yeni başlıyorsanız anlatıcı olarak dengeli ilerleyen Cassandra'yı ya da olaylar arasında uzun ara veren Phoebe'yi seçin."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "PlayStation 4", "Xbox One"],
+    "store_query": "RimWorld",
+    "faq": [
+      {"question": "RimWorld'ün sonu var mı?", "answer": "Evet, bir uzay gemisi yapıp gezegenden ayrılmak gibi bitişler vardır, ancak oyun bunu zorunlu kılmaz. Çoğu oyuncu koloniyi yıkılana ya da sıkılana kadar sürdürür."},
+      {"question": "RimWorld çok oyunculu mu?", "answer": "Hayır, oyun resmi olarak yalnızca tek oyunculudur."},
+      {"question": "RimWorld'de anlatıcılar arasındaki fark nedir?", "answer": "Cassandra olayları giderek zorlaşan düzenli bir tempoyla gönderir, Phoebe olaylar arasında uzun sakin dönemler bırakır, Randy ise tümüyle rastgele davranır."},
+      {"question": "RimWorld ek paketler olmadan oynanır mı?", "answer": "Evet, ana oyun tek başına çok kapsamlıdır. Ek paketler soyluluk, inanç sistemleri, genetik gibi yeni sistemler ekler ve oyunu öğrendikten sonra alınması önerilir."}
+    ]
+  },
+  {
+    "slug": "satisfactory",
+    "name": "Satisfactory",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + çevrimiçi eşli",
+    "difficulty": "Orta",
+    "short_description": "Yabancı bir gezegende birinci şahıs gözünden dev fabrikalar kurduğunuz, üretimi bantlarla birbirine bağlayıp otomatiğe aldığınız üç boyutlu oyun.",
+    "description": "Satisfactory, birinci şahıs kamerasıyla oynanan üç boyutlu bir fabrika kurma oyunudur. FICSIT şirketinin bir çalışanı olarak yabancı bir gezegene iner, kaynakları çıkarır ve şirketin istediği parçaları üreten fabrikalar kurarsınız. Harita elle tasarlanmıştır; her oyunda aynıdır.\n\nİşleyiş basit bir zincire dayanır: madenci cevheri çıkarır, izabe fırını külçeye çevirir, üretici parçaya dönüştürür, taşıyıcı bantlar hepsini birbirine bağlar. Katmanlar açıldıkça tarifler karmaşıklaşır ve fabrikanız kat kat yükselen bir yapıya dönüşür.\n\nÜç boyut işin tadını değiştirir. Bantları üst üste geçirir, kat kat binalar kurar, haritayı araçlarla, trenlerle ve boru hatlarıyla birbirine bağlarsınız. Süre baskısı yoktur; herkes kendi hızında ilerler.",
+    "rules": [
+      "İniş yaptıktan sonra HUB adlı merkez binayı kurarsınız; ilerleme buradaki kilometre taşlarına istenen parçaları teslim ederek sağlanır.",
+      "Kaynak yataklarına madenci yerleştirirsiniz; yataklar saflık derecesine göre farklı hızda cevher verir ve tükenmez.",
+      "Cevher izabe fırınında külçeye, külçe üreticide parçaya dönüşür; montaj makineleri birden fazla parçayı birleştirir. Her makineye üreteceği tarifi siz seçersiniz.",
+      "Makineleri taşıyıcı bantlarla bağlar, ayırıcı ve birleştiricilerle akışı bölüp toplarsınız; her bandın ve makinenin dakikada işleyebildiği belli bir miktar vardır.",
+      "Bütün makineler elektrik ister; tüketim üretimi aşarsa sigorta atar ve şebekeye bağlı her şey durur.",
+      "Uzay Asansörü'ne proje parçalarını teslim ettikçe yeni katmanlar açılır; kömür, petrol, tren ve nükleer enerji gibi teknolojiler bu katmanlarla gelir.",
+      "Haritada bulduğunuz yabancı bitki, mineral ve kalıntıları MAM adlı araştırma istasyonunda inceleyerek yan teknolojiler ve alternatif tarifler açarsınız.",
+      "Öldüğünüzde HUB'da yeniden doğarsınız; üzerinizdeki eşyalar öldüğünüz yerde bir sandıkta kalır ve geri alınabilir.",
+      "Bir oyuncunun dünyasına arkadaşları katılabilir ve aynı fabrika birlikte kurulur; son proje aşaması tamamlandığında hikâye biter, fabrika kurmaya devam edebilirsiniz."
+    ],
+    "tips": [
+      "Fabrikayı doğrudan araziye değil temel bloklarının üzerine kurun; makineler hizalanır ve genişletmek kolaylaşır.",
+      "Bir hattı kurmadan önce dakikalık oranları hesaplayın: bir makinenin çıktısı, beslediği makinenin girdisine denk gelmeli.",
+      "Biyokütle yakıcıları elle beslenir; kömür santraline bir an önce geçmek sizi sürekli yakıt taşımaktan kurtarır.",
+      "Fazla üretimi AWESOME Sink'e bağlayın; hem hat tıkanmaz hem de mağazada harcayacağınız kuponlar birikir.",
+      "Düşen kapsülleri arayın; içlerinden çıkan sabit diskler daha verimli alternatif tarifler açar.",
+      "Güç şebekenize pay bırakın; üretim kapasiteniz tüketiminizin belirgin biçimde üstünde olsun."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "PlayStation 5", "Xbox Series X|S"],
+    "store_query": "Satisfactory",
+    "faq": [
+      {"question": "Satisfactory kaç kişiyle oynanır?", "answer": "Tek başınıza ya da çevrimiçi eşli olarak oynayabilirsiniz; oyun dört kişiye kadar eşli oyun için tasarlanmıştır."},
+      {"question": "Satisfactory ile Factorio arasındaki fark nedir?", "answer": "İkisi de fabrika kurma oyunudur. Satisfactory üç boyutlu ve birinci şahıs bakışlıdır, haritası sabittir ve fabrikanıza düzenli saldırı gelmez; Factorio iki boyutludur ve savunma kurmayı da gerektirir."},
+      {"question": "Satisfactory'de kaynaklar biter mi?", "answer": "Hayır, kaynak yatakları tükenmez. Sınırlı olan şey yatağın dakikada verdiği miktardır; bu yüzden büyümek için yeni yataklara uzanmanız gerekir."},
+      {"question": "Satisfactory kaç saat sürer?", "answer": "Bütün proje aşamalarını tamamlamak çoğu oyuncu için 80-100 saat ya da daha fazlasını alır; süre, fabrikayı ne kadar özenli kurduğunuza göre çok değişir."}
+    ]
+  },
+  {
+    "slug": "valheim",
+    "name": "Valheim",
+    "category": "PC Oyunları",
+    "players": "1-10 kişi çevrimiçi eşli",
+    "difficulty": "Orta",
+    "short_description": "Viking öte dünyasında üs kurup denizlere açıldığınız, her bölgenin boss'unu yenerek bir sonrakine hazırlandığınız eşli hayatta kalma oyunu.",
+    "description": "Valheim, İskandinav mitolojisinden esinlenen bir hayatta kalma ve keşif oyunudur. Ölü bir Viking savaşçısı olarak Odin'in düşmanlarını yenmek üzere rastgele oluşturulan bir dünyaya bırakılırsınız. Tek başınıza ya da on kişiye kadar arkadaşlarınızla oynayabilirsiniz.\n\nDünya, zorluğu giderek artan bölgelere ayrılır: çayırlar, kara orman, bataklık, dağlar, ovalar ve ötesi. Her bölgenin kendine özgü kaynakları ve bir boss'u vardır. Boss'u yenmek, bir sonraki bölgenin malzemelerini işlemenizi sağlayan aracı ya da bilgiyi verir.\n\nOyun çoğu hayatta kalma oyununa göre daha bağışlayıcıdır. Açlıktan ölmezsiniz; yemek yalnızca canınızı ve dayanıklılığınızı artırır. İnşa sistemi serbesttir, ama yapıların desteklenmesi gerekir.",
+    "rules": [
+      "Karakterinizi ve dünyanızı ayrı ayrı oluşturursunuz; aynı karakterle, eşyalarıyla birlikte başka dünyalara girebilirsiniz.",
+      "Odun ve taş toplayıp bir çalışma tezgâhı kurarsınız; inşa ve onarım ancak tezgâhın etki alanı içinde yapılır, tezgâhın da üstünün kapalı olması gerekir.",
+      "Aynı anda en fazla üç farklı yemek yiyebilirsiniz; yemekler azami canınızı ve dayanıklılığınızı belirli bir süre artırır.",
+      "Ateşin yanında ve çatı altında oturmak dinlenmiş etkisi verir; bu etki can ve dayanıklılık yenilenmesini hızlandırır.",
+      "Becerileriniz kullandıkça gelişir: koştukça koşu, balta salladıkça balta beceriniz artar.",
+      "Her boss'u çağırmak için o bölgede bulunan sunak yerini ve gerekli adak eşyasını bulmanız gerekir; boss'un ganimetini başlangıç taşlarına astığınızda seçip kullanabileceğiniz bir güç kazanırsınız.",
+      "Öldüğünüzde yatağınızda ya da başlangıç noktasında doğarsınız; eşyalarınız öldüğünüz yerdeki mezar taşında kalır ve becerilerinizden bir miktar kaybedersiniz.",
+      "Portallarla iki nokta arasında anında yolculuk edebilirsiniz, ancak varsayılan ayarlarda maden cevherleri ve külçeler portaldan geçmez; bunları gemiyle ya da arabayla taşımanız gerekir.",
+      "Yeni bölgelere ulaşmak için sal ve gemi yapıp denize açılırsınız; rüzgârın yönü yelkenli hızınızı belirler."
+    ],
+    "tips": [
+      "Yola çıkmadan önce karnınızı üç farklı yemekle doyurun ve dinlenmiş etkisini alın; aç ve yorgun girilen dövüş çoğu zaman kaybedilir.",
+      "Yeni bir bölgeye girmeden önce bir önceki bölgenin zırhını ve silahını tezgâhta geliştirin.",
+      "Keşfe çıkarken yanınıza portal malzemesi alın; uzak bir kıyıya kurduğunuz portal, ölürseniz eşyalarınıza dönüşü kolaylaştırır.",
+      "Kalkanla tam zamanında karşılanan saldırı düşmanı sersemletir ve sonraki vuruşlarınız ek hasar verir.",
+      "Ağaç keserken devrilen kütüğün yönüne dikkat edin; düşen ağaç sizi de üssünüzü de ezebilir.",
+      "Üssünüzün çevresine hendek ya da çit yapın; zaman zaman düşman grupları üssünüze baskın düzenler."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "Xbox One", "Xbox Series X|S"],
+    "store_query": "Valheim",
+    "faq": [
+      {"question": "Valheim kaç kişiyle oynanır?", "answer": "Tek başınıza oynayabilir ya da aynı dünyada on kişiye kadar birlikte oynayabilirsiniz. Bir oyuncu dünyayı açar ya da ortak bir sunucu kullanılır."},
+      {"question": "Valheim tek başına oynanır mı?", "answer": "Evet, oyunun tamamı tek başına bitirilebilir. Boss'lar ve kaynak taşıma işleri daha uzun sürer, ama düşmanların gücü oyuncu sayısına göre ölçeklenir."},
+      {"question": "Valheim'de ölünce eşyalar kaybolur mu?", "answer": "Hayır, eşyalarınız öldüğünüz yerdeki mezar taşında bekler ve oraya gidip geri alabilirsiniz. Kalıcı kayıp yalnızca beceri puanlarınızdaki küçük düşüştür."},
+      {"question": "Valheim'de madenler neden portaldan geçmiyor?", "answer": "Bu, oyuncuyu gemi yapıp deniz yolculuğuna çıkmaya yönlendiren bilinçli bir kuraldır. Dünya ayarlarından bu kısıtlamayı kaldırmak mümkündür."}
+    ]
+  },
+  {
+    "slug": "deep-rock-galactic",
+    "name": "Deep Rock Galactic",
+    "category": "PC Oyunları",
+    "players": "1-4 kişi çevrimiçi eşli",
+    "difficulty": "Kolay",
+    "short_description": "Dört uzay cücesinin tümüyle kazılabilen mağaralarda maden toplayıp böcek sürülerine karşı savaştığı, sınıf tabanlı eşli nişancı oyunu.",
+    "description": "Deep Rock Galactic, birinci şahıs kamerasıyla oynanan eşli bir nişancı ve madencilik oyunudur. Bir maden şirketinde çalışan cücelerden birini yönetir, en fazla dört kişilik ekiple Hoxxes IV gezegeninin mağaralarına inersiniz. Mağaralar her görevde yeniden oluşturulur ve duvarların tamamı kazılabilir.\n\nDört sınıf vardır ve her biri ekibe farklı bir araç getirir: İzci kancasıyla yükseklere ulaşır ve mağarayı aydınlatır, Mühendis platform ve taret kurar, Nişancı ağır ateş gücü ve halat hattı sağlar, Delici kayayı hızla oyar. Sınıflar birbirini tamamladığında görevler belirgin biçimde kolaylaşır.\n\nOyun rekabetçi değildir; herkes aynı ödülü alır. Bu yüzden rastgele oyuncularla bile rahat oynanan oyunlardandır.",
+    "rules": [
+      "Uzay istasyonunda bir sınıf seçer, donanımınızı ayarlar ve görev haritasından bir bölge, görev türü ve tehlike seviyesi belirlersiniz.",
+      "İniş kapsülüyle mağaraya indikten sonra görevin ana hedefini tamamlamanız gerekir; hedef, görev türüne göre maden toplamak, yumurta çıkarmak, bir rafineri kurmak ya da büyük bir hedefi yok etmek olabilir.",
+      "Kazmanızla her duvarı kazabilir, madenleri toplayıp sizi izleyen taşıyıcı robota boşaltabilirsiniz; taşıyabileceğiniz miktar sınırlıdır.",
+      "Böcekler hem tek tek hem de belirli aralıklarla sürü halinde saldırır; cephane biterse topladığınız nitra karşılığında ikmal kapsülü çağırırsınız.",
+      "Canı biten cüce yere düşer ve bir takım arkadaşı tarafından kaldırılabilir; herkes aynı anda yere düşerse görev başarısız olur.",
+      "Ana hedef tamamlandığında kaçış kapsülünü çağırırsınız; kapsül mağarada bir yere iner ve sınırlı sürede ona ulaşmanız gerekir.",
+      "Görev sonunda kazanılan kredi ve madenlerle silah geliştirmeleri alırsınız; her sınıf ayrı ayrı seviye atlar ve en üst seviyede terfi ettirilebilir.",
+      "Tek başına oynarken size Bosco adlı bir yardımcı robot eşlik eder; sizi kaldırabilir, kazı yapabilir ve savaşabilir."
+    ],
+    "tips": [
+      "Ekipte farklı sınıflar olmasına çalışın; Mühendis'in duvara kurduğu platforma İzci'nin kancayla çıkıp maden toplaması klasik bir ikilidir.",
+      "Sürü uyarısı geldiğinde dağılmayın; sırtınızı duvara verebileceğiniz bir yerde toplanın.",
+      "Nitrayı gördüğünüz yerde toplayın; ikmal kapsülü çağıramayan ekip uzun görevlerde cephanesiz kalır.",
+      "İşaretleme aracını kullanın; madenleri, düşmanları ve gidilecek yönü takıma göstermek konuşmadan anlaşmayı sağlar.",
+      "Kaçış kapsülü çağrılmadan önce yan hedefi ve taşıyıcı robota boşaltılacak madenleri tamamlayın; çağrıdan sonra süre başlar.",
+      "Dost ateşi vardır; patlayıcı ve alev kullanırken arkadaşlarınızın yerine dikkat edin."
+    ],
+    "play_time_minutes": 30,
+    "platforms": ["PC (Windows)", "PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S"],
+    "store_query": "Deep Rock Galactic",
+    "faq": [
+      {"question": "Deep Rock Galactic tek başına oynanır mı?", "answer": "Evet, bütün görevler tek başına oynanabilir. Yalnız oynarken Bosco adlı yardımcı robot size eşlik eder ve düşman sayısı oyuncu sayısına göre ayarlanır."},
+      {"question": "Deep Rock Galactic'te hangi sınıfla başlamalı?", "answer": "Dört sınıf da baştan açıktır ve hepsi yeni başlayanlara uygundur. Nişancı dayanıklı ve ateş gücü yüksek olduğu için hata payı en geniş olandır; İzci hareketi sevenlere uyar."},
+      {"question": "Deep Rock Galactic'te bir görev ne kadar sürer?", "answer": "Görev türüne ve uzunluğuna göre değişir; çoğu görev yaklaşık 20-40 dakika arasında tamamlanır."},
+      {"question": "Deep Rock Galactic'te ücretli içerik oyunu etkiler mi?", "answer": "Hayır, ücretli paketler yalnızca görünüm eşyaları içerir. Görevler, silahlar ve sezon içerikleri bütün oyunculara açıktır."}
+    ]
+  },
+  {
+    "slug": "left-4-dead-2",
+    "name": "Left 4 Dead 2",
+    "category": "PC Oyunları",
+    "players": "1-4 kişi eşli, 4v4 çevrimiçi",
+    "difficulty": "Kolay",
+    "short_description": "Dört kişilik bir ekibin zombi sürülerinin arasından güvenli odalara ulaşmaya çalıştığı, her oynayışta akışı değişen eşli nişancı oyunu.",
+    "description": "Left 4 Dead 2, Valve'ın birinci şahıs kamerasıyla oynanan eşli nişancı oyunudur. Salgından sağ kalan dört kişiden birini yönetir, Amerika'nın güneyinde geçen seferlerde bir güvenli odadan diğerine ilerleyip sonunda kurtarma aracına ulaşmaya çalışırsınız.\n\nOyunu her seferinde farklı kılan şey Yönetmen adlı yapay zekâdır. Ekibin durumuna bakarak sürülerin ne zaman geleceğini, özel enfektelerin nerede çıkacağını ve eşyaların nereye konacağını belirler. Aynı bölümü ikinci kez oynadığınızda başka bir akışla karşılaşırsınız.\n\nTakım oyunu zorunludur. Özel enfektelerin çoğu yakaladığı oyuncuyu hareketsiz bırakır ve onu ancak bir arkadaşı kurtarabilir; ekipten ayrılan oyuncu genellikle uzun yaşamaz.",
+    "rules": [
+      "Bir sefer, birbirini izleyen birkaç bölümden oluşur; her bölümde amaç başlangıçtaki güvenli odadan çıkıp bir sonraki güvenli odaya ulaşmak ve kapıyı kapatmaktır.",
+      "Son bölümde kurtarma aracını çağırır ve gelene kadar dayanırsınız; bazı finallerde bunun yerine yakıt toplamak ya da bir köprüyü geçmek gibi bir görev vardır.",
+      "Sıradan enfekteler sürü halinde saldırır; özel enfektelerin her birinin ayrı bir yeteneği vardır: biri diliyle çeker, biri üstünüze atlar, biri kusarak sürüyü üzerinize çağırır.",
+      "Canı biten oyuncu yere düşer ve bir arkadaşı tarafından kaldırılana kadar yalnızca tabancasıyla ateş edebilir.",
+      "İyileşmeden art arda yere düşen oyuncunun ekranı siyah beyaza döner; bu durumdayken bir kez daha düşerse ölür.",
+      "Sefer modunda ölen oyuncu bir süre sonra ilerideki kapalı bir odada belirir ve arkadaşları kapıyı açarak onu geri alır; herkes ölür ya da yere düşerse bölüm baştan başlar.",
+      "Birincil silah, tabanca ya da yakın dövüş silahı, atılabilir bir eşya, bir sağlık çantası ve hap ya da adrenalin taşıyabilirsiniz.",
+      "Karşılaşma modunda iki takım sırayla hayatta kalanları ve özel enfekteleri oynar; hayatta kalma, toplama ve gerçekçilik gibi başka modlar da vardır."
+    ],
+    "tips": [
+      "Ekipten ayrılmayın; özel enfektelerin çoğu yalnız kalan oyuncuyu hedef alır ve tek başınıza kurtulamazsınız.",
+      "Cadı'nın ağlamasını duyduğunuzda fenerinizi kapatın, ateş etmeyin ve çevresinden dolaşın.",
+      "Tank geldiğinde açık alanda kalın ve dağılın; yanan Tank zamanla can kaybeder, bu yüzden molotofu ona saklayın.",
+      "Sağlık çantasını canınız çok azaldığında ya da ekranınız siyah beyazken kullanın; küçük yaralar için haplar yeter.",
+      "Yakın dövüş silahları sıradan enfektelere karşı cephane harcamadan çok etkilidir; dar koridorlarda öne geçin.",
+      "Araba alarmlarına ve kırmızı yanıp sönen ışıklara dikkat edin; alarmı çalan arabaya ateş etmek ya da üstüne çıkmak sürü çağırır."
+    ],
+    "play_time_minutes": 60,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "Xbox 360"],
+    "store_query": "Left 4 Dead 2",
+    "faq": [
+      {"question": "Left 4 Dead 2 tek başına oynanır mı?", "answer": "Evet, tek oyunculu modda diğer üç karakteri yapay zekâ yönetir. Yine de oyun arkadaşlarla oynanmak üzere tasarlanmıştır."},
+      {"question": "Left 4 Dead 2'de bir sefer ne kadar sürer?", "answer": "Normal zorlukta bir sefer genellikle 45 dakika ile bir buçuk saat arasında tamamlanır; zorluk yükseldikçe süre uzar."},
+      {"question": "Left 4 Dead 2'de ilk oyunun seferleri var mı?", "answer": "Evet, ilk Left 4 Dead'in seferleri ve karakterleri sonradan Left 4 Dead 2'ye eklenmiştir ve aynı oyun içinden oynanabilir."},
+      {"question": "Left 4 Dead 2'de hangi zorlukla başlamalı?", "answer": "İlk kez oynayanlar için normal zorluk uygundur. İleri ve uzman zorluklarda dost ateşi çok daha fazla hasar verir ve takım uyumu şart olur."}
+    ]
+  },
+  {
+    "slug": "portal-2",
+    "name": "Portal 2",
+    "category": "PC Oyunları",
+    "players": "Tek oyunculu + 2 kişi eşli",
+    "difficulty": "Orta",
+    "short_description": "Birbirine bağlı iki geçit açan bir cihazla test odalarından çıkış yolunu bulduğunuz, ayrı bir iki kişilik bölümü de olan bulmaca oyunu.",
+    "description": "Portal 2, Valve'ın birinci şahıs kamerasıyla oynanan bulmaca oyunudur. Aperture Science tesisinde uyanan Chell'i yönetir, yapay zekâ GLaDOS'un gözetiminde test odalarını çözerek tesisten kaçmaya çalışırsınız. Silah yoktur; tek aracınız geçit cihazıdır.\n\nCihaz, uygun yüzeylere biri mavi biri turuncu iki geçit açar. Birinden giren diğerinden çıkar ve hızını korur. Yüksekten bir geçide düşüp diğerinden fırlamak gibi çözümler oyunun temelini oluşturur. Bölümler ilerledikçe lazerler, ışık köprüleri, çekim tünelleri ve yüzeylere sürülen jeller devreye girer.\n\nİki kişilik bölüm ayrı bir hikâyedir. Her oyuncunun kendi geçit çifti vardır ve bulmacalar dört geçitle, birlikte düşünerek çözülecek biçimde tasarlanmıştır.",
+    "rules": [
+      "Her test odasında amaç çıkış kapısına ulaşmaktır; bunun için çoğu zaman düğmelere küp yerleştirmek, lazerleri yönlendirmek ya da erişilmez bir yere ulaşmak gerekir.",
+      "Geçit cihazı iki geçit açar; birinden giren nesne ya da oyuncu diğerinden aynı hızla çıkar. Üçüncü kez ateş ettiğinizde aynı renkteki eski geçit kapanır.",
+      "Geçitler yalnızca beyaz, düz panellere açılabilir; koyu metal yüzeyler ve hareketli çoğu parça geçit tutmaz.",
+      "Mavi jel üzerine basanı zıplatır, turuncu jel hızlandırır, beyaz jel sürüldüğü yüzeyi geçit açılabilir hale getirir; jelleri geçitlerle istediğiniz yere taşıyabilirsiniz.",
+      "Işık köprüleri, çekim tünelleri ve lazerler geçitlerden geçer; bunları geçitlerle yönlendirerek yeni yollar oluşturursunuz.",
+      "Yüksekten düşmek zarar vermez; suya, zehirli sıvıya ya da dipsiz boşluğa düşerseniz ya da taretler sizi vurursa son kayıt noktasından devam edersiniz.",
+      "Eşli bölümde iki oyuncu Atlas ve P-Body adlı robotları yönetir; her birinin kendi geçit çifti vardır ve işaretleme aracıyla birbirinize nereye geçit açılacağını gösterirsiniz.",
+      "Eşli bölüm aynı ekranı bölerek ya da çevrimiçi oynanabilir; ana hikâyeden bağımsızdır ve kendi bölümleri vardır."
+    ],
+    "tips": [
+      "Bir odaya girince önce çıkışı ve geçit açılabilen beyaz yüzeyleri bulun; çözüm çoğu zaman bu yüzeylerin konumundan anlaşılır.",
+      "Hız gerekiyorsa yükseklik arayın: zemindeki bir geçide yüksekten düşerseniz duvardaki geçitten ileri fırlarsınız.",
+      "Takıldığınızda odadaki kullanmadığınız nesneye bakın; tasarımda gereksiz parça neredeyse hiç yoktur.",
+      "Lazer yönlendiren küpler taretleri de devirebilir; taretlerin önüne geçmek yerine arkalarından ya da yukarıdan yaklaşın.",
+      "Eşli bölümde sesli konuşma yoksa işaretleme ve geri sayım araçlarını kullanın; aynı anda yapılması gereken hareketleri eşlemek için tasarlanmışlardır."
+    ],
+    "play_time_minutes": null,
+    "platforms": ["PC (Windows)", "macOS", "Linux", "Nintendo Switch", "PlayStation 3", "Xbox 360"],
+    "store_query": "Portal 2",
+    "faq": [
+      {"question": "Portal 2 kaç saat sürer?", "answer": "Tek oyunculu hikâye yaklaşık 8-10 saat, eşli bölüm ise yaklaşık 5-6 saat sürer. Bulmacalarda ne kadar takıldığınıza göre süre değişir."},
+      {"question": "Portal 2'yi oynamak için ilk oyunu oynamak gerekir mi?", "answer": "Şart değildir; oyun mekanikleri baştan öğretir. Ancak hikâye ilk oyunun devamıdır, bu yüzden kısa süren ilk Portal'ı önce oynamak karakterleri daha iyi tanımanızı sağlar."},
+      {"question": "Portal 2 iki kişi nasıl oynanır?", "answer": "Ana menüden eşli oyunu seçip bir arkadaşınızı davet edebilir ya da aynı cihazda bölünmüş ekranla oynayabilirsiniz. Eşli bölümün bulmacaları tek oyunculu hikâyeden tümüyle farklıdır."},
+      {"question": "Portal 2 bittikten sonra oynanacak içerik var mı?", "answer": "Evet, oyunun içindeki bölüm editörüyle oyuncuların hazırladığı çok sayıda test odası ücretsiz olarak indirilip oynanabilir."}
+    ]
+  },
+  {
+    "slug": "team-fortress-2",
+    "name": "Team Fortress 2",
+    "category": "PC Oyunları",
+    "players": "Takım tabanlı çevrimiçi (12v12'ye kadar)",
+    "difficulty": "Orta",
+    "short_description": "Dokuz farklı sınıftan birini seçip kırmızı ve mavi takımlar halinde hedef üzerine savaştığınız, ücretsiz oynanan takım tabanlı nişancı oyunu.",
+    "description": "Team Fortress 2, Valve'ın ücretsiz oynanan çevrimiçi takım nişancı oyunudur. RED ve BLU adlı iki takım, haritaya göre değişen bir hedef için karşı karşıya gelir. Çizgi film tarzı görselleri ve abartılı karakterleriyle tanınır.\n\nOyunun temeli dokuz sınıftır: Scout, Soldier, Pyro, Demoman, Heavy, Engineer, Medic, Sniper ve Spy. Her birinin hızı, canı, silahları ve takımdaki görevi farklıdır. Hızlı bir Scout ile yavaş ama dayanıklı bir Heavy bambaşka oynanır; maç içinde dilediğiniz zaman sınıf değiştirebilirsiniz.\n\nBireysel nişancılık önemlidir, ama maçı çoğunlukla takım düzeni kazanır. Bir Medic'in iyileştirdiği Heavy ya da doğru yere kurulmuş bir Engineer tareti, tek başına iyi oynayan bir oyuncudan daha fazla iş görür.",
+    "rules": [
+      "Maça girince bir takıma ve bir sınıfa yerleşirsiniz; doğma odasındayken ya da öldükten sonra sınıfınızı değiştirebilirsiniz.",
+      "Her sınıfın birincil, ikincil ve yakın dövüş olmak üzere üç silah yuvası vardır; açtığınız alternatif silahlar bir özelliği güçlendirirken çoğu zaman başka birini zayıflatır.",
+      "Kontrol noktası haritalarında noktaların üzerinde durarak ele geçirirsiniz; bazı haritalarda iki takım da saldırır, bazılarında bir takım saldırır diğeri savunur.",
+      "Yük arabası haritalarında saldıran takım arabanın yanında durarak onu raylar üzerinde ilerletir; savunan takım süre dolana kadar arabayı durdurmaya çalışır.",
+      "Bayrak kapmaca haritalarında düşman üssündeki çantayı alıp kendi üssünüze getirirsiniz; tepenin kralı haritalarında tek bir noktayı toplamda belirli bir süre elinizde tutan takım kazanır.",
+      "Öldüğünüzde kısa bir bekleme süresinin ardından doğma odanızda yeniden doğarsınız; haritadaki sağlık ve cephane paketleri belirli aralıklarla yenilenir.",
+      "Medic iyileştirdikçe bir ÜberCharge biriktirir; dolduğunda kendisini ve iyileştirdiği oyuncuyu kısa süreliğine hasar almaz hale getirir.",
+      "Engineer taret, ışınlayıcı ve cephane veren dağıtıcı kurar; Spy düşman kılığına girip görünmez olabilir ve arkadan tek vuruşla öldürebilir.",
+      "Mann vs. Machine modunda altı oyuncu birlikte, dalgalar halinde gelen robotlara karşı savunma yapar."
+    ],
+    "tips": [
+      "Yeni başlıyorsanız Soldier, Heavy ya da Pyro ile başlayın; canları yüksektir ve temel mekanikleri öğrenmek kolaydır.",
+      "Takımda Medic yoksa Medic olun; iyi bir Medic çoğu zaman maçın sonucunu en çok etkileyen oyuncudur.",
+      "Hedefe oynayın: arabayı itmek ya da noktada durmak, uzakta öldürme saymaktan daha çok maç kazandırır.",
+      "Takım arkadaşlarınızın içinden geçebilirsiniz ama düşmanların içinden geçemezsiniz; şüphelendiğiniz arkadaşa çarpın ya da ateş edin, Spy ise ortaya çıkar.",
+      "Engineer oynarken ışınlayıcıyı ihmal etmeyin; takımın cepheye hızlı dönmesi taretten daha değerli olabilir.",
+      "Karşı takımın düzenine göre sınıf değiştirin; taret yuvasına karşı Demoman, Heavy'ye karşı Sniper ya da Spy iyi çalışır."
+    ],
+    "play_time_minutes": 20,
+    "platforms": ["PC (Windows)", "macOS", "Linux"],
+    "store_query": "Team Fortress 2",
+    "faq": [
+      {"question": "Team Fortress 2 ücretsiz mi?", "answer": "Evet, oyun ücretsiz oynanır ve bütün sınıflar ile oyun modları baştan açıktır. Ücretli olan şeyler ağırlıklı olarak görünüm eşyalarıdır."},
+      {"question": "Team Fortress 2'de kaç sınıf var?", "answer": "Dokuz sınıf vardır: Scout, Soldier, Pyro, Demoman, Heavy, Engineer, Medic, Sniper ve Spy. Saldırı, savunma ve destek rollerine üçer üçer ayrılırlar."},
+      {"question": "Team Fortress 2'de silahlar nasıl kazanılır?", "answer": "Oynadıkça rastgele eşya düşer; ayrıca sınıf başarımlarını tamamlayarak, eşya üreterek ya da diğer oyuncularla takas yaparak yeni silahlar edinebilirsiniz."},
+      {"question": "Team Fortress 2 tek başına oynanır mı?", "answer": "Oyun çevrimiçi maçlar üzerine kuruludur ve hikâye modu yoktur. Mekanikleri öğrenmek için eğitim bölümlerini ve botlara karşı çevrimdışı alıştırma modunu kullanabilirsiniz."}
+    ]
+  }
+]

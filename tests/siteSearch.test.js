@@ -125,3 +125,29 @@ test('tombala anonsları: sayılar yazıyla, yalnızca 93 geçerli kayıt', asyn
   assert.ok(allClips().every((key) => clipText(key)));
   assert.match(clipUrl('n5'), /^\/api\/ai\/speak\?t=n5&v=\d+$/);
 });
+
+test('çark: okun altındaki dilim, çiviler ve duruş', async () => {
+  const { TAU, pegCount, sliceAt, stepWheel } = await import('../src/components/tools/three/wheelMath.js');
+  assert.equal(sliceAt(0, 4), 0);
+  // Çark saat yönünde çeyrek tur dönünce tepeye son dilim gelir
+  assert.equal(sliceAt(TAU / 4 - 0.01, 4), 3);
+  assert.equal(sliceAt(-TAU / 4 - 0.01, 4), 1);
+  assert.equal(sliceAt(TAU * 3, 6), 0);
+  assert.equal(pegCount(2), 12);
+  assert.equal(pegCount(8), 16);
+  assert.equal(pegCount(24), 24);
+  assert.equal(pegCount(1), 0);
+  // Her hızda çark sonunda durur ve durduğu yer geçerli bir dilimdir
+  for (const start of [16, 22.5, -19, 3.3]) {
+    let state = { angle: 0.3, speed: start };
+    let steps = 0;
+    while (state.speed !== 0 && steps < 20000) {
+      state = stepWheel(state, 1 / 240, 12);
+      steps += 1;
+    }
+    assert.equal(state.speed, 0);
+    assert.ok(steps > 200 && steps < 20000);
+    const index = sliceAt(state.angle, 6);
+    assert.ok(index >= 0 && index < 6);
+  }
+});

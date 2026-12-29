@@ -1,0 +1,506 @@
+[
+  {
+    "slug": "carcassonne",
+    "name": "Carcassonne",
+    "category": "Kutu Oyunları",
+    "players": "2-5 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Sırayla arazi karoları dizip şehir, yol ve manastır kurduğunuz, adamlarınızı bu yapılara yerleştirerek puan topladığınız karo yerleştirme oyunu.",
+    "description": "Carcassonne, masanın ortasında adım adım büyüyen bir Orta Çağ haritası kurduğunuz bir karo yerleştirme oyunudur. Her tur kapalı desteden bir arazi karosu çeker, onu kenarları uyacak biçimde haritaya eklersiniz. Karoların üzerinde şehir parçaları, yollar, manastırlar ve çayırlar bulunur.\n\nPuanı karolar değil, üzerlerine koyduğunuz adamlar getirir. Bir yapıya adam yerleştirirseniz o yapı tamamlandığında puanını siz alırsınız ve adamınız elinize geri döner. Adam sayınız sınırlı olduğu için hangi yapıya gireceğinizi iyi seçmeniz gerekir.\n\nKuralları birkaç dakikada öğrenilir, bir oyun kısa sürer. Rakibin şehrine ortak olmak ya da onu tamamlanamaz hale getirmek gibi hamleler oyuna rekabet katar.",
+    "rules": [
+      "Kurulum: Başlangıç karosunu masanın ortasına koyun, kalan karoları kapalı olarak karıştırın. Her oyuncu bir renk seçer; adamlarından birini puan cetveline koyar, kalan yedisini önünde tutar.",
+      "Sıranız geldiğinde kapalı karolardan birini çekin ve masadaki en az bir karoya kenardan değecek şekilde yerleştirin. Değen bütün kenarlar uyuşmalıdır: yol yola, şehir şehre, çayır çayıra gelir.",
+      "Karoyu koyduktan sonra isterseniz bir adamınızı yalnızca o karonun üzerindeki bir yapıya yerleştirebilirsiniz: yola, şehre, manastıra ya da çayıra.",
+      "Bağlı olduğu yapıda zaten bir adam varsa (sizinki bile olsa) o yapıya adam koyamazsınız. Ayrı başlayan iki yapı sonradan birleşirse aynı yapıda birden fazla oyuncunun adamı bulunabilir.",
+      "Bir yapı tamamlandığında hemen puanlanır: tamamlanan yol karo başına 1, şehir karo başına 2 ve arma başına 2 puan, sekiz yanı dolan manastır 9 puan verir. Puanlanan adamlar sahiplerine geri döner.",
+      "Bir yapıda en çok adamı olan oyuncu puanın tamamını alır. Eşitlik varsa eşit olan herkes tam puan alır.",
+      "Çayıra yatırılan adamlar çiftçi olur ve oyun sonuna kadar geri alınmaz. Çiftçiler yalnızca oyun sonunda puanlanır.",
+      "Son karo yerleştirildiğinde oyun biter. Yarım kalan yollar ve şehirler karo başına 1 puan (armalar da 1 puan), yarım manastırlar kendisi ve çevresindeki her karo için 1 puan verir.",
+      "Her çayır, sınırındaki tamamlanmış her şehir için o çayırda çoğunluğu olan oyuncuya 3 puan kazandırır. Toplamda en çok puanı olan oyunu kazanır."
+    ],
+    "tips": [
+      "Bütün adamlarınızı erken harcamayın. Elinizde adam kalmazsa iyi bir karo çekseniz bile ondan puan alamazsınız.",
+      "Küçük şehirleri hızlı kapatıp adamınızı geri almak, hiç bitmeyecek dev bir şehre yatırım yapmaktan çoğu zaman daha kazançlıdır.",
+      "Rakibin büyük şehrine yakın ayrı bir şehir parçası açıp sonradan birleştirerek puana ortak olabilirsiniz.",
+      "Çiftçiler oyun sonunda çok puan getirebilir ama geri dönmez. Erken koyduğunuz bir iki çiftçiyi sonradan birleşecek çayırlara yerleştirmeye çalışın.",
+      "Rakibin yapısının yanına, tamamlanması zor bir boşluk bırakacak şekilde karo koymak o adamı oyun sonuna kadar kilitleyebilir."
+    ],
+    "play_time_minutes": 35,
+    "faq": [
+      {"question": "Carcassonne kaç kişiyle oynanır?", "answer": "Temel kutu 2-5 kişiliktir. İki kişiyle daha taktik, kalabalıkta daha değişken bir oyun olur."},
+      {"question": "Carcassonne'da çiftçiler nasıl puanlanır?", "answer": "Çiftçiler yalnızca oyun sonunda puanlanır. Bulunduğunuz çayıra değen her tamamlanmış şehir için 3 puan alırsınız; çayırda çoğunluk başkasındaysa puan ona gider."},
+      {"question": "Aynı şehirde iki oyuncunun adamı olabilir mi?", "answer": "Dolu bir yapıya doğrudan adam koyamazsınız, ama ayrı başlayan iki parça bir karoyla birleşirse olabilir. Adam sayısı eşitse iki oyuncu da tam puanı alır."},
+      {"question": "Çektiğim karo hiçbir yere uymuyorsa ne olur?", "answer": "Çok nadir görülür. Karo oyundan çıkarılır ve yeni bir karo çekersiniz."}
+    ]
+  },
+  {
+    "slug": "pandemic",
+    "name": "Pandemic",
+    "category": "Kutu Oyunları",
+    "players": "2-4 kişi",
+    "difficulty": "Orta",
+    "short_description": "Oyuncuların birbirine karşı değil, dünyaya yayılan dört salgına karşı birlikte oynadığı ve dört tedaviyi bularak kazandığı iş birliği oyunu.",
+    "description": "Pandemic bir iş birliği oyunudur: ya herkes birlikte kazanır ya da herkes birlikte kaybeder. Oyuncular bir salgın müdahale ekibinin üyeleridir ve dünya haritası üzerinde şehirden şehre dolaşarak dört farklı hastalığı kontrol altında tutmaya çalışır.\n\nHer oyuncunun kendine özgü bir yeteneği olan bir rolü vardır. Bir yandan şehirlerdeki hastalık küplerini temizler, bir yandan da aynı renkten kart biriktirip tedavileri bulmaya çalışırsınız. Bu sırada oyun her turun sonunda yeni şehirleri enfekte eder ve aralara karışmış salgın kartları durumu aniden ağırlaştırır.\n\nKazanmanın tek yolu vardır, kaybetmenin ise üç. Bu yüzden her tur ekipçe konuşup hamleleri birlikte planlamak gerekir.",
+    "rules": [
+      "Kurulum: Atlanta'ya bir araştırma istasyonu ve bütün piyonları koyun. Enfeksiyon destesinden dokuz kart açın: ilk üç şehre üçer, sonraki üçe ikişer, son üçe birer hastalık küpü yerleştirin.",
+      "Her oyuncuya bir rol kartı ve başlangıç eli dağıtın. Seçtiğiniz zorluğa göre 4, 5 ya da 6 salgın kartını oyuncu destesine eşit aralıklarla karıştırın.",
+      "Sıranızda dört aksiyon yaparsınız. Komşu şehre gitmek, kart atarak uçmak, bulunduğunuz şehirden bir küp temizlemek, araştırma istasyonu kurmak ve aynı şehirdeki oyuncuyla o şehrin kartını alıp vermek başlıca aksiyonlardır.",
+      "Bir araştırma istasyonunda aynı renkten beş şehir kartı atarak o rengin tedavisini bulursunuz. Tedavi bulunmuş bir hastalığı temizlerken şehirdeki o renkten bütün küpleri tek aksiyonla kaldırırsınız.",
+      "Aksiyonlardan sonra oyuncu destesinden iki kart çekin. Elinizde en fazla yedi kart tutabilirsiniz; fazlasını atmanız ya da olay kartıysa oynamanız gerekir.",
+      "Salgın kartı çekerseniz enfeksiyon hızı bir kademe artar, enfeksiyon destesinin en altındaki şehre üç küp konur ve atılmış enfeksiyon kartları karıştırılıp destenin üstüne geri yerleştirilir.",
+      "Turun sonunda enfeksiyon hızı kadar enfeksiyon kartı açın ve çıkan her şehre bir küp koyun. Bir şehre aynı renkten dördüncü küp gelecekse küp konmaz, patlama olur: o şehre bağlı her şehre birer küp eklenir.",
+      "Dört hastalığın da tedavisi bulunduğu anda ekip kazanır; küplerin hepsini temizlemek gerekmez.",
+      "Sekizinci patlama gerçekleşirse, bir renkten konacak küp kalmazsa ya da oyuncu destesi kart çekilemeyecek kadar tükenirse herkes kaybeder."
+    ],
+    "tips": [
+      "Üç küplü şehirleri bekletmeyin. Bir patlama komşu şehirleri de doldurup zincirleme patlamalara yol açabilir.",
+      "Salgın kartından sonra atılmış enfeksiyon kartları destenin üstüne döner; yani kısa süre önce çıkan şehirler yeniden çıkacaktır. O şehirleri öncelikle temizleyin.",
+      "Oyun yalnızca küp temizleyerek kazanılmaz. Kimin hangi rengi biriktireceğini baştan kararlaştırın ve kartları o oyuncuda toplayın.",
+      "Rollerin yeteneklerini hamlelerin merkezine koyun. Örneğin Sağlık Görevlisi küp temizlemede, Bilim İnsanı daha az kartla tedavi bulmada öne çıkar.",
+      "Oyuncu destesi aynı zamanda sayaçtır. Kaç tur kaldığını hesaplayıp tedavileri ona göre sıralayın."
+    ],
+    "play_time_minutes": 45,
+    "faq": [
+      {"question": "Pandemic'te oyun nasıl kazanılır?", "answer": "Dört hastalığın tedavisini bulduğunuz anda kazanırsınız. Haritadaki küplerin hepsini temizlemeniz gerekmez."},
+      {"question": "Pandemic tek başına oynanır mı?", "answer": "Kutu 2-4 kişi içindir, ama tek kişi iki ya da üç rolü birden yöneterek de oynayabilir; bilgi zaten açık olduğu için oyun bozulmaz."},
+      {"question": "Patlama ne zaman olur?", "answer": "Bir şehre aynı renkten dördüncü küp gelecekse küp konmaz; onun yerine bağlı bütün şehirlere o renkten birer küp eklenir ve patlama göstergesi bir ilerler."},
+      {"question": "Pandemic'te zorluk nasıl ayarlanır?", "answer": "Oyuncu destesine karıştırılan salgın kartı sayısıyla ayarlanır: dört kart başlangıç, beş kart standart, altı kart zor seviyedir."}
+    ]
+  },
+  {
+    "slug": "azul",
+    "name": "Azul",
+    "category": "Kutu Oyunları",
+    "players": "2-4 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Ortadaki fabrikalardan renkli çiniler toplayıp kendi duvarınızı döşediğiniz, fazla aldığınız her çininin ceza puanı yazdığı soyut strateji oyunu.",
+    "description": "Azul, adını Portekiz'in mavi çinilerinden alan bir soyut strateji oyunudur. Her oyuncunun önünde bir tahta bulunur ve amaç, ortadan seçtiğiniz renkli çinilerle bu tahtadaki beşe beşlik duvarı olabildiğince puan getirecek biçimde döşemektir.\n\nSıranız geldiğinde tek bir karar verirsiniz: hangi fabrikadan hangi rengi alacağınız. Ancak seçtiğiniz rengin hepsini almak zorundasınız ve sıranıza sığmayan çiniler ceza hanesine düşer. Bu yüzden yalnızca kendi tahtanıza değil, rakibe ne bıraktığınıza da bakmanız gerekir.\n\nKuralları kısa, parçaları göze hoş gelen bir oyundur ve iki kişiyle de dört kişiyle de iyi çalışır. İlk oyunlarda sakin ilerler; oyuncular birbirini istemediği çinileri almaya zorlamayı öğrendikçe sertleşir.",
+    "rules": [
+      "Kurulum: Oyuncu sayısına göre ortaya 5, 7 ya da 9 fabrika diski dizin ve her birine torbadan rastgele dört çini koyun. Başlangıç oyuncusu çinisini ortaya bırakın.",
+      "Sıranızda ya bir fabrikadaki tek rengin bütün çinilerini alırsınız (kalanlar masanın ortasına itilir) ya da ortadaki tek rengin bütün çinilerini alırsınız.",
+      "Bir turda ortadan ilk çini alan oyuncu başlangıç oyuncusu çinisini de alır ve onu ceza sırasına koyar; bir sonraki turu o başlatır.",
+      "Aldığınız çinileri tahtanızdaki beş desen sırasından yalnızca birine dizersiniz. Bir sırada tek renk bulunabilir ve duvarın o satırında zaten bulunan bir rengi o sıraya koyamazsınız.",
+      "Sıraya sığmayan ya da koymak istemediğiniz çiniler ceza sırasına gider ve tur sonunda eksi puan yazar.",
+      "Ortada ve fabrikalarda çini kalmayınca döşeme yapılır: tamamen dolan her desen sırasından bir çini duvardaki kendi renginin yerine geçer, sıranın kalan çinileri kutu kapağına atılır. Dolmayan sıralar olduğu gibi kalır.",
+      "Duvara konan çini tek başınaysa 1 puan alır. Yatayda ya da dikeyde başka çinilere bitişikse, kendisi dahil o kesintisiz dizideki çini sayısı kadar puan alır; hem yatay hem dikey dizi varsa ikisi de sayılır.",
+      "Bir oyuncu duvarında yatay bir satırı tamamladığında o tur bitince oyun sona erer.",
+      "Oyun sonunda tamamlanan her yatay satır 2, her dikey sütun 7, beşi de yerleştirilmiş her renk 10 ek puan getirir. En çok puanı olan kazanır."
+    ],
+    "tips": [
+      "Çinileri duvarda birbirine bitişik yerleştirmeye çalışın. Dağınık konan çiniler birer puan getirirken bitişik olanlar her seferinde daha fazlasını kazandırır.",
+      "Dikey sütunlar yatay satırlardan çok daha fazla bonus verir. Oyunu erken bitirmek istemiyorsanız sütunlara yönelin.",
+      "Turun sonuna doğru ortada biriken çinilere dikkat edin. Kimsenin alamayacağı büyük bir yığın son oyuncuya kalır ve ağır ceza yazdırır.",
+      "Beşlik alt sıraları erken doldurmaya başlayın; bu sıralar genellikle birden fazla turda tamamlanır.",
+      "Rakibin tahtasına bakın. İhtiyaç duyduğu rengi almak ya da ona sığdıramayacağı kadar çini bırakmak geçerli bir hamledir."
+    ],
+    "play_time_minutes": 35,
+    "faq": [
+      {"question": "Azul'da oyun ne zaman biter?", "answer": "Bir oyuncu duvarında yatay bir satırın beş karesini de doldurduğunda o tur tamamlanır ve oyun biter. Ardından bonus puanlar eklenir."},
+      {"question": "Azul'da ceza puanları nasıl hesaplanır?", "answer": "Ceza sırasındaki çiniler soldan sağa artan eksi puan yazar: ilk ikisi birer, sonraki üçü ikişer, son ikisi üçer puan düşürür. Puanınız sıfırın altına inmez."},
+      {"question": "Aldığım çinileri iki farklı sıraya bölebilir miyim?", "answer": "Hayır. Bir hamlede aldığınız çinilerin hepsi tek bir desen sırasına gider, sığmayanlar ceza sırasına düşer."},
+      {"question": "Azul iki kişiyle oynanır mı?", "answer": "Evet. İki kişide beş fabrika kullanılır ve rakibin ne alacağını hesaplamak kolaylaştığı için oyun daha taktik geçer."}
+    ]
+  },
+  {
+    "slug": "splendor",
+    "name": "Splendor",
+    "category": "Kutu Oyunları",
+    "players": "2-4 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Mücevher jetonları toplayıp gelişim kartları satın aldığınız, kartların sağladığı kalıcı indirimlerle 15 prestij puanına ulaşmaya çalıştığınız oyun.",
+    "description": "Splendor'da Rönesans döneminde bir mücevher tüccarını yönetirsiniz. Jetonlarla maden, taşıma ve atölye kartları alır, bu kartların her biri sonraki alışverişlerinizde kalıcı bir indirim sağlar. Oyun ilerledikçe pahalı kartlar ucuzlar, hatta bazılarını jeton harcamadan alabilirsiniz.\n\nHer tur tek bir aksiyon yaparsınız: jeton almak, kart ayırtmak ya da kart satın almak. Kararlar basit görünür, ama masadaki kartlar herkese açık olduğundan rakibin neyi biriktirdiğini izlemek ve gerektiğinde istediği kartı önünden almak oyunun önemli bir parçasıdır.\n\nKurulumu kısadır, kuralları birkaç dakikada anlatılır ve bir oyun yaklaşık yarım saat sürer. Bu yüzden kutu oyunlarına yeni başlayanlara sık önerilir.",
+    "rules": [
+      "Kurulum: Gelişim kartlarını üç seviyeye ayırıp karıştırın ve her seviyeden dört kartı açık dizin. Oyuncu sayısından bir fazla soylu karosu açın. Dört kişide her renkten yedi, üç kişide beş, iki kişide dört mücevher jetonu ve beş altın jeton kullanılır.",
+      "Sıranızda dört aksiyondan yalnızca birini yaparsınız: üç farklı renkten birer jeton almak, aynı renkten iki jeton almak, bir kart ayırtmak ya da bir kart satın almak.",
+      "Aynı renkten iki jetonu ancak o rengin yığınında en az dört jeton varsa alabilirsiniz. Turunuzun sonunda elinizde en fazla on jeton kalabilir; fazlasını geri bırakırsınız.",
+      "Kart ayırtmak için masadaki açık bir kartı ya da bir destenin üstündeki kapalı kartı elinize alır, varsa bir altın jeton da alırsınız. Elinizde en fazla üç ayrılmış kart bulunabilir.",
+      "Altın jeton joker gibidir; satın alırken herhangi bir rengin yerine kullanılır.",
+      "Kart satın almak için üzerindeki bedeli jetonla ödersiniz. Önünüzdeki her kart kendi renginde bir jetonluk kalıcı indirim sağlar; indirimler bedeli tamamen karşılıyorsa kartı ücretsiz alırsınız.",
+      "Satın alınan ya da ayırtılan kartın yeri aynı seviyenin destesinden hemen doldurulur.",
+      "Turunuzun sonunda önünüzdeki kartların renkleri bir soylunun istediği sayıya ulaştıysa o soylu size gelir ve 3 prestij puanı verir. Bir turda en fazla bir soylu alabilirsiniz.",
+      "Bir oyuncu 15 prestij puanına ulaştığında o tur herkes eşit sayıda oynayacak şekilde tamamlanır. En çok puanı olan kazanır; eşitlikte daha az gelişim kartı almış olan öndedir."
+    ],
+    "tips": [
+      "Oyunun başında puansız ucuz kartlarla indirim biriktirin; ama çok uzatmayın, oyun beklediğinizden hızlı biter.",
+      "Açılan soylulara bakıp hangi renklere ihtiyacınız olduğunu baştan belirleyin. İki soylunun ortak istediği renkler iyi bir başlangıçtır.",
+      "Ayırtma aksiyonunu yalnızca kendiniz için değil, rakibin almak üzere olduğu yüksek puanlı kartı önünden çekmek için de kullanın.",
+      "Bir renkteki jetonlar tükenmeye yakınsa o rengi beklemeden alın. Jeton kıtlığı rakibi birkaç tur oyalayabilir.",
+      "Altın jetonları küçük kartlara harcamayın; üçüncü seviyedeki pahalı kartlar için saklayın."
+    ],
+    "play_time_minutes": 30,
+    "faq": [
+      {"question": "Splendor'da oyun kaç puanda biter?", "answer": "Bir oyuncu 15 prestij puanına ulaştığında bitiş başlar. O tur tamamlanır, böylece herkes eşit sayıda hamle yapmış olur."},
+      {"question": "Splendor'da en fazla kaç jeton tutulabilir?", "answer": "Turunuzun sonunda altınlar dahil en fazla on jetonunuz olabilir. Fazlasını istediğiniz renklerden geri bırakırsınız."},
+      {"question": "Soylular nasıl alınır?", "answer": "Soylular satın alınmaz. Önünüzdeki kartların renkleri karodaki koşulu sağladığında turunuzun sonunda kendiliğinden size gelir; bu bir aksiyon sayılmaz."},
+      {"question": "Splendor iki kişiyle iyi oynanır mı?", "answer": "Evet. İki kişide her renkten dört jeton ve üç soylu kullanılır; jetonlar az olduğu için rakibi sıkıştırmak daha kolaydır."}
+    ]
+  },
+  {
+    "slug": "cluedo",
+    "name": "Cluedo",
+    "category": "Kutu Oyunları",
+    "players": "3-6 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Bir malikânede işlenen cinayetin katilini, silahını ve odasını, rakiplerin elindeki kartları eleyerek bulmaya çalıştığınız dedektiflik oyunu.",
+    "description": "Cluedo bir çıkarım oyunudur. Oyunun başında bir şüpheli, bir silah ve bir oda kartı kimse görmeden zarfa konur; cinayetin cevabı bu üç karttır. Kalan kartlar oyunculara dağıtılır. Elinizdeki kartlar zarfta olamayacağına göre, başkalarının elinde ne olduğunu öğrendikçe cevaba yaklaşırsınız.\n\nPiyonunuzu malikânenin odaları arasında dolaştırır, girdiğiniz odada bir tahminde bulunursunuz. Diğer oyuncular tahmininizdeki kartlardan birine sahipse onu yalnızca size gösterir. Her gösterilen kart, not kâğıdınızdan bir ihtimali siler.\n\nKlasik sürümde altı şüpheli, altı silah ve dokuz oda vardır. Karakter adları, silahlar ve bazı ek kurallar baskıdan baskıya değişir; temel işleyiş aynıdır.",
+    "rules": [
+      "Kurulum: Şüpheli, silah ve oda kartlarını ayrı ayrı karıştırın; her desteden birer kartı bakmadan zarfa koyun. Kalan kartları birleştirip karıştırın ve oyunculara dağıtın.",
+      "Herkes elindeki kartları not kâğıdında işaretler; bu kartlar cevabın parçası olamaz.",
+      "Sıranızda zar atıp piyonunuzu çıkan sayı kadar yatay ya da dikey ilerletirsiniz. Odalara yalnızca kapılardan girilir; köşe odalar arasındaki gizli geçitleri zar atmadan kullanabilirsiniz.",
+      "Bir odaya girdiğinizde tahminde bulunabilirsiniz: bir şüpheli, bir silah ve içinde bulunduğunuz odayı söylersiniz. Adını andığınız şüphelinin piyonu ve silah o odaya taşınır.",
+      "Solunuzdaki oyuncu, söylediğiniz üç karttan biri elindeyse onu yalnızca size gösterir. Birden fazlası varsa hangisini göstereceğini kendi seçer. Elinde hiçbiri yoksa sıra bir sonraki oyuncuya geçer; biri kart gösterince tahmin sona erer.",
+      "Cevabı bulduğunuzu düşünüyorsanız sıranızda suçlamada bulunursunuz: üç kartı söyler, zarfa gizlice bakarsınız. Bazı sürümlerde suçlama için tahtanın ortasındaki alana gitmek gerekir.",
+      "Suçlamanız doğruysa kartları açar ve oyunu kazanırsınız.",
+      "Suçlamanız yanlışsa kartları kimseye göstermeden zarfa geri koyarsınız. Artık hamle yapamazsınız, ama diğerlerinin tahminlerine kart göstermeye devam edersiniz."
+    ],
+    "tips": [
+      "Yalnızca size gösterilen kartları değil, başkalarının tahminlerinde kimin kart gösterdiğini ve kimin gösteremediğini de not alın. Asıl bilgi oradan gelir.",
+      "Tahmininize kendi elinizdeki bir ya da iki kartı katın. Böylece kimse kart gösteremezse geriye kalan kartın zarfta olduğunu anlarsınız.",
+      "Bir oyuncu üç karttan hiçbirini gösteremiyorsa o üç kartın hiçbiri onda değildir; bunu da işaretleyin.",
+      "Gizli geçitleri kullanarak zar şansına bağlı kalmadan her tur bir odada tahmin yapabilirsiniz.",
+      "Suçlamayı acele etmeyin. Yanlış suçlama sizi oyundan çıkarır; üç karttan da emin olana kadar bekleyin."
+    ],
+    "play_time_minutes": 45,
+    "faq": [
+      {"question": "Cluedo'da tahmin ile suçlama arasındaki fark nedir?", "answer": "Tahmin bilgi toplamak içindir ve istediğiniz kadar yapılır. Suçlama ise oyunu bitirme girişimidir; yanlış çıkarsa kazanma hakkınızı kaybedersiniz."},
+      {"question": "Cluedo kaç kişiyle oynanır?", "answer": "Klasik sürüm 3-6 kişi içindir ve en iyi dört ya da daha fazla kişiyle oynanır. Bazı yeni baskılarda iki kişilik kurallar da bulunur."},
+      {"question": "Elimde tahmindeki kartlardan ikisi varsa ikisini de göstermek zorunda mıyım?", "answer": "Hayır. Yalnızca birini gösterirsiniz ve hangisini göstereceğinizi siz seçersiniz. Daha önce gösterdiğiniz kartı yeniden göstermek genellikle en az bilgi veren seçimdir."},
+      {"question": "Cluedo'daki karakter adları neden farklı kutularda değişiyor?", "answer": "Şüpheli adları, silahlar ve oda adları baskıya ve ülkeye göre değişir. Kart sayıları ve oyunun işleyişi aynı kalır."}
+    ]
+  },
+  {
+    "slug": "scotland-yard",
+    "name": "Scotland Yard",
+    "category": "Kutu Oyunları",
+    "players": "3-6 kişi",
+    "difficulty": "Orta",
+    "short_description": "Bir oyuncunun Londra haritasında gizlice kaçan Mister X'i, diğerlerinin ise onu taksi, otobüs ve metroyla kovalayan dedektifleri oynadığı takip oyunu.",
+    "description": "Scotland Yard, bir kişinin herkese karşı oynadığı bir kovalamaca oyunudur. Bir oyuncu Mister X olur ve Londra haritasında nerede olduğunu gizleyerek hareket eder. Diğer oyuncular dedektiftir; birlikte çalışıp onu köşeye sıkıştırmaya çalışırlar.\n\nHarita numaralı duraklardan ve bunları bağlayan taksi, otobüs ve metro hatlarından oluşur. Mister X her hamlede hangi taşıtı kullandığını göstermek zorundadır, ama hangi durağa gittiğini yalnızca belirli turlarda açıklar. Dedektifler bu ipuçlarından onun olabileceği durakları hesaplar.\n\nDedektifler açık konuşarak plan yapar, Mister X ise sessizce onları dinler. Tur sayısı, bilet adetleri ve harita ayrıntıları baskıya göre biraz değişir.",
+    "rules": [
+      "Kurulum: Bir oyuncu Mister X olur, diğerleri dedektifleri paylaşır. Herkes başlangıç kartı çekerek başlayacağı durağı öğrenir; dedektifler piyonlarını haritaya koyar, Mister X yerini gizli tutar.",
+      "Her dedektif sınırlı sayıda taksi, otobüs ve metro bileti alır. Mister X'in biletleri oyunu bitirmeye yeter; ayrıca birkaç siyah bileti ve çift hamle kartı vardır.",
+      "Her turda önce Mister X oynar: gideceği durağın numarasını seyir defterine gizlice yazar ve üzerini kullandığı taşıtın biletiyle kapatır. Dedektifler böylece yalnızca taşıt türünü görür.",
+      "Ardından dedektifler sırayla hareket eder. Her biri bir bilet harcayıp o taşıtın hattıyla bağlı bir sonraki durağa gider. Dedektiflerin harcadığı biletler Mister X'e verilir.",
+      "Seyir defterinde işaretli turlarda Mister X hamlesini yaptıktan sonra piyonunu bulunduğu durağa koyarak yerini açıklar. Sonraki hamlesinde yeniden gizlenir.",
+      "Siyah bilet her taşıtın yerine geçer, taşıt türünü gizler ve nehirdeki tekne hatlarını kullanmanın tek yoludur. Çift hamle kartı Mister X'e aynı turda art arda iki hamle yaptırır.",
+      "İki dedektif aynı durakta duramaz. Mister X de dedektif bulunan bir durağa gidemez. Bileti biten ya da gidecek yeri kalmayan dedektif olduğu yerde kalır.",
+      "Bir dedektif Mister X'in bulunduğu durağa girerse dedektifler kazanır.",
+      "Mister X seyir defterindeki son tura kadar yakalanmazsa ya da dedektiflerin hiçbiri hareket edemez hale gelirse Mister X kazanır."
+    ],
+    "tips": [
+      "Dedektifken Mister X'in göründüğü durağı ve sonrasında kullandığı biletleri sırayla izleyin. Olası durakları her turda daraltmak kovalamaktan daha etkilidir.",
+      "Dedektifler tek tek peşinden koşmak yerine çemberi daraltmalıdır. Kaçış yollarını, özellikle metro duraklarını kapatın.",
+      "Metro biletleri azdır. Onları Mister X uzaklaştığında yetişmek için saklayın, erken harcamayın.",
+      "Mister X'ken açıklama turundan hemen sonra siyah bilet ya da çift hamle kullanmak dedektiflerin hesabını en çok bozan hamledir.",
+      "Mister X'ken çok bağlantılı duraklarda kalın. Tek çıkışlı kenar duraklara girmek sizi kolay hedef yapar."
+    ],
+    "play_time_minutes": 45,
+    "faq": [
+      {"question": "Scotland Yard'da Mister X ne zaman görünür?", "answer": "Seyir defterinde işaretlenmiş turlarda görünür. Klasik baskıda bu turlar 3, 8, 13, 18 ve son turdur; bazı baskılarda tur sayısı farklıdır."},
+      {"question": "Scotland Yard kaç kişiyle oynanır?", "answer": "Bir Mister X ve en fazla beş dedektifle, toplam altı kişiye kadar oynanır. Oyuncu azsa bir kişi birden fazla dedektifi yönetir; iki kişiyle de bu şekilde oynanabilir."},
+      {"question": "Dedektiflerin bileti biterse ne olur?", "answer": "Bileti biten dedektif hareket edemez ve olduğu durakta kalır. Bütün dedektifler hareketsiz kalırsa Mister X kazanır."},
+      {"question": "Dedektifler kendi aralarında konuşabilir mi?", "answer": "Evet, dedektifler planlarını açıkça tartışır. Mister X bu konuşmaları duyar ve hamlesini ona göre seçer."}
+    ]
+  },
+  {
+    "slug": "pictionary",
+    "name": "Pictionary",
+    "category": "Kutu Oyunları",
+    "players": "4+ kişi (takım halinde)",
+    "difficulty": "Kolay",
+    "short_description": "Bir oyuncunun karttaki kelimeyi konuşmadan ve yazı yazmadan çizdiği, takım arkadaşlarının süre dolmadan tahmin etmeye çalıştığı takım oyunu.",
+    "description": "Pictionary, çizerek anlatma oyunudur. Oyuncular takımlara ayrılır; her turda takımdan biri kalemi alır, karttaki kelimeyi kâğıda çizer ve arkadaşları kum saati dolmadan ne çizdiğini bulmaya çalışır.\n\nİyi resim yapmak gerekmez. Önemli olan hızlı düşünmek ve en az çizgiyle en çok şeyi anlatmaktır; çoğu zaman en kötü çizimler en çok güldürür. Kelimeler nesne, kişi ya da yer, eylem gibi kategorilere ayrılır ve tahtada durduğunuz karenin rengi hangi kategoriyi çizeceğinizi belirler.\n\nKategoriler, kart içerikleri ve tahtada ilerleme kuralı baskıdan baskıya biraz değişir. Kutunuz yoksa kâğıt, kalem ve bir zamanlayıcıyla aynı oyunu kendi kelimelerinizle de oynayabilirsiniz.",
+    "rules": [
+      "Oyuncular en az iki kişilik takımlara ayrılır. Her takım bir piyon, kâğıt ve kalem alır; piyonlar başlangıç karesine konur.",
+      "Sırası gelen takımdan bir oyuncu çizer olur ve desteden bir kart çeker. Piyonun bulunduğu karenin rengi, karttaki kelimelerden hangisinin çizileceğini gösterir.",
+      "Çizer kelimeye birkaç saniye bakar, kum saati çevrilir ve çizmeye başlar. Takım arkadaşları süre boyunca yüksek sesle tahmin yürütür.",
+      "Çizerken konuşmak, harf ya da rakam yazmak ve el kol hareketiyle anlatmak yasaktır. Yalnızca çizim yapılır.",
+      "Takım kelimeyi süre dolmadan bilirse zar atar, piyonunu ilerletir ve yeni bir kartla oynamaya devam eder. Bilemezse sıra soldaki takıma geçer.",
+      "Takım içinde çizer her kelimede değişir; herkes sırayla çizer.",
+      "Herkes Oynar işaretli kelimelerde ya da karelerde bütün takımların çizerleri aynı kelimeyi aynı anda çizer. Kelimeyi ilk bilen takım zarı ve sırayı kazanır.",
+      "Bitiş karesine ilk ulaşan ve orada sorulan kelimeyi bilen takım oyunu kazanır. Bitişte tam sayı atmak gerekmez; son karenin ayrıntıları sürüme göre değişir."
+    ],
+    "tips": [
+      "Ayrıntıya girmeyin. Çöp adam ve basit şekiller yeterlidir; güzel çizmek için harcanan her saniye tahminden çalınır.",
+      "Uzun ya da soyut kelimeleri parçalara bölün ve her parçayı ayrı çizin. Takımınızla önceden böyle durumlar için oklar ve artı işareti gibi semboller üzerinde anlaşın.",
+      "Tahmin edenler susmamalı. Aklınıza gelen her şeyi söyleyin; çizer doğru yöne yaklaşan tahmini işaret ederek sizi yönlendirebilir.",
+      "Çizim tutmadıysa ısrar etmeyin. Kâğıdın boş bir yerinde başka bir açıdan yeniden başlayın.",
+      "Herkes Oynar turlarında rakibin kâğıdına bakmak serbesttir; kendi çizeriniz takıldıysa oradan ipucu yakalayabilirsiniz."
+    ],
+    "play_time_minutes": 45,
+    "faq": [
+      {"question": "Pictionary en az kaç kişiyle oynanır?", "answer": "İki takım kurabilmek için en az dört kişi gerekir. Üç kişiyle bir oyuncunun iki takım için de çizdiği bir düzenle oynanabilir."},
+      {"question": "Pictionary'de çizerken harf yazmak serbest mi?", "answer": "Hayır. Harf, rakam ve yazı yasaktır; konuşmak ve işaretle anlatmak da yasaktır."},
+      {"question": "Pictionary'de süre ne kadardır?", "answer": "Klasik kutudaki kum saati yaklaşık bir dakikadır. Kutusuz oynuyorsanız telefonda bir dakikalık sayaç kurabilirsiniz."},
+      {"question": "Pictionary kutusuz oynanır mı?", "answer": "Evet. Kâğıt, kalem, bir sayaç ve kâğıtlara yazıp katladığınız kelimeler yeterlidir. Tahta yerine bilinen her kelime için bir puan yazarsınız."}
+    ]
+  },
+  {
+    "slug": "trivial-pursuit",
+    "name": "Trivial Pursuit",
+    "category": "Kutu Oyunları",
+    "players": "2-6 kişi ya da takım",
+    "difficulty": "Kolay",
+    "short_description": "Altı kategoride genel kültür sorularını yanıtlayıp her renkten birer dilim topladığınız, sonra merkezde son soruyu bilerek kazandığınız bilgi oyunu.",
+    "description": "Trivial Pursuit, kutu oyunları arasında en bilinen bilgi yarışmasıdır. Tekerlek biçimindeki tahtada zar atarak ilerler, durduğunuz karenin rengine karşılık gelen kategoriden bir soru yanıtlarsınız. Amaç, altı kategorinin her birinden bir dilim kazanıp piyonunuzu tamamlamak ve ardından merkezde son soruyu bilmektir.\n\nKlasik sürümde kategoriler coğrafya, eğlence, tarih, sanat ve edebiyat, bilim ve doğa ile spor ve boş zamandır. Kategoriler ve sorular baskıya göre değişir; belirli bir döneme, bir diziye ya da bir konuya ayrılmış pek çok sürüm vardır.\n\nSorular zor olabildiği için bireysel yerine takım halinde oynamak yaygındır. Böylece herkesin güçlü olduğu alan devreye girer ve oyun daha akıcı ilerler.",
+    "rules": [
+      "Her oyuncu ya da takım boş bir piyon alır ve tahtanın ortasındaki merkez altıgene koyar. Zar atılır, en yüksek atan başlar.",
+      "Sıranızda zar atar ve piyonunuzu çıkan sayı kadar ilerletirsiniz. Yönü siz seçersiniz, ama tek hamlede aynı kareden iki kez geçemezsiniz.",
+      "Durduğunuz karenin rengindeki kategoriden bir soru sorulur. Soruyu bir rakip desteden kart çekerek okur; cevap kartın arkasındadır.",
+      "Doğru cevap verirseniz yeniden zar atar ve oynamaya devam edersiniz. Yanlış cevapta sıra soldaki oyuncuya geçer.",
+      "Kolların ucundaki altı büyük kare dilim kareleridir. Bu karelerden birinde doğru cevap verirseniz o rengin dilimini piyonunuza takarsınız.",
+      "Yeniden At yazan karelerde soru sorulmaz, zarı bir kez daha atarsınız.",
+      "Altı dilimi de toplayınca merkeze yönelirsiniz. Merkeze tam sayı atarak girmeniz gerekir.",
+      "Merkezde soracakları kategoriyi rakipleriniz seçer. Doğru cevaplarsanız oyunu kazanırsınız; yanlış cevaplarsanız bir sonraki turunuzda merkezden çıkıp yeniden girmeniz gerekir."
+    ],
+    "tips": [
+      "Önce zayıf olduğunuz kategorilerin dilimlerini almaya çalışın. Sona kalırlarsa o karelere defalarca gidip takılabilirsiniz.",
+      "Hamle yönünü seçerken yalnızca dilim karelerine değil, Yeniden At karelerine ve güçlü olduğunuz renklere denk gelmeye bakın.",
+      "Takım oynuyorsanız cevabı söylemeden önce kısaca danışın. Genellikle ilk verilen cevap geçerli sayılır.",
+      "Emin değilseniz boş geçmeyin, tahmin edin. Yanlış cevabın sıra kaybından başka bir cezası yoktur.",
+      "Merkezdeki son soru için rakipler en zayıf kategorinizi seçecektir; hangi alanda zorlandığınızı oyun boyunca belli etmemeye çalışın."
+    ],
+    "play_time_minutes": 60,
+    "faq": [
+      {"question": "Trivial Pursuit nasıl kazanılır?", "answer": "Altı renkten birer dilim toplar, tam sayı atarak merkeze girer ve rakiplerin seçtiği kategoriden sorulan soruyu doğru cevaplarsınız."},
+      {"question": "Trivial Pursuit'te her doğru cevap dilim kazandırır mı?", "answer": "Hayır. Dilim yalnızca kolların ucundaki altı dilim karesinde verilen doğru cevapla kazanılır. Diğer karelerde doğru cevap size yeniden zar atma hakkı verir."},
+      {"question": "Trivial Pursuit kaç kişiyle oynanır?", "answer": "Altı piyon vardır; 2-6 kişi bireysel ya da daha kalabalık gruplar takımlara ayrılarak oynayabilir."},
+      {"question": "Trivial Pursuit'in Türkçe soruları var mı?", "answer": "Oyunun Türkçe baskıları çıkmıştır, ancak içerik ve kategoriler baskıya göre değişir. Satın almadan önce kutunun dilini ve sürümünü kontrol edin."}
+    ]
+  },
+  {
+    "slug": "7-wonders",
+    "name": "7 Wonders",
+    "category": "Kutu Oyunları",
+    "players": "3-7 kişi",
+    "difficulty": "Orta",
+    "short_description": "Herkesin aynı anda kart seçip kalan eli yanındakine devrettiği, üç çağ boyunca şehrinizi ve harikanızı kurarak puan topladığınız kart seçme oyunu.",
+    "description": "7 Wonders'ta antik dünyanın yedi harikasından birine sahip bir şehri yönetirsiniz. Oyun üç çağdan oluşur ve her çağda elinizdeki kartlardan birini seçip kalanları yanınızdaki oyuncuya devredersiniz. Herkes aynı anda oynadığı için yedi kişiyle bile oyun uzamaz.\n\nKartlar kaynak üretir, ticareti ucuzlatır, askeri güç verir, bilim sembolü kazandırır ya da doğrudan puan getirir. Yalnızca sağınızdaki ve solunuzdaki komşunuzla etkileşirsiniz: onlardan kaynak satın alır, her çağın sonunda onlarla askeri güç kıyaslarsınız.\n\nPuan yedi farklı kaynaktan gelir ve kazanmanın tek bir yolu yoktur. İlk oyunda semboller kalabalık görünür; bir iki çağ oynayınca mantık oturur.",
+    "rules": [
+      "Kurulum: Herkes bir harika tahtası ve 3 sikke alır. Her çağın başında o çağın destesinden her oyuncuya yedişer kart dağıtılır.",
+      "Herkes aynı anda elinden bir kart seçip kapalı olarak önüne koyar, sonra kartlar birlikte açılır ve oynanır. Kalan el yandaki oyuncuya verilir: birinci ve üçüncü çağda sola, ikinci çağda sağa.",
+      "Seçtiğiniz kartla üç şeyden birini yaparsınız: bedelini ödeyip yapıyı inşa etmek, kartı kapalı olarak tahtanızın altına koyup harikanızın bir aşamasını yapmak ya da kartı atıp 3 sikke almak.",
+      "Bedeller sikke ya da kaynak olarak ödenir. Kaynaklar harcanmaz; şehrinizin ürettiği her kaynağı her tur yeniden kullanırsınız. Eksik kaynağı, onu üreten komşunuza kaynak başına 2 sikke ödeyerek satın alabilirsiniz.",
+      "Bazı yapılar zincirlidir: önceki çağda ön koşul yapıyı kurduysanız sonraki yapıyı bedel ödemeden inşa edersiniz. Aynı adlı yapıyı iki kez kuramazsınız.",
+      "Her çağda altı kart oynanır; elde kalan yedinci kart atılır.",
+      "Her çağın sonunda askeri güç kıyaslanır. Kalkan sayınız bir komşunuzdan fazlaysa çağa göre 1, 3 ya da 5 puanlık zafer jetonu alırsınız; azsa eksi 1 puanlık yenilgi jetonu alırsınız. Eşitlikte jeton verilmez.",
+      "Üçüncü çağın sonunda puanlar toplanır: askeri jetonlar, her 3 sikke için 1 puan, harika aşamaları, mavi sivil yapılar, sarı ticaret yapıları, mor loncalar ve yeşil bilim yapıları.",
+      "Bilim puanı iki yoldan gelir: her sembol türü için o sembolün sayısının karesi kadar puan ve üç farklı sembolden oluşan her takım için 7 puan. En yüksek toplam kazanır."
+    ],
+    "tips": [
+      "İlk çağda kaynak üretimine yatırım yapın. Üçüncü çağın pahalı kartlarını her seferinde komşudan satın alarak kurmak sikkenizi bitirir.",
+      "Komşularınızın ürettiği kaynakları kendiniz kurmak zorunda değilsiniz. Ticareti ucuzlatan sarı kartlar bu durumda çok değerlidir.",
+      "Bilim ya hep ya hiç stratejisidir. Birkaç yeşil kart az puan getirir; bilime girecekseniz çok sayıda toplamaya kararlı olun.",
+      "Askeri güçte komşularınızı bir kalkan farkla geçmek yeterlidir. Fazlası boşa harcanmış karttır.",
+      "Devrettiğiniz ele bakın. Komşunuzun çok işine yarayacak bir kartı harika aşamasına gömmek ya da sikkeye çevirmek bazen kendi kartınızdan daha değerlidir."
+    ],
+    "play_time_minutes": 30,
+    "faq": [
+      {"question": "7 Wonders kaç kişiyle oynanır?", "answer": "Temel oyun 3-7 kişi içindir. İki kişi için ayrı bir kutu olan 7 Wonders Duel tasarlanmıştır."},
+      {"question": "7 Wonders'ta kaynaklar harcanınca tükenir mi?", "answer": "Hayır. Kaynak kartları her tur yeniden üretir; bir yapının bedelini ödemek kaynağınızı azaltmaz. Yalnızca sikkeler harcanır."},
+      {"question": "Komşudan kaynak almak için izin gerekir mi?", "answer": "Gerekmez. Komşunuz o kaynağı üretiyorsa 2 sikke ödeyip kullanırsınız; komşu reddedemez ve kendi kaynağını kullanmaya da devam eder."},
+      {"question": "7 Wonders'ta bilim puanı nasıl hesaplanır?", "answer": "Her sembol türünün sayısının karesini toplar, üzerine üç farklı sembolden oluşan her takım için 7 puan eklersiniz. Örneğin aynı sembolden üç kart tek başına 9 puan eder."}
+    ]
+  },
+  {
+    "slug": "dobble",
+    "name": "Dobble",
+    "category": "Kutu Oyunları",
+    "players": "2-8 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Herhangi iki kartta mutlaka tek bir ortak sembolün bulunduğu, o sembolü rakiplerden önce görüp söylemeye dayanan hızlı gözlem ve refleks oyunu.",
+    "description": "Dobble, bazı ülkelerde Spot It! adıyla satılan, yuvarlak kartlarla oynanan bir hız oyunudur. Her kartta sekiz sembol vardır ve desteden hangi iki kartı alırsanız alın, aralarında her zaman tam olarak bir ortak sembol bulunur. Bütün oyun bu ortak sembolü herkesten önce bulup yüksek sesle söylemek üzerine kuruludur.\n\nKutu tek bir oyun değil, aynı kartlarla oynanan birkaç kısa mini oyun içerir. Bazılarında kart toplamaya, bazılarında elinizdeki kartlardan kurtulmaya çalışırsınız. En yaygın oynananları Kule ve Kuyu'dur.\n\nSıra beklemek yoktur; herkes aynı anda oynar. Okuma gerektirmediği için çocuklar yetişkinlerle eşit koşullarda yarışabilir ve bir el birkaç dakika sürer.",
+    "rules": [
+      "Temel kural bütün mini oyunlarda aynıdır: iki kart arasındaki tek ortak sembolü ilk gören, adını yüksek sesle söyler. Semboller kartlarda farklı boyutlarda olabilir.",
+      "Kule: Her oyuncuya kapalı birer kart dağıtın, kalan desteyi açık olarak ortaya koyun.",
+      "Herkes aynı anda kartını çevirir. Kendi kartıyla ortadaki kart arasındaki ortak sembolü ilk söyleyen, ortadaki kartı alıp kendi kartının üstüne koyar.",
+      "Alınan kartın altından yeni bir orta kart çıkar ve oyuncular artık kendi en üstteki kartlarıyla bu yeni kartı karşılaştırır. Oyun durmadan sürer.",
+      "Ortadaki deste bittiğinde en çok kart toplayan oyuncu Kule'yi kazanır.",
+      "Kuyu: Bu kez tersi yapılır. Bir kart açık olarak ortaya konur, kalan kartların tamamı oyunculara eşit dağıtılır ve herkes kendi destesini kapalı tutar.",
+      "Herkes destesini çevirir. En üstteki kartıyla ortadaki kart arasındaki ortak sembolü söyleyen, kartını ortadaki kartın üstüne bırakır. Kartlarını ilk bitiren kazanır.",
+      "Yanlış sembol söyleyen oyuncu için resmi bir ceza yoktur; isterseniz baştan bir ceza kararlaştırabilirsiniz. Aynı anda söyleyenlerde kartı önce alan ya da bırakan geçerli sayılır."
+    ],
+    "tips": [
+      "Kartın tamamına bakmaya çalışmak yerine ortadaki karttan bir iki sembolü aklınızda tutup kendi kartınızda onları arayın, sonra sıradakilere geçin.",
+      "Semboller farklı boyutlarda basılır. Büyük sembollere takılıp küçükleri atlamak en sık yapılan hatadır.",
+      "Oyundan önce sembollerin adları üzerinde anlaşın. Aynı şekle farklı ad veren oyuncular arasında tartışma çıkmasını önler.",
+      "Küçük çocuklarla oynarken yetişkinlerin sembolü söylemeden önce içinden üçe kadar sayması oyunu dengeler.",
+      "Bir mini oyun sıkıldıysa diğerine geçin. Kule ve Kuyu'yu art arda oynayıp kazanılan elleri saymak iyi bir turnuva düzenidir."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {"question": "Dobble'da her iki kartta gerçekten ortak bir sembol var mı?", "answer": "Evet. Deste, herhangi iki kart arasında her zaman tam olarak bir ortak sembol bulunacak şekilde tasarlanmıştır. Bulamıyorsanız sembol oradadır, yalnızca farklı boyuttadır."},
+      {"question": "Dobble kaç yaşından itibaren oynanır?", "answer": "Kutu altı yaş ve üzerini önerir. Okuma gerektirmediği için daha küçük çocuklar da kolayca oynar; ayrıca daha az sembollü çocuk sürümleri vardır."},
+      {"question": "Dobble kaç kişiyle oynanır?", "answer": "İki ile sekiz kişi arasında oynanır. Oyuncu sayısı arttıkça ortalık daha gürültülü ve hareketli olur."},
+      {"question": "Dobble ile Spot It aynı oyun mu?", "answer": "Evet, aynı oyunun farklı ülkelerde kullanılan adlarıdır. Sembol takımı sürüme göre değişebilir, kurallar aynıdır."}
+    ]
+  },
+  {
+    "slug": "exploding-kittens",
+    "name": "Exploding Kittens",
+    "category": "Kutu Oyunları",
+    "players": "2-5 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Sırayla desteden kart çektiğiniz, Patlayan Kedi çeken ve onu etkisizleştiremeyen oyuncunun elendiği, sona kalanın kazandığı kart oyunu.",
+    "description": "Exploding Kittens, kart çekmeye dayalı bir eleme oyunudur. Destenin içinde Patlayan Kedi kartları gizlidir. Sıranız geldiğinde bir kart çekmek zorundasınız ve çektiğiniz kart Patlayan Kedi ise, elinizde Etkisizleştirme kartı yoksa oyundan çıkarsınız. Sona kalan tek oyuncu kazanır.\n\nDestedeki diğer bütün kartlar bu kaderden kaçmanıza yarar: sıranızı atlar, sonraki kartlara bakar, desteyi karıştırır ya da derdi başkasına yüklersiniz. Oyun ilerledikçe deste incelir ve her çekişin riski artar.\n\nKuralları birkaç dakikada anlatılır ve bir el çabuk biter. Temel kutu 2-5 kişiliktir; oyunun daha kalabalık gruplar için hazırlanmış sürümleri ve çeşitli ek paketleri de vardır.",
+    "rules": [
+      "Kurulum: Patlayan Kedi ve Etkisizleştirme kartlarını desteden ayırın. Kalan desteyi karıştırıp her oyuncuya yedişer kart ve birer Etkisizleştirme kartı dağıtın; bazı eski baskılarda başlangıç eli daha küçüktür.",
+      "Desteye oyuncu sayısından bir eksik Patlayan Kedi ve kutunuzun kural kitapçığında belirtilen kadar Etkisizleştirme kartı ekleyip karıştırın. Deste kapalı olarak ortaya konur.",
+      "Sıranızda elinizden istediğiniz kadar kart oynayabilir ya da hiç oynamayabilirsiniz. Sıranızı desteden bir kart çekerek bitirirsiniz.",
+      "Patlayan Kedi çekerseniz kartı hemen gösterirsiniz. Etkisizleştirme kartınız varsa onu atar, Patlayan Kedi'yi kimseye göstermeden destenin istediğiniz yerine geri koyarsınız. Yoksa elenirsiniz.",
+      "Saldırı kartı sıranızı kart çekmeden bitirir ve sıradaki oyuncuya art arda iki tur oynatır. Atla kartı sıranızı kart çekmeden bitirir.",
+      "Geleceği Gör ile destenin en üstteki üç kartına gizlice bakarsınız. Karıştır ile deste karıştırılır. İyilik ile seçtiğiniz bir oyuncu size kendi seçtiği bir kartını verir.",
+      "Hayır kartı, Patlayan Kedi ve Etkisizleştirme dışında oynanan herhangi bir kartın etkisini iptal eder ve sıra beklemeden oynanabilir. Bir Hayır kartı başka bir Hayır ile iptal edilebilir.",
+      "Üzerinde talimat olmayan kedi kartları tek başına işe yaramaz. Aynı kediden iki kart birlikte oynanırsa seçtiğiniz bir oyuncunun elinden rastgele bir kart çekersiniz.",
+      "Oyuncular elendikçe oyun sürer. Elenmeyen son oyuncu kazanır."
+    ],
+    "tips": [
+      "Etkisizleştirme kartı elinizdeki en değerli karttır. Onu korumak için Atla ve Saldırı kartlarını deste inceldiğinde kullanın, erken harcamayın.",
+      "Patlayan Kedi'yi desteye geri koyarken yerini iyi seçin. En üste koyup sıradaki oyuncuya bırakmak ya da kimsenin beklemediği bir derinliğe saklamak ikisi de işe yarar.",
+      "Geleceği Gör ile üstte Patlayan Kedi gördüyseniz Saldırı ya da Atla oynayarak onu bir sonraki oyuncuya bırakın.",
+      "Kimin Etkisizleştirme kullandığını takip edin. Kedi çiftleriyle kart çalarken ya da İyilik isterken eli kalabalık oyuncuları hedef alın.",
+      "Hayır kartını küçük hamlelere harcamayın. Size yönelen bir Saldırı'yı ya da elinizden kart alınmasını engellemek için saklayın."
+    ],
+    "play_time_minutes": 15,
+    "faq": [
+      {"question": "Exploding Kittens kaç kişiyle oynanır?", "answer": "Temel kutu 2-5 kişiliktir. Daha kalabalık gruplar için parti sürümü ya da iki destenin birleştirilmesi kullanılır."},
+      {"question": "Patlayan Kedi çekince ne olur?", "answer": "Elinizde Etkisizleştirme kartı varsa onu oynar ve Patlayan Kedi'yi destenin istediğiniz yerine gizlice geri koyarsınız. Yoksa oyundan elenirsiniz."},
+      {"question": "Hayır kartı Patlayan Kedi'yi durdurur mu?", "answer": "Hayır. Hayır kartı Patlayan Kedi'yi ve Etkisizleştirme kartını iptal edemez; bunların dışındaki her kartı iptal eder."},
+      {"question": "Sıramda kart oynamak zorunda mıyım?", "answer": "Zorunda değilsiniz. Hiç kart oynamadan doğrudan desteden bir kart çekip sıranızı bitirebilirsiniz."}
+    ]
+  },
+  {
+    "slug": "rummikub",
+    "name": "Rummikub",
+    "category": "Kutu Oyunları",
+    "players": "2-4 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Numaralı taşlardan seri ve per kurup masaya açtığınız, masadaki dizilimleri bozup yeniden düzenleyerek elinizdeki taşları ilk bitirmeye çalıştığınız oyun.",
+    "description": "Rummikub, dört renkte 1'den 13'e kadar numaralı taşlarla oynanan bir taş dizme oyunudur. Takım olarak 106 taş bulunur: her taştan ikişer adet ve iki joker. Amaç, ıstakanızdaki bütün taşları geçerli dizilimler halinde masaya açıp ilk bitiren olmaktır.\n\nTaşları ve ıstakası okeye benzer, ama oyun farklıdır. Gösterge taşı ve okey yoktur; taşlar elde biriktirilmez, masaya açılır. Asıl ayırt edici özellik, masadaki bütün dizilimlerin herkese ait olmasıdır: sıranız geldiğinde onları bölebilir, birleştirebilir ve kendi taşlarınızı araya ekleyebilirsiniz.\n\nBu serbestlik oyunu bir tür bulmacaya çevirir. İyi bir hamle bazen masadaki dört beş dizilimi baştan kurmayı gerektirir.",
+    "rules": [
+      "Kurulum: Taşları kapalı olarak karıştırın. Her oyuncu 14 taş çekip ıstakasına dizer, kalan taşlar ortada havuz olarak durur.",
+      "İki tür geçerli dizilim vardır. Grup, aynı sayının farklı renklerde üç ya da dört taşıdır. Seri, aynı renkte art arda gelen en az üç taştır; 1 taşı 13'ten sonra gelemez.",
+      "İlk açılışınızda yalnızca kendi ıstakanızdaki taşlarla, toplam değeri en az 30 olan bir ya da birkaç dizilim açmanız gerekir. Açılışı yapana kadar masadaki taşlara dokunamazsınız.",
+      "Sıranızda ya masaya en az bir taş koyarsınız ya da havuzdan bir taş çekip sıranızı bitirirsiniz.",
+      "Açılıştan sonra masadaki dizilimlere taş ekleyebilir, onları bölebilir ve taşları yeni dizilimlerde kullanabilirsiniz. Tek koşul: hamlenizin sonunda masadaki her dizilim geçerli olmalı ve masada boşta taş kalmamalıdır.",
+      "Hamlenizi tamamlayamazsanız masayı eski haline getirirsiniz ve havuzdan ceza taşı çekersiniz. Genellikle sıra başına bir ya da iki dakikalık süre sınırı uygulanır.",
+      "Joker herhangi bir taşın yerine geçer. Masadaki bir jokeri, onun yerine geçtiği taşı koyarak serbest bırakabilirsiniz; aldığınız jokeri aynı hamlede yeni bir dizilimde kullanmanız gerekir.",
+      "Son taşını masaya koyan oyuncu eli kazanır. Diğer oyuncular ıstakalarında kalan taşların toplamını eksi puan olarak yazar, kalan joker 30 puan sayılır; kazanan bu eksilerin toplamını artı olarak alır.",
+      "Önceden kararlaştırılan el sayısı tamamlandığında en yüksek puanı olan oyunu kazanır."
+    ],
+    "tips": [
+      "Açılışı yapabilecek durumdaysanız bekletmeyin. Açılış yapmadan masadaki dizilimleri kullanamazsınız ve el uzadıkça elinizdeki taşlar yük olur.",
+      "Her şeyi hemen açmak zorunda değilsiniz. Masaya eklenebilecek tek taşları elde tutmak size sonraki turlarda taş çekmeden oynama imkânı verir.",
+      "Dört taşlı gruplar ve uzun seriler hazinedir. Uçlarından taş koparıp kendi dizilimlerinizde kullanabilirsiniz.",
+      "Jokeri son ana saklamak risklidir. El bittiğinde ıstakada kalan joker 30 eksi puan yazar.",
+      "Rakibin taş sayısı azaldıysa yüksek sayılı taşlarınızı önce eritin; el aniden biterse elinizde düşük taşlar kalsın."
+    ],
+    "play_time_minutes": 45,
+    "faq": [
+      {"question": "Rummikub ile okey aynı oyun mu?", "answer": "Hayır. Taşlar benzer, ama Rummikub'da gösterge ve okey taşı yoktur, taşlar masaya açılır ve masadaki dizilimler herkes tarafından yeniden düzenlenebilir."},
+      {"question": "Rummikub'da ilk açılış kaç puan olmalı?", "answer": "İlk açılışta ıstakanızdan açtığınız dizilimlerin taş değerleri toplamı en az 30 olmalıdır. Bu açılışta masadaki taşları kullanamazsınız."},
+      {"question": "Rummikub'da joker nasıl geri alınır?", "answer": "Jokerin yerine geçtiği taşı koyarak jokeri serbest bırakırsınız. Jokeri elinize alamazsınız; aynı hamlede masada yeni bir dizilimde kullanmanız gerekir. Ayrıntılar baskıya göre biraz değişir."},
+      {"question": "Rummikub'da 13'ten sonra 1 gelir mi?", "answer": "Gelmez. 1 her zaman en düşük taştır; 12-13-1 gibi bir seri geçerli değildir."}
+    ]
+  },
+  {
+    "slug": "hayat-oyunu",
+    "name": "Hayat Oyunu (The Game of Life)",
+    "category": "Kutu Oyunları",
+    "players": "2-4 kişi",
+    "difficulty": "Kolay",
+    "short_description": "Çarkı çevirip arabanızla ilerlediğiniz; meslek, evlilik, ev ve çocuk gibi kararlarla bir ömrü oynayıp emeklilikte en çok paraya ulaşmaya çalıştığınız aile oyunu.",
+    "description": "Hayat Oyunu, bir insanın yetişkinlikten emekliliğe uzanan yolunu tahtaya taşıyan bir aile oyunudur. Zar yerine tahtanın ortasındaki çarkı çevirir, küçük arabanızı çıkan sayı kadar ilerletirsiniz. Yol boyunca meslek seçer, maaş alır, evlenir, ev satın alır, çocuk sahibi olur ve beklenmedik masraflarla karşılaşırsınız.\n\nOyunda strateji azdır; sonucu büyük ölçüde çark ve çektiğiniz kartlar belirler. Yine de üniversiteye gidip gitmemek, hangi evi almak ya da riskli yolu seçmek gibi kararlar size bırakılır.\n\nOyun onlarca yıldır farklı baskılarla satılır ve kurallar kutudan kutuya belirgin biçimde değişir: oyuncu sayısı, kart türleri, para miktarları ve bitiş puanlaması aynı değildir. Aşağıda baskıların çoğunda ortak olan işleyiş anlatılmıştır.",
+    "rules": [
+      "Kurulum: Her oyuncu bir araba seçip sürücü koltuğuna bir insan pimi takar ve bankadan başlangıç parasını alır. Bir oyuncu bankacı olur; kartlar türlerine göre ayrılıp karıştırılır.",
+      "Oyunun başında iki yoldan birini seçersiniz. Meslek yolunda hemen bir meslek kartı alıp çalışmaya başlarsınız. Üniversite yolunda önce borçlanırsınız, ama sonunda genellikle daha yüksek maaşlı mesleklere erişirsiniz.",
+      "Sıranızda çarkı çevirir ve arabanızı çıkan sayı kadar ilerletirsiniz. Durduğunuz karenin üzerinde yazanı uygularsınız: para almak, ödeme yapmak ya da kart çekmek gibi.",
+      "Maaş günü karelerinin üzerinden her geçtiğinizde ya da üzerinde durduğunuzda mesleğinizin maaşını bankadan alırsınız.",
+      "Dur işaretli karelerde, çarkta kaç kalmış olursa olsun durmak zorundasınız. Evlenme, ev alma ve yol ayrımı gibi önemli olaylar bu karelerdedir.",
+      "Evlendiğinizde ve çocuğunuz olduğunda arabanıza yeni pimler eklenir. Ev kareleri size ev satın alma imkânı verir; paranız yetmezse bankadan faizli borç alabilirsiniz.",
+      "Yolun sonuna ulaşan oyuncu emekli olur ve diğerleri bitirene kadar bekler. Bazı baskılarda emekliliğe erken varanlar ek ödül alır.",
+      "Herkes emekli olduğunda evler satılır, borçlar faiziyle bankaya ödenir ve varsa çocuklar ile toplanan kartlar için verilen bonuslar eklenir. En çok parası olan oyuncu kazanır."
+    ],
+    "tips": [
+      "Üniversite yolu başta borç demektir, ama oyun uzun olduğu için yüksek maaş genellikle borcu fazlasıyla kapatır.",
+      "Borçları oyun sonuna bırakmayın. Faiz, sonda ödediğinizde aldığınızdan belirgin biçimde fazlasını götürür.",
+      "Maaş günü karelerinin üzerinden geçmek yeterlidir. Parayı almayı unutmak en sık yapılan hatadır; bankacıya hatırlatın.",
+      "Oynamadan önce kutunuzun kural kitapçığına göz atın. Eski ve yeni baskılar arasında kart türleri ve bitiş puanlaması ciddi biçimde farklıdır.",
+      "Küçük çocuklarla oynarken bankacılığı bir yetişkin üstlenirse oyun daha hızlı ilerler."
+    ],
+    "play_time_minutes": 60,
+    "faq": [
+      {"question": "Hayat Oyunu nasıl kazanılır?", "answer": "Herkes emekli olduktan sonra elinizdeki para, satılan evler ve bonuslar toplanır, borçlar düşülür. En yüksek toplam serveti olan kazanır."},
+      {"question": "Hayat Oyunu kaç kişiyle oynanır?", "answer": "Güncel baskıların çoğu 2-4 kişiliktir. Bazı eski baskılar altı kişiye kadar oynanabilir; kutunuzdaki araba sayısı üst sınırı gösterir."},
+      {"question": "Üniversite yolu mu, meslek yolu mu daha iyi?", "answer": "Üniversite borçla başlar ama daha yüksek maaşlı mesleklere erişim sağlar, bu yüzden çoğu oyunda daha kazançlıdır. Meslek yolu ise erken ve borçsuz maaş verir."},
+      {"question": "Hayat Oyunu kaç yaş için uygundur?", "answer": "Kutular genellikle sekiz yaş ve üzerini önerir. Para sayma ve kart okuma gerektirdiği için daha küçük çocuklar bir yetişkinle birlikte oynayabilir."}
+    ]
+  },
+  {
+    "slug": "stratego",
+    "name": "Stratego",
+    "category": "Kutu Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Orta",
+    "short_description": "Rütbeleri rakipten gizli 40 taşlık ordunuzla rakibin bayrağını bulup ele geçirmeye çalıştığınız, blöf ve hafızaya dayalı iki kişilik strateji oyunu.",
+    "description": "Stratego iki kişilik bir savaş oyunudur. Her oyuncunun 40 taşlık bir ordusu vardır ve taşların rütbeleri yalnızca sahibine dönük yüzlerinde yazar. Rakibinizin hangi taşının ne olduğunu bilmezsiniz; ancak iki taş çarpıştığında rütbeler açıklanır.\n\nAmaç rakibin bayrağını bulup ele geçirmektir. Bunun için yüksek rütbeli taşlarınızla rakibin ordusunu eritir, izcilerinizle keşif yapar, bayrağınızı bombalarla korursunuz. Taşları tahtaya nasıl dizeceğiniz tamamen size bırakılmıştır ve oyunun yarısı bu diziliştir.\n\nSatranca benzer bir düşünme ister, ama gizli bilgi sayesinde blöf de oyunun parçasıdır: zayıf bir taşı güçlüymüş gibi ilerletmek rakibi geri çekilmeye zorlayabilir. Rütbe numaraları baskıya göre ters yönde sıralanabilir.",
+    "rules": [
+      "Kurulum: 10'a 10'luk tahtada her oyuncu 40 taşını kendi tarafındaki dört sıraya dilediği düzende, rütbeler kendine bakacak şekilde dizer. Ortadaki iki sıra boş kalır; buradaki iki göle girilemez.",
+      "Her orduda bir bayrak, altı bomba, bir casus, sekiz izci, beş istihkâmcı, dörder çavuş, teğmen ve yüzbaşı, üç binbaşı, iki albay, bir general ve bir mareşal bulunur.",
+      "Kırmızı başlar ve oyuncular sırayla birer hamle yapar. Bir taş ileri, geri ya da yana bir kare gider; çapraz hareket yoktur. Bayrak ve bombalar hiç hareket etmez.",
+      "İzci, önü boş olduğu sürece düz bir çizgide istediği kadar kare ilerleyebilir. Hiçbir taş başka bir taşın ya da gölün üzerinden atlayamaz.",
+      "Taşınızı rakip taşın bulunduğu kareye götürerek saldırırsınız. İki oyuncu rütbelerini söyler: düşük rütbeli taş tahtadan çıkar, rütbeler eşitse ikisi de çıkar. Saldıran kazanırsa o kareye yerleşir.",
+      "Bombaya saldıran taş kaybeder ve bomba yerinde kalır. Yalnızca istihkâmcı bombayı etkisiz hale getirip tahtadan kaldırabilir.",
+      "Casus en zayıf taştır, ama mareşale saldırırsa onu alır. Mareşal casusa saldırırsa casus kaybeder.",
+      "Bir taşı aynı iki kare arasında art arda üç defadan fazla ileri geri oynatamazsınız.",
+      "Rakibin bayrağını ele geçiren oyuncu kazanır. Hareket edebilecek hiçbir taşı kalmayan oyuncu da oyunu kaybeder."
+    ],
+    "tips": [
+      "Bayrağı arka sıraya koyup çevresini bombalarla sarmak klasik ve sağlam bir kurulumdur. Ama çok belli bir desen kurmayın; başka bir köşeye sahte bir bomba kümesi dizmek rakibi oyalar.",
+      "İstihkâmcılarınızı erken harcamayın. Oyunun sonunda rakibin bombalarını sökecek taşınız kalmazsa bayrağa ulaşamazsınız.",
+      "İzcileri keşif için kullanın. Uzaktan gelip şüpheli bir taşa çarpan izci, ucuz bir bedelle o taşın rütbesini öğrenmenizi sağlar.",
+      "Hiç hareket etmeyen taşları aklınızda tutun. Uzun süre kıpırdamayan taşlar büyük olasılıkla bomba ya da bayraktır.",
+      "Mareşalinizi açığa çıkardıktan sonra rakibin casusuna dikkat edin. Casusunuzu da generalinizin yakınında tutarak rakip mareşale karşı tuzak kurabilirsiniz."
+    ],
+    "play_time_minutes": 45,
+    "faq": [
+      {"question": "Stratego'da en güçlü taş hangisidir?", "answer": "En yüksek rütbe mareşaldir ve bomba dışındaki her taşı yener. Tek zayıflığı casustur: casus ona saldırırsa mareşal tahtadan çıkar."},
+      {"question": "Stratego'da bombalar nasıl temizlenir?", "answer": "Bombayı yalnızca istihkâmcı etkisiz hale getirebilir. Başka herhangi bir taş bombaya saldırırsa kaybeder ve bomba yerinde kalır."},
+      {"question": "Stratego'da rütbe numaraları neden kutudan kutuya farklı?", "answer": "Eski baskılarda 1 en yüksek rütbedir, yeni baskılarda ise en yüksek rütbe 10 ile gösterilir. Taşların adları ve birbirine üstünlükleri aynıdır."},
+      {"question": "Stratego'da oyun berabere biter mi?", "answer": "İki tarafın da bayrağa ulaşacak ya da hareket edecek taşı kalmazsa oyun berabere sayılır. Uygulamada oyunların çoğu bayrağın alınmasıyla biter."}
+    ]
+  },
+  {
+    "slug": "dortle",
+    "name": "Dörtle (Connect 4)",
+    "category": "Kutu Oyunları",
+    "players": "2 kişi",
+    "difficulty": "Kolay",
+    "short_description": "İki oyuncunun dik duran ızgaraya sırayla pul bıraktığı, kendi renginden dört pulu yatay, dikey ya da çapraz ilk dizenin kazandığı oyun.",
+    "description": "Dörtle, dünyada Connect 4 adıyla bilinen iki kişilik bir dizme oyunudur. Dik duran, yedi sütun ve altı sıradan oluşan bir ızgarayla oynanır. Oyuncular sırayla kendi renklerindeki pulları sütunlara üstten bırakır; pul, sütundaki en alt boş yere düşer.\n\nKazanmak için kendi renginizden dört pulu yatay, dikey ya da çapraz olarak yan yana getirmeniz gerekir. Pullar yalnızca üst üste yığılabildiği için istediğiniz kareye doğrudan oynayamazsınız; bir kareyi kullanabilmek için altının dolmuş olması gerekir. Oyunun bütün inceliği buradan doğar.\n\nKuralı tek cümleyle anlatılır ve bir el birkaç dakika sürer. Buna karşın iyi oynamak birkaç hamle sonrasını görmeyi gerektirir. Kâğıt üzerine çizilen bir ızgarayla da oynanabilir.",
+    "rules": [
+      "Izgarayı iki oyuncunun arasına dik olarak yerleştirin ve alttaki sürgünün kapalı olduğundan emin olun. Her oyuncu bir rengin 21 pulunu alır.",
+      "Kimin başlayacağını yazı tura ya da anlaşmayla belirleyin. Art arda oynanan ellerde başlama sırası değişir.",
+      "Sıranız geldiğinde bir pulunuzu yedi sütundan birine üstten bırakırsınız. Pul o sütundaki en alt boş yere düşer.",
+      "Tamamen dolmuş bir sütuna pul bırakılamaz. Bırakılan pul geri alınamaz ve sıra pas geçilemez.",
+      "Oyuncular birer pul bırakarak sırayla oynamaya devam eder.",
+      "Kendi renginden dört pulu aralıksız biçimde yatay, dikey ya da çapraz olarak ilk dizen oyuncu eli kazanır.",
+      "Izgaranın 42 karesi de dolar ve kimse dörtlü kuramazsa el berabere biter.",
+      "Yeni el için alttaki sürgüyü açıp pulları boşaltın. Genellikle önceden belirlenen el sayısına ilk ulaşan oyuncu maçı kazanır."
+    ],
+    "tips": [
+      "Orta sütun en değerli sütundur, çünkü en çok dörtlü ihtimali oradan geçer. İlk hamleyi ortaya yapın ve ortayı rakibe bırakmayın.",
+      "Aynı anda iki ayrı yerden dörtlü tehdidi kurmaya çalışın. Rakip tek hamlede yalnızca birini kapatabilir.",
+      "Her hamleden önce, pulunuzun üstünde açılacak kareye rakibin oynayıp oynayamayacağına bakın. Rakibe kazandıran kareyi çoğu zaman kendi hamleniz açar.",
+      "Rakibin üçlülerini yalnızca yatayda aramayın. Çapraz dizilimler en kolay gözden kaçanlardır.",
+      "İki ucu açık yatay üçlü kurarsanız rakip iki ucu birden kapatamaz. Alt sırada bunu erken kurmak çoğu zaman oyunu bitirir."
+    ],
+    "play_time_minutes": 10,
+    "faq": [
+      {"question": "Dörtle'de çapraz dörtlü sayılır mı?", "answer": "Evet. Dört pul yatay, dikey ya da iki çapraz yönden herhangi birinde aralıksız dizilirse geçerlidir."},
+      {"question": "Dörtle'de ilk başlayan avantajlı mı?", "answer": "Evet. Oyun bilgisayarla tamamen çözülmüştür: ilk oyuncu orta sütundan başlayıp hatasız oynarsa kazanır. İnsanlar arasında bu avantaj çok daha küçüktür."},
+      {"question": "Dörtle tahtası kaça kaçtır?", "answer": "Standart ızgara yedi sütun ve altı sıradan oluşur, toplam 42 kare vardır. Her oyuncunun 21 pulu bulunur."},
+      {"question": "Dörtle kâğıt kalemle oynanır mı?", "answer": "Evet. Yedi sütun, altı sıralık bir ızgara çizip her hamlede seçtiğiniz sütunun en alttaki boş karesini işaretleyerek aynı oyunu oynayabilirsiniz."}
+    ]
+  }
+]
