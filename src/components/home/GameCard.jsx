@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import GameLink from '../common/GameLink';
 import { Users, Star, ArrowUpRight } from 'lucide-react';
 import { Badge } from '../ui';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
@@ -20,8 +20,8 @@ function GameCard({ game, rating = 0, commentCount = 0, variant = 'default' }) {
   const imageSrc = coverSrc(game, 640) || CARD_FALLBACK_IMAGE;
 
   return (
-    <Link
-      to={`/oyun/${game.slug}`}
+    <GameLink
+      game={game}
       className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 rounded-2xl"
       aria-label={`${game.name} - kuralı ne?`}
     >
@@ -108,7 +108,7 @@ function GameCard({ game, rating = 0, commentCount = 0, variant = 'default' }) {
           </div>
         </div>
       </article>
-    </Link>
+    </GameLink>
   );
 }
 

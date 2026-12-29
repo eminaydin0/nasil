@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import GameLink from '../common/GameLink';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
@@ -98,7 +99,7 @@ function GameOfTheDay({ games, variant = 'banner' }) {
     const Title = stage ? 'h2' : 'h3';
 
     return (
-      <Link to={`/oyun/${gameOfTheDay.slug}`} className={`${cardClass} group`}>
+      <GameLink game={gameOfTheDay} className={`${cardClass} group`}>
         <img
           src={coverSrc(gameOfTheDay, stage ? 1200 : 800) || CARD_FALLBACK_IMAGE}
           alt=""
@@ -122,7 +123,7 @@ function GameOfTheDay({ games, variant = 'banner' }) {
             <ArrowRight size={15} aria-hidden />
           </span>
         </div>
-      </Link>
+      </GameLink>
     );
   }
 

@@ -11945,3 +11945,39 @@ body.home-night-body .comment-rule-select option {
     display: none;
   }
 }
+
+/* Sinematik geçiş: kart kapağı oyun sayfasındaki büyük görsele akar (bkz. lib/cinema.js) */
+.gd-hero-img {
+  view-transition-name: game-cover;
+}
+::view-transition-group(game-cover) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+::view-transition-old(game-cover),
+::view-transition-new(game-cover) {
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+  overflow: clip;
+}
+::view-transition-old(root) {
+  animation: 0.22s ease-out both cinema-out;
+}
+::view-transition-new(root) {
+  animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both cinema-in;
+}
+@keyframes cinema-out {
+  to { opacity: 0; }
+}
+@keyframes cinema-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

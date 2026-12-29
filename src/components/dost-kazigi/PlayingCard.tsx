@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Card, Suit } from '../../lib/dostKazigi/types';
-import { cardLabel, rankLabel } from '../../lib/dostKazigi/text';
+import { cardLabel, cardName, rankLabel } from '../../lib/dostKazigi/text';
 import css from './DostKazigi.module.css';
 
 const SUIT_PATHS: Record<Suit, string> = {
@@ -168,10 +168,10 @@ function Court({ card }: { card: Card }) {
   );
 }
 
-type FaceProps = { card: Card; className?: string; style?: CSSProperties; hidden?: boolean };
+type FaceProps = { card: Card; className?: string; style?: CSSProperties; hidden?: boolean; plain?: boolean };
 
-/** Açık kart: yazı ve SVG, görsel dosyası yok. hidden: yanındaki düğme adı zaten okuyorsa. */
-export function CardFace({ card, className = '', style, hidden = false }: FaceProps) {
+/** Açık kart: yazı ve SVG, görsel dosyası yok. hidden: yanındaki düğme adı zaten okuyorsa. plain: ceza puanı yazılmaz (Pişti). */
+export function CardFace({ card, className = '', style, hidden = false, plain = false }: FaceProps) {
   const red = card.suit === 'H' || card.suit === 'D';
   const corner = (
     <>
@@ -180,13 +180,13 @@ export function CardFace({ card, className = '', style, hidden = false }: FacePr
     </>
   );
   return (
-    <span className={`${css.card} ${red ? css.red : ''} ${className}`} style={style} data-card={card.id} {...(hidden ? { 'aria-hidden': true } : { role: 'img', 'aria-label': cardLabel(card) })}>
+    <span className={`${css.card} ${red ? css.red : ''} ${className}`} style={style} data-card={card.id} {...(hidden ? { 'aria-hidden': true } : { role: 'img', 'aria-label': plain ? cardName(card) : cardLabel(card) })}>
       <svg className={css.art} viewBox="0 0 100 140" aria-hidden>
         {card.rank > 10 ? <Court card={card} /> : <Pips card={card} />}
       </svg>
       <span className={css.corner} aria-hidden>{corner}</span>
       <span className={`${css.corner} ${css.cornerEnd}`} aria-hidden>{corner}</span>
-      {card.rank === 3 || card.rank === 11 ? <i className={css.penalty} aria-hidden>{card.rank === 3 ? 30 : 20}</i> : null}
+      {!plain && (card.rank === 3 || card.rank === 11) ? <i className={css.penalty} aria-hidden>{card.rank === 3 ? 30 : 20}</i> : null}
     </span>
   );
 }

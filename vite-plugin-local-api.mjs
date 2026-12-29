@@ -38,6 +38,16 @@ export function localApiPlugin() {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url?.split('?')[0];
 
+        if (url === '/api/ai/speak' && req.method === 'GET') {
+          try {
+            const { sendSpeak } = await import('./server/ai/speak.js');
+            await sendSpeak(req, res);
+          } catch (err) {
+            sendJson(res, 500, { error: err.message || 'Seslendirme başarısız' });
+          }
+          return;
+        }
+
         if (url === '/api/ai/health' && req.method === 'GET') {
           try {
             const { getAiHealthStatus } = await import('./server/ai/handler.js');

@@ -1,0 +1,56 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { CardFace } from '../dost-kazigi/PlayingCard';
+import { trackEvent } from '../../utils/analytics';
+import css from './HomePlayTables.module.css';
+
+const card = (id) => ({ id, suit: id[0], rank: Number(id.slice(1)) });
+const TABLES = [
+  {
+    id: 'pisti',
+    title: 'Pişti',
+    text: 'Ortadaki kartın aynısını at, yığını topla. Bilgisayara karşı ya da arkadaşınla online.',
+    link: '/oyun/pisti/oyna',
+    cards: ['S7', 'H7', 'D11'],
+  },
+  {
+    id: 'dost-kazigi',
+    title: 'Dost Kazığı',
+    text: 'Eşleşen kartları al, dostunun önüne yık. 2-4 kişi, botlarla ya da online.',
+    link: '/oyun/dost-kazigi/oyna',
+    cards: ['C3', 'H12', 'S13'],
+  },
+];
+
+/** Tarayıcıda oynanan kart oyunları. Bölüm görünene kadar yüklenmez (HomePage'de lazy). */
+export default function HomePlayTables() {
+  return (
+    <section className="home-block" aria-labelledby="home-play-title">
+      <div className="home-block-head">
+        <div>
+          <p className="home-kicker">İndirmeden, üye olmadan</p>
+          <h2 id="home-play-title">Kuralı okuma, masaya otur</h2>
+        </div>
+      </div>
+      <div className={css.grid}>
+        {TABLES.map((table) => (
+          <Link key={table.id} to={table.link} className={css.table} onClick={() => trackEvent('home_play_table', table.id)}>
+            <span className={css.copy}>
+              <strong>{table.title}</strong>
+              <span className={css.text}>{table.text}</span>
+              <span className={css.go}>
+                Hemen oyna
+                <ArrowRight size={16} aria-hidden />
+              </span>
+            </span>
+            <span className={css.fan} aria-hidden>
+              {table.cards.map((id) => (
+                <CardFace key={id} card={card(id)} hidden plain />
+              ))}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import GameLink from '../common/GameLink';
 import { ChevronRight, GitCompareArrows, ArrowLeftRight } from 'lucide-react';
 import { buildComparisonPath } from '../../constants/seo';
 import { isSameFamily } from '../../constants/comparisonFamilies';
@@ -15,7 +16,7 @@ function pickComparisonCandidates(currentGame, allGames, max = 3) {
 function NeighbourRow({ game, eyebrow, direction }) {
   return (
     <li>
-      <Link to={`/oyun/${game.slug}`} className="gd-row">
+      <GameLink game={game} className="gd-row">
         <img
           src={coverSrc(game, 112)}
           alt=""
@@ -34,7 +35,7 @@ function NeighbourRow({ game, eyebrow, direction }) {
           className={`gd-row-chev${direction === 'prev' ? ' gd-row-chev--prev' : ''}`}
           aria-hidden="true"
         />
-      </Link>
+      </GameLink>
     </li>
   );
 }

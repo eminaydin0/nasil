@@ -5,12 +5,14 @@
  *   /indirimler            → src/pages/Deals/index.jsx (SSS ortak: constants/dealsCopy.js)
  *   /ucretsiz-oyunlar      → src/pages/FreeGames/index.jsx
  *   /oyun/dost-kazigi/oyna → "Nasıl oynanır?" penceresi (lib/dostKazigi/guide.js)
+ *   /oyun/pisti/oyna       → "Nasıl oynanır?" penceresi (lib/pisti/guide.js)
  */
 import { escapeHtml } from './newsServerHtml.js';
 import { SITE_CONFIG } from '../constants/seo.js';
 import { BRAND_DOMAIN, BRAND_FAQS } from '../constants/brandAliases.js';
 import { DEALS_FAQS } from '../constants/dealsCopy.js';
 import { GUIDE, GUIDE_PATH, PLAY_PATH } from './dostKazigi/guide.js';
+import * as pisti from './pisti/guide.js';
 
 const e = escapeHtml;
 const faqHtml = (faqs) => faqs.map((f) => `<h3>${e(f.question)}</h3><p>${e(f.answer)}</p>`).join('');
@@ -56,11 +58,20 @@ function dostKazigiPlayHtml() {
   ].join('');
 }
 
+function pistiPlayHtml() {
+  return [
+    `<p>${e(pisti.SHORT)}</p>`,
+    `<h2>Pişti nasıl oynanır?</h2><ol>${pisti.RULES.map((rule) => `<li>${e(rule)}</li>`).join('')}</ol>`,
+    `<p><a href="${pisti.GUIDE_PATH}">Pişti kuralları: ayrıntılı rehber</a></p>`,
+  ].join('');
+}
+
 const BUILDERS = {
   '/hakkimizda': aboutHtml,
   '/indirimler': dealsHtml,
   '/ucretsiz-oyunlar': freeGamesHtml,
   [PLAY_PATH]: dostKazigiPlayHtml,
+  [pisti.PLAY_PATH]: pistiPlayHtml,
 };
 
 /** Başlık ve açıklamanın altına eklenecek gövde; sayfanın özel metni yoksa boş. */

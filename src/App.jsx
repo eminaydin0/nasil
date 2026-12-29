@@ -10,6 +10,7 @@ import LoadingSpinner from './components/common/LoadingSpinner';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import GameAssistant from './components/assistant/GameAssistant';
+import SearchLauncher from './components/search/SearchLauncher';
 import KeyboardInsetProvider from './components/common/KeyboardInsetProvider';
 import { AuthProvider } from './context/AuthContext';
 import { ConfirmProvider } from './components/ui';
@@ -17,11 +18,13 @@ import { ConfirmProvider } from './components/ui';
 /** Ana sayfa eager — LCP / ilk boyama */
 import HomePage from './pages/HomePage';
 
+const BARE_PATHS = ['/oyun/dost-kazigi/oyna', '/oyun/pisti/oyna'];
+
 function SiteShell({ children }) {
   const { pathname } = useLocation();
   const isAuth = pathname === '/auth';
-  // Dost Kazığı masası ekranın tamamını kaplar
-  const bare = isAuth || pathname.replace(/\/$/, '') === '/oyun/dost-kazigi/oyna';
+  // Kart masaları (Dost Kazığı, Pişti) ekranın tamamını kaplar
+  const bare = isAuth || BARE_PATHS.includes(pathname.replace(/\/$/, ''));
 
   useEffect(() => {
     document.body.classList.add('home-night-body');
@@ -42,6 +45,7 @@ function SiteShell({ children }) {
       </main>
       {!bare && <Footer />}
       {!bare && <GameAssistant />}
+      {!bare && <SearchLauncher />}
     </div>
   );
 }
@@ -65,6 +69,7 @@ const IshAnswersPage = lazy(() => import('./pages/Tools/IshAnswersPage'));
 const SessizSinemaPage = lazy(() => import('./pages/Tools/SessizSinemaPage'));
 const Okey101ScorePage = lazy(() => import('./pages/GameDetail/Okey101ScorePage'));
 const DostKazigiPlayPage = lazy(() => import('./pages/GameDetail/DostKazigiPlayPage'));
+const PistiPlayPage = lazy(() => import('./pages/GameDetail/PistiPlayPage'));
 const NewsPage = lazy(() => import('./pages/News'));
 const NewsDetailPage = lazy(() => import('./pages/NewsDetail'));
 const FreeGamesPage = lazy(() => import('./pages/FreeGames'));
@@ -182,6 +187,7 @@ function App() {
                           <Route path="/araclar/skor-tablosu" element={<ScoreBoardPage />} />
                           <Route path="/kategori/:categoryName" element={<CategoryPage />} />
                           <Route path="/oyun/dost-kazigi/oyna" element={<DostKazigiPlayPage />} />
+                          <Route path="/oyun/pisti/oyna" element={<PistiPlayPage />} />
                           <Route path="/oyun/:slug" element={<GameDetail />} />
                           <Route
                             path="/oyun/:slug/101-skor-tablosu"

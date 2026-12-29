@@ -1,4 +1,6 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { openSearch } from '../search/openSearch';
+import '../search/CommandPalette.css';
 import { coverSrc } from '../../lib/coverImage';
 import {
   Menu,
@@ -106,6 +108,7 @@ function Header() {
   const pathname = location.pathname;
   const night = true;
   const confirm = useConfirm();
+  const shortcut = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K';
 
   const syncHeaderMetrics = useCallback(() => {
     const el = headerRef.current;
@@ -266,38 +269,11 @@ function Header() {
           <HeaderNavMenu pathname={pathname} />
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <div className="relative hidden lg:block" ref={searchRef}>
-              <Search
-                className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 ${
-                  night ? 'text-white/40' : 'text-warm-400'
-                }`}
-                size={15}
-                aria-hidden
-              />
-              <input
-                type="search"
-                placeholder="Oyun ara…"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onFocus={() => setSearchFocused(true)}
-                onKeyDown={handleSearchKeyDown}
-                className={`w-40 rounded-full border py-2 pl-9 pr-3 text-sm transition-all focus:w-48 focus:outline-none focus:ring-2 xl:w-44 xl:focus:w-52 ${
-                  night
-                    ? 'border-white/10 bg-white/[0.04] text-white placeholder:text-white/35 focus:border-orange-400/70 focus:bg-white/[0.07] focus:ring-orange-500/20'
-                    : 'border-warm-200/80 bg-cream-50 text-warm-900 placeholder:text-warm-400 focus:border-orange-300 focus:bg-white focus:ring-orange-100'
-                }`}
-                aria-label="Oyun ara"
-              />
-              {searchFocused && (
-                <GameSearchDropdown
-                  games={filteredGames}
-                  searchTerm={searchTerm}
-                  searchResultsUrl={searchResultsUrl}
-                  onNavigate={clearSearch}
-                  night={night}
-                />
-              )}
-            </div>
+            <button type="button" className="cp-trigger cp-trigger--wide" onClick={openSearch} aria-label="Sitede ara" aria-keyshortcuts="Meta+K Control+K">
+              <Search size={15} aria-hidden />
+              <span>Ara…</span>
+              <kbd>{shortcut}</kbd>
+            </button>
 
             <div className="hidden items-center gap-1.5 lg:flex">
               {user ? (
@@ -384,6 +360,9 @@ function Header() {
             </div>
 
             <div className="flex items-center gap-1 lg:hidden">
+              <button type="button" className="cp-trigger cp-trigger--icon" onClick={openSearch} aria-label="Sitede ara">
+                <Search size={19} aria-hidden />
+              </button>
               {user && <NotificationBell tone={night ? 'night' : 'light'} />}
               <button
                 type="button"

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import GameLink from '../common/GameLink';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 import { coverSrc } from '../../lib/coverImage';
 import GameOfTheDay from './GameOfTheDay';
@@ -18,9 +18,9 @@ function GameReel({ games, loading }) {
         {loop.map((game, index) => {
           const copy = index >= games.length;
           return (
-            <Link
+            <GameLink
               key={`${game.id}-${index}`}
-              to={`/oyun/${game.slug}`}
+              game={game}
               className="home-reel-row"
               tabIndex={copy ? -1 : undefined}
               aria-hidden={copy ? true : undefined}
@@ -38,7 +38,7 @@ function GameReel({ games, loading }) {
                 <strong>{game.name}</strong>
                 {game.category ? <em>{game.category}</em> : null}
               </span>
-            </Link>
+            </GameLink>
           );
         })}
       </div>

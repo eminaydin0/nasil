@@ -5,6 +5,7 @@ export const padKey = (variant) => `kuraline_yazboz_${variant}_v1`;
 export const TOMBALA_KEY = 'kuraline_tombala_oyun_v2';
 export const ISH_KEY = 'kuraline_ish_oda_v1';
 export const DOST_KEY = 'kuraline_dost_kazigi_v1';
+export const PISTI_KEY = 'kuraline_pisti_v1';
 
 const PADS = [
   { variant: '101', id: '101-yazboz' },

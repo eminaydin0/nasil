@@ -6,21 +6,22 @@ import type { View } from '../../lib/dostKazigi/types';
 import { isMuted, setMuted } from './sound';
 import css from './DostKazigi.module.css';
 
-/** Üst şerit: rehbere dönüş, tur bilgisi, kurallar, masadan kalkma. */
-export default function Shell({ view, onRules, onQuit, children }: { view?: View | null; onRules?: () => void; onQuit?: () => void; children: ReactNode }) {
+type Props = { view?: View | null; title?: string; guide?: string; status?: ReactNode; onRules?: () => void; onQuit?: () => void; children: ReactNode };
+
+/** Üst şerit: rehbere dönüş, tur bilgisi, kurallar, masadan kalkma. Pişti de bunu kullanır: adını, rehberini ve durum yazısını kendi verir. */
+export default function Shell({ view, title = 'Dost Kazığı', guide = GUIDE_PATH, status, onRules, onQuit, children }: Props) {
+  const info = status ?? (view ? `Tur ${view.round}/${view.maxRounds}` : null);
   const [quiet, setQuiet] = useState(isMuted);
   return (
     <>
       <div className={css.bar}>
-        <Link to={GUIDE_PATH} className={css.icon} aria-label="Dost Kazığı rehberine dön">
+        <Link to={guide} className={css.icon} aria-label={`${title} rehberine dön`}>
           <ArrowLeft size={20} aria-hidden />
         </Link>
-        {view ? (
+        {info ? (
           <>
-            <h1>Dost Kazığı</h1>
-            <span>
-              Tur {view.round}/{view.maxRounds}
-            </span>
+            <h1>{title}</h1>
+            <span>{info}</span>
           </>
         ) : null}
         <i />

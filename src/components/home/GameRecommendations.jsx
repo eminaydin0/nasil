@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import GameLink from '../common/GameLink';
 import { Sparkles } from 'lucide-react';
 import { coverSrc } from '../../lib/coverImage';
 
@@ -31,7 +31,7 @@ function GameRecommendations({ currentGame, allGames }) {
       <ul className="gd-aside-list">
         {similarGames.map((game) => (
           <li key={game.id}>
-            <Link to={`/oyun/${game.slug}`} className="gd-row">
+            <GameLink game={game} className="gd-row">
               <img
                 src={coverSrc(game, 112)}
                 alt=""
@@ -49,7 +49,7 @@ function GameRecommendations({ currentGame, allGames }) {
                   {game.difficulty && <span>{game.difficulty}</span>}
                 </span>
               </span>
-            </Link>
+            </GameLink>
           </li>
         ))}
       </ul>

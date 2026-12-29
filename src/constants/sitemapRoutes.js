@@ -7,6 +7,7 @@ import { PAGE_SEO } from './seo.js';
 import { TOOL_PAGE_SEO } from './seoKeywords.js';
 import { toolDescription, toolTitle } from '../lib/seoMeta.js';
 import { PLAY_PATH, PLAY_SEO } from '../lib/dostKazigi/guide.js';
+import { PLAY_PATH as PISTI_PLAY_PATH, PLAY_SEO as PISTI_PLAY_SEO } from '../lib/pisti/guide.js';
 import { comparisonFamily } from './comparisonFamilies.js';
 
 export const SITEMAP_BASE_URL = 'https://kuraline.xyz';
@@ -52,6 +53,7 @@ export const STATIC_SITEMAP_PAGES = [
   { path: '/indirimler', changefreq: 'daily', priority: '0.85', lastmod: '2026-12-25', ...PAGE_SEO.deals },
   { path: '/araclar', changefreq: 'daily', priority: '0.95', lastmod: TOOL_SITEMAP_LASTMOD, ...PAGE_SEO.tools },
   { path: PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-24', ...PLAY_SEO },
+  { path: PISTI_PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-29', ...PISTI_PLAY_SEO },
   { path: '/hakkimizda', changefreq: 'weekly', priority: '0.85', lastmod: '2026-12-25', ...PAGE_SEO.about },
   { path: '/iletisim', changefreq: 'monthly', priority: '0.6', ...PAGE_SEO.contact },
   { path: '/kullanim-kosullari', changefreq: 'monthly', priority: '0.5', ...PAGE_SEO.terms },

@@ -1,16 +1,25 @@
-import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useState, useRef, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Eye, Image as ImageIcon, ChevronLeft, ChevronRight, X, ZoomIn, Wrench, Play, ArrowUpRight } from 'lucide-react';
 import SocialShare from './SocialShare';
 import { getToolsForGame } from '../../constants/gameTools';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 import { coverSrc } from '../../lib/coverImage';
 import { gameQuickAnswer, gameRuleQuestion } from '../../lib/seoMeta';
+import { storyMinutes } from '../../lib/gameStory';
+import './GameStory.css';
+
+const GameStory = lazy(() => import('./GameStory'));
 
 export default function GameHeader({ game, viewCount, selectedImage, setSelectedImage }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const thumbnailScrollRef = useRef(null);
+  // Hikâye modu: ?hikaye=1 ile paylaşılan bağlantı doğrudan hikâyeyi açar
+  const [params] = useSearchParams();
+  const hasStory = Array.isArray(game.rules) && game.rules.length >= 3;
+  const [story, setStory] = useState(() => params.get('hikaye') === '1');
+  const storyOpen = hasStory && story;
 
   const cover = coverSrc(game, 1200) || CARD_FALLBACK_IMAGE;
   const extras = (game.gallery || []).filter((img) => img && img !== game.image);
@@ -70,6 +79,23 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
         {answer && question ? <h2 className="gd-hero-question">{question}</h2> : null}
         {answer ? <p className="game-answer gd-hero-lede">{answer}</p> : null}
 
+        {hasStory ? (
+          <button type="button" className="gd-story" onClick={() => setStory(true)}>
+            <span className="gd-story-ring" aria-hidden="true">
+              <img src={coverSrc(game, 160) || CARD_FALLBACK_IMAGE} alt="" width="52" height="52" onError={handleImageFallback} />
+            </span>
+            <span className="gd-story-copy">
+              <strong>Hikâye gibi izle</strong>
+              <span>
+                {game.rules.length} adım, yaklaşık {storyMinutes(game)}. Dokunarak ilerle, istersen sesli dinle
+              </span>
+            </span>
+            <span className="gd-story-play" aria-hidden="true">
+              <Play size={18} />
+            </span>
+          </button>
+        ) : null}
+
         {relatedTools.length > 0 && (
           <div className="gd-hero-actions">
             {relatedTools.map((tool) => (
@@ -103,7 +129,7 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
             alt={`${game.name} nasıl oynanır — kapak görseli`}
             className="gd-hero-img"
             loading="eager"
-            fetchpriority="high"
+            fetchPriority="high"
             decoding="async"
             width="1000"
             height="750"
@@ -171,6 +197,12 @@ export default function GameHeader({ game, viewCount, selectedImage, setSelected
           </div>
         )}
       </div>
+
+      {storyOpen ? (
+        <Suspense fallback={null}>
+          <GameStory game={game} onClose={() => setStory(false)} />
+        </Suspense>
+      ) : null}
 
       {/* Lightbox */}
       {lightboxOpen && (

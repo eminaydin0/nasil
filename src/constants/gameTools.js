@@ -36,6 +36,15 @@ export const GAME_TOOL_LINKS = [
     note: 'Botlara karşı ya da arkadaşlarınla online',
     icon: 'Play',
   },
+  // Pişti → tarayıcıda oynanan sürüm
+  {
+    slugs: ['pisti'],
+    names: ['pişti'],
+    link: '/oyun/pisti/oyna',
+    label: 'Hemen Oyna',
+    note: 'Bilgisayara karşı ya da arkadaşınla online',
+    icon: 'Play',
+  },
   // İsim Şehir Hayvan → online oyun + harf harf cevap listeleri
   {
     slugs: ['isim-sehir-hayvan'],

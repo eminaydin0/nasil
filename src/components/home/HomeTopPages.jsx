@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import GameLink from '../common/GameLink';
 import { ArrowRight } from 'lucide-react';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 import { coverSrc } from '../../lib/coverImage';
@@ -82,7 +83,7 @@ function HomeTopPages() {
         {!ready
           ? [1, 2, 3, 4, 5].map((n) => <div key={n} className="home-top-card home-skeleton" aria-hidden />)
           : pages.map((game, index) => (
-              <Link key={game.id} to={`/oyun/${game.slug}`} className="home-top-card">
+              <GameLink key={game.id} game={game} className="home-top-card">
                 <span className="home-top-rank" aria-hidden>
                   {index + 1}
                 </span>
@@ -104,7 +105,7 @@ function HomeTopPages() {
                     {formatVisits(game.views)} görüntülenme
                   </em>
                 </span>
-              </Link>
+              </GameLink>
             ))}
       </div>
     </section>

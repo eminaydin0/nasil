@@ -11,7 +11,7 @@ const SUITS: Suit[] = ['S', 'H', 'C', 'D'];
 // Kazanan için yağan takım işaretleri: [soldan %, gecikme sn, boy px, dönüş]
 const RAIN = Array.from({ length: 22 }, (_, i) => [(i * 37 + 11) % 100, (i % 8) * 0.28, 16 + ((i * 7) % 18), ((i * 53) % 90) - 45]);
 
-function Crown() {
+export function Crown() {
   return (
     <svg viewBox="0 0 64 40" className={css.crown} aria-hidden>
       <path d="M6 34L3 10l14 10L32 3l15 17 14-10-3 24z" fill="#e0a526" stroke="#1e1b18" strokeWidth="2" strokeLinejoin="round" />

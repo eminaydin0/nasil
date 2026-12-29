@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import SEO from '../../components/common/SEO';
 import HomeHero from '../../components/home/HomeHero';
 import HomeNewYear from '../../components/home/HomeNewYear';
@@ -24,6 +24,9 @@ import {
 import { buildHomeSeoMeta, buildHomeFaqs } from '../../lib/seoEngine';
 import { generateHomeSitelinkSchemas } from '../../constants/siteNavigation';
 import { SITE_TOOLS } from '../../constants/tools';
+
+const HomeFinder = lazy(() => import('../../components/home/HomeFinder'));
+const HomePlayTables = lazy(() => import('../../components/home/HomePlayTables'));
 
 function HomePage() {
   const { games, loading } = useGames();
@@ -80,7 +83,17 @@ function HomePage() {
       <HomeHero games={games} />
       <div className="container mx-auto px-3 pb-6 sm:px-4 sm:pb-10">
         <HomeCategoryRail categories={categories} loading={loading} />
+        <WhenVisible className="home-reveal">
+          <Suspense fallback={null}>
+            <HomeFinder games={games} />
+          </Suspense>
+        </WhenVisible>
         <HomeSpotlight games={games} loading={loading} />
+        <WhenVisible className="home-reveal">
+          <Suspense fallback={null}>
+            <HomePlayTables />
+          </Suspense>
+        </WhenVisible>
         <HomeToolRail />
         <HomeTopPages />
         <HomeNewsDesk />

@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { findSlugAlias } from '../utils/gameSlugAlias';
 import { GAME_PAGE_SELECT, readPageData } from '../lib/pageData';
+import { peekGame } from '../lib/cinema';
+
+// Sayfa HTML'ine gömülü kayıt ya da karta gelindiğinde önden getirilmiş kayıt
+const readyRow = (slug) => readPageData('game', slug) || peekGame(slug);
 
 function formatGame(gameData) {
   if (!gameData) return null;
@@ -29,7 +33,7 @@ function formatGame(gameData) {
 }
 
 export function useGame(slug) {
-  const [game, setGame] = useState(() => formatGame(readPageData('game', slug)));
+  const [game, setGame] = useState(() => formatGame(readyRow(slug)));
   const [loading, setLoading] = useState(() => !game);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
@@ -40,7 +44,7 @@ export function useGame(slug) {
     if (!slug) return;
     
     // HTML'e gömülü kayıt varsa sayfa dolu kalır; istek başarısız olursa da silinmez.
-    const embedded = formatGame(readPageData('game', slug));
+    const embedded = formatGame(readyRow(slug));
     if (embedded) setGame(embedded);
     setLoading(!embedded);
     setError(null);

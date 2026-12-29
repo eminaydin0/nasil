@@ -70,6 +70,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/oyun/pisti/oyna",
+      "destination": "/index.html"
+    },
+    {
       "source": "/oyun/:slug/101-skor-tablosu",
       "destination": "/index.html"
     }
@@ -288,6 +292,9 @@
   ],
   "functions": {
     "api/ai/generate.js": {
+      "maxDuration": 60
+    },
+    "api/ai/speak.js": {
       "maxDuration": 60
     }
   }
