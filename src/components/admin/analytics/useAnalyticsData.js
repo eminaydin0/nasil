@@ -1,54 +1,22 @@
 import { useState, useEffect } from 'react';
+import { getStartDateForTimeRange } from '../../../utils/analytics';
 import {
-  fetchChartData,
-  fetchLiveVisitors,
-  fetchPeriodComparison,
-} from '../../../utils/analytics';
-import {
-  fetchDashboardCore,
-  fetchDailyStats,
-  fetchHourlyStats,
-  fetchReferrerStats,
-  fetchSessionList,
-  fetchPageViewStatsAdmin,
+  fetchVisitEvents,
   fetchTopGamesAdmin,
   fetchSearchStatsAdmin,
   fetchShareStatsAdmin,
   fetchFunnelStatsAdmin,
-  fetchTodayVsYesterday,
 } from '../../../utils/analyticsAdmin';
-import { SITE_TOOLS } from '../../../constants/tools';
+import { buildReport, loadStart } from '../../../lib/visits';
+
+const REFRESH_MS = 60_000;
 
 const EMPTY_ANALYTICS = {
-  totalPageViews: 0,
-  totalComments: 0,
-  totalShares: 0,
-  totalSearches: 0,
-  uniqueSessions: 0,
-  avgTimeOnSite: 0,
-  bounceRate: 0,
-  avgPagePerSession: 0,
-  deviceStats: { desktop: 0, mobile: 0, tablet: 0 },
-  trafficSources: { direct: 0, search: 0, social: 0, referral: 0 },
+  ...buildReport([], { timeRange: '7days', start: 0 }),
   topGames: [],
-  pageViewStats: [],
-  chartData: [],
   searchStats: [],
   shareStats: [],
   funnel: { homeViews: 0, gameViews: 0, comments: 0, shares: 0, homeToGame: 0, gameToComment: 0 },
-  liveVisitors: 0,
-  comparison: { pageViews: null, sessions: null, comments: null, searches: null },
-  dailyStats: [],
-  hourlyStats: [],
-  referrerStats: [],
-  sessions: [],
-  todayStats: {
-    todaySessions: 0,
-    yesterdaySessions: 0,
-    todayViews: 0,
-    yesterdayViews: 0,
-  },
-  dataSource: null,
   loadError: null,
 };
 
@@ -58,65 +26,24 @@ export function useAnalyticsData(games, timeRange) {
 
   useEffect(() => {
     let cancelled = false;
+    let events = null;
+
+    const report = () => buildReport(events, { timeRange, start: getStartDateForTimeRange(timeRange).getTime() });
 
     const load = async () => {
       setLoading(true);
       try {
-        const toolLinks = Object.fromEntries(SITE_TOOLS.map((t) => [t.link, t.title]));
-
-        const [
-          core,
-          topGames,
-          pageViewStats,
-          chartData,
-          searchStats,
-          shareStats,
-          funnel,
-          liveVisitors,
-          comparison,
-          dailyStats,
-          hourlyStats,
-          referrerStats,
-          sessions,
-          todayStats,
-        ] = await Promise.all([
-          fetchDashboardCore(timeRange),
+        const start = getStartDateForTimeRange(timeRange).getTime();
+        const [visitEvents, topGames, searchStats, shareStats, funnel] = await Promise.all([
+          fetchVisitEvents(loadStart(timeRange, start)),
           fetchTopGamesAdmin(timeRange, games, 10),
-          fetchPageViewStatsAdmin(timeRange, games, toolLinks),
-          fetchChartData(timeRange),
           fetchSearchStatsAdmin(timeRange),
           fetchShareStatsAdmin(timeRange),
           fetchFunnelStatsAdmin(timeRange),
-          fetchLiveVisitors(),
-          fetchPeriodComparison(timeRange),
-          fetchDailyStats(timeRange),
-          fetchHourlyStats(timeRange),
-          fetchReferrerStats(timeRange),
-          fetchSessionList(timeRange, 100),
-          fetchTodayVsYesterday(),
         ]);
-
-        if (!cancelled) {
-          setAnalytics({
-            ...EMPTY_ANALYTICS,
-            ...core,
-            topGames,
-            pageViewStats,
-            chartData,
-            searchStats,
-            shareStats,
-            funnel,
-            liveVisitors,
-            comparison,
-            dailyStats,
-            hourlyStats,
-            referrerStats,
-            sessions,
-            todayStats,
-            dataSource: core.source || null,
-            loadError: null,
-          });
-        }
+        if (cancelled) return;
+        events = visitEvents;
+        setAnalytics({ ...EMPTY_ANALYTICS, ...report(), topGames, searchStats, shareStats, funnel });
       } catch (err) {
         console.error('Analytics error:', err);
         if (!cancelled) {
@@ -131,19 +58,26 @@ export function useAnalyticsData(games, timeRange) {
     };
 
     load();
+
+    // Dakikada bir yalnız yeni kayıtlar çekilir: "şu an sitede" ve son girenler güncel kalır
+    let refreshing = false;
     const liveTimer = setInterval(async () => {
+      if (!events || refreshing) return;
+      refreshing = true;
       try {
-        const [liveVisitors, todayStats] = await Promise.all([
-          fetchLiveVisitors(),
-          fetchTodayVsYesterday(),
-        ]);
-        if (!cancelled) {
-          setAnalytics((prev) => ({ ...prev, liveVisitors, todayStats }));
-        }
+        // Son kayıttan biraz geriye gidilir (aynı anda yazılanlar kaçmasın), tekrarlar kimlikle elenir
+        const last = events.length ? Date.parse(events.at(-1).created_at) : Date.now() - REFRESH_MS;
+        const fresh = await fetchVisitEvents(last - 5000);
+        if (cancelled) return;
+        const known = new Set(events.slice(-1000).map((e) => e.id));
+        events = events.concat(fresh.filter((e) => !known.has(e.id)));
+        setAnalytics((prev) => ({ ...prev, ...report() }));
       } catch {
-        /* ignore live refresh errors */
+        /* bir sonraki turda yeniden denenir */
+      } finally {
+        refreshing = false;
       }
-    }, 60_000);
+    }, REFRESH_MS);
 
     return () => {
       cancelled = true;

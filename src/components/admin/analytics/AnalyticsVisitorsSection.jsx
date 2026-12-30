@@ -1,16 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
-import {
-  Users,
-  Monitor,
-  Smartphone,
-  Tablet,
-  ChevronDown,
-  UserRound,
-  UserCheck,
-  LogOut,
-  Search,
-} from 'lucide-react';
-import { resolvePageLabel } from '../../../utils/analytics';
+import { ChevronDown, LogOut, X } from 'lucide-react';
 import {
   AdminToolbar,
   AdminSearchInput,
@@ -18,174 +7,100 @@ import {
   AdminTabs,
   AdminTableWrap,
   AdminPagination,
-  AdminBadge,
 } from '../adminUi';
 import { usePagination } from '../usePagination';
-import { StatStrip, EmptyRow, SectionTitle } from './analyticsUi';
-import { fmt, formatDuration } from './format';
+import { isLive } from '../../../lib/visits';
+import { EmptyRow, SectionTitle } from './analyticsUi';
+import { formatDuration } from './format';
+import VisitStatus from './VisitStatus';
+import { DEVICES, clock, dayLabel, pageLabel, whoOf } from './visitFormat';
 
-const SOURCE_LABELS = {
-  direct: 'Doğrudan',
-  search: 'Arama',
-  social: 'Sosyal',
-  referral: 'Referral',
-};
+const COLS = 6;
 
-const SOURCE_TONES = {
-  direct: 'gray',
-  search: 'green',
-  social: 'violet',
-  referral: 'blue',
-};
+const FILTERS = [
+  { id: 'all', label: 'Hepsi', test: () => true },
+  { id: 'live', label: 'Şu an sitede', test: (v) => isLive(v) },
+  { id: 'members', label: 'Üyeler', test: (v) => v.userId },
+  { id: 'multi', label: 'Gezenler', test: (v) => !v.bounced },
+  { id: 'single', label: 'Tek sayfada çıkanlar', test: (v) => v.bounced },
+];
 
-const DEVICE_ICON = {
-  desktop: Monitor,
-  mobile: Smartphone,
-  tablet: Tablet,
-};
-
-const DEVICE_LABELS = {
-  desktop: 'Masaüstü',
-  mobile: 'Mobil',
-  tablet: 'Tablet',
-};
-
-function formatWhen(iso) {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleString('tr-TR', {
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+/** Ziyaretin adım adım dökümü: saat, sayfa, o sayfada geçen süre. */
+function VisitTimeline({ visit, games }) {
+  return (
+    <ol className="max-h-72 space-y-1 overflow-y-auto text-[13px]">
+      {visit.steps.map((s) => (
+        <li key={`${s.at}-${s.path}`} className="flex items-baseline gap-3">
+          <span className="w-11 shrink-0 tabular-nums text-warm-500">{clock(s.at)}</span>
+          <a
+            href={s.path}
+            target="_blank"
+            rel="noreferrer"
+            className="min-w-0 truncate font-medium text-charcoal-900 hover:text-orange-600"
+          >
+            {pageLabel(s.path, games)}
+          </a>
+          <span className="shrink-0 tabular-nums text-warm-500">{formatDuration(s.sec)}</span>
+        </li>
+      ))}
+      {!isLive(visit) && (
+        <li className="flex items-center gap-3 text-warm-500">
+          <span className="w-11 shrink-0 tabular-nums">{clock(visit.lastAt)}</span>
+          <LogOut size={13} /> Siteden çıktı
+        </li>
+      )}
+    </ol>
+  );
 }
 
-function shortSessionId(id = '') {
-  if (!id) return '—';
-  if (id.length <= 14) return id;
-  return `${id.slice(0, 8)}…${id.slice(-4)}`;
-}
-
-function hostFromReferrer(referrer) {
-  if (!referrer || referrer === 'direct') return 'direct';
-  try {
-    return new URL(referrer).hostname.replace(/^www\./, '');
-  } catch {
-    return referrer;
-  }
-}
-
-function whoOf(session) {
-  return session.userEmail || (session.userId ? `Üye ${session.userId.slice(0, 8)}` : 'Anonim ziyaretçi');
-}
-
-const COLS = 7;
-
-function SessionRow({ session, games, expanded, onToggle }) {
-  const DeviceIcon = DEVICE_ICON[session.device] || Monitor;
-  const fromHost = hostFromReferrer(session.referrer);
+function VisitRow({ visit, games, expanded, onToggle }) {
+  const device = DEVICES[visit.device];
+  const route = visit.steps.map((s) => pageLabel(s.path, games));
+  const shown = route.length > 4 ? [...route.slice(0, 2), `+${route.length - 3} sayfa`, route.at(-1)] : route;
 
   return (
     <Fragment>
       <tr onClick={onToggle} className="cursor-pointer" data-selected={expanded ? 'true' : undefined}>
-        <td className="max-w-[13rem] sm:max-w-[16rem]">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`hidden h-7 w-7 shrink-0 place-items-center rounded-lg sm:grid ${
-                session.userId ? 'bg-orange-50 text-orange-600' : 'bg-warm-100 text-warm-500'
-              }`}
-            >
-              {session.userId ? <UserRound size={14} /> : <Users size={14} />}
-            </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="truncate font-semibold">{whoOf(session)}</span>
-                {session.bounced && <AdminBadge tone="red">Bounce</AdminBadge>}
-              </div>
-              <p className="truncate text-[11px] text-warm-500">
-                {formatWhen(session.startedAt)} · <span className="font-mono">{shortSessionId(session.id)}</span>
-              </p>
-            </div>
-          </div>
+        <td className="whitespace-nowrap">
+          <p className="font-bold tabular-nums">{clock(visit.startedAt)}</p>
+          <p className="text-[11px] text-warm-500">{dayLabel(visit.startedAt)}</p>
         </td>
-        <td className="hidden sm:table-cell">
-          <AdminBadge tone={SOURCE_TONES[session.source] || 'gray'}>
-            {SOURCE_LABELS[session.source] || session.source}
-          </AdminBadge>
-          <p className="mt-0.5 max-w-[10rem] truncate text-[11px] text-warm-500" title={session.referrer || 'direct'}>
-            {fromHost}
+        <td className="w-full max-w-0">
+          <p className="truncate font-semibold" title={route.join(' → ')}>
+            {shown.join(' → ')}
+          </p>
+          <p className="truncate text-[11px] text-warm-500">
+            {whoOf(visit)}
+            <span className="md:hidden"> · {visit.from}</span>
           </p>
         </td>
         <td className="hidden md:table-cell">
-          <span className="inline-flex items-center gap-1.5 text-warm-700">
-            <DeviceIcon size={13} className="text-warm-400" />
-            {DEVICE_LABELS[session.device] || session.device}
-          </span>
+          <p className="max-w-[12rem] truncate">{visit.from}</p>
+          {device && (
+            <p className="flex items-center gap-1 text-[11px] text-warm-500">
+              <device.icon size={12} /> {device.label}
+            </p>
+          )}
         </td>
-        <td className="hidden max-w-[14rem] lg:table-cell">
-          <span className="block truncate text-warm-700" title={session.landingPage || '/'}>
-            {resolvePageLabel(session.landingPage || '/', games)}
-          </span>
+        <td className="whitespace-nowrap text-right tabular-nums">
+          <p className="font-semibold">{formatDuration(visit.duration)}</p>
+          <p className="text-[11px] text-warm-500 sm:hidden">
+            {isLive(visit) ? 'şu an sitede' : `çıktı ${clock(visit.lastAt)}`}
+          </p>
         </td>
-        <td className="text-right font-semibold tabular-nums">{session.pageViews}</td>
-        <td className="whitespace-nowrap text-right tabular-nums text-warm-700">{formatDuration(session.duration)}</td>
+        <td className="hidden sm:table-cell">
+          <VisitStatus visit={visit} />
+        </td>
         <td className="w-8 !pl-0 text-warm-400">
-          <ChevronDown size={15} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+          <button type="button" aria-expanded={expanded} aria-label="Adım adım göster" className="block">
+            <ChevronDown size={15} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+          </button>
         </td>
       </tr>
-
       {expanded && (
         <tr className="!bg-[#faf9f7]">
           <td colSpan={COLS} className="!py-3">
-            <div className="grid gap-3 text-xs md:grid-cols-3">
-              <div>
-                <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-warm-500">Oturum</p>
-                <dl className="grid max-w-[13rem] grid-cols-2 gap-x-3 gap-y-0.5 text-warm-700">
-                  <dt>Sayfa</dt>
-                  <dd className="text-right font-semibold tabular-nums text-charcoal-900">{session.pageViews}</dd>
-                  <dt>Oyun</dt>
-                  <dd className="text-right font-semibold tabular-nums text-charcoal-900">{session.gameViews}</dd>
-                  <dt>Arama</dt>
-                  <dd className="text-right font-semibold tabular-nums text-charcoal-900">{session.searches}</dd>
-                  <dt>Yorum</dt>
-                  <dd className="text-right font-semibold tabular-nums text-charcoal-900">{session.comments}</dd>
-                  <dt>Cihaz</dt>
-                  <dd className="text-right text-charcoal-900">{DEVICE_LABELS[session.device] || session.device}</dd>
-                </dl>
-              </div>
-              <div className="min-w-0">
-                <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-warm-500">Kaynak detayı</p>
-                <div className="space-y-0.5 text-warm-700">
-                  <p className="truncate">Referrer: {session.referrer || 'direct'}</p>
-                  {session.utmSource && <p className="truncate">UTM: {session.utmSource}</p>}
-                  <p className="truncate">Giriş: {resolvePageLabel(session.landingPage || '/', games)}</p>
-                  <p className="truncate">
-                    Çıkış: {resolvePageLabel(session.exitPage || session.landingPage || '/', games)}
-                  </p>
-                  <p>Son aktivite: {formatWhen(session.lastAt)}</p>
-                  <p className="truncate font-mono text-[11px] text-warm-400">{session.id}</p>
-                </div>
-              </div>
-              <div className="min-w-0">
-                <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-warm-500">
-                  Gezilen sayfalar {session.pages?.length ? `(${session.pages.length})` : ''}
-                </p>
-                {session.pages?.length ? (
-                  <ol className="max-h-32 list-decimal space-y-0.5 overflow-y-auto pl-4 text-warm-700">
-                    {session.pages.map((p) => (
-                      <li key={p} className="truncate">
-                        {resolvePageLabel(p, games)}
-                        <span className="text-warm-400"> · {p}</span>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="text-warm-500">Sayfa kaydı yok</p>
-                )}
-              </div>
-            </div>
+            <VisitTimeline visit={visit} games={games} />
           </td>
         </tr>
       )}
@@ -193,161 +108,127 @@ function SessionRow({ session, games, expanded, onToggle }) {
   );
 }
 
-export default function AnalyticsVisitorsSection({ sessions, games = [] }) {
+export default function AnalyticsVisitorsSection({ sessions, games = [], page, onPageChange }) {
   const [expandedId, setExpandedId] = useState(null);
   const [filter, setFilter] = useState('all');
-  const [source, setSource] = useState('all');
+  const [from, setFrom] = useState('all');
   const [device, setDevice] = useState('all');
   const [query, setQuery] = useState('');
 
-  const counts = useMemo(() => {
-    const list = sessions || [];
-    return {
-      all: list.length,
-      members: list.filter((s) => s.userId).length,
-      engaged: list.filter((s) => !s.bounced && s.pageViews >= 2).length,
-      bounce: list.filter((s) => s.bounced).length,
-    };
-  }, [sessions]);
+  const sources = useMemo(() => [...new Set(sessions.map((v) => v.from))].sort((a, b) => a.localeCompare(b, 'tr')), [sessions]);
 
-  const filtered = useMemo(() => {
-    let list = sessions || [];
-    if (filter === 'members') list = list.filter((s) => s.userId);
-    if (filter === 'bounce') list = list.filter((s) => s.bounced);
-    if (filter === 'engaged') list = list.filter((s) => !s.bounced && s.pageViews >= 2);
-    if (source !== 'all') list = list.filter((s) => s.source === source);
-    if (device !== 'all') list = list.filter((s) => s.device === device);
+  // Durum sekmesi dışındaki süzgeçler; sekme sayıları bu listeden gelir
+  const matching = useMemo(() => {
     const q = query.trim().toLocaleLowerCase('tr-TR');
-    if (q) {
-      list = list.filter((s) =>
-        [
-          whoOf(s),
-          s.id,
-          s.referrer,
-          s.utmSource,
-          s.landingPage,
-          s.exitPage,
-          resolvePageLabel(s.landingPage || '/', games),
-          ...(s.pages || []),
-        ]
-          .filter(Boolean)
-          .some((v) => String(v).toLocaleLowerCase('tr-TR').includes(q))
-      );
-    }
-    return list;
-  }, [sessions, filter, source, device, query, games]);
+    return sessions.filter(
+      (v) =>
+        (!page || v.steps.some((s) => s.path === page)) &&
+        (from === 'all' || v.from === from) &&
+        (device === 'all' || v.device === device) &&
+        (!q ||
+          [whoOf(v), v.from, ...v.steps.flatMap((s) => [s.path, pageLabel(s.path, games)])]
+            .join(' ')
+            .toLocaleLowerCase('tr-TR')
+            .includes(q))
+    );
+  }, [sessions, page, from, device, query, games]);
 
-  const pager = usePagination(filtered, { resetKey: `${filter}|${source}|${device}|${query}` });
+  const filtered = useMemo(() => matching.filter(FILTERS.find((f) => f.id === filter).test), [matching, filter]);
+  const pager = usePagination(filtered, { resetKey: `${filter}|${from}|${device}|${query}|${page}` });
 
-  const summary = useMemo(() => {
-    const list = sessions || [];
-    return {
-      total: list.length,
-      members: counts.members,
-      bounce: counts.bounce,
-      fromSearch: list.filter((s) => s.source === 'search').length,
-    };
-  }, [sessions, counts]);
-
-  const hasActiveFilters = filter !== 'all' || source !== 'all' || device !== 'all' || query !== '';
   const clear = () => {
     setFilter('all');
-    setSource('all');
+    setFrom('all');
     setDevice('all');
     setQuery('');
+    onPageChange(null);
   };
 
-  const strip = [
-    { label: 'Listelenen oturum', icon: Users, value: fmt(summary.total) },
-    { label: 'Üye girişi', icon: UserCheck, value: fmt(summary.members) },
-    { label: 'Bounce', icon: LogOut, value: fmt(summary.bounce), tone: summary.bounce ? 'red' : undefined },
-    { label: 'Aramadan', icon: Search, value: fmt(summary.fromSearch), tone: summary.fromSearch ? 'green' : undefined },
-  ];
-
   return (
-    <div className="space-y-4">
-      <StatStrip items={strip} />
-
-      <div>
-        <SectionTitle title="Kim girdi?" description="Oturum bazlı: nereden geldi, ne gezdi, ne kadar kaldı — ayrıntı için satıra tıkla" />
-        <div className="space-y-2">
-          <AdminToolbar
-            search={
-              <AdminSearchInput
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="E-posta, kaynak, sayfa veya oturum ara…"
+    <div>
+      <SectionTitle
+        title="Kim girdi, nereleri gezdi, ne zaman çıktı?"
+        description="En yeni üstte. Hangi sayfada ne kadar kaldığını görmek için satıra tıkla"
+      />
+      <div className="space-y-2">
+        {page && (
+          <button
+            type="button"
+            onClick={() => onPageChange(null)}
+            className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-[13px] font-semibold text-orange-700"
+          >
+            <span className="truncate">Yalnız “{pageLabel(page, games)}” sayfasına girenler</span>
+            <X size={14} className="shrink-0" aria-label="Süzgeci kaldır" />
+          </button>
+        )}
+        <AdminToolbar
+          search={
+            <AdminSearchInput
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Sayfa, kaynak veya e-posta ara…"
+            />
+          }
+          filters={
+            <>
+              <AdminTabs
+                tabs={FILTERS.map(({ id, label, test }) => ({ id, label, count: matching.filter(test).length }))}
+                value={filter}
+                onChange={setFilter}
+                className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               />
-            }
-            filters={
-              <>
-                <AdminTabs
-                  tabs={[
-                    { id: 'all', label: 'Tümü', count: counts.all },
-                    { id: 'members', label: 'Üyeler', count: counts.members },
-                    { id: 'engaged', label: 'Etkileşimli', count: counts.engaged },
-                    { id: 'bounce', label: 'Bounce', count: counts.bounce },
-                  ]}
-                  value={filter}
-                  onChange={setFilter}
-                  className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                />
-                <AdminFilterSelect value={source} onChange={(e) => setSource(e.target.value)} aria-label="Kaynak">
-                  <option value="all">Tüm kaynaklar</option>
-                  {Object.entries(SOURCE_LABELS).map(([id, label]) => (
-                    <option key={id} value={id}>
-                      {label}
-                    </option>
-                  ))}
-                </AdminFilterSelect>
-                <AdminFilterSelect value={device} onChange={(e) => setDevice(e.target.value)} aria-label="Cihaz">
-                  <option value="all">Tüm cihazlar</option>
-                  {Object.entries(DEVICE_LABELS).map(([id, label]) => (
-                    <option key={id} value={id}>
-                      {label}
-                    </option>
-                  ))}
-                </AdminFilterSelect>
-              </>
-            }
-            onClear={clear}
-            hasActiveFilters={hasActiveFilters}
-            resultCount={filtered.length}
-          />
+              <AdminFilterSelect value={from} onChange={(e) => setFrom(e.target.value)} aria-label="Nereden geldi">
+                <option value="all">Her yerden</option>
+                {sources.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </AdminFilterSelect>
+              <AdminFilterSelect value={device} onChange={(e) => setDevice(e.target.value)} aria-label="Cihaz">
+                <option value="all">Tüm cihazlar</option>
+                {Object.entries(DEVICES).map(([id, d]) => (
+                  <option key={id} value={id}>
+                    {d.label}
+                  </option>
+                ))}
+              </AdminFilterSelect>
+            </>
+          }
+          onClear={clear}
+          hasActiveFilters={filter !== 'all' || from !== 'all' || device !== 'all' || query !== '' || Boolean(page)}
+          resultCount={filtered.length}
+        />
 
-          <AdminTableWrap footer={<AdminPagination {...pager} />}>
-            <table>
-              <thead>
-                <tr>
-                  <th>Ziyaretçi</th>
-                  <th className="hidden sm:table-cell">Kaynak</th>
-                  <th className="hidden md:table-cell">Cihaz</th>
-                  <th className="hidden lg:table-cell">Giriş sayfası</th>
-                  <th className="!text-right">Sayfa</th>
-                  <th className="!text-right">Süre</th>
-                  <th className="w-8" aria-label="Detay" />
-                </tr>
-              </thead>
-              <tbody>
-                {pager.items.length ? (
-                  pager.items.map((session) => (
-                    <SessionRow
-                      key={session.id}
-                      session={session}
-                      games={games}
-                      expanded={expandedId === session.id}
-                      onToggle={() => setExpandedId((id) => (id === session.id ? null : session.id))}
-                    />
-                  ))
-                ) : (
-                  <EmptyRow colSpan={COLS}>
-                    {sessions?.length ? 'Bu filtrede oturum yok' : 'Henüz oturum kaydı yok'}
-                  </EmptyRow>
-                )}
-              </tbody>
-            </table>
-          </AdminTableWrap>
-        </div>
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          <table>
+            <thead>
+              <tr>
+                <th>Girdi</th>
+                <th>Gezdiği sayfalar</th>
+                <th className="hidden md:table-cell">Nereden geldi</th>
+                <th className="!text-right">Kaldı</th>
+                <th className="hidden sm:table-cell">Durum</th>
+                <th className="w-8" aria-label="Detay" />
+              </tr>
+            </thead>
+            <tbody>
+              {pager.items.length ? (
+                pager.items.map((visit) => (
+                  <VisitRow
+                    key={visit.id}
+                    visit={visit}
+                    games={games}
+                    expanded={expandedId === visit.id}
+                    onToggle={() => setExpandedId((id) => (id === visit.id ? null : visit.id))}
+                  />
+                ))
+              ) : (
+                <EmptyRow colSpan={COLS}>{sessions.length ? 'Bu filtrede ziyaret yok' : 'Bu dönemde ziyaret yok'}</EmptyRow>
+              )}
+            </tbody>
+          </table>
+        </AdminTableWrap>
       </div>
     </div>
   );

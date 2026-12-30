@@ -14,9 +14,19 @@ import {
   useAnalyticsData,
 } from '../analytics';
 
-export default function AdminAnalyticsTab({ games, stats }) {
+export default function AdminAnalyticsTab({ games }) {
   const [timeRange, setTimeRange] = useState('7days');
   const [activeSection, setActiveSection] = useState('overview');
+  const [visitorPage, setVisitorPage] = useState(null);
+  // Bir sayfaya tıklanınca o sayfaya girenler listelenir
+  const openPage = (path) => {
+    setVisitorPage(path);
+    setActiveSection('visitors');
+  };
+  const goTo = (section) => {
+    setVisitorPage(null);
+    setActiveSection(section);
+  };
   const { analytics, loading } = useAnalyticsData(games, timeRange);
 
   return (
@@ -25,7 +35,7 @@ export default function AdminAnalyticsTab({ games, stats }) {
         timeRange={timeRange}
         onTimeRangeChange={setTimeRange}
         activeSection={activeSection}
-        onSectionChange={setActiveSection}
+        onSectionChange={goTo}
         analytics={analytics}
         loading={loading}
       />
@@ -43,7 +53,13 @@ export default function AdminAnalyticsTab({ games, stats }) {
       ) : (
         <>
           {activeSection === 'overview' && (
-            <AnalyticsOverviewSection analytics={analytics} stats={stats} onNavigate={setActiveSection} />
+            <AnalyticsOverviewSection
+              analytics={analytics}
+              games={games}
+              timeRange={timeRange}
+              onNavigate={goTo}
+              onOpenPage={openPage}
+            />
           )}
           {activeSection === 'daily' && (
             <AnalyticsDailySection
@@ -54,7 +70,12 @@ export default function AdminAnalyticsTab({ games, stats }) {
             />
           )}
           {activeSection === 'visitors' && (
-            <AnalyticsVisitorsSection sessions={analytics.sessions} games={games} />
+            <AnalyticsVisitorsSection
+              sessions={analytics.sessions}
+              games={games}
+              page={visitorPage}
+              onPageChange={setVisitorPage}
+            />
           )}
           {activeSection === 'trends' && (
             <AnalyticsTrendSection
@@ -64,7 +85,7 @@ export default function AdminAnalyticsTab({ games, stats }) {
             />
           )}
           {activeSection === 'pages' && (
-            <AnalyticsPageViewsSection pageViewStats={analytics.pageViewStats} />
+            <AnalyticsPageViewsSection pageViewStats={analytics.pageViewStats} games={games} onOpenPage={openPage} />
           )}
           {activeSection === 'games' && (
             <AnalyticsTopGamesSection topGames={analytics.topGames} />

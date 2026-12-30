@@ -483,6 +483,9 @@ export const clearAnalyticsData = () => {
 export const getStartDateForTimeRange = (timeRange = '7days') => {
   const startDate = new Date();
   switch (timeRange) {
+    case 'today':
+      startDate.setHours(0, 0, 0, 0);
+      break;
     case '24hours':
       startDate.setHours(startDate.getHours() - 24);
       break;
@@ -505,6 +508,9 @@ const STATIC_PAGE_LABELS = {
   '/oyunlar': 'Tüm Oyunlar',
   '/araclar': 'Oyun Araçları',
   '/haberler': 'Haberler',
+  '/indirimler': 'İndirimler',
+  '/ucretsiz-oyunlar': 'Ücretsiz Oyunlar',
+  '/araclar/isim-sehir-hayvan/cevaplar': 'İsim Şehir: Cevaplar',
   '/hakkimizda': 'Hakkımızda',
   '/iletisim': 'İletişim',
   '/gizlilik': 'Gizlilik Politikası',
@@ -513,6 +519,12 @@ const STATIC_PAGE_LABELS = {
   '/reklam-verin': 'Reklam Verin',
   '/auth': 'Giriş / Kayıt',
   '/profil': 'Profil',
+};
+
+/** "ea-fc-27-cikti" → "Ea fc 27 cikti" */
+const readableSlug = (slug) => {
+  const text = slug.replace(/-/g, ' ').trim();
+  return text.charAt(0).toLocaleUpperCase('tr-TR') + text.slice(1);
 };
 
 /** Sayfa yolunu admin panelde okunabilir etikete çevirir */
@@ -561,13 +573,11 @@ export function resolvePageLabel(path, games = [], toolLinks = {}) {
   }
 
   if (pathname.startsWith('/haber/')) {
-    const slug = pathname.replace('/haber/', '');
-    return `Haber: ${slug}`;
+    return `Haber: ${readableSlug(pathname.replace('/haber/', ''))}`;
   }
 
   if (pathname.startsWith('/haberler/')) {
-    const slug = pathname.replace('/haberler/', '');
-    return `Haber: ${slug}`;
+    return `Haber: ${readableSlug(pathname.replace('/haberler/', ''))}`;
   }
 
   if (pathname.startsWith('/hata-')) {

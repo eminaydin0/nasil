@@ -6,12 +6,14 @@ import { getTimeRangeLabel } from './constants';
 import { StatStrip, Panel, ShareBar, EmptyRow, SectionTitle } from './analyticsUi';
 import { fmt } from './format';
 
+const isHourly = (timeRange) => timeRange === '24hours' || timeRange === 'today';
+
 function formatBucketLabel(date, timeRange) {
   if (!date) return '';
   const d = new Date(date);
   if (Number.isNaN(d.getTime())) return String(date);
 
-  if (timeRange === '24hours') {
+  if (isHourly(timeRange)) {
     return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
   }
   return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
@@ -89,7 +91,7 @@ export default function AnalyticsTrendSection({ chartData, timeRange, comparison
           <table>
             <thead>
               <tr>
-                <th>{timeRange === '24hours' ? 'Saat' : 'Tarih'}</th>
+                <th>{isHourly(timeRange) ? 'Saat' : 'Tarih'}</th>
                 <th className="!text-right">Görüntülenme</th>
                 <th className="w-56">Yoğunluk</th>
               </tr>

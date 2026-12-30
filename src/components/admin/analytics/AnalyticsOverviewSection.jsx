@@ -1,168 +1,172 @@
-import { useMemo } from 'react';
-import {
-  Eye,
-  Users,
-  MessageCircle,
-  Search,
-  Clock,
-  TrendingUp,
-  TrendingDown,
-  MousePointer,
-  Share2,
-  Activity,
-  LayoutGrid,
-  Globe,
-  CalendarDays,
-} from 'lucide-react';
-import { StatStrip, Panel, PanelLink, ShareBar } from './analyticsUi';
-import { fmt, formatDuration, CHART_COLORS } from './format';
+import { Eye, Users, Clock, LogIn, LogOut, LayoutGrid, Globe, Radio, History } from 'lucide-react';
+import { StatStrip, Panel, PanelLink, ShareBar, Note } from './analyticsUi';
+import { fmt, formatDuration } from './format';
+import { getTimeRangeLabel } from './constants';
+import { sortByDesc } from './rankingUtils';
+import { percent } from '../../../lib/visits';
 import RankBadge from './RankBadge';
-import { getShare, getTotal, sortByDesc } from './rankingUtils';
+import VisitStatus from './VisitStatus';
+import { clock, dayLabel, pageLabel, whoOf } from './visitFormat';
 
-export default function AnalyticsOverviewSection({ analytics, stats, onNavigate }) {
-  const spark = useMemo(() => analytics.chartData?.map((d) => d.views) || [], [analytics.chartData]);
-  const comparison = analytics.comparison || {};
-  const today = analytics.todayStats || {};
-  const go = (id) => (onNavigate ? () => onNavigate(id) : undefined);
-
-  const engagementScore = useMemo(() => {
-    const commentRatio = (stats.totalComments || 0) / Math.max(stats.totalViews || 1, 1);
-    const commentScore = Math.min(commentRatio * 100 * 0.2, 20);
-    const ratingScore = (parseFloat(stats.avgRating || 0) / 5) * 30;
-    const activityScore = Math.min(((stats.totalViews || 0) / 1000) * 30, 30);
-    const gamesScore = Math.min(((stats.totalGames || 0) / 50) * 20, 20);
-    return Math.round(Math.min(commentScore + ratingScore + activityScore + gamesScore, 100));
-  }, [stats]);
-
-  const topPages = useMemo(
-    () => sortByDesc(analytics.pageViewStats || [], 'views').slice(0, 5),
-    [analytics.pageViewStats]
+/** Adı, çubuğu ve sayısı olan kısa sıralama. */
+function RankList({ rows, total, empty }) {
+  if (!rows.length) return <p className="py-8 text-center text-[13px] text-warm-500">{empty}</p>;
+  const max = rows[0].value;
+  return (
+    <ul className="space-y-2.5">
+      {rows.map((r) => (
+        <li key={r.key} title={r.key}>
+          <div className="mb-1 flex items-center justify-between gap-3 text-[13px]">
+            <span className="truncate font-medium text-charcoal-900">{r.label}</span>
+            <span className="shrink-0 tabular-nums text-warm-500">
+              <strong className="text-charcoal-900">{fmt(r.value)}</strong> · %{percent(r.value, total)}
+            </span>
+          </div>
+          <ShareBar value={r.value} max={max} barWidth="w-full" />
+        </li>
+      ))}
+    </ul>
   );
-  const pagesTotal = getTotal(analytics.pageViewStats || [], 'views');
+}
 
-  const sources = useMemo(() => {
-    const t = analytics.trafficSources || {};
-    return sortByDesc(
-      [
-        { label: 'Doğrudan', value: t.direct || 0 },
-        { label: 'Arama', value: t.search || 0 },
-        { label: 'Sosyal Medya', value: t.social || 0 },
-        { label: 'Referral', value: t.referral || 0 },
-      ],
-      'value'
-    );
-  }, [analytics.trafficSources]);
-  const sourceMax = sources[0]?.value || 1;
+export default function AnalyticsOverviewSection({ analytics, games, timeRange, onNavigate, onOpenPage }) {
+  const { comparison, todayStats: today, pageViewStats: pages, sessions: visits, referrerStats } = analytics;
+  const total = analytics.uniqueSessions;
+  const topPages = pages.slice(0, 8);
 
-  const main = [
-    { label: 'Görüntülenme', icon: Eye, value: fmt(analytics.totalPageViews), delta: comparison.pageViews, sub: 'sayfa görüntüleme', spark },
-    { label: 'Ziyaretçi', icon: Users, value: fmt(analytics.uniqueSessions), delta: comparison.sessions, sub: 'tekil oturum' },
-    { label: 'Yorum', icon: MessageCircle, value: fmt(analytics.totalComments), delta: comparison.comments, sub: 'etkileşim' },
-    { label: 'Arama', icon: Search, value: fmt(analytics.totalSearches), delta: comparison.searches, sub: 'yapılan arama' },
-  ];
+  const top = (key) =>
+    sortByDesc(pages, key)
+      .filter((p) => p[key] > 0)
+      .slice(0, 5)
+      .map((p) => ({ key: p.path, label: pageLabel(p.path, games), value: p[key] }));
+  const exitTotal = pages.reduce((sum, p) => sum + p.exits, 0);
+  const sources = Object.entries(
+    referrerStats.reduce((map, r) => ({ ...map, [r.host]: (map[r.host] || 0) + r.sessions }), {})
+  ).map(([label, value]) => ({ key: label, label, value }));
 
-  const bounceHigh = analytics.bounceRate > 50;
-  const secondary = [
-    { label: 'Bugün ziyaretçi', icon: CalendarDays, value: fmt(today.todaySessions), sub: `Dün ${fmt(today.yesterdaySessions)}` },
-    { label: 'Bugün görüntülenme', icon: CalendarDays, value: fmt(today.todayViews), sub: `Dün ${fmt(today.yesterdayViews)}` },
-    { label: 'Ort. süre', icon: Clock, value: formatDuration(analytics.avgTimeOnSite), sub: 'sitede kalma', title: `${analytics.avgTimeOnSite} saniye` },
+  const strip = [
     {
-      label: 'Hemen çıkma',
-      icon: bounceHigh ? TrendingDown : TrendingUp,
-      value: `%${analytics.bounceRate}`,
-      sub: 'tek sayfa oturum',
-      tone: bounceHigh ? 'red' : undefined,
+      label: 'Şu an sitede',
+      icon: Radio,
+      value: fmt(analytics.liveVisitors),
+      sub: 'son 5 dakika',
+      tone: analytics.liveVisitors ? 'green' : undefined,
     },
-    { label: 'Sayfa / oturum', icon: MousePointer, value: analytics.avgPagePerSession, sub: 'gezilen sayfa' },
-    { label: 'Paylaşım', icon: Share2, value: fmt(analytics.totalShares), sub: 'sosyal medya' },
+    { label: 'Bugün', icon: Users, value: `${fmt(today.todaySessions)} ziyaret`, sub: `Dün ${fmt(today.yesterdaySessions)}` },
+    { label: 'Toplam ziyaret', icon: Users, value: fmt(total), delta: comparison.sessions, sub: getTimeRangeLabel(timeRange) },
+    {
+      label: 'Açılan sayfa',
+      icon: Eye,
+      value: fmt(analytics.totalPageViews),
+      delta: comparison.pageViews,
+      sub: `ziyaret başına ${String(analytics.avgPagePerSession).replace('.', ',')}`,
+    },
+    {
+      label: 'Tipik kalma süresi',
+      icon: Clock,
+      value: formatDuration(analytics.avgTimeOnSite),
+      sub: 'ortadaki ziyaret',
+      title: 'Ziyaretlerin yarısı bundan kısa, yarısı bundan uzun sürdü',
+    },
+    { label: 'Tek sayfada çıkan', icon: LogOut, value: `%${analytics.bounceRate}`, sub: 'başka sayfa açmadan' },
   ];
 
   return (
     <div className="space-y-4">
-      <StatStrip items={main} cols="grid-cols-2 lg:grid-cols-4" />
-      <StatStrip items={secondary} cols="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" />
+      <StatStrip items={strip} cols="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" />
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2">
         <Panel
-          title="Etkileşim skoru"
-          icon={Activity}
-          description="Yorum oranı, puan, aktivite ve içerik hacmi"
-        >
-          <div className="flex items-baseline gap-1">
-            <span className="text-3xl font-extrabold tabular-nums text-charcoal-900">{engagementScore}</span>
-            <span className="text-[13px] font-semibold text-warm-400">/100</span>
-          </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-warm-100">
-            <div className="h-full rounded-full bg-orange-500" style={{ width: `${engagementScore}%` }} />
-          </div>
-          <dl className="mt-4 divide-y divide-warm-100 text-[13px]">
-            <div className="flex items-center justify-between py-2">
-              <dt className="text-warm-600">Ana sayfa → Oyun</dt>
-              <dd className="font-bold tabular-nums text-charcoal-900">%{analytics.funnel?.homeToGame || 0}</dd>
-            </div>
-            <div className="flex items-center justify-between py-2">
-              <dt className="text-warm-600">Oyun → Yorum</dt>
-              <dd className="font-bold tabular-nums text-charcoal-900">%{analytics.funnel?.gameToComment || 0}</dd>
-            </div>
-            <div className="flex items-center justify-between py-2">
-              <dt className="text-warm-600">Detaylı oturum</dt>
-              <dd className="font-bold tabular-nums text-charcoal-900">{fmt(analytics.sessions?.length)}</dd>
-            </div>
-          </dl>
-        </Panel>
-
-        <Panel
-          title="En çok görüntülenen sayfalar"
+          title="En çok nereye girildi?"
           icon={LayoutGrid}
-          action={<PanelLink onClick={go('pages')}>Tümü</PanelLink>}
+          description="Sayfaya tıkla, girenleri gör"
+          action={<PanelLink onClick={() => onNavigate('pages')}>Tüm sayfalar</PanelLink>}
           bodyClassName="p-2"
         >
           {topPages.length ? (
             <ul>
               {topPages.map((p, i) => (
-                <li key={p.path} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
-                  <RankBadge rank={i + 1} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-semibold text-charcoal-900">{p.label}</p>
-                    <p className="truncate text-[11px] text-warm-400">{p.path}</p>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <p className="text-[13px] font-bold tabular-nums text-charcoal-900">{fmt(p.views)}</p>
-                    <p className="text-[11px] tabular-nums text-warm-400">%{getShare(p.views, pagesTotal)}</p>
-                  </div>
+                <li key={p.path}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPage(p.path)}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-cream-50"
+                  >
+                    <RankBadge rank={i + 1} size="sm" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-semibold text-charcoal-900">
+                        {pageLabel(p.path, games)}
+                      </span>
+                      <ShareBar value={p.visits} max={topPages[0].visits} barWidth="w-full" className="mt-1" />
+                    </span>
+                    <span className="w-24 shrink-0 text-right">
+                      <span className="block text-[13px] font-bold tabular-nums text-charcoal-900">{fmt(p.visits)} ziyaret</span>
+                      <span className="block text-[11px] tabular-nums text-warm-500">{formatDuration(p.time)} kalındı</span>
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="py-10 text-center text-[13px] text-warm-500">Henüz sayfa verisi yok</p>
+            <p className="py-10 text-center text-[13px] text-warm-500">Bu dönemde ziyaret yok</p>
           )}
         </Panel>
 
         <Panel
-          title="Trafik kaynakları"
-          icon={Globe}
-          action={
-            <PanelLink onClick={go('traffic')}>
-              {analytics.referrerStats?.length ? `${analytics.referrerStats.length} domain` : 'Detay'}
-            </PanelLink>
-          }
+          title="Son girenler"
+          icon={History}
+          description="Dakikada bir yenilenir"
+          action={<PanelLink onClick={() => onNavigate('visitors')}>Hepsi</PanelLink>}
+          bodyClassName="p-2"
         >
-          <ul className="space-y-3">
-            {sources.map((s, i) => (
-              <li key={s.label}>
-                <div className="mb-1 flex items-center justify-between text-[13px]">
-                  <span className="flex items-center gap-2 font-medium text-charcoal-900">
-                    <span className="h-2 w-2 rounded-full" style={{ background: CHART_COLORS[i] }} />
-                    {s.label}
+          {visits.length ? (
+            <ul>
+              {visits.slice(0, 8).map((v) => (
+                <li key={v.id} className="flex items-center gap-3 rounded-lg px-2 py-1.5">
+                  <span className="w-12 shrink-0 text-[11px] leading-tight text-warm-500">
+                    <strong className="block text-[13px] tabular-nums text-charcoal-900">{clock(v.startedAt)}</strong>
+                    {dayLabel(v.startedAt)}
                   </span>
-                  <span className="font-bold tabular-nums text-charcoal-900">%{s.value}</span>
-                </div>
-                <ShareBar value={s.value} max={sourceMax} color={CHART_COLORS[i]} barWidth="w-full" />
-              </li>
-            ))}
-          </ul>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-semibold text-charcoal-900">
+                      {pageLabel(v.landingPage, games)}
+                      {v.pageViews > 1 && <span className="font-normal text-warm-500"> +{v.pageViews - 1} sayfa</span>}
+                    </span>
+                    <span className="block truncate text-[11px] text-warm-500">
+                      {whoOf(v)} · {v.from} · {formatDuration(v.duration)}
+                    </span>
+                  </span>
+                  <VisitStatus visit={v} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="py-10 text-center text-[13px] text-warm-500">Bu dönemde ziyaret yok</p>
+          )}
         </Panel>
       </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Panel title="Siteye hangi sayfadan girdiler?" icon={LogIn} description="Ziyaretin ilk sayfası">
+          <RankList rows={top('entries')} total={total} empty="Veri yok" />
+        </Panel>
+        <Panel title="Siteden hangi sayfada çıktılar?" icon={LogOut} description="Ziyaretin son sayfası">
+          <RankList rows={top('exits')} total={exitTotal} empty="Veri yok" />
+        </Panel>
+        <Panel
+          title="Nereden geldiler?"
+          icon={Globe}
+          description="Google, WhatsApp, doğrudan…"
+          action={<PanelLink onClick={() => onNavigate('traffic')}>Detay</PanelLink>}
+        >
+          <RankList rows={sortByDesc(sources).slice(0, 5)} total={total} empty="Veri yok" />
+        </Panel>
+      </div>
+
+      <Note>
+        Yalnız çerezlere izin verenler sayılır; gerçek ziyaret bundan fazladır. Aynı kişi yeni sekmede ya da sonra tekrar
+        girerse yeni ziyaret olur. Bir sayfada en çok 30 dakika sayılır.
+      </Note>
     </div>
   );
 }

@@ -23,6 +23,7 @@ import NewsEngagementManager, {
 import FreeGamesManager from '../../components/admin/FreeGamesManager';
 import DealsManager from '../../components/admin/DealsManager';
 import WordManager from '../../components/admin/WordManager';
+import { adminLogout, hasValidAdminSession } from '../../utils/adminAuth';
 import { clearWordAdminToken, hasWordAdminToken, wordAdmin } from '../../lib/wordAdmin';
 import AdminDashboardTab from '../../components/admin/tabs/AdminDashboardTab';
 import AdminAnalyticsTab from '../../components/admin/tabs/AdminAnalyticsTab';
@@ -79,10 +80,13 @@ function AdminPanel() {
 
   useEffect(() => {
     const adminData = localStorage.getItem('adminData') || sessionStorage.getItem('adminData');
-    if (adminData) {
+    if (!adminData) return;
+    // Anahtarı olmayan ya da süresi dolan oturum giriş ekranına döner; yoksa analitik boş görünürdü
+    hasValidAdminSession(supabase).then((valid) => {
+      if (!valid) return;
       setIsAuthenticated(true);
       loadGames();
-    }
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -360,6 +364,7 @@ function AdminPanel() {
     localStorage.removeItem('adminData');
     sessionStorage.removeItem('adminData');
     clearWordAdminToken();
+    adminLogout(supabase).catch(() => {});
     trackAdminAction('logout', 'Admin panel logout');
     toast.success('Başarıyla çıkış yaptınız!');
   };
@@ -653,7 +658,7 @@ function AdminPanel() {
               {activeTab === 'comments' && <CommentsManager games={games} />}
 
               {activeTab === 'analytics' && (
-                <AdminAnalyticsTab games={games} stats={stats} />
+                <AdminAnalyticsTab games={games} />
               )}
 
               {activeTab === 'carousel' && <CarouselManager games={games} />}

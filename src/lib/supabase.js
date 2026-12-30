@@ -1,12 +1,23 @@
 import { createClient } from '@supabase/supabase-js';
 import { slugify } from '../utils/slugify';
 import { toWebpFile } from './imageFile';
+import { readAdminToken } from './adminToken';
 
 // Supabase proje bilgileri
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://yjnipjcevnxrzlgfmeci.supabase.co';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqbmlwamNldm54cnpsZ2ZtZWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5NDMyMjUsImV4cCI6MjA4MjUxOTIyNX0.tuUrVzxDlZssFm3pwhB-fSsiL8DQUErHmGeqngvQohc';
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+/** Yönetim panelindeyken veritabanı isteklerine admin anahtarını ekler; siteyi gezenlerin istekleri değişmez. */
+function fetchWithAdminToken(input, init = {}) {
+  const inPanel = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+  const token = inPanel && String(input?.url || input).startsWith(`${supabaseUrl}/rest/v1/`) ? readAdminToken() : null;
+  if (!token) return fetch(input, init);
+  const headers = new Headers(init.headers);
+  headers.set('x-admin-token', token);
+  return fetch(input, { ...init, headers });
+}
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, { global: { fetch: fetchWithAdminToken } });
 
 // Veritabanı fonksiyonları
 

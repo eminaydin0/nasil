@@ -1,22 +1,30 @@
 import { useMemo, useState } from 'react';
-import { Eye, LayoutGrid, Crown } from 'lucide-react';
-import { AdminToolbar, AdminSearchInput, AdminTableWrap, AdminPagination } from '../adminUi';
+import { AdminToolbar, AdminSearchInput, AdminFilterSelect, AdminTableWrap, AdminPagination } from '../adminUi';
 import { usePagination } from '../usePagination';
 import RankBadge from './RankBadge';
-import { getShare, getTotal } from './rankingUtils';
-import { StatStrip, ShareBar, EmptyRow } from './analyticsUi';
-import { fmt } from './format';
+import { ShareBar, EmptyRow, SectionTitle } from './analyticsUi';
+import { sortByDesc } from './rankingUtils';
+import { fmt, formatDuration } from './format';
+import { pageLabel } from './visitFormat';
 
-export default function AnalyticsPageViewsSection({ pageViewStats }) {
+const SORTS = {
+  visits: 'En çok ziyaret edilen',
+  views: 'En çok açılan',
+  time: 'En uzun kalınan',
+  entries: 'En çok giriş yapılan',
+  exits: 'En çok çıkılan',
+};
+
+export default function AnalyticsPageViewsSection({ pageViewStats, games, onOpenPage }) {
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('visits');
 
   const sorted = useMemo(
-    () => [...pageViewStats].sort((a, b) => b.views - a.views).map((item, i) => ({ ...item, rank: i + 1 })),
-    [pageViewStats]
+    () =>
+      sortByDesc(pageViewStats, sort).map((item, i) => ({ ...item, rank: i + 1, label: pageLabel(item.path, games) })),
+    [pageViewStats, sort, games]
   );
-
-  const totalViews = getTotal(sorted, 'views');
-  const maxViews = sorted[0]?.views || 1;
+  const max = sorted[0]?.[sort] || 1;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase('tr-TR');
@@ -24,69 +32,77 @@ export default function AnalyticsPageViewsSection({ pageViewStats }) {
     return sorted.filter((p) => `${p.label} ${p.path}`.toLocaleLowerCase('tr-TR').includes(q));
   }, [sorted, query]);
 
-  const pager = usePagination(filtered, { resetKey: query });
-
-  const top = sorted[0];
-  const strip = [
-    { label: 'Toplam görüntülenme', icon: Eye, value: fmt(totalViews) },
-    { label: 'Farklı sayfa', icon: LayoutGrid, value: fmt(sorted.length) },
-    {
-      label: 'En çok görüntülenen',
-      icon: Crown,
-      value: top ? top.label : '—',
-      sub: top ? `${fmt(top.views)} · toplam trafiğin %${getShare(top.views, totalViews)}'i` : null,
-      title: top?.path,
-    },
-  ];
+  const pager = usePagination(filtered, { resetKey: `${query}|${sort}` });
 
   return (
-    <div className="space-y-4">
-      <StatStrip items={strip} cols="grid-cols-2 lg:grid-cols-3 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1" />
-
-      <AdminToolbar
-        search={
-          <AdminSearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Sayfa adı veya yol ara…" />
-        }
-        onClear={() => setQuery('')}
-        hasActiveFilters={query !== ''}
-        resultCount={filtered.length}
+    <div>
+      <SectionTitle
+        title="Nereye, ne kadar girildi?"
+        description="Ziyaret: sayfayı gören ziyaret sayısı · Açılma: aynı ziyarette tekrar açmalar dahil · Girenleri görmek için satıra tıkla"
       />
+      <div className="space-y-2">
+        <AdminToolbar
+          search={
+            <AdminSearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Sayfa adı veya yol ara…" />
+          }
+          filters={
+            <AdminFilterSelect value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sıralama">
+              {Object.entries(SORTS).map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </AdminFilterSelect>
+          }
+          onClear={() => setQuery('')}
+          hasActiveFilters={query !== ''}
+          resultCount={filtered.length}
+        />
 
-      <AdminTableWrap footer={<AdminPagination {...pager} />}>
-        <table>
-          <thead>
-            <tr>
-              <th className="w-12">#</th>
-              <th>Sayfa</th>
-              <th className="!text-right">Görüntülenme</th>
-              <th className="hidden w-48 sm:table-cell">Pay</th>
-            </tr>
-          </thead>
-          <tbody>
-            {pager.items.length ? (
-              pager.items.map((item) => (
-                <tr key={item.path}>
-                  <td>
-                    <RankBadge rank={item.rank} size="sm" />
-                  </td>
-                  <td className="max-w-0 w-full">
-                    <p className="truncate font-semibold">{item.label}</p>
-                    <p className="truncate text-[11px] text-warm-400">{item.path}</p>
-                  </td>
-                  <td className="text-right font-bold tabular-nums">{fmt(item.views)}</td>
-                  <td className="hidden sm:table-cell">
-                    <ShareBar value={item.views} max={maxViews} share={getShare(item.views, totalViews)} />
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <EmptyRow colSpan={4}>
-                {sorted.length ? 'Aramaya uyan sayfa yok' : 'Henüz sayfa görüntülenme verisi yok'}
-              </EmptyRow>
-            )}
-          </tbody>
-        </table>
-      </AdminTableWrap>
+        <AdminTableWrap footer={<AdminPagination {...pager} />}>
+          <table>
+            <thead>
+              <tr>
+                <th className="w-12">#</th>
+                <th>Sayfa</th>
+                <th className="!text-right">Ziyaret</th>
+                <th className="hidden !text-right sm:table-cell">Açılma</th>
+                <th className="!text-right">Kalma süresi</th>
+                <th className="hidden !text-right md:table-cell" title="Siteye bu sayfadan başlayan ziyaret">
+                  Buradan girdi
+                </th>
+                <th className="hidden !text-right md:table-cell" title="Siteden bu sayfada ayrılan ziyaret">
+                  Burada çıktı
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {pager.items.length ? (
+                pager.items.map((item) => (
+                  <tr key={item.path} onClick={() => onOpenPage(item.path)} className="cursor-pointer">
+                    <td>
+                      <RankBadge rank={item.rank} size="sm" />
+                    </td>
+                    <td className="w-full max-w-0">
+                      <button type="button" className="block w-full truncate text-left font-semibold" title={item.path}>
+                        {item.label}
+                      </button>
+                      <ShareBar value={item[sort]} max={max} barWidth="w-full max-w-xs" className="mt-1" />
+                    </td>
+                    <td className="text-right font-bold tabular-nums">{fmt(item.visits)}</td>
+                    <td className="hidden text-right tabular-nums text-warm-700 sm:table-cell">{fmt(item.views)}</td>
+                    <td className="whitespace-nowrap text-right tabular-nums text-warm-700">{formatDuration(item.time)}</td>
+                    <td className="hidden text-right tabular-nums text-warm-700 md:table-cell">{fmt(item.entries)}</td>
+                    <td className="hidden text-right tabular-nums text-warm-700 md:table-cell">{fmt(item.exits)}</td>
+                  </tr>
+                ))
+              ) : (
+                <EmptyRow colSpan={7}>{sorted.length ? 'Aramaya uyan sayfa yok' : 'Bu dönemde ziyaret yok'}</EmptyRow>
+              )}
+            </tbody>
+          </table>
+        </AdminTableWrap>
+      </div>
     </div>
   );
 }

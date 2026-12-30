@@ -20,7 +20,7 @@ const SOURCE_LABELS = {
   direct: 'Doğrudan',
   search: 'Arama',
   social: 'Sosyal Medya',
-  referral: 'Referral',
+  referral: 'Başka site',
 };
 
 const SOURCE_TONES = {
@@ -68,7 +68,7 @@ export default function AnalyticsTrafficSection({ analytics, timeRange, referrer
       { label: 'Doğrudan', value: analytics.trafficSources.direct },
       { label: 'Arama', value: analytics.trafficSources.search },
       { label: 'Sosyal Medya', value: analytics.trafficSources.social },
-      { label: 'Referral', value: analytics.trafficSources.referral },
+      { label: 'Başka site', value: analytics.trafficSources.referral },
     ];
     return sortByDesc(raw, 'value').map((d, i) => ({ ...d, color: CHART_COLORS[i] }));
   }, [analytics.trafficSources]);
@@ -96,7 +96,7 @@ export default function AnalyticsTrafficSection({ analytics, timeRange, referrer
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Cihaz dağılımı" icon={Monitor} description="Oturum başına cihaz tipi">
+        <Panel title="Cihaz dağılımı" icon={Monitor} description="Ziyaretler hangi cihazdan yapıldı">
           <div className="flex items-center gap-5">
             {hasDeviceData && (
               <div className="hidden shrink-0 sm:block">
@@ -124,11 +124,11 @@ export default function AnalyticsTrafficSection({ analytics, timeRange, referrer
       <div>
         <SectionTitle
           title="Nereden geldiler?"
-          description="Referrer domain / kaynak kırılımı — en çok oturum getiren siteler"
+          description="En çok ziyaret getiren siteler ve uygulamalar"
         />
         <div className="space-y-2">
           <AdminToolbar
-            search={<AdminSearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Domain ara…" />}
+            search={<AdminSearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Kaynak ara…" />}
             filters={
               <AdminFilterSelect value={source} onChange={(e) => setSource(e.target.value)} aria-label="Kaynak türü">
                 <option value="all">Tüm kaynaklar</option>
@@ -151,9 +151,9 @@ export default function AnalyticsTrafficSection({ analytics, timeRange, referrer
               <thead>
                 <tr>
                   <th className="w-12">#</th>
-                  <th>Domain</th>
+                  <th>Kaynak</th>
                   <th>Tür</th>
-                  <th className="!text-right">Oturum</th>
+                  <th className="!text-right">Ziyaret</th>
                   <th className="hidden w-48 sm:table-cell">Pay</th>
                 </tr>
               </thead>
@@ -179,7 +179,7 @@ export default function AnalyticsTrafficSection({ analytics, timeRange, referrer
                     </tr>
                   ))
                 ) : (
-                  <EmptyRow colSpan={5}>{referrers.length ? 'Bu filtrede kaynak yok' : 'Henüz referrer verisi yok'}</EmptyRow>
+                  <EmptyRow colSpan={5}>{referrers.length ? 'Bu filtrede kaynak yok' : 'Henüz kaynak verisi yok'}</EmptyRow>
                 )}
               </tbody>
             </table>
@@ -188,8 +188,8 @@ export default function AnalyticsTrafficSection({ analytics, timeRange, referrer
       </div>
 
       <Note icon={Info}>
-        Veriler {getTimeRangeLabel(timeRange)} içindeki oturumlara dayanır. Bounce tek sayfa oturumudur; süre oturum
-        başına en yüksek kaydedilen değerdir.
+        Veriler {getTimeRangeLabel(timeRange)} içindeki ziyaretlere dayanır. &quot;Doğrudan&quot;: adresi yazan, yer
+        iminden açan ya da kaynağı bildirilmeyen ziyaretler.
       </Note>
     </div>
   );

@@ -1,4 +1,5 @@
 export const TIME_RANGES = [
+  { value: 'today', label: 'Bugün' },
   { value: '24hours', label: 'Son 24 Saat' },
   { value: '7days', label: 'Son 7 Gün' },
   { value: '30days', label: 'Son 30 Gün' },
@@ -6,19 +7,21 @@ export const TIME_RANGES = [
 ];
 
 export const ANALYTICS_SECTIONS = [
-  { id: 'overview', label: 'Genel Bakış' },
-  { id: 'daily', label: 'Günlük' },
-  { id: 'visitors', label: 'Ziyaretçiler' },
+  { id: 'overview', label: 'Özet' },
+  { id: 'visitors', label: 'Kim girdi, kim çıktı' },
+  { id: 'pages', label: 'Nereye girildi' },
+  { id: 'traffic', label: 'Nereden geldi' },
+  { id: 'daily', label: 'Gün gün' },
   { id: 'trends', label: 'Trend' },
-  { id: 'pages', label: 'Sayfalar' },
   { id: 'games', label: 'Oyunlar' },
   { id: 'searches', label: 'Aramalar' },
-  { id: 'insights', label: 'İçgörüler' },
-  { id: 'traffic', label: 'Trafik' },
+  { id: 'insights', label: 'Paylaşımlar' },
 ];
 
 export function getTimeRangeLabel(timeRange) {
   switch (timeRange) {
+    case 'today':
+      return 'bugün';
     case '24hours':
       return 'son 24 saat';
     case '7days':

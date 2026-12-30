@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Lock, User, Eye, EyeOff, Shield, AlertCircle, ArrowRight } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { adminLogin } from '../../utils/adminAuth';
+import { saveAdminToken } from '../../lib/adminToken';
 import { wordAdminLogin } from '../../lib/wordAdmin';
 import toast from 'react-hot-toast';
 
@@ -24,6 +25,7 @@ function AdminLogin({ onLogin }) {
       const result = await adminLogin(supabase, username, password);
 
       if (result.success) {
+        saveAdminToken(result.token, rememberMe);
         // Kelime yönetimi için sunucu token'ı; alınamazsa sayfa şifreyi yeniden ister
         wordAdminLogin(username, password).catch(() => {});
         const adminData = {

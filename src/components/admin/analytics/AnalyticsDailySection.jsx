@@ -43,11 +43,11 @@ export default function AnalyticsDailySection({ dailyStats, hourlyStats, todaySt
   const pager = usePagination(rows, { resetKey: timeRange });
 
   const strip = [
-    { label: 'Bugün ziyaretçi', icon: Users, value: fmt(todayStats?.todaySessions), sub: `Dün ${fmt(todayStats?.yesterdaySessions)}` },
+    { label: 'Bugün ziyaret', icon: Users, value: fmt(todayStats?.todaySessions), sub: `Dün ${fmt(todayStats?.yesterdaySessions)}` },
     { label: 'Bugün görüntülenme', icon: Eye, value: fmt(todayStats?.todayViews), sub: `Dün ${fmt(todayStats?.yesterdayViews)}` },
-    { label: 'Dönem oturum', icon: CalendarDays, value: fmt(totals.sessions), sub: `${fmt(totals.views)} görüntülenme · ${getTimeRangeLabel(timeRange)}` },
+    { label: 'Toplam ziyaret', icon: CalendarDays, value: fmt(totals.sessions), sub: `${fmt(totals.views)} görüntülenme · ${getTimeRangeLabel(timeRange)}` },
     {
-      label: 'Ort. bounce',
+      label: 'Tek sayfada çıkan',
       icon: TrendingUp,
       value: `%${totals.avgBounce}`,
       sub: `Yoğun saat: ${peakHour ? `${String(peakHour.hour).padStart(2, '0')}:00` : '—'}`,
@@ -99,19 +99,19 @@ export default function AnalyticsDailySection({ dailyStats, hourlyStats, todaySt
       <div>
         <SectionTitle
           title="Günlük trafik"
-          description="Her gün kaç kişi girdi, kaç sayfa görüntüledi, bounce ve ortalama süre"
+          description="Her gün kaç ziyaret oldu, kaç sayfa açıldı, kaçı tek sayfada çıktı, tipik kalma süresi"
         />
         <AdminTableWrap footer={<AdminPagination {...pager} />}>
           <table className="min-w-[680px]">
             <thead>
               <tr>
                 <th>Gün</th>
-                <th className="!text-right">Ziyaretçi</th>
+                <th className="!text-right">Ziyaret</th>
                 <th>Görüntülenme</th>
                 <th className="!text-right">Arama</th>
                 <th className="!text-right">Yorum</th>
-                <th className="!text-right">Bounce</th>
-                <th className="!text-right">Ort. süre</th>
+                <th className="!text-right">Tek sayfada çıkan</th>
+                <th className="!text-right">Tipik süre</th>
               </tr>
             </thead>
             <tbody>
