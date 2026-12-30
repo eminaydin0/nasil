@@ -155,13 +155,16 @@ function CommentsManager({ games }) {
     });
     if (!ok) return;
     try {
-      const { error } = await supabase.from('comments').delete().eq('id', commentId);
+      const { data, error } = await supabase.from('comments').delete().eq('id', commentId).select('id');
       if (error) throw error;
+      // Yetki yoksa veritabanı hata vermez, sessizce hiçbir satırı silmez
+      if (!data?.length) throw new Error('Hiçbir satır silinmedi');
       toast.success('Yorum silindi');
       loadAllComments();
     } catch (error) {
       console.error('Error deleting comment from Supabase:', error);
-      toast.error('Yorum silinemedi');
+      // 23503: başka bir tablo bu yoruma bağlı (supabase/fix-comment-delete.sql)
+      toast.error(error?.code === '23503' ? 'Bu yorumda üye beğenisi var, veritabanı silmeye izin vermiyor.' : 'Yorum silinemedi');
     }
   };
 
@@ -217,9 +220,11 @@ function CommentsManager({ games }) {
         .eq('id', commentId);
 
       if (error) throw error;
+      toast.success(isTestimonial ? 'Yorum ana sayfaya eklendi' : 'Yorum ana sayfadan kaldırıldı');
       loadAllComments();
     } catch (error) {
       console.error('Error updating testimonial in Supabase:', error);
+      toast.error('Değişiklik kaydedilemedi');
     }
   };
 

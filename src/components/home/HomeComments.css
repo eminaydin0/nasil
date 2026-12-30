@@ -1,0 +1,89 @@
+.hc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-item {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.1rem;
+  background: #141210;
+}
+
+.hc-stars {
+  display: flex;
+  gap: 0.125rem;
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.hc-stars .is-on {
+  color: #fb923c;
+  fill: currentColor;
+}
+
+.hc-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  margin: 0 0 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  color: #f5f5f4;
+}
+
+.hc-from {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hc-from img {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+
+.hc-from span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.hc-from strong,
+.hc-from em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hc-from strong {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fafaf9;
+}
+
+.hc-from em {
+  font-size: 0.8125rem;
+  font-style: normal;
+  color: #a8a29e;
+  transition: color 0.15s ease;
+}
+
+.hc-from:hover em {
+  color: #fdba74;
+}

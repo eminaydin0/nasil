@@ -25,7 +25,7 @@ import { buildHomeSeoMeta, buildHomeFaqs } from '../../lib/seoEngine';
 import { generateHomeSitelinkSchemas } from '../../constants/siteNavigation';
 import { SITE_TOOLS } from '../../constants/tools';
 
-const HomeFinder = lazy(() => import('../../components/home/HomeFinder'));
+const HomeComments = lazy(() => import('../../components/home/HomeComments'));
 const HomePlayTables = lazy(() => import('../../components/home/HomePlayTables'));
 
 function HomePage() {
@@ -83,11 +83,6 @@ function HomePage() {
       <HomeHero games={games} />
       <div className="container mx-auto px-3 pb-6 sm:px-4 sm:pb-10">
         <HomeCategoryRail categories={categories} loading={loading} />
-        <WhenVisible className="home-reveal">
-          <Suspense fallback={null}>
-            <HomeFinder games={games} />
-          </Suspense>
-        </WhenVisible>
         <HomeSpotlight games={games} loading={loading} />
         <WhenVisible className="home-reveal">
           <Suspense fallback={null}>
@@ -96,6 +91,11 @@ function HomePage() {
         </WhenVisible>
         <HomeToolRail />
         <HomeTopPages />
+        <WhenVisible className="home-reveal">
+          <Suspense fallback={null}>
+            <HomeComments />
+          </Suspense>
+        </WhenVisible>
         <HomeNewsDesk />
         <WhenVisible className="home-reveal">
           <HomeDealFeed />

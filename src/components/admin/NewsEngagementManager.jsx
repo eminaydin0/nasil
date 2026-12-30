@@ -260,8 +260,9 @@ function NewsEngagementManager({ onSeen }) {
     if (!ok) return;
 
     try {
-      const { error } = await supabase.from('news_comments').delete().eq('id', commentId);
+      const { data, error } = await supabase.from('news_comments').delete().eq('id', commentId).select('id');
       if (error) throw error;
+      if (!data?.length) throw new Error('Hiçbir satır silinmedi');
       toast.success('Yorum silindi');
       setSelected((prev) => {
         const next = new Set(prev);
@@ -288,9 +289,10 @@ function NewsEngagementManager({ onSeen }) {
     if (!ok) return;
     setBulkBusy(true);
     try {
-      const { error } = await supabase.from('news_comments').delete().in('id', ids);
+      const { data, error } = await supabase.from('news_comments').delete().in('id', ids).select('id');
       if (error) throw error;
-      toast.success(`${ids.length} yorum silindi`);
+      if (!data?.length) throw new Error('Hiçbir satır silinmedi');
+      toast.success(`${data.length} yorum silindi`);
       setSelected(new Set());
       loadData();
     } catch (err) {

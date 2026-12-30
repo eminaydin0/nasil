@@ -48,31 +48,6 @@ test('hikâye: başlık yalnız kısa etiketse ayrılır', () => {
   assert.equal(splitLead('Bu çok uzun bir giriş cümlesidir ve etiket sayılmaz: devamı').head, '');
 });
 
-test('ne oynasak: oyuncu sayısı yazıları aralığa çevrilir', async () => {
-  const { playerRange, findGames, fitsPeople } = await import('../src/lib/gameFinder.js');
-  assert.deepEqual(playerRange('2-4 kişi'), [2, 4]);
-  assert.deepEqual(playerRange('1–4 oyuncu (co-op)'), [1, 4]);
-  assert.deepEqual(playerRange('3+ kişi'), [3, 99]);
-  assert.deepEqual(playerRange('2 + kişi'), [2, 99]);
-  assert.deepEqual(playerRange('4 kişi'), [4, 4]);
-  assert.deepEqual(playerRange('5v5 çevrimiçi'), [2, 10]);
-  assert.deepEqual(playerRange('Tek oyunculu'), [1, 1]);
-  assert.deepEqual(playerRange('Tek oyunculu + Convoy (8 kişiye kadar)'), [1, 8]);
-  assert.deepEqual(playerRange('100 oyuncu battle royale'), [1, 100]);
-  assert.deepEqual(playerRange(''), [1, 99]);
-  const games = [
-    { name: 'Batak', category: 'Kağıt Oyunları', players: '4 kişi' },
-    { name: 'Pişti', category: 'Kağıt Oyunları', players: '2-4 kişi' },
-    { name: 'Tavla', category: 'Masa Oyunları', players: '2 kişi' },
-    { name: 'Saklambaç', category: 'Geleneksel Oyunlar', players: '3+ kişi' },
-  ];
-  assert.deepEqual(findGames(games, { people: 2, kit: 'deste' }).map((g) => g.name), ['Pişti']);
-  assert.deepEqual(findGames(games, { people: 4, kit: 'deste' }).map((g) => g.name), ['Batak', 'Pişti']);
-  assert.deepEqual(findGames(games, { people: 2, kit: null }).map((g) => g.name), ['Pişti', 'Tavla']);
-  assert.deepEqual(findGames(games, { people: 12, kit: 'hic' }).map((g) => g.name), ['Saklambaç']);
-  assert.equal(fitsPeople(games[0], 3), false);
-});
-
 test('ses adresi kart metnine bağlıdır, kapanış kartının sesi yoktur', () => {
   const game = { slug: 'pisti', name: 'Pişti', shortDescription: 'Kısa bir kart oyunu.', rules: ['Dağıt: Dörder kart ver', 'Oyna', 'Say'], tips: [] };
   const slides = buildStorySlides(game);
