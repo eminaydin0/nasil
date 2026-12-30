@@ -21,7 +21,7 @@ export const RULES = [
   'Vale: Vale (J) üstteki kart ne olursa olsun ortayı toplar. Boş ortaya atılan Vale ise orada kalır.',
   'Pişti: Ortada tek kart varken aynısını atarsan pişti yaparsın, 10 puan. Tek Valenin üstüne Vale atmak 20 puandır. Valeyle başka bir tek kartı almak pişti sayılmaz.',
   'Yeniden dağıtım: Eller bitince desteden dörder kart daha dağıtılır. Deste bitince ortada kalan kartlar ortayı en son alana gider.',
-  'Puan: Her As ve her Vale 1, Sinek 2 iki, Karo 10 üç puandır. Kartların çoğunu toplayan 3 puan alır; 26-26 kalınırsa bu puan yazılmaz.',
-  'Bitiş: Seçilen puana (51, 101 ya da 151) ilk ulaşan kazanır. İki taraf da geçtiyse çok olan kazanır, eşitlikte bir el daha oynanır.',
-  'Eşli oyun: Dört kişide karşılıklı oturanlar ortaktır; topladıkları kartlar ve puanları birdir.',
+  'Puan: Her As ve her Vale 1, Sinek 2 iki, Karo 10 üç puandır. Kartların çoğunu toplayan 3 puan alır; eşitlikte bu puan yazılmaz.',
+  'Bitiş: Seçilen puana (51, 101 ya da 151) ilk ulaşan kazanır. Birden çok geçen varsa çok olan kazanır, eşitlikte bir el daha oynanır.',
+  'Tekli ve eşli: Teklide 2, 3 ya da 4 kişi herkes kendine oynar. Eşlide dört kişi vardır; karşılıklı oturanlar ortaktır, topladıkları kartlar ve puanları birdir. Kimin kiminle eş olacağını masayı kuran seçer.',
 ];

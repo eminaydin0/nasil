@@ -4,7 +4,7 @@ import { MAX_PLAYERS, TIMING, dealMs, flightMs, landingMs } from '../../lib/dost
 import { chooseMove } from '../../lib/dostKazigi/bot';
 import { createDeck } from '../../lib/dostKazigi/engine';
 import { PLAY_PATH } from '../../lib/dostKazigi/guide';
-import { restoreTable, tableFor, tableReducer, viewFor, type Table } from '../../lib/dostKazigi/table';
+import { lineup, restoreTable, tableFor, tableReducer, viewFor, type Table } from '../../lib/dostKazigi/table';
 import { shuffle } from '../../lib/shuffle.js';
 import { trackEvent } from '../../utils/analytics.js';
 import ChatDock from '../tools/ui/ChatDock.jsx';
@@ -20,6 +20,7 @@ import { useChat } from '../tools/ui/useChat.js';
 import GameTable from './GameTable';
 import Menu from './Menu';
 import Rules from './Rules';
+import Seats from './Seats';
 import Shell from './Shell';
 import css from './DostKazigi.module.css';
 
@@ -65,6 +66,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
       }
       if (!known) return;
       if (msg.type === 'play') dispatch({ type: 'play', match: msg.match, seq: msg.seq, seat: seats.indexOf(msg.id), move: msg.move });
+      if (msg.type === 'sit') dispatch({ type: 'sit', id: msg.id, seat: msg.seat });
       if (msg.type === 'leave') dispatch({ type: 'leave', id: msg.id });
     },
   });
@@ -161,7 +163,11 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
         />
       ) : (
         <Menu size={table.size} rounds={table.rounds} people={humans.length} onSize={(size) => dispatch({ type: 'size', size })} onRounds={(rounds) => dispatch({ type: 'rounds', rounds })} onStart={start} onFriends={friends} onRules={() => setSheet('rules')}>
-          {remotes.length ? <p className={css.menuNote}>Masada: {humans.map((h, i) => h.name || `Oyuncu ${i + 1}`).join(', ')}. Boş yerlere bot oturur.</p> : null}
+          {remotes.length && table.size > 2 ? (
+            <Seats sitters={lineup(table)} me={hostId} onOrder={(order) => dispatch({ type: 'order', order })} />
+          ) : remotes.length ? (
+            <p className={css.menuNote}>Masada: {humans.map((h, i) => h.name || `Oyuncu ${i + 1}`).join(', ')}.</p>
+          ) : null}
         </Menu>
       )}
       <ChatDock chat={chat} plain />

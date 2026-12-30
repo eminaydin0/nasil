@@ -26,6 +26,11 @@
 /* Sesli konuşan: adı krem rengine döner, sıra işaretiyle (sarı çizgi) karışmaz */
 .talking strong { border-radius: 2px; background: var(--kart); box-shadow: 4px 0 0 var(--kart), -4px 0 0 var(--kart); color: var(--murekkep); }
 
+/* Herkes kendine: her rakibin topladığı kendi önünde, dar ekranda sığsın diye küçük */
+@media (max-width: 899px) {
+  .felt[data-solo] .rival .won { --mw: calc(var(--w) * 0.5); gap: 6px; }
+}
+
 /* — Pişti anı — */
 .shout { top: 30%; display: grid; gap: 2px; padding: 14px 30px; font-size: clamp(40px, 12vw, 76px); line-height: 1; letter-spacing: -0.02em; }
 .shout small { font-family: 'Figtree', system-ui, sans-serif; font-size: clamp(15px, 3.6vw, 20px); font-weight: 600; letter-spacing: 0; }
@@ -33,6 +38,10 @@
 /* — Adisyon — */
 .sheet td:first-of-type, .sheet th:nth-child(2) { width: 34%; }
 .sheet th:first-child { width: auto; }
+/* Üç-dört ayrı oyuncu: sütunlar eşit */
+.sheet[data-teams='3'] :is(td, th:not(:first-child)), .sheet[data-teams='4'] :is(td, th:not(:first-child)) { width: auto; }
+.sheet[data-teams='4'] th:first-child { width: 84px; }
+.sheet[data-teams='4'] thead th { padding-left: 2px; font-size: 12px; }
 .dim :is(th, td) { opacity: 0.7; }
 .result { margin: 0 0 4px; font-weight: 600; }
 

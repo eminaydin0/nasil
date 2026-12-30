@@ -8,7 +8,9 @@ const SUITS: Suit[] = ['S', 'H', 'D', 'C'];
 const JACK = 11;
 
 export const createDeck = (): Card[] => SUITS.flatMap((suit) => Array.from({ length: 13 }, (_, i) => ({ id: `${suit}${i + 1}`, suit, rank: i + 1 })));
-export const teamOf = (seat: number) => seat % 2;
+/** Koltuğun takımı: tekli oyunda takım sayısı oyuncu sayısı kadardır, eşlide iki. */
+export const teamOf = (seat: number, teams = 2) => seat % teams;
+export const isPaired = ({ players, teams }: { players: unknown[]; teams: unknown[] }) => players.length > teams.length;
 export const topOf = (pile: Card[]): Card | undefined => pile[pile.length - 1];
 
 /** Kartın el sonundaki değeri: Karo 10 üç, Sinek 2 iki, As ve Vale bir puan. */
@@ -52,10 +54,11 @@ function startRound(game: Game, shuffled: Card[], dealer: number, round: number)
   };
 }
 
-export function startMatch({ players, target, deck, dealer }: { players: { name: string; isBot: boolean }[]; target: number; deck: Card[]; dealer: number }): Game {
+export function startMatch({ players, pairs = players.length === 4, target, deck, dealer }: { players: { name: string; isBot: boolean }[]; pairs?: boolean; target: number; deck: Card[]; dealer: number }): Game {
   if (!SIZES.includes(players.length)) throw new Error(`Oyuncu sayısı ${players.length} olamaz`);
+  if (pairs && players.length !== 4) throw new Error('Eşli oyun dört kişiliktir');
   const seated = players.map(({ name, isBot }) => ({ name, isBot, hand: [] }));
-  const teams: Team[] = [0, 1].map(() => ({ won: [], pistis: [], total: 0 }));
+  const teams: Team[] = Array.from({ length: pairs ? 2 : players.length }, () => ({ won: [], pistis: [], total: 0 }));
   return startRound({ ...emptyGame(), players: seated, teams, target }, deck, dealer % players.length, 1);
 }
 
@@ -94,8 +97,9 @@ export function scoreRound(teams: Team[]): RoundScore[] {
 
 /** Önde olan takım; eşitlikte -1. */
 export function leader(teams: { total: number }[]): number {
-  if (teams[0].total === teams[1].total) return -1;
-  return teams[0].total > teams[1].total ? 0 : 1;
+  const best = Math.max(...teams.map((team) => team.total));
+  const first = teams.findIndex((team) => team.total === best);
+  return teams.filter((team) => team.total === best).length > 1 ? -1 : first;
 }
 
 /** Kartı oynar ve özetini verir; sıradaki oyuncunun elinde olmayan kartta null. */
@@ -104,7 +108,7 @@ export function playCard(game: Game, cardId: string): { game: Game; last: LastMo
   const { turn } = game;
   const card = game.players[turn].hand.find((c) => c.id === cardId);
   if (!card) return null;
-  const team = teamOf(turn);
+  const team = teamOf(turn, game.teams.length);
   const { kind, points } = outcome(game.center, card);
 
   let { center, hidden, lastTaker, deck } = game;
@@ -139,7 +143,7 @@ export function playCard(game: Game, cardId: string): { game: Game; last: LastMo
       }
       scores = scoreRound(teams);
       teams = teams.map((t, i) => ({ ...t, total: t.total + scores![i].sum }));
-      // Hedefe ulaşan kazanır; ikisi de geçtiyse çok olan. Eşitlikte bir el daha oynanır
+      // Hedefe ulaşan kazanır; birden çok geçen varsa çok olan. Eşitlikte bir el daha oynanır
       phase = Math.max(...teams.map((t) => t.total)) >= game.target && leader(teams) >= 0 ? 'matchEnd' : 'roundEnd';
     }
   }

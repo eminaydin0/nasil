@@ -248,3 +248,12 @@ test('Türkçe ekler ve cümleler', () => {
   assert.equal(moveText({ players, me: 1 }, last), 'Ayşe, sana 60 puan kazık attı!');
   assert.equal(moveText({ players, me: 0 }, last), "Sen, Mehmet'e 60 puan kazık attın!");
 });
+
+test('koltuklar: seçilen düzenle başlar, kişi sayısı azalınca herkes masada kalır', () => {
+  let t = restoreTable(null, 'ev');
+  t = tableReducer(t, { type: 'seat', id: 'ece', name: 'Ece' });
+  t = tableReducer(t, { type: 'order', order: [null, 'ev', 'x', 'ece'] });
+  const on = tableReducer(t, { type: 'start', match: 1, deck: createDeck(), dealer: 0 });
+  assert.deepEqual(on.seats, [null, 'ev', null, 'ece']);
+  assert.deepEqual(tableFor(tableReducer(t, { type: 'size', size: 2 }), 'ece').sitters.map((s) => s.id), ['ece', 'ev']);
+});

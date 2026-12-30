@@ -5,7 +5,7 @@ export type Level = 'acemi' | 'usta';
 export type Phase = 'menu' | 'playing' | 'roundEnd' | 'matchEnd';
 
 export type Player = { name: string; isBot: boolean; hand: Card[] };
-/** İki kişide herkes kendi takımıdır; dört kişide karşılıklı oturanlar ortaktır (koltuk % 2). */
+/** Teklide herkes kendi takımıdır; eşlide karşılıklı oturanlar ortaktır (engine: teamOf). */
 export type Team = { won: Card[]; pistis: number[]; total: number };
 
 export type Game = {

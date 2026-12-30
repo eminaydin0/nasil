@@ -106,20 +106,20 @@ test('hedefe ulaşan kazanır; eşitlikte maç sürer', () => {
 });
 
 test('botlar maçı bitirir: kart kaybolmaz, bir elde 13 + pişti puanı dağıtılır', () => {
-  for (const n of [2, 4]) {
+  for (const [n, pairs] of [[2, false], [3, false], [4, false], [4, true]]) {
     for (let seed = 1; seed <= 40; seed += 1) {
       const rnd = seeded(seed * 7);
-      let table = tableReducer(restoreTable({ size: n, target: 51 }, 'ev-1'), { type: 'start', match: 1, deck: shuffle(createDeck(), rnd), dealer: seed });
+      let table = tableReducer(restoreTable({ size: n, pairs, target: 51 }, 'ev-1'), { type: 'start', match: 1, deck: shuffle(createDeck(), rnd), dealer: seed });
       let guard = 0;
       while (table.game.phase !== 'matchEnd') {
         guard += 1;
         assert.ok(guard < 5000);
         if (table.game.phase === 'roundEnd') {
           const scores = table.history.at(-1);
-          const pisti = scores[0].pisti + scores[1].pisti;
-          const most = scores[0].most + scores[1].most;
-          assert.equal(scores[0].sum + scores[1].sum - pisti - most, 4 + 4 + 2 + 3, 'As, Vale, Sinek 2, Karo 10');
-          assert.equal(scores[0].cards + scores[1].cards, 52);
+          const total = (key) => scores.reduce((sum, score) => sum + score[key], 0);
+          assert.equal(scores.length, pairs ? 2 : n);
+          assert.equal(total('sum') - total('pisti') - total('most'), 4 + 4 + 2 + 3, 'As, Vale, Sinek 2, Karo 10');
+          assert.equal(total('cards'), 52);
           table = tableReducer(table, { type: 'nextRound', deck: shuffle(createDeck(), rnd) });
           continue;
         }
@@ -213,4 +213,33 @@ test('sayfa metni: başlık 60, açıklama 160 karakteri geçmez', () => {
   assert.ok(`${PLAY_SEO.title} | Kuralı Ne`.length <= 62, `${PLAY_SEO.title.length}`);
   assert.ok(PLAY_SEO.description.length >= 120 && PLAY_SEO.description.length <= 160, `${PLAY_SEO.description.length}`);
   assert.ok(RULES.every((rule) => rule.includes(':')));
+});
+
+test('koltuklar: masayı kuran eşleri seçer, misafir yalnız botun yerine geçer', () => {
+  const ids = (t) => tableFor(t, 'x').sitters.map((s) => s.id);
+  let t = restoreTable({ size: 4, pairs: true }, 'ev');
+  for (const id of ['a', 'b']) t = tableReducer(t, { type: 'seat', id, name: id });
+  assert.deepEqual(ids(t), ['ev', 'a', 'b', null]);
+  t = tableReducer(t, { type: 'order', order: ['ev', 'b', 'a', null] });
+  assert.equal(tableReducer(t, { type: 'sit', id: 'b', seat: 0 }).order[0], 'ev');
+  t = tableReducer(t, { type: 'sit', id: 'b', seat: 3 });
+  assert.deepEqual(ids(t), ['ev', null, 'a', 'b']);
+  t = restoreTable(JSON.parse(JSON.stringify(t)), 'ev');
+  const on = tableReducer(t, { type: 'start', match: 1, deck: createDeck(), dealer: 0 });
+  assert.deepEqual(on.seats, ['ev', null, 'a', 'b']);
+  assert.equal(teamName(viewFor(on, 0), 0), 'Sen ve a');
+  assert.equal(tableReducer(on, { type: 'sit', id: 'b', seat: 1 }), on, 'maçta yer değişmez');
+  t = tableReducer(tableReducer(t, { type: 'leave', id: 'a' }), { type: 'seat', id: 'c', name: 'c' });
+  assert.deepEqual(ids(t), ['ev', 'c', null, 'b']);
+});
+
+test('tekli: üç ve dört kişi herkes kendine; gelen oldukça masa büyür', () => {
+  let t = tableReducer(restoreTable(null, 'ev'), { type: 'size', size: 3 });
+  for (const id of ['a', 'b', 'c']) t = tableReducer(t, { type: 'seat', id, name: 'Ayşe' });
+  assert.deepEqual([t.size, t.pairs], [4, false]);
+  t = tableReducer(t, { type: 'start', match: 1, deck: createDeck(), dealer: 0 });
+  assert.equal(t.game.teams.length, 4);
+  assert.equal(teamShort(viewFor(t, 0), 0), 'Sen');
+  assert.deepEqual([tableReducer(t, { type: 'pairs', pairs: true }).size, leader([{ total: 5 }, { total: 9 }, { total: 9 }]), leader([{ total: 5 }, { total: 2 }, { total: 9 }])], [4, -1, 2]);
+  assert.equal(tableFor(tableReducer(restoreTable({ size: 3, pairs: false }, 'ev'), { type: 'name', id: 'ev', name: 'ayşe' }), 'x').sitters.some((s) => s.name === 'Ayşe'), false, 'bot adaş olmaz');
 });

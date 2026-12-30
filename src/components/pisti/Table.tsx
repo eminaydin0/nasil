@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
 import { CENTER_SIZE, HAND_SIZE, TIMING, dealMs, landingMs } from '../../lib/pisti/config';
-import { teamOf } from '../../lib/pisti/engine';
+import { isPaired, teamOf } from '../../lib/pisti/engine';
 import { atWhom, cardName, moveText } from '../../lib/pisti/text';
 import type { Card, LastMove, View, ViewTeam } from '../../lib/pisti/types';
 import { CardBack, CardFace } from '../dost-kazigi/PlayingCard';
@@ -10,20 +10,20 @@ import css from '../dost-kazigi/DostKazigi.module.css';
 import ScoreSheet from './ScoreSheet';
 import own from './Pisti.module.css';
 
-const SIDES: Record<number, string[]> = { 2: ['me', 'top'], 4: ['me', 'right', 'top', 'left'] };
+const SIDES: Record<number, string[]> = { 2: ['me', 'top'], 3: ['me', 'right', 'top'], 4: ['me', 'right', 'top', 'left'] };
 
 /** Kart kimliğinden sabit, hafif bir dönüş: orta el yapımı dursun ama her çizimde kıpırdamasın. Üstteki kart okunur kalsın diye az döner. */
 const lean = ({ rank, suit }: Card, top: boolean) => (((rank * 7 + suit.charCodeAt(0) * 5) % 13) - 6) * (top ? 0.7 : 1.7);
 
 type Stop = { stop: () => void };
-type FlightProps = { last: LastMove | null; me: number; root: RefObject<HTMLDivElement | null>; still: boolean; onDone: () => void };
+type FlightProps = { last: LastMove | null; me: number; teams: number; root: RefObject<HTMLDivElement | null>; still: boolean; onDone: () => void };
 
 /**
  * Oynanan kart elden ortaya uçar; masa bu sırada hamleden önceki hâlini gösterir, bitince onDone yeni hâle geçirir.
  * Kart ortayı aldıysa eşleşme kısa bir an görünür (piştide duyuruyla), sonra yığın alan takımın önüne süpürülür.
  * last yoksa (arada hamle kaçmışsa) uçuş olmadan geçilir.
  */
-function Flight({ last, me, root, still, onDone }: FlightProps) {
+function Flight({ last, me, teams, root, still, onDone }: FlightProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const done = useRef(onDone);
   useEffect(() => {
@@ -71,7 +71,7 @@ function Flight({ last, me, root, still, onDone }: FlightProps) {
     }
 
     // Ortayı alan takım: kart aldıysa oynayanın takımı, el bittiyse ortada kalanları alan
-    const taker = last.kind !== 'drop' ? teamOf(last.seat) : last.sweep;
+    const taker = last.kind !== 'drop' ? teamOf(last.seat, teams) : last.sweep;
     later(() => {
       playSound('land');
       if (taker < 0) return done.current();
@@ -107,7 +107,7 @@ function Flight({ last, me, root, still, onDone }: FlightProps) {
       runs.forEach((run) => run.stop());
       if (source) source.style.visibility = '';
     };
-  }, [last, me, root, still, revealed]);
+  }, [last, me, teams, root, still, revealed]);
 
   return (
     <div className={css.flight} aria-hidden>
@@ -210,8 +210,9 @@ export default function GameTable({ view: live, talking = [], busy = false, onPl
   }, [seq, dealt]);
 
   const myTurn = !flying && !busy && !over && turn === me && ready === seq && !players[me].away;
-  const myTeam = teamOf(me);
-  const holder = (me + 1) % count; // rakip takımın topladıkları bu koltuğun önünde durur
+  const paired = isPaired(view);
+  const myTeam = teamOf(me, teams.length);
+  const holder = (me + 1) % count; // eşlide rakip takımın topladıkları bu koltuğun önünde durur
   const pile = center.length + hidden;
   const shown = center.slice(-5);
   const hint = flying ? '\u00a0' : over ? 'El bitti' : busy ? 'Kartın gidiyor…' : turn !== me ? `Sıra ${atWhom(players[turn].name)}` : 'Sıra sende, bir kart at';
@@ -219,7 +220,7 @@ export default function GameTable({ view: live, talking = [], busy = false, onPl
   const rivals = Array.from({ length: count - 1 }, (_, i) => count - 1 - i);
 
   return (
-    <div className={`${css.felt} ${own.felt}`} ref={root} data-count={count}>
+    <div className={`${css.felt} ${own.felt}`} ref={root} data-count={count} data-solo={count > 2 && !paired ? '' : undefined}>
       {rivals.map((step) => {
         const seat = (me + step) % count;
         const player = players[seat];
@@ -228,7 +229,7 @@ export default function GameTable({ view: live, talking = [], busy = false, onPl
             <div className={css.info}>
               <strong className={css.name}>{player.name}</strong>
               <div>
-                {count === 4 ? <span className={own.role}>{teamOf(seat) === myTeam ? 'ortağın' : 'rakip'}</span> : null}
+                {paired ? <span className={own.role}>{teamOf(seat, teams.length) === myTeam ? 'ortağın' : 'rakip'}</span> : null}
                 {player.away ? <span className={own.role}>yerine bot</span> : null}
               </div>
             </div>
@@ -237,7 +238,7 @@ export default function GameTable({ view: live, talking = [], busy = false, onPl
                 <CardBack key={i} className={css.mini} />
               ))}
             </span>
-            {seat === holder ? <Won team={1 - myTeam} data={teams[1 - myTeam]} label={count === 4 ? 'Rakiplerin topladıkları' : `${player.name}: topladıkları`} /> : null}
+            {!paired || seat === holder ? <Won team={teamOf(seat, teams.length)} data={teams[teamOf(seat, teams.length)]} label={paired ? 'Rakiplerin topladıkları' : `${player.name}: topladıkları`} /> : null}
           </section>
         );
       })}
@@ -275,7 +276,7 @@ export default function GameTable({ view: live, talking = [], busy = false, onPl
 
       <section className={`${css.mine} ${turn === me && !over ? css.turn : ''}`} aria-label="Sen">
         <div className={css.myPile}>
-          <Won team={myTeam} data={teams[myTeam]} label={count === 4 ? 'Sizin topladıklarınız' : 'Senin topladıkların'} />
+          <Won team={myTeam} data={teams[myTeam]} label={paired ? 'Sizin topladıklarınız' : 'Senin topladıkların'} />
         </div>
         <div className={css.handZone}>
           <p className={css.hint} role="status">
@@ -294,7 +295,7 @@ export default function GameTable({ view: live, talking = [], busy = false, onPl
       </section>
       {note ? <div className={css.note}>{note}</div> : null}
 
-      {flying ? <Flight key={live.seq} last={live.seq === landed.seq + 1 ? live.last : null} me={me} root={root} still={still} onDone={() => setLanded(live)} /> : null}
+      {flying ? <Flight key={live.seq} last={live.seq === landed.seq + 1 ? live.last : null} me={me} teams={teams.length} root={root} still={still} onDone={() => setLanded(live)} /> : null}
       {over && !flying && ready === seq ? (
         <ScoreSheet view={view} still={still}>
           {result}

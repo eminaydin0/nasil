@@ -2,9 +2,9 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { CENTER_SIZE, HAND_SIZE, TIMING, dealMs, landingMs, moveMs } from '../../lib/pisti/config';
 import { chooseCard } from '../../lib/pisti/bot';
-import { createDeck, teamOf } from '../../lib/pisti/engine';
+import { createDeck, isPaired, teamOf } from '../../lib/pisti/engine';
 import { GUIDE_PATH, PLAY_PATH } from '../../lib/pisti/guide';
-import { restoreTable, tableFor, tableReducer, viewFor, type Table } from '../../lib/pisti/table';
+import { lineup, restoreTable, tableFor, tableReducer, viewFor, type Table } from '../../lib/pisti/table';
 import { shuffle } from '../../lib/shuffle.js';
 import { trackEvent } from '../../utils/analytics.js';
 import ChatDock from '../tools/ui/ChatDock.jsx';
@@ -18,6 +18,7 @@ import { PISTI_KEY } from '../tools/ui/saved.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import { useVoice } from '../tools/ui/useVoice.js';
+import Seats from '../dost-kazigi/Seats';
 import Shell from '../dost-kazigi/Shell';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import GameTable from './Table';
@@ -69,6 +70,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
       }
       if (!known) return;
       if (msg.type === 'play') dispatch({ type: 'play', match: msg.match, seq: msg.seq, seat: seats.indexOf(msg.id), cardId: msg.cardId });
+      if (msg.type === 'sit') dispatch({ type: 'sit', id: msg.id, seat: msg.seat });
       if (msg.type === 'leave') dispatch({ type: 'leave', id: msg.id });
     },
   });
@@ -130,7 +132,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
     setSheet('friends');
   };
   const waitingRoom = status === 'open' ? `${remotes.length} kişi katıldı` : 'Bağlanıyor…';
-  const partner = view && view.players.length === 4 ? view.players.find((_, i) => i !== seat && teamOf(i) === teamOf(seat))?.name : null;
+  const partner = view && isPaired(view) ? view.players.find((_, i) => i !== seat && teamOf(i) === teamOf(seat))?.name : null;
 
   return (
     <Shell title="Pişti" guide={GUIDE_PATH} status={view ? statusText(view) : undefined} onRules={view ? () => setSheet('rules') : undefined} onQuit={view ? () => setSheet('quit') : undefined}>
@@ -169,10 +171,12 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
       ) : (
         <Menu
           size={table.size}
+          pairs={table.pairs}
           target={table.target}
           level={table.level}
           people={humans.length}
           bots={humans.length < table.size}
+          onPairs={(pairs) => dispatch({ type: 'pairs', pairs })}
           onSize={(size) => dispatch({ type: 'size', size })}
           onTarget={(target) => dispatch({ type: 'target', target })}
           onLevel={(level) => dispatch({ type: 'level', level })}
@@ -180,9 +184,11 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
           onFriends={friends}
           onRules={() => setSheet('rules')}
         >
-          {remotes.length ? (
+          {remotes.length && table.size > 2 ? (
+            <Seats sitters={lineup(table)} me={hostId} paired={table.pairs} onOrder={(order) => dispatch({ type: 'order', order })} />
+          ) : remotes.length ? (
             <p className={css.menuNote}>
-              Masada: {humans.map((h, i) => h.name || `Oyuncu ${i + 1}`).join(', ')}.{humans.length < table.size ? ' Boş yerlere bot oturur.' : ''}
+              Masada: {humans.map((h, i) => h.name || `Oyuncu ${i + 1}`).join(', ')}.
             </p>
           ) : null}
         </Menu>

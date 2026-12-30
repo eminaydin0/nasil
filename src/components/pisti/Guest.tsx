@@ -9,6 +9,7 @@ import { deviceId, useRoom } from '../tools/ui/room.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import { useVoice } from '../tools/ui/useVoice.js';
+import Seats from '../dost-kazigi/Seats';
 import Shell from '../dost-kazigi/Shell';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import GameTable from './Table';
@@ -155,7 +156,11 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
     <Shell title="Pişti" guide={GUIDE_PATH}>
       <div className={css.menu} role="status">
         <h1 className={css.wait}>{title}</h1>
-        <p className={css.menuNote}>{seated && lost ? lost : detail}</p>
+        {seated && !lost && table && !table.playing && table.sitters.length > 2 ? (
+          <Seats sitters={table.sitters} me={id} paired={table.pairs} onSit={(seat) => send({ type: 'sit', id, seat })} />
+        ) : (
+          <p className={css.menuNote}>{seated && lost ? lost : detail}</p>
+        )}
         <button type="button" className={css.secondary} onClick={() => setRules(true)}>
           Nasıl oynanır?
         </button>

@@ -9,7 +9,6 @@ import own from './Pisti.module.css';
 const deck = createDeck();
 // Giriş resmi: tek yedilinin üstüne yedili, yani pişti; yanında Vale
 const SCATTER = ['S7', 'H7', 'D11'].map((id) => deck.find((card) => card.id === id)!);
-const SIZE_LABELS: Record<number, string> = { 2: 'Tekli, 2 kişi', 4: 'Eşli, 4 kişi' };
 
 type Option<T> = { value: T; label: string };
 function Choice<T extends string | number>({ legend, name, value, options, onChange }: { legend: string; name: string; value: T; options: Option<T>[]; onChange: (value: T) => void }) {
@@ -30,10 +29,12 @@ function Choice<T extends string | number>({ legend, name, value, options, onCha
 
 type Props = {
   size: number;
+  pairs: boolean;
   target: number;
   level: Level;
-  people: number; // masadaki insan sayısı; ikiden çoksa masa eşli olur
+  people: number; // masadaki insan sayısı; masa bundan küçük olamaz
   bots: boolean; // boş koltuk var mı: yoksa rakip seviyesi sorulmaz
+  onPairs: (pairs: boolean) => void;
   onSize: (n: number) => void;
   onTarget: (n: number) => void;
   onLevel: (level: Level) => void;
@@ -43,7 +44,7 @@ type Props = {
   children?: ReactNode;
 };
 
-export default function Menu({ size, target, level, people, bots, onSize, onTarget, onLevel, onStart, onFriends, onRules, children }: Props) {
+export default function Menu({ size, pairs, target, level, people, bots, onPairs, onSize, onTarget, onLevel, onStart, onFriends, onRules, children }: Props) {
   return (
     <div className={css.menu}>
       <div className={css.hero}>
@@ -55,11 +56,15 @@ export default function Menu({ size, target, level, people, bots, onSize, onTarg
           ))}
         </div>
       </div>
-      <Choice legend="Nasıl oynayacaksın?" name="pisti-size" value={size} options={SIZES.filter((n) => n === 4 || people <= 2).map((n) => ({ value: n, label: SIZE_LABELS[n] }))} onChange={onSize} />
-      {size === 4 ? <p className={own.partner}>Karşında oturan ortağındır; topladığınız kartlar ve puanınız birdir.</p> : null}
+      <Choice legend="Nasıl oynayacaksın?" name="pisti-mode" value={pairs ? 'esli' : 'tekli'} options={[{ value: 'tekli', label: 'Tekli' }, { value: 'esli', label: 'Eşli, 4 kişi' }]} onChange={(mode) => onPairs(mode === 'esli')} />
+      {pairs ? (
+        <p className={own.partner}>Karşında oturan ortağındır; topladığınız kartlar ve puanınız birdir.</p>
+      ) : (
+        <Choice legend="Kaç kişi?" name="pisti-size" value={size} options={SIZES.filter((n) => n >= people).map((n) => ({ value: n, label: `${n} kişi` }))} onChange={onSize} />
+      )}
+      {children}
       <Choice legend="Kaç puana kadar?" name="pisti-target" value={target} options={TARGETS.map((n) => ({ value: n, label: `${n} puan` }))} onChange={onTarget} />
       {bots ? <Choice legend="Bilgisayar nasıl oynasın?" name="pisti-level" value={level} options={LEVELS.map((l) => ({ value: l.id, label: l.label }))} onChange={onLevel} /> : null}
-      {children}
       <button type="button" className={css.primary} onClick={onStart}>
         Masaya otur
       </button>

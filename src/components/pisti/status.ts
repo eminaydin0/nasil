@@ -8,6 +8,7 @@ export const talkingSeats = (voice: Voice, seats: (string | null)[] = []) => sea
 
 /** Üst şeritteki durum: kaçıncı el ve maç puanı (önce bakanın takımı). Dar ekranda iki satır olur, genişte satır sonu boşluğa döner. */
 export function statusText({ round, teams, me, target }: View) {
-  const mine = teamOf(me);
-  return `El ${round} · ${teams[mine].total}-${teams[1 - mine].total},\nhedef ${target}`;
+  const mine = teamOf(me, teams.length);
+  const score = teams.length === 2 ? `${teams[mine].total}-${teams[1 - mine].total}` : `${teams[mine].total} puan`;
+  return `El ${round} · ${score},\nhedef ${target}`;
 }

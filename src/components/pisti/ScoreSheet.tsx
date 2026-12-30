@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { leader, teamOf } from '../../lib/pisti/engine';
+import { isPaired, leader, teamOf } from '../../lib/pisti/engine';
 import { teamName, teamShort } from '../../lib/pisti/text';
 import type { RoundScore, Suit, View } from '../../lib/pisti/types';
 import { SuitMark } from '../dost-kazigi/PlayingCard';
@@ -24,8 +24,8 @@ const LINES: [string, keyof RoundScore][] = [
 /** Kâğıt adisyon: her el sonunda puan dökümü, maç sonunda kazananın sunumu. Önce bakanın takımı yazılır. */
 export default function ScoreSheet({ view, still, children }: { view: View; still: boolean; children: ReactNode }) {
   const { teams, history, me, target } = view;
-  const mine = teamOf(me);
-  const order = [mine, 1 - mine];
+  const count = teams.length;
+  const order = teams.map((_, i) => (teamOf(me, count) + i) % count);
   const over = view.phase === 'matchEnd';
   const lead = leader(teams);
   const score = history[history.length - 1];
@@ -70,12 +70,13 @@ export default function ScoreSheet({ view, still, children }: { view: View; stil
             <motion.div initial={still ? false : { y: -46, rotate: -25, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 11, delay: 0.55 }}>
               <Crown />
             </motion.div>
-            <p>{view.players.length === 4 ? 'Kazananlar' : 'Kazanan'}</p>
+            <p>{isPaired(view) ? 'Kazananlar' : 'Kazanan'}</p>
             <motion.h2 className={css.winner} initial={still ? false : { scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 13, delay: 0.25 }}>
               {teamName(view, lead)}
             </motion.h2>
             <p>
-              {history.length} elde <b>{teams[lead].total} puan</b>, {teams[1 - lead].total} puana karşı
+              {history.length} elde <b>{teams[lead].total} puan</b>
+              {count === 2 ? `, ${teams[1 - lead].total} puana karşı` : null}
             </p>
           </header>
         ) : (
@@ -90,7 +91,7 @@ export default function ScoreSheet({ view, still, children }: { view: View; stil
 
         <footer>{children}</footer>
 
-        <table className={`${css.tally} ${own.sheet}`}>
+        <table className={`${css.tally} ${own.sheet}`} data-teams={count}>
           <caption>{over ? 'El el puanlar' : 'Bu elin puanları'}</caption>
           <thead>
             <tr>
@@ -116,7 +117,7 @@ export default function ScoreSheet({ view, still, children }: { view: View; stil
           ) : (
             <tbody>
               <tr className={own.dim}>
-                <th scope="row">Toplanan kart</th>
+                <th scope="row">{count > 2 ? 'Kart sayısı' : 'Toplanan kart'}</th>
                 {order.map((team) => (
                   <td key={team}>{score[team].cards}</td>
                 ))}

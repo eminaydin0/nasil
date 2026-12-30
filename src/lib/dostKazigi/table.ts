@@ -4,14 +4,16 @@
  */
 import { BOT_NAMES, MAX_PLAYERS, MIN_PLAYERS, ROUND_OPTIONS } from './config.ts';
 import { allCards, createDeck, emptyGame, nextRound, playMove, startMatch, sumPoints } from './engine.ts';
+import { arrange, seatPeople, sitDown, type Human, type Order, type Sitter } from '../seating.ts';
 import type { Card, Game, LastMove, Move, View } from './types.ts';
 
-export type Human = { id: string; name: string; kind: 'host' | 'remote' };
+export type { Human, Sitter };
 export type Table = {
   size: number;
   rounds: number;
   room: string | null;
   humans: Human[];
+  order: Order; // lobide seçilen koltuklar
   match: number;
   seq: number; // maçtaki hamle numarası; iki kez gelen hamle bununla elenir
   game: Game;
@@ -20,7 +22,6 @@ export type Table = {
   seats: (string | null)[];
   away: string[]; // masadan kalkan: yerine bot oynar
 };
-export type Sitter = { id: string | null; name: string; isBot: boolean };
 /** Misafir telefona giden masa */
 export type GuestTable = Pick<Table, 'size' | 'rounds' | 'room' | 'humans'> & { sitters: Sitter[]; playing: boolean; view: View | null };
 
@@ -30,6 +31,8 @@ export type TableAction =
   | { type: 'room'; room: string }
   | { type: 'name'; id: string; name: string }
   | { type: 'seat'; id: string; name: unknown }
+  | { type: 'order'; order: Order }
+  | { type: 'sit'; id: string; seat: number }
   | { type: 'leave'; id: string }
   | { type: 'away'; id: string }
   | { type: 'start'; match: number; deck: Card[]; dealer: number }
@@ -40,12 +43,8 @@ export type TableAction =
 const cleanName = (name: unknown) => String(name || '').replace(/\s+/g, ' ').trim().slice(0, 20);
 const clampSize = (size: number, humans: Human[]) => Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, humans.length, size));
 
-/** Masaya oturacaklar: insanlar, sonra botlar. Tek başına oynayanın adı "Sen"dir. */
-export function lineup({ humans, size }: Pick<Table, 'humans' | 'size'>): Sitter[] {
-  const people = humans.map((h, i) => ({ id: h.id, name: h.name.trim() || (humans.length === 1 ? 'Sen' : `Oyuncu ${i + 1}`), isBot: false }));
-  const bots = BOT_NAMES.slice(0, Math.max(0, size - people.length)).map((name) => ({ id: null, name, isBot: true }));
-  return [...people, ...bots];
-}
+/** Masaya oturacaklar, koltuk sırasıyla. */
+export const lineup = ({ humans, size, order }: Pick<Table, 'humans' | 'size' | 'order'>): Sitter[] => seatPeople(order, humans, size, BOT_NAMES);
 
 /** Kayıttan gelen oyun: 52 kartın hepsi tam ve tek değilse atılır. */
 export function validGame(game: Game | undefined): boolean {
@@ -76,6 +75,7 @@ export function restoreTable(raw: Partial<Table> | null, hostId: string): Table 
     rounds: ROUND_OPTIONS.includes(Number(value.rounds)) ? Number(value.rounds) : 3,
     room: typeof value.room === 'string' ? value.room : null,
     humans,
+    order: Array.isArray(value.order) ? value.order : [],
     match: alive ? Number(value.match) || 1 : 0,
     seq: alive ? Number(value.seq) || 0 : 0,
     game: alive ? value.game! : emptyGame(),
@@ -109,6 +109,11 @@ export function tableReducer(table: Table, action: TableAction): Table {
       const humans: Human[] = [...table.humans, { id: action.id, name, kind: 'remote' }];
       return { ...table, away, humans, size: clampSize(table.size, humans) };
     }
+    case 'order':
+      return { ...table, order: arrange(action.order, table.humans, table.size) };
+    case 'sit':
+      if (table.game.phase !== 'menu') return table;
+      return { ...table, order: sitDown(arrange(table.order, table.humans, table.size), action.id, action.seat) };
     case 'leave':
       if (!table.humans.some((h) => h.id === action.id && h.kind === 'remote')) return table;
       return { ...table, humans: table.humans.filter((h) => h.id !== action.id), away: [...table.away, action.id] };

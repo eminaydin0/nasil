@@ -1,6 +1,6 @@
 import type { LastMove, Level } from './types.ts';
 
-export const SIZES = [2, 4];
+export const SIZES = [2, 3, 4];
 export const TARGETS = [51, 101, 151];
 export const LEVELS: { id: Level; label: string }[] = [
   { id: 'acemi', label: 'Acemi' },
@@ -8,7 +8,7 @@ export const LEVELS: { id: Level; label: string }[] = [
 ];
 export const HAND_SIZE = 4;
 export const CENTER_SIZE = 4;
-export const BOT_NAMES = ['Ayşe', 'Hüseyin', 'Mehmet'];
+export const BOT_NAMES = ['Ayşe', 'Hüseyin', 'Mehmet', 'Fatma', 'Kemal', 'Nermin']; // fazlası, masada adaşı olan botun yerine
 export const PISTI_POINTS = 10;
 export const JACK_PISTI_POINTS = 20;
 

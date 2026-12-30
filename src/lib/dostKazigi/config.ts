@@ -5,7 +5,7 @@ export const MAX_PLAYERS = 4;
 export const ROUND_OPTIONS = [1, 3, 5, 7, 10];
 export const CENTER_SIZE = 4;
 export const HAND_SIZE = 4;
-export const BOT_NAMES = ['Ayşe', 'Mehmet', 'Hüseyin'];
+export const BOT_NAMES = ['Ayşe', 'Mehmet', 'Hüseyin', 'Fatma', 'Kemal', 'Nermin']; // fazlası, masada adaşı olan botun yerine
 
 /** Bu puandan düşük kazıkta masa sarsılmaz, yalnız puan yükselir. */
 export const BIG_KAZIK = 30;
