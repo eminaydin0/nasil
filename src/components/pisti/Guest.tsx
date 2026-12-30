@@ -8,11 +8,12 @@ import { useWakeLock } from '../tools/ui/hooks.js';
 import { deviceId, useRoom } from '../tools/ui/room.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
+import { useVoice } from '../tools/ui/useVoice.js';
 import Shell from '../dost-kazigi/Shell';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import GameTable from './Table';
 import Rules from './Rules';
-import { statusText } from './status';
+import { statusText, talkingSeats } from './status';
 
 const SEAT_KEY = 'kuraline_pisti_koltuk_v1';
 
@@ -33,13 +34,14 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
   const people = Object.fromEntries((table?.humans ?? []).map((h, i) => [h.id, { name: h.name || `Oyuncu ${i + 1}`, color: i }]));
   const sendRef = useRef<((message: unknown) => void) | null>(null);
   const chat = useChat({ me: id, people, enabled: seated, locked: false, send: (message: unknown) => sendRef.current?.(message) });
+  const voice = useVoice({ game: 'pisti', me: id, people, enabled: seated, send: (message: unknown) => sendRef.current?.(message) });
   const { status, online, send } = useRoom({
     kind: 'pisti',
     code: name ? code : null,
     id,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- odadan gelen veri
     onMessage: (msg: any) => {
-      if (chat.handle(msg) || msg.to !== id) return;
+      if (chat.handle(msg) || voice.handle(msg) || msg.to !== id) return;
       if (msg.type === 'full') setFull(true);
       if (msg.type === 'state' && Array.isArray(msg.table?.humans)) {
         setFull(false);
@@ -82,7 +84,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
   };
   const extras = (
     <>
-      <ChatDock chat={chat} plain />
+      <ChatDock chat={chat} voice={voice} plain />
       {rules ? <Rules onClose={() => setRules(false)} /> : null}
     </>
   );
@@ -116,6 +118,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
         <GameTable
           key={`${view.match}-${view.round}`}
           view={view}
+          talking={talkingSeats(voice, table?.seats)}
           busy={Boolean(pending)}
           onPlay={(cardId) => setSent({ match: view.match, seq: view.seq, cardId })}
           note={

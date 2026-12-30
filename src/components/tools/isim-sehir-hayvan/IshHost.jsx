@@ -12,6 +12,7 @@ import RoomInvite from '../ui/RoomInvite';
 import JoinByCode from '../ui/JoinByCode';
 import ChatDock from '../ui/ChatDock';
 import { useChat } from '../ui/useChat';
+import { useVoice } from '../ui/useVoice';
 import ShareSheet from '../ui/ShareSheet';
 import ScoreSheet from '../scorepad/ScoreSheet';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
@@ -59,6 +60,7 @@ export default function IshHost({ onPrint, onJoin }) {
     locked: phase === 'write',
     send: (message) => sendRef.current?.(message),
   });
+  const voice = useVoice({ game: 'isim-sehir-hayvan', me: hostId, people, enabled: !paper && Boolean(table.room) && remotes, send: (message) => sendRef.current?.(message) });
 
   const publish = (t) => ({
     type: 'state',
@@ -73,7 +75,7 @@ export default function IshHost({ onPrint, onJoin }) {
     code: paper ? null : table.room,
     id: hostId,
     onMessage: (msg) => {
-      if (typeof msg.id !== 'string' || chat.handle(msg)) return;
+      if (typeof msg.id !== 'string' || chat.handle(msg) || voice.handle(msg)) return;
       if (msg.type === 'hello') {
         setTable((t) => seat(t, { id: msg.id, name: msg.name, kind: 'remote' }));
         send(publish(table));
@@ -192,7 +194,7 @@ export default function IshHost({ onPrint, onJoin }) {
     lastPhase.current = phase;
   }, [phase, paper, table.rounds.length]);
 
-  const dock = <ChatDock chat={chat} />;
+  const dock = <ChatDock chat={chat} voice={voice} />;
   const sheets = (
     <>
       {dock}
@@ -373,6 +375,7 @@ export default function IshHost({ onPrint, onJoin }) {
           note={paper ? 'Herkes kâğıdına yazsın' : `${round}. harf`}
           count={paper ? 0 : table.categories.length}
           filled={table.categories.filter((_, i) => values[i]?.trim()).length}
+          voice={voice}
         />
         <StopNews table={table} me={me?.id} />
         {paper ? (

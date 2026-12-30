@@ -151,13 +151,13 @@ function Won({ team, data, label }: { team: number; data: ViewTeam; label: strin
   );
 }
 
-type Props = { view: View; busy?: boolean; onPlay: (cardId: string) => void; note?: ReactNode; result: ReactNode };
+type Props = { view: View; talking?: boolean[]; busy?: boolean; onPlay: (cardId: string) => void; note?: ReactNode; result: ReactNode };
 
 /**
  * Oyun masası; masayı kuran da misafir de bunu kullanır. Her el için yeniden kurulur (key).
  * busy: hamle yolda, tıklama kapalı. note: bağlantı uyarısı. result: adisyonun altındaki düğmeler.
  */
-export default function GameTable({ view: live, busy = false, onPlay, note, result }: Props) {
+export default function GameTable({ view: live, talking = [], busy = false, onPlay, note, result }: Props) {
   const still = Boolean(useReducedMotion());
   const root = useRef<HTMLDivElement>(null);
   const [first] = useState(live.seq); // açılıştaki hamle yeniden oynatılmaz
@@ -224,7 +224,7 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
         const seat = (me + step) % count;
         const player = players[seat];
         return (
-          <section key={seat} className={`${css.seat} ${own.rival} ${turn === seat && !over ? css.turn : ''}`} data-side={SIDES[count][step]} aria-label={player.name}>
+          <section key={seat} className={`${css.seat} ${own.rival} ${turn === seat && !over ? css.turn : ''} ${talking[seat] ? own.talking : ''}`} data-side={SIDES[count][step]} aria-label={player.name}>
             <div className={css.info}>
               <strong className={css.name}>{player.name}</strong>
               <div>

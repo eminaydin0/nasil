@@ -1,3 +1,4 @@
+import { VoiceButton } from '../ui/VoiceDock';
 import { useEffect } from 'react';
 import { Check, Crown, Hand, HelpCircle, LoaderCircle, X } from 'lucide-react';
 import { leaders, playerTotal } from '../../../lib/isimSehirHayvan';
@@ -8,7 +9,7 @@ import { formatClock, playBeeps, vibrate } from '../party/useCountdown';
 import { JudgeButton } from './IshJudge';
 
 /** Harf + süre. total verilirse altta süre çubuğu, count verilirse "4/6" doluluk sayacı. */
-export function LetterBar({ letter, left, note, total, filled = 0, count = 0 }) {
+export function LetterBar({ letter, left, note, total, filled = 0, count = 0, voice = null }) {
   return (
     <div className={`tk-letterbar${left > 0 && left <= 10 ? ' is-urgent' : ''}`}>
       <span className="tk-tile">{letter}</span>
@@ -21,6 +22,7 @@ export function LetterBar({ letter, left, note, total, filled = 0, count = 0 }) 
           <b>{filled}</b>/{count}
         </span>
       ) : null}
+      {voice?.joined ? <VoiceButton voice={voice} className="tk-voice-inline" /> : null}
       {total ? <span className="ish-lb-time" style={{ '--p': Math.max(0, Math.min(1, left / total)) }} aria-hidden /> : null}
     </div>
   );

@@ -30,6 +30,8 @@
     var(--masa);
   color: var(--yazi); font-family: 'Figtree', system-ui, sans-serif; font-size: 15px; line-height: 1.35;
 }
+/* Açık pencerenin düğmeleri çerez bildiriminin (z-50) altında kalmasın */
+.room:has(:global(.tk-scrim)) { z-index: 60; }
 .room :is(button, input, h1, h2, h3, a, table) { font-family: inherit; letter-spacing: normal; }
 .room :is(button, a, input):focus-visible { outline: 3px solid var(--yazi); outline-offset: 3px; }
 .room button { cursor: pointer; touch-action: manipulation; }
@@ -40,7 +42,7 @@
 .bar h1 { margin: 0; color: var(--yazi); font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; font-size: 18px; font-weight: 800; white-space: nowrap; }
 .bar > span { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar > i { flex: 1; }
-@media (max-width: 430px) { .bar { gap: 4px; } .bar h1 { display: none; } }
+@media (max-width: 430px) { .bar { gap: 4px; } .bar h1 { display: none; } .bar > span { margin-left: -6px; font-size: 13px; line-height: 1.2; white-space: pre-line; } .room :global(.tk-dock-btns) { gap: 2px; } .room.room :global(.tk-dock-btn) { width: 40px; height: 40px; } }
 .icon { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--yazi); }
 .icon:hover { background: rgba(243, 233, 214, 0.1); }
 /* Sohbet düğmesi eli kapatmasın diye üst şeritte durur */

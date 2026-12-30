@@ -17,12 +17,13 @@ import { loadRoster, rememberNames } from '../tools/ui/roster.js';
 import { PISTI_KEY } from '../tools/ui/saved.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
+import { useVoice } from '../tools/ui/useVoice.js';
 import Shell from '../dost-kazigi/Shell';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import GameTable from './Table';
 import Menu from './Menu';
 import Rules from './Rules';
-import { statusText } from './status';
+import { statusText, talkingSeats } from './status';
 
 const MAX_PEOPLE = 4;
 const initTable = (hostId: string): Table => restoreTable(readStored(PISTI_KEY, null), hostId);
@@ -51,6 +52,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   const people = Object.fromEntries(humans.map((h, i) => [h.id, { name: h.name || `Oyuncu ${i + 1}`, color: i }]));
   const sendRef = useRef<((message: unknown) => void) | null>(null);
   const chat = useChat({ me: hostId, people, enabled: Boolean(room) && remotes.length > 0, locked: false, send: (message: unknown) => sendRef.current?.(message) });
+  const voice = useVoice({ game: 'pisti', me: hostId, people, enabled: Boolean(room) && remotes.length > 0, send: (message: unknown) => sendRef.current?.(message) });
 
   const { status, online, send } = useRoom({
     kind: 'pisti',
@@ -58,7 +60,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
     id: hostId,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- odadan gelen veri; reducer doğrular
     onMessage: (msg: any) => {
-      if (typeof msg.id !== 'string' || msg.id === hostId || chat.handle(msg)) return;
+      if (typeof msg.id !== 'string' || msg.id === hostId || chat.handle(msg) || voice.handle(msg)) return;
       const known = remotes.some((h) => h.id === msg.id);
       if (msg.type === 'hello') {
         if (!known && humans.length >= MAX_PEOPLE) send({ type: 'full', to: msg.id });
@@ -136,6 +138,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
         <GameTable
           key={`${match}-${game.round}`}
           view={view}
+          talking={talkingSeats(voice, seats)}
           onPlay={(cardId) => dispatch({ type: 'play', match, seq, seat, cardId })}
           note={
             offline ? (
@@ -184,7 +187,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
           ) : null}
         </Menu>
       )}
-      <ChatDock chat={chat} plain />
+      <ChatDock chat={chat} voice={voice} plain />
       {sheet === 'rules' ? <Rules onClose={close} /> : null}
       {sheet === 'friends' && room ? (
         <Sheet title="Arkadaşınla oyna" onClose={close}>

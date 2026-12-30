@@ -481,6 +481,8 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 
 /* — Oda sohbeti ve tepkiler — */
 .tk-dock { position: fixed; right: max(0.85rem, env(safe-area-inset-right)); bottom: calc(0.9rem + env(safe-area-inset-bottom)); z-index: 115; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; pointer-events: none; }
+/* Çerez bildirimi açıkken onun düğmelerini kapatmaz (:where: aşağıdaki özel yerleşimler geçerli kalır) */
+:where(body:has(.cookie-consent-bar)) .tk-dock { bottom: calc(8.6rem + env(safe-area-inset-bottom)); }
 .tk-dock > * { pointer-events: auto; }
 .tk-dock-btns { display: flex; gap: 0.5rem; }
 .tk-dock-btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--tk-line-strong); background: rgba(30, 26, 22, 0.92); color: var(--tk-text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); cursor: pointer; transition: transform 0.15s, background 0.15s; }
@@ -527,6 +529,21 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 .tk-chat-locked { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0; padding: 0.6rem; border-radius: 12px; background: rgba(0, 0, 0, 0.3); color: var(--tk-dim); font-size: 0.85rem; font-weight: 600; text-align: center; }
 .tk-iconbtn--main { background: var(--tk-accent); border-color: var(--tk-accent); color: var(--tk-accent-ink); }
 .tk-iconbtn--main:hover { background: #ff8a47; border-color: #ff8a47; }
+/* — Sesli konuşma — */
+.tk-voice-btn.is-live { border-color: #22c35e; color: #6fe59a; }
+.tk-voice-btn.is-speaking { box-shadow: 0 0 0 3px #22c35e !important; }
+.tk-voice-btn.is-muted { border-color: var(--tk-bad); color: var(--tk-bad); }
+.tk-voice-inline { display: none; }
+.tk-voice-talk { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; pointer-events: none !important; }
+.tk-voice-talk span { display: inline-flex; align-items: center; gap: 0.35rem; max-width: 11rem; padding: 0.25rem 0.7rem; overflow: hidden; border-radius: 99px; border: 1px solid #22c35e; background: rgba(30, 26, 22, 0.95); color: var(--tk-text); font-size: 0.82rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.tk-voice-talk svg { flex: none; color: #6fe59a; }
+.tk-voice-list { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.tk-voice-list li { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; padding: 0.35rem 0.7rem; border: 1px solid var(--tk-line); border-radius: 12px; }
+.tk-voice-list i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; font-style: normal; font-weight: 800; }
+.tk-voice-list strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-voice-list small { flex: none; color: var(--tk-dim); font-size: 0.82rem; }
+.tk-voice-list .is-speaking { border-color: #22c35e; }
+.tk-voice-list .is-speaking i { box-shadow: 0 0 0 3px #22c35e; }
 .tk-dock-space { height: 3rem; flex: none; }
 @media (prefers-reduced-motion: reduce) {
   .tk-dock-tray, .tk-dock-toast, .tk-msg { animation-duration: 0.01ms !important; }
@@ -732,6 +749,8 @@ textarea.tk-input { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
 
   /* Yazarken yüzen düğmeler gizli: Stop'un ve boşlukların üstüne binmesin */
   .ish-write:has(.ish-paper:not(.is-done)) :is(.tk-dock-btns, .tk-dock-tray) { display: none; }
+  /* Yazarken alttaki düğmeler gizli: açık mikrofonun düğmesi harfin yanına geçer */
+  .ish-write:has(.ish-paper:not(.is-done)) .tk-voice-inline { display: grid; flex: none; box-shadow: none; }
   .tk-stage:has(.ish-write, .ish-wide) .tk-dock-btn { width: 44px; height: 44px; }
 
   /* Cevaplar toplanıyor */

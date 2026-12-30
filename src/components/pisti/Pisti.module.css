@@ -23,6 +23,9 @@
 .felt[data-count='2'] .rival > :first-child { align-items: flex-start; }
 .tap:not(:disabled):active { transform: translateY(-10px); }
 
+/* Sesli konuşan: adı krem rengine döner, sıra işaretiyle (sarı çizgi) karışmaz */
+.talking strong { border-radius: 2px; background: var(--kart); box-shadow: 4px 0 0 var(--kart), -4px 0 0 var(--kart); color: var(--murekkep); }
+
 /* — Pişti anı — */
 .shout { top: 30%; display: grid; gap: 2px; padding: 14px 30px; font-size: clamp(40px, 12vw, 76px); line-height: 1; letter-spacing: -0.02em; }
 .shout small { font-family: 'Figtree', system-ui, sans-serif; font-size: clamp(15px, 3.6vw, 20px); font-weight: 600; letter-spacing: 0; }

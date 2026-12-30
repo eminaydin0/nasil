@@ -23,7 +23,7 @@ export type Table = {
 };
 export type Sitter = { id: string | null; name: string; isBot: boolean };
 /** Misafir telefona giden masa */
-export type GuestTable = Pick<Table, 'size' | 'target' | 'room' | 'humans'> & { sitters: Sitter[]; playing: boolean; view: View | null };
+export type GuestTable = Pick<Table, 'size' | 'target' | 'room' | 'humans' | 'seats'> & { sitters: Sitter[]; playing: boolean; view: View | null };
 
 export type TableAction =
   | { type: 'size'; size: number }
@@ -170,5 +170,5 @@ export function viewFor({ game, seats, away, match, seq, last, history }: Table,
 export function tableFor(table: Table, id: string): GuestTable {
   const { size, target, room, humans, game, seats } = table;
   const seat = seats.indexOf(id);
-  return { size, target, room, humans, sitters: lineup(table), playing: game.phase !== 'menu', view: seat >= 0 ? viewFor(table, seat) : null };
+  return { size, target, room, humans, seats, sitters: lineup(table), playing: game.phase !== 'menu', view: seat >= 0 ? viewFor(table, seat) : null };
 }

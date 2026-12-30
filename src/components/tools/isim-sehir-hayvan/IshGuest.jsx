@@ -7,6 +7,7 @@ import { readStored, writeStored } from '../ui/storage';
 import JoinRoom from '../ui/JoinRoom';
 import ChatDock from '../ui/ChatDock';
 import { useChat } from '../ui/useChat';
+import { useVoice } from '../ui/useVoice';
 import { unlockAudio, useCountdown } from '../party/useCountdown';
 import { AnswerSheet, CheckTable, Leaderboard, LetterBar, RoundTable, StopNews, WinnerHero } from './IshViews';
 import { AnswersIn, CategoryReveal, RevealNav, RoundSummary } from './IshReveal';
@@ -32,19 +33,21 @@ export default function IshGuest({ code, onLeave }) {
   const timer = useCountdown();
   const seated = table?.players.filter((p) => p.kind !== 'local') || [];
   const sendRef = useRef(null);
+  const people = Object.fromEntries(seated.map((p) => [p.id, { name: seatName(p, table.players.indexOf(p)), color: table.players.indexOf(p) }]));
   const chat = useChat({
     me: id,
-    people: Object.fromEntries(seated.map((p) => [p.id, { name: seatName(p, table.players.indexOf(p)), color: table.players.indexOf(p) }])),
+    people,
     enabled: Boolean(table?.chat) && seated.some((p) => p.id === id),
     locked: table?.phase === 'write',
     send: (message) => sendRef.current?.(message),
   });
+  const voice = useVoice({ game: 'isim-sehir-hayvan', me: id, people, enabled: seated.some((p) => p.id === id), send: (message) => sendRef.current?.(message) });
   const { status, online, send } = useRoom({
     kind: 'ish',
     code: name ? code : null,
     id,
     onMessage: (msg) => {
-      if (chat.handle(msg) || msg.type !== 'state') return;
+      if (chat.handle(msg) || voice.handle(msg) || msg.type !== 'state') return;
       const next = sanitizeTable(msg.table, '');
       if (next.phase !== 'write') timer.stop();
       else if (next.round !== table?.round || table.phase !== 'write' || next.endsAt !== table.endsAt) timer.start(Math.max(1, Number(msg.left) || 1));
@@ -157,6 +160,7 @@ export default function IshGuest({ code, onLeave }) {
             note={`${table.round}. harf`}
             count={table.categories.length}
             filled={table.categories.filter((_, i) => values[i]?.trim()).length}
+            voice={voice}
           />
           <StopNews table={table} me={id} />
           <AnswerSheet
@@ -221,7 +225,7 @@ export default function IshGuest({ code, onLeave }) {
           Masadan kalk
         </button>
       ) : null}
-      <ChatDock chat={chat} />
+      <ChatDock chat={chat} voice={voice} />
     </div>
   );
 }

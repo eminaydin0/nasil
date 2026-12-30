@@ -2,6 +2,7 @@
 declare module '*.jsx';
 declare module '*/room.js';
 declare module '*/useChat.js';
+declare module '*/useVoice.js';
 declare module '*/hooks.js';
 declare module '*/roster.js';
 declare module '*/saved.js';

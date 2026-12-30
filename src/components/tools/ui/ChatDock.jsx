@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Lock, MessageCircle, SendHorizontal, SmilePlus } from 'lucide-react';
 import { Sheet } from './kit';
+import { VoiceButton, VoiceSheet, VoiceTalkers } from './VoiceDock';
 import { MAX_TEXT, QUICK_LINES, REACTIONS } from './useChat';
 
 /**
  * Oda sohbeti: sağ altta tepki ve sohbet düğmeleri, gelen mesaj için kısa balon,
  * ekranda yükselen emojiler. `chat` useChat'in döndürdüğü nesnedir.
  * plain: emoji tepkileri olmadan, yalnız yazılı sohbet.
+ * voice: useVoice'un döndürdüğü nesne; verilirse mikrofon düğmesi de çıkar.
  */
-export default function ChatDock({ chat, plain = false, lockedNote = 'Cevaplar yazılırken sohbet kapalı. Tepki atabilirsin.' }) {
+export default function ChatDock({ chat, voice = null, plain = false, lockedNote = 'Cevaplar yazılırken sohbet kapalı. Tepki atabilirsin.' }) {
   const [tray, setTray] = useState(false);
   const { open, setOpen, unread, toast, floaters, enabled } = chat;
 
@@ -20,7 +22,8 @@ export default function ChatDock({ chat, plain = false, lockedNote = 'Cevaplar y
     return () => window.clearTimeout(timer);
   }, [tray, touched]);
 
-  if (!enabled) return null;
+  const talk = voice?.enabled ? voice : null;
+  if (!enabled && !talk) return null;
 
   const react = (emoji) => {
     chat.sendReaction(emoji);
@@ -40,6 +43,7 @@ export default function ChatDock({ chat, plain = false, lockedNote = 'Cevaplar y
       </div>
 
       <div className="tk-dock">
+        {talk && !plain ? <VoiceTalkers voice={talk} /> : null}
         {toast && !open ? (
           <button type="button" className="tk-dock-toast" style={{ '--c': `var(--tk-c${toast.color % 6})` }} onClick={() => setOpen(true)}>
             <strong>{toast.name}</strong>
@@ -56,19 +60,23 @@ export default function ChatDock({ chat, plain = false, lockedNote = 'Cevaplar y
           </div>
         ) : null}
         <div className="tk-dock-btns">
-          {plain ? null : (
+          {talk ? <VoiceButton voice={talk} /> : null}
+          {plain || !enabled ? null : (
             <button type="button" className={`tk-dock-btn${tray ? ' is-on' : ''}`} aria-expanded={tray} aria-label="Tepki at" onClick={() => setTray((v) => !v)}>
               <SmilePlus size={22} aria-hidden />
             </button>
           )}
-          <button type="button" className="tk-dock-btn" aria-label={unread ? `Sohbet, ${unread} yeni mesaj` : 'Sohbet'} onClick={() => setOpen(true)}>
-            <MessageCircle size={22} aria-hidden />
-            {unread ? <i className="tk-dock-badge">{unread > 9 ? '9+' : unread}</i> : null}
-          </button>
+          {enabled ? (
+            <button type="button" className="tk-dock-btn" aria-label={unread ? `Sohbet, ${unread} yeni mesaj` : 'Sohbet'} onClick={() => setOpen(true)}>
+              <MessageCircle size={22} aria-hidden />
+              {unread ? <i className="tk-dock-badge">{unread > 9 ? '9+' : unread}</i> : null}
+            </button>
+          ) : null}
         </div>
       </div>
 
-      {open ? <ChatSheet chat={chat} plain={plain} lockedNote={lockedNote} onClose={() => setOpen(false)} /> : null}
+      {talk?.open ? <VoiceSheet voice={talk} /> : null}
+      {open && enabled ? <ChatSheet chat={chat} plain={plain} lockedNote={lockedNote} onClose={() => setOpen(false)} /> : null}
     </>
   );
 }

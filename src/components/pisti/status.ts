@@ -1,8 +1,13 @@
 import { teamOf } from '../../lib/pisti/engine';
 import type { View } from '../../lib/pisti/types';
 
-/** Üst şeritteki durum: kaçıncı el ve maç puanı (önce bakanın takımı). */
+type Voice = { joined: boolean; members: { id: string; speaking: boolean }[] };
+
+/** Koltuk sırasıyla: orada oturan şu an konuşuyor mu? */
+export const talkingSeats = (voice: Voice, seats: (string | null)[] = []) => seats.map((id) => voice.joined && voice.members.some((m) => m.id === id && m.speaking));
+
+/** Üst şeritteki durum: kaçıncı el ve maç puanı (önce bakanın takımı). Dar ekranda iki satır olur, genişte satır sonu boşluğa döner. */
 export function statusText({ round, teams, me, target }: View) {
   const mine = teamOf(me);
-  return `El ${round} · ${teams[mine].total}-${teams[1 - mine].total} · hedef ${target}`;
+  return `El ${round} · ${teams[mine].total}-${teams[1 - mine].total},\nhedef ${target}`;
 }
