@@ -187,7 +187,7 @@ export const GAME_GUIDES = {
     variants: [],
     updated: '2026-12-31',
     links: [
-      { to: '/oyun/okey', label: 'Okey temel kuralları' },
+      { to: '/oyun/okey', label: 'Okey' },
       { to: '/oyun/51-okey', label: '51 Okey' },
       { to: '/oyun/duz-okey', label: 'Düz Okey' },
     ],
@@ -817,13 +817,14 @@ export function guideNav(slug, current = '') {
   return {
     name: guide.name,
     items: [
-      { to: hub, label: `${guide.name} kuralları`, current: Boolean(own) && !current },
+      { to: hub, label: 'Kurallar', current: Boolean(own) && !current },
       ...guide.pages.map((page) => ({
         to: guidePath(hubSlug, page.slug),
         label: page.label,
         current: Boolean(own) && page.slug === current,
       })),
     ],
+    relatedLabel: guide.variants.length ? 'Türler' : 'Benzer oyunlar',
     related: guide.links.map((link) => ({ ...link, current: link.to === `/oyun/${slug}` })),
   };
 }

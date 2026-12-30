@@ -1,10 +1,10 @@
-function SkeletonLoader({ type = 'game-detail' }) {
+function SkeletonLoader({ type = 'game-detail', top = null }) {
   if (type === 'game-detail') {
     const bar = 'rounded-lg bg-warm-200';
     return (
-      <div className="gd-page animate-pulse" aria-busy="true" aria-label="Oyun yükleniyor">
+      <div className={`gd-page${top ? ' gd-page--guide' : ' animate-pulse'}`} aria-busy="true" aria-label="Oyun yükleniyor">
         <div className="gd-shell">
-          <div className={`h-4 w-56 mb-5 ${bar}`} />
+          {top || <div className={`h-4 w-56 mb-5 ${bar}`} />}
 
           <div className="gd-hero">
             <div className="gd-hero-head">

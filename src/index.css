@@ -9370,52 +9370,153 @@ body.home-night-body .comment-rule-select option {
   border-color: var(--gd-accent-line);
 }
 
-/* ---------- Rehber: mini menü, bölümler, tablolar ---------- */
-.gd-guide-nav {
-  margin-bottom: var(--gd-gap);
+/* ---------- Rehber: oyun menüsü, bölümler, tablolar ---------- */
+.gd-page--guide .gd-crumb {
+  margin-bottom: 0.875rem;
 }
 
-.gd-guide-nav ul {
+/* Tek satır: içerik haritası uzayınca menü aşağı kaymasın */
+.gd-page--guide .gd-crumb ol {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.gd-page--guide .gd-crumb ol::-webkit-scrollbar,
+.gd-bar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.gd-bar {
+  position: sticky;
+  top: calc(var(--app-header-offset) + 0.5rem);
+  z-index: 30;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gd-line);
+  border-radius: 0.875rem;
+  background: var(--gd-surface);
+  overflow: hidden;
+}
+
+.gd-bar-scroll {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  height: 3.25rem;
+  padding: 0 0.5rem 0 1.125rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gd-bar ul {
+  display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.gd-guide-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: 0 0.875rem;
-  border-radius: 0.625rem;
-  border: 1px solid var(--gd-line);
-  background: var(--gd-surface);
-  color: var(--gd-ink-2);
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.gd-guide-chip:is(a):hover {
+.gd-bar-name {
+  line-height: 1;
+  margin-right: 0.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   color: var(--gd-ink);
-  border-color: var(--gd-accent-line);
 }
 
-.gd-guide-chip.is-active {
-  color: var(--gd-accent-text);
-  background: var(--gd-accent-tint);
-  border-color: var(--gd-accent-line);
+.gd-bar-tab {
+  position: relative;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--gd-ink-2);
+  transition: color 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.gd-guide-shell {
-  max-width: 52rem;
-  margin-inline: auto;
+.gd-bar-tab:hover,
+.gd-bar-tab.is-active {
+  color: var(--gd-ink);
+}
+
+.gd-bar-tab:focus-visible {
+  outline: 2px solid var(--gd-accent);
+  outline-offset: -4px;
+  border-radius: 0.625rem;
+}
+
+.gd-bar-line {
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--gd-accent);
+}
+
+.gd-bar-related {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 1rem;
+}
+
+.gd-bar-related > span {
+  line-height: 1;
+  padding: 0 0.375rem 0 1rem;
+  border-left: 1px solid var(--gd-line-strong);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: var(--gd-ink-3);
+}
+
+.gd-bar-related .gd-bar-tab {
+  padding: 0 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.gd-bar-related .gd-bar-line {
+  left: 0.625rem;
+  right: 0.625rem;
+}
+
+/* Yapışık menünün altında kalmasın */
+.gd-page--guide .gd-section,
+.gd-page--guide .gd-step {
+  scroll-margin-top: calc(var(--app-header-offset) + 5rem);
+}
+
+@media (min-width: 1024px) {
+  .gd-page--guide .gd-aside:not(.gd-aside--bottom) {
+    top: calc(var(--app-header-offset) + 4.75rem);
+  }
+}
+
+/* Sekme değişirken menü sabit kalır, çizgi kayar, içerik kısa bir solmayla değişir */
+.guide-swap .gd-bar { view-transition-name: guide-bar; }
+.guide-swap .gd-bar-line { view-transition-name: guide-line; }
+.guide-swap::view-transition-old(root) { animation-duration: 0.12s; }
+.guide-swap::view-transition-new(root) { animation-duration: 0.22s; }
+.guide-swap::view-transition-group(guide-bar) { animation-duration: 0.01s; }
+.guide-swap::view-transition-old(guide-bar) { display: none; }
+.guide-swap::view-transition-new(guide-bar) { animation: none; }
+.guide-swap::view-transition-group(guide-line) {
+  animation-duration: 0.28s;
+  animation-timing-function: var(--ease-spring);
 }
 
 .gd-guide-head {
-  margin: 1rem 0 1.25rem;
+  max-width: 48rem;
+  margin: 0 0 1.75rem;
 }
 
 .gd-guide-head h1 {
@@ -9527,6 +9628,7 @@ body.home-night-body .comment-rule-select option {
 
 .gd-guide-next {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0.75rem;
   margin: 0;
   padding: 0;

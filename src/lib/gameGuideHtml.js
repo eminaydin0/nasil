@@ -36,7 +36,9 @@ export function buildGuideNavHtml(slug, current = '') {
   const nav = guideNav(slug, current);
   if (!nav) return '';
   const item = (x) => `<li>${x.current ? e(x.label) : `<a href="${e(x.to)}">${e(x.label)}</a>`}</li>`;
-  return `<nav aria-label="${e(nav.name)} sayfaları"><ul>${[...nav.items, ...nav.related].map(item).join('')}</ul></nav>`;
+  return `<nav aria-label="${e(nav.name)} sayfaları"><strong>${e(nav.name)}</strong><ul>${nav.items.map(item).join('')}</ul>${
+    nav.related.length ? `<span>${e(nav.relatedLabel)}</span><ul>${nav.related.map(item).join('')}</ul>` : ''
+  }</nav>`;
 }
 
 /** Alt sayfanın içerik haritası; son öğenin adresi yok. */
@@ -107,8 +109,8 @@ export function getGuideRoutes() {
     structuredData: guideStructuredData(gameSlug, page),
     bodyHtml: [
       buildBreadcrumbHtml(guideBreadcrumbs(gameSlug, page)),
-      `<h1>${e(page.heading)}</h1><p>${e(page.intro)}</p>`,
       buildGuideNavHtml(gameSlug, page.slug),
+      `<h1>${e(page.heading)}</h1><p>${e(page.intro)}</p>`,
       buildGuideSectionsHtml(page.sections),
       `<h2>Sık sorulan sorular</h2>${page.faqs.map((f) => `<h3>${e(f.question)}</h3><p>${e(f.answer)}</p>`).join('')}`,
       `<ul>${guideNextLinks(gameSlug).map((l) => `<li><a href="${e(l.to)}">${e(l.label)}</a> ${e(l.note)}</li>`).join('')}</ul>`,

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../lib/supabase';
 import { findSlugAlias } from '../utils/gameSlugAlias';
 import { GAME_PAGE_SELECT, readPageData } from '../lib/pageData';
@@ -50,6 +50,7 @@ export function useGame(slug) {
     setError(null);
     setNotFound(false);
     setAliasSlug(null);
+    setViewCount(0);
     
     try {
       const fetchGame = () =>
@@ -132,5 +133,17 @@ export function useGame(slug) {
     loadGame();
   }, [slug]);
 
-  return { game, loading, error, notFound, aliasSlug, viewCount, refetch: loadGame };
+  // Adres değişti ama durum daha eski oyunda: hazır kayıt varsa hemen onu göster, yoksa yükleniyor say.
+  const stale = Boolean(game && game.slug !== slug);
+  const shown = useMemo(() => (stale ? formatGame(readyRow(slug)) : game), [stale, game, slug]);
+
+  return {
+    game: shown,
+    loading: stale ? !shown : loading && !shown,
+    error,
+    notFound: stale ? false : notFound,
+    aliasSlug,
+    viewCount: stale ? 0 : viewCount,
+    refetch: loadGame,
+  };
 }

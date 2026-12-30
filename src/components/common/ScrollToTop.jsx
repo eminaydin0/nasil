@@ -5,12 +5,14 @@ import { ChevronUp } from 'lucide-react';
 const SHOW_AFTER = 320;
 
 function ScrollToTop() {
-  const { pathname, search } = useLocation();
+  const { pathname, search, state } = useLocation();
+  // Oyun menüsünden geçişte konumu lib/guideTransition.js ayarlar
+  const keep = Boolean(state?.guideBar);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname, search]);
+    if (!keep) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, search, keep]);
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > SHOW_AFTER);

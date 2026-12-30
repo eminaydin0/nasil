@@ -1,4 +1,4 @@
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import SEO from '../../components/common/SEO';
 import Breadcrumb, { BREADCRUMB_TEMPLATES } from '../../components/common/Breadcrumb';
@@ -30,9 +30,13 @@ import { gamePath } from '../../utils/gameSlugAlias';
 
 function GameDetail() {
   const { slug } = useParams();
+  const fromGuideBar = Boolean(useLocation().state?.guideBar);
   const { game, loading, notFound, aliasSlug, viewCount, refetch } = useGame(slug);
   const [games, setGames] = useState([]);
-  const [selectedImage, setSelectedImage] = useState(null);
+  // Seçili görsel oyuna bağlı: başka oyuna geçince kapağa döner
+  const [picked, setPicked] = useState({ id: null, image: null });
+  const selectedImage = picked.id === game?.id ? picked.image : null;
+  const setSelectedImage = (image) => setPicked({ id: game?.id, image });
   const [commentRatingStats, setCommentRatingStats] = useState({ count: 0, average: 0 });
   const asideRef = useRef(null);
   const [asideStick, setAsideStick] = useState('top');
@@ -57,7 +61,7 @@ function GameDetail() {
   }, [game?.id, games.length]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!fromGuideBar) window.scrollTo(0, 0);
     const loadAllGames = async () => {
       try {
         // Optimize: sadece sidebar/oneri icin gereken alanlar
@@ -84,6 +88,7 @@ function GameDetail() {
       }
     };
     loadAllGames();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -136,6 +141,7 @@ function GameDetail() {
     return buildGameSeoMeta(game, { aggregateRating });
   }, [game, aggregateRating]);
 
+  const nav = useMemo(() => guideNav(slug), [slug]);
   const guide = getGuide(game?.slug);
   const sections = useMemo(() => {
     if (!game) return [];
@@ -146,6 +152,11 @@ function GameDetail() {
     const at = faqAt === -1 ? base.length : faqAt;
     return [...base.slice(0, at), ...guide.sections.map((s) => ({ id: s.id, name: s.title })), ...base.slice(at)];
   }, [game, guide]);
+
+  // Menüdeki alt sayfaların kodu hazır beklesin; ilk basışta gecikme olmasın
+  useEffect(() => {
+    if (nav) import('../GameGuide').catch(() => {});
+  }, [nav]);
 
   if (aliasSlug) {
     return <Navigate to={gamePath(aliasSlug)} replace />;
@@ -159,7 +170,15 @@ function GameDetail() {
           description="Oyun rehberi yükleniyor — Kuralı Ne?"
           url={`/oyun/${slug}`}
         />
-        <SkeletonLoader type="game-detail" />
+        <SkeletonLoader
+          type="game-detail"
+          top={nav && (
+            <>
+              <Breadcrumb items={[{ name: 'Tüm Oyunlar', url: '/oyunlar' }, { name: nav.name, url: null }]} className="gd-crumb" />
+              <GuideNav nav={nav} />
+            </>
+          )}
+        />
       </>
     );
   }
@@ -185,7 +204,7 @@ function GameDetail() {
   }
 
   return (
-    <div className="gd-page">
+    <div className={`gd-page${nav ? ' gd-page--guide' : ''}`} data-guide-page={`/oyun/${game.slug}`}>
       <SEO
         title={seoMeta.title}
         description={seoMeta.description}
@@ -204,8 +223,10 @@ function GameDetail() {
 
       <div className="gd-shell">
         <Breadcrumb items={breadcrumbs} className="gd-crumb" />
+        <GuideNav nav={nav} />
 
         <GameHeader
+          key={game.id}
           game={game}
           viewCount={viewCount}
           selectedImage={selectedImage}
@@ -213,8 +234,6 @@ function GameDetail() {
         />
 
         <GameInfo game={game} />
-
-        <GuideNav nav={guideNav(game.slug)} />
 
         <GameToc sections={sections} variant="inline" />
 

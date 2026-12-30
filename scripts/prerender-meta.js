@@ -341,13 +341,12 @@ function listBlock(heading, items, limit) {
 /** Oyun sayfası için crawlable body. related: { games, posts } — benzer oyun ve haber linkleri. */
 function buildGameBody(game, related = {}) {
   // Sayfadaki görünen H1 ile aynı (GameHeader); marka eki yalnız <title>'da kalır.
-  const parts = [buildGameBreadcrumbHtml(game), `<h1>${escapeHtml(`${game.name} Nasıl Oynanır?`)}</h1>`];
+  const parts = [buildGameBreadcrumbHtml(game), buildGuideNavHtml(game.slug), `<h1>${escapeHtml(`${game.name} Nasıl Oynanır?`)}</h1>`];
   // Sayfanın başındaki soru ve kısa cevap (GameHeader ile aynı metin)
   const question = gameRuleQuestion(game);
   const answer = gameQuickAnswer(game);
   if (answer && question) parts.push(`<h2>${escapeHtml(question)}</h2>`);
   if (answer) parts.push(`<p>${escapeHtml(answer)}</p>`);
-  parts.push(buildGuideNavHtml(game.slug));
   if (game.description) {
     parts.push(`<h2>${escapeHtml(`${game.name} nedir?`)}</h2><p>${escapeHtml(stripMarkdown(game.description))}</p>`);
   }
