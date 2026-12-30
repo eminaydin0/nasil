@@ -83,11 +83,15 @@ export function headingFromTitle(title) {
  * Search Console'a göre oyuna özel başlık: aranan soru başlıkta dursun.
  * saklambac: "saklambaç kaç kişiyle oynanır" ve türevleri 3 ayda ~1.250 gösterim, 9-10. sıra (Aralık 2026).
  */
-const RULE_QUESTION = `${BRAND}?`;
-
 const GAME_TITLES = {
-  // "Kuralı ne" kalıbı başta; gösterimi getiren "kaç kişiyle oynanır" ifadesi bitişik kalır
-  saklambac: 'Saklambaç Kuralı Ne? Kaç Kişiyle Oynanır, Nasıl Oynanır',
+  // Gösterimi getiren "kaç kişiyle oynanır" ifadesi bitişik kalır
+  saklambac: 'Saklambaç Nasıl Oynanır, Kaç Kişiyle Oynanır?',
+  batak: 'Batak Nasıl Oynanır? Kuralları ve Puanlama',
+  '101-okey': '101 Okey Nasıl Oynanır? Kuralları ve Cezaları',
+  okey: 'Okey Nasıl Oynanır? Kuralları ve Taşları',
+  pisti: 'Pişti Nasıl Oynanır? Kuralları ve Puanlama',
+  king: 'King Nasıl Oynanır? Kuralları ve Puanlama',
+  tavla: 'Tavla Nasıl Oynanır? Kuralları ve Dizilişi',
 };
 
 /**
@@ -126,14 +130,15 @@ export function gameTitle(game) {
       shrinkName(name, ` Rehberi${BRAND_TAIL}`),
     ]);
   }
-  // Başlık insanların yazdığı sırayla başlar: "Okey kuralı ne". Marka adı aynı ifade olduğu için
-  // sona ayrıca "| Kuralı Ne" eklenmez. Ardından en çok aranan iki soru: nasıl oynanır, kaç kişiyle.
+  // Marka yalnız sonda durur. "X Kuralı Ne?" kalıbı marka adıyla aynı olduğundan onlarca sayfa
+  // "kuralı ne" aramasında ana sayfayla yarışıyordu; soru sayfanın içinde H2 olarak kalır.
   const players = playerAnswer(name, game?.players);
   return pickStep([
-    players ? `${name} ${RULE_QUESTION} Nasıl Oynanır, Kaç Kişiyle` : `${name} ${RULE_QUESTION} Nasıl Oynanır, Kuralları`,
-    `${name} ${RULE_QUESTION} Nasıl Oynanır`,
-    `${name} ${RULE_QUESTION}`,
-    shrinkName(name, ` ${RULE_QUESTION}`),
+    players ? `${name} Nasıl Oynanır? Kuralları, Kaç Kişiyle${BRAND_TAIL}` : `${name} Nasıl Oynanır? Kuralları ve İpuçları${BRAND_TAIL}`,
+    `${name} Nasıl Oynanır? Kuralları${BRAND_TAIL}`,
+    `${name} Nasıl Oynanır?${BRAND_TAIL}`,
+    `${name} Kuralları${BRAND_TAIL}`,
+    shrinkName(name, BRAND_TAIL),
   ]);
 }
 

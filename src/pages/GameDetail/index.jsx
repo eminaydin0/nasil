@@ -7,6 +7,8 @@ import GameHeader from '../../components/game/GameHeader';
 import GameInfo from '../../components/game/GameInfo';
 import GameContent from '../../components/game/GameContent';
 import GameDigitalSection from '../../components/game/GameDigitalSection';
+import GuideNav from '../../components/game/GuideNav';
+import GuideSections from '../../components/game/GuideSections';
 import GameSidebar from '../../components/game/GameSidebar';
 import GameToc from '../../components/game/GameToc';
 import VideoSection from '../../components/game/VideoSection';
@@ -23,6 +25,7 @@ import {
   buildGameStructuredData,
 } from '../../lib/seoEngine';
 import { isPublishableGame } from '../../constants/sitemapRoutes';
+import { getGuide, guideNav } from '../../content/gameGuides';
 import { gamePath } from '../../utils/gameSlugAlias';
 
 function GameDetail() {
@@ -133,7 +136,16 @@ function GameDetail() {
     return buildGameSeoMeta(game, { aggregateRating });
   }, [game, aggregateRating]);
 
-  const sections = useMemo(() => (game ? buildGameSections(game) : []), [game]);
+  const guide = getGuide(game?.slug);
+  const sections = useMemo(() => {
+    if (!game) return [];
+    const base = buildGameSections(game);
+    if (!guide) return base;
+    // Rehber bölümleri sayfada SSS'den önce durur
+    const faqAt = base.findIndex((s) => s.id === 'sik-sorulan-sorular');
+    const at = faqAt === -1 ? base.length : faqAt;
+    return [...base.slice(0, at), ...guide.sections.map((s) => ({ id: s.id, name: s.title })), ...base.slice(at)];
+  }, [game, guide]);
 
   if (aliasSlug) {
     return <Navigate to={gamePath(aliasSlug)} replace />;
@@ -202,11 +214,14 @@ function GameDetail() {
 
         <GameInfo game={game} />
 
+        <GuideNav nav={guideNav(game.slug)} />
+
         <GameToc sections={sections} variant="inline" />
 
         <div className="gd-layout">
           <main className="gd-main">
             <GameContent game={game} />
+            {guide && <GuideSections sections={guide.sections} />}
             <VideoSection game={game} />
             <GameDigitalSection game={game} />
             <FAQAccordion game={game} />

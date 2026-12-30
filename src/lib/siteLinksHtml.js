@@ -10,6 +10,7 @@ import { escapeHtml } from './newsServerHtml.js';
 import { canonicalNewsSlug } from '../constants/newsSlugRedirects.js';
 import { categoryPath } from '../utils/categorySlug.js';
 import { gamePath } from '../utils/gameSlugAlias.js';
+import { POPULAR_GUIDES } from '../constants/popularGuides.js';
 
 const e = escapeHtml;
 const a = (href, label) => `<a href="${e(href)}">${e(label)}</a>`;
@@ -33,7 +34,7 @@ export const FOOTER_LINKS = [
 ];
 
 export function buildSiteFooterHtml() {
-  return `<footer><nav aria-label="Site">${FOOTER_LINKS.map(([href, label]) => a(href, label)).join(' · ')}</nav></footer>`;
+  return `<footer><nav aria-label="Site">${FOOTER_LINKS.map(([href, label]) => a(href, label)).join(' · ')}</nav><nav aria-label="Popüler oyunlar">${POPULAR_GUIDES.map(({ to, label }) => a(to, label)).join(' · ')}</nav></footer>`;
 }
 
 /** items: [{ name, url }] — url'siz öğe (son öğe) düz yazı olur. */

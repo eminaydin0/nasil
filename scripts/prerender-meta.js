@@ -44,6 +44,8 @@ import {
   buildSiteFooterHtml,
   buildToolsHubHtml,
 } from '../src/lib/siteLinksHtml.js';
+import { buildGuideNavHtml, buildGuideSectionsHtml, getGuideRoutes } from '../src/lib/gameGuideHtml.js';
+import { getGuide } from '../src/content/gameGuides.js';
 import { buildStaticPageHtml } from '../src/lib/staticPageHtml.js';
 import { SITE_TOOLS, groupToolsByCategory } from '../src/constants/tools.js';
 import { TOOLS_HUB_FAQS } from '../src/constants/toolLandingCopy.js';
@@ -345,11 +347,13 @@ function buildGameBody(game, related = {}) {
   const answer = gameQuickAnswer(game);
   if (answer && question) parts.push(`<h2>${escapeHtml(question)}</h2>`);
   if (answer) parts.push(`<p>${escapeHtml(answer)}</p>`);
+  parts.push(buildGuideNavHtml(game.slug));
   if (game.description) {
-    parts.push(`<p>${escapeHtml(stripMarkdown(game.description).slice(0, 600))}</p>`);
+    parts.push(`<h2>${escapeHtml(`${game.name} nedir?`)}</h2><p>${escapeHtml(stripMarkdown(game.description))}</p>`);
   }
-  parts.push(listBlock('Nasıl Oynanır — Kurallar', game.rules, 12));
+  parts.push(listBlock(`${game.name} nasıl oynanır?`, game.rules, 20));
   parts.push(listBlock('İpuçları', game.tips, 8));
+  parts.push(buildGuideSectionsHtml(getGuide(game.slug)?.sections));
 
   // Oyunla ilgili araç ve liste sayfaları (GameHeader'daki kartlarla aynı)
   const tools = getToolsForGame(game);
@@ -358,7 +362,7 @@ function buildGameBody(game, related = {}) {
   }
 
   // Sayfadaki ve şemadaki SSS ile aynı liste (admin + otomatik, "kaç kişiyle oynanır" dahil)
-  const faq = buildGameFaqs(game).slice(0, 8);
+  const faq = buildGameFaqs(game);
   if (faq.length) {
     parts.push(
       '<h2>Sıkça Sorulan Sorular</h2>' +
@@ -586,6 +590,8 @@ async function main() {
 
   // İsim Şehir cevap sayfaları: veri koddan gelir, DB'ye bağlı değil
   staticRoutes.push(...getIshAnswerRoutes());
+  // Oyunların alt sayfaları (/oyun/batak/puanlama ...): veri koddan gelir
+  staticRoutes.push(...getGuideRoutes());
 
   const [{ routes: dynamicRoutes, listHtml }, heroHead] = await Promise.all([fetchDynamicRoutes(), fetchHeroHead()]);
   staticRoutes.forEach((route) => {

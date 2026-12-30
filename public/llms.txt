@@ -18,6 +18,15 @@ Kategori sayfaları hâlâ geliştirme aşamasında olduğundan değişebilir. K
 - [İletişim](https://kuraline.xyz/iletisim): E-posta ve iletişim formu.
 - [Site haritası](https://kuraline.xyz/sitemap.xml): Tüm dizinlenmiş sayfalar.
 
+## Oyun rehberleri
+
+- [Batak](https://kuraline.xyz/oyun/batak): Kurallar; ayrıca [puanlama](https://kuraline.xyz/oyun/batak/puanlama) ve [ihale ile koz](https://kuraline.xyz/oyun/batak/ihale-ve-koz).
+- [101 Okey](https://kuraline.xyz/oyun/101-okey): Kurallar; ayrıca [ceza puanları](https://kuraline.xyz/oyun/101-okey/ceza-puanlari) ve [el açma](https://kuraline.xyz/oyun/101-okey/el-acma).
+- [Okey](https://kuraline.xyz/oyun/okey): Kurallar; ayrıca [gösterge ve okey taşı](https://kuraline.xyz/oyun/okey/gosterge-ve-okey-tasi).
+- [Pişti](https://kuraline.xyz/oyun/pisti): Kurallar; ayrıca [puanlama](https://kuraline.xyz/oyun/pisti/puanlama).
+- [King](https://kuraline.xyz/oyun/king): Kurallar; ayrıca [puanlama](https://kuraline.xyz/oyun/king/puanlama).
+- [Tavla](https://kuraline.xyz/oyun/tavla): Kurallar; ayrıca [diziliş](https://kuraline.xyz/oyun/tavla/dizilis) ve [zar isimleri](https://kuraline.xyz/oyun/tavla/zar-isimleri).
+
 ## Araçlar
 
 - [101 Okey yazboz](https://kuraline.xyz/araclar/101-yazboz): Yüzbir ceza puanı, otomatik toplam, WhatsApp’tan skor paylaşma.

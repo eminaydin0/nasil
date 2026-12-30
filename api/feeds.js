@@ -15,8 +15,10 @@ import {
   generateComparisonPairs,
   isPublishableGame,
   staticSitemapEntries,
+  buildSitemapLoc,
   TOOL_SITEMAP_LASTMOD,
 } from '../src/constants/sitemapRoutes.js';
+import { allGuidePages } from '../src/content/gameGuides.js';
 import { isIndexableComparison } from '../src/constants/comparisonFamilies.js';
 import { absoluteCover, isOwnImage } from '../src/lib/coverImage.js';
 import { gameDescription, gameTitle } from '../src/lib/seoMeta.js';
@@ -228,9 +230,12 @@ function latest(values) {
 const gamesLastmodOf = (games) => latest((games || []).map((game) => game.updated_at || game.created_at));
 const newsLastmodOf = (posts) => latest((posts || []).map(publishedAt));
 
+/** Oyunların alt sayfaları (/oyun/batak/puanlama ...) sabit sayfa sitemap'inde durur. */
+const guideEntries = () => allGuidePages().map(({ path, updated }) => ({ loc: buildSitemapLoc(path), lastmod: iso(updated) }));
+
 /** Sabit sayfalar. Ana sayfa, /oyunlar ve /haberler tarihi son oyun/haberden gelir; veri yoksa tarihsiz. */
 export function buildStaticSitemap({ games = null, posts = null } = {}) {
-  const urls = staticSitemapEntries({ gamesLastmod: gamesLastmodOf(games), newsLastmod: newsLastmodOf(posts) })
+  const urls = [...staticSitemapEntries({ gamesLastmod: gamesLastmodOf(games), newsLastmod: newsLastmodOf(posts) }), ...guideEntries()]
     .map(({ loc, lastmod }) =>
       ['  <url>', `    <loc>${escapeXml(loc)}</loc>`, lastmod ? `    <lastmod>${lastmod}</lastmod>` : '', '  </url>']
         .filter(Boolean)
@@ -251,7 +256,7 @@ ${urls}
 export function buildSitemapIndex({ games = null, posts = null } = {}) {
   const gamesLastmod = gamesLastmodOf(games);
   const newsLastmod = newsLastmodOf(posts);
-  const staticLastmod = latest(staticSitemapEntries({ gamesLastmod, newsLastmod }).map((entry) => entry.lastmod));
+  const staticLastmod = latest([...staticSitemapEntries({ gamesLastmod, newsLastmod }), ...guideEntries()].map((entry) => entry.lastmod));
   const hasComparisons = generateComparisonPairs(games || []).some(({ gameA, gameB }) =>
     isIndexableComparison(gameA, gameB)
   );

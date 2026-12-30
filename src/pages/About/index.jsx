@@ -13,7 +13,7 @@ import {
 import SEO from '../../components/common/SEO';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import { PAGE_SEO, SCHEMA_TEMPLATES, SITE_CONFIG, generateFAQSchema } from '../../constants/seo';
-import { BRAND_DOMAIN, BRAND_FAQS, BRAND_SCHEMA_ALTERNATE_NAMES } from '../../constants/brandAliases';
+import { BRAND_DOMAIN, BRAND_FAQS } from '../../constants/brandAliases';
 import { supabase } from '../../lib/supabase';
 import { useSiteStats, floorStat } from '../../hooks/useSiteStats';
 import { Button } from '../../components/ui';
@@ -126,7 +126,7 @@ function About() {
             <div>
               <h1 className="text-3xl font-black text-warm-900">Hakkımızda</h1>
               <p className="text-warm-600">
-                Kuralı Ne? · {BRAND_DOMAIN} · Kuraline / Kuralıne
+                Kuralı Ne? · {BRAND_DOMAIN}
               </p>
             </div>
           </div>
@@ -140,7 +140,7 @@ function About() {
               <a href={SITE_CONFIG.url} className="font-semibold text-orange-600 hover:text-orange-700">
                 {BRAND_DOMAIN}
               </a>
-              ; “kurali ne”, “site kuralı ne”, “kuraline” gibi aramalarda da aynı platformu bulursunuz.
+              .
             </p>
           </div>
         </div>
@@ -150,9 +150,7 @@ function About() {
           <h2 className="text-lg font-extrabold text-warm-900">Kuralı Ne? nasıl yazılır?</h2>
           <p className="mt-3 text-sm leading-relaxed text-warm-600 sm:text-base">
             Resmi marka adı <strong className="text-warm-800">Kuralı Ne?</strong> ve domain{' '}
-            <strong className="text-warm-800">{BRAND_DOMAIN}</strong> şeklindedir. Sık kullanılan alternatif
-            yazımlar: {BRAND_SCHEMA_ALTERNATE_NAMES.slice(0, 14).join(', ')}. Bunlar farklı siteler değil; hepsi
-            bu platformu ifade eder.
+            <strong className="text-warm-800">{BRAND_DOMAIN}</strong> şeklindedir.
           </p>
           <ul className="mt-4 space-y-3 text-sm text-warm-600 sm:text-base">
             {BRAND_FAQS.map((faq) => (

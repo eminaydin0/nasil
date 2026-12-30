@@ -77,7 +77,7 @@ export const SEO_PILLARS = {
 
 // Varsayılan meta açıklamaları
 export const DEFAULT_META = {
-  title: 'Kuralı Ne? — Oyun Kuralları, Araçlar, Haberler & AI Asistan',
+  title: 'Kuralı Ne? — Oyun Kuralları ve Ücretsiz Oyun Araçları',
   description:
     'Geleneksel ve dijital oyunların kuralları, yazboz & skor araçları, oyun haberleri, bedava oyun kampanyaları ve AI asistan — Türkçe oyun rehberi platformu Kuralı Ne?.',
   keywords: [
@@ -101,47 +101,47 @@ export const DEFAULT_META = {
 // Sayfa bazlı SEO şablonları
 export const PAGE_SEO = {
   home: {
-    title: 'Kuralı Ne? — Okey\'den Dijitale Oyun Rehberi Platformu',
+    title: 'Kuralı Ne? — Oyun Kuralları ve Ücretsiz Oyun Araçları',
     description:
-      'Geleneksel ve dijital oyunların kuralları, yazboz & skor araçları, oyun haberleri, bedava oyun kampanyaları ve AI asistan. Okey, Batak, Pişti ve 50+ rehber tek platformda.',
+      'Geleneksel ve dijital oyunların kuralları, yazboz & skor araçları, oyun haberleri, bedava oyun kampanyaları ve AI asistan. Okey, Batak, Pişti ve 120+ rehber tek platformda.',
     keywords: `${getBrandKeywordsString(18)}, oyun kuralları, geleneksel oyunlar, pc oyun rehberi, oyun haberleri, ücretsiz oyun, okey sayacı, 101 yazboz, oyun araçları, oyun ai asistan`,
   },
   allGames: {
-    title: 'Tüm Oyun Rehberleri — Geleneksel & Dijital Arşiv',
+    title: 'Oyunlar: Tüm Oyun Kuralları ve Rehberleri',
     description:
-      'Okey, Batak, Pişti ve 50+ oyun rehberi. Kağıt, masa, PC, konsol ve mobil oyunların kuralları, ipuçları, videoları ve karşılaştırmaları — Kuralı Ne? arşivi.',
+      'Okey, Batak, Pişti ve 120+ oyun rehberi. Kağıt, masa, PC, konsol ve mobil oyunların kuralları, ipuçları, videoları ve karşılaştırmaları — Kuralı Ne? arşivi.',
     keywords:
       'tüm oyunlar, oyun arşivi, oyun rehberleri, geleneksel oyunlar, pc oyunları, konsol oyunları, mobil oyunlar, kutu oyunları, okey kuralı ne',
   },
   tools: {
-    title: 'Oyun Araçları — 101 Yazboz, Okey Sayacı, Halı Saha',
+    title: 'Oyun Araçları: Yazboz, Okey Sayacı, Zar',
     description:
       'Ücretsiz oyun araçları: 101 yazboz online, okey sayacı, batak yazboz, halı saha takım oluşturucu, zar, kura ve skor tablosu. Kayıt yok, mobil uyumlu.',
     keywords:
       '101 yazboz, 101 okey yazboz online, okey sayacı, batak yazboz, halı saha takım oluşturucu, takım oluşturucu, karar çarkı, kura çek, online zar, skor tablosu, oyun araçları ücretsiz',
   },
   freeGames: {
-    title: 'Bedava Oyunlar — Steam, Epic, GOG Kampanyaları',
+    title: 'Bedava Oyunlar: Steam, Epic ve GOG',
     description:
       'Steam, Epic Games ve GOG\'daki güncel ücretsiz oyun kampanyaları. Bedava PC oyunlarını anlık takip et, giveaway fırsatlarını kaçırma.',
     keywords:
       'ücretsiz oyun, bedava oyun, steam ücretsiz, epic games bedava, gog giveaway, pc oyun kampanyası, free game, steam bedava oyun',
   },
   deals: {
-    title: 'İndirimli Oyunlar — Steam, Epic, GOG Oyun İndirimleri',
+    title: 'Oyun İndirimleri: Steam, Epic ve GOG',
     description:
       'İndirimli oyunlar tek yerde: Steam, Epic Games, GOG ve daha fazlasındaki en iyi oyun indirimleri. Güncel fiyatlar, indirim yüzdeleri ve puanlarla ucuz ve indirimli PC oyunlarını kaçırma.',
     keywords:
       'indirimli oyunlar, indirimdeki oyunlar, oyun indirimleri, ucuz oyun, steam indirim, epic games indirim, gog indirim, oyun fiyat takibi, pc oyun indirimi, en ucuz oyun',
   },
   about: {
-    title: 'Hakkımızda — Kuralı Ne? | Kuraline.xyz Oyun Platformu',
+    title: 'Hakkımızda',
     description:
-      'Kuralı Ne? (kuraline.xyz / Kuraline / Kuralıne): geleneksel ve dijital oyun kuralları, araçlar, haberler ve bedava kampanyalar. “Site kuralı ne”, “kurali ne” aramalarının resmi adresi.',
+      'Kuralı Ne? (kuraline.xyz), Türkçe oyun kuralları rehberidir. Kağıt, masa ve sokak oyunlarının kurallarını, ücretsiz yazboz ve skor araçlarını kimin hazırladığını okuyun.',
     keywords: `hakkımızda, ${getBrandKeywordsString(20)}, oyun platformu, geleneksel oyunlar, oyun rehberi, dijital oyun rehberi, türk oyunları`,
   },
   contact: {
-    title: 'İletişim - Bize Ulaşın',
+    title: 'İletişim',
     description:
       'Kuralı Ne? iletişim: oyun rehberi, araçlar ve iş birliği için e-posta veya form ile bize ulaşın. Sorularınıza birkaç iş günü içinde dönüş yapıyoruz.',
     keywords: 'iletişim, bize ulaşın, destek, geri bildirim, kuralı ne iletişim',
@@ -181,7 +181,7 @@ export const PAGE_SEO = {
     keywords: 'reklam verin, reklam, sponsorluk, banner reklam, oyun reklam, iş birliği',
   },
   news: {
-    title: 'Oyun Haberleri — Çıkış Tarihleri, Fiyatlar & İndirimler',
+    title: 'Oyun Haberleri: Çıkış Tarihleri ve Fiyatlar',
     description:
       'GTA, AAA oyunlar, konsol ve PC dünyasından güncel haberler. Çıkış tarihleri, fiyatlar, Steam indirimleri ve patch notları.',
     keywords:
@@ -495,7 +495,7 @@ export function generateArticleSchema(game) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${game.name} Kuralı Ne`,
+    headline: `${game.name} Nasıl Oynanır?`,
     description: game.shortDescription || game.description,
     image: absoluteCover(game) || game.image,
     author: {

@@ -51,6 +51,7 @@ function SiteShell({ children }) {
 }
 
 const GameDetail = lazy(() => import('./pages/GameDetail'));
+const GameGuidePage = lazy(() => import('./pages/GameGuide'));
 const CategoryPage = lazy(() => import('./pages/Categories'));
 const AllGames = lazy(() => import('./pages/AllGames'));
 const ToolsPage = lazy(() => import('./pages/Tools/ToolsPage'));
@@ -193,6 +194,7 @@ function App() {
                             path="/oyun/:slug/101-skor-tablosu"
                             element={<Okey101ScorePage />}
                           />
+                          <Route path="/oyun/:slug/:topic" element={<GameGuidePage />} />
                           <Route path="/karsilastir/:comparison" element={<ComparePage />} />
                           <Route path="/hakkimizda" element={<About />} />
                           <Route path="/iletisim" element={<Contact />} />

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Mail, Phone, ArrowUpRight } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { POPULAR_GUIDES } from '../../constants/popularGuides';
 import { afterHeroImage } from '../../lib/afterHero';
 
 const HOME_TAGLINE =
@@ -97,7 +98,7 @@ function Footer() {
       }
     >
       <div className="container mx-auto px-4 py-10 sm:py-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.6fr]">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center" aria-label="Kuralı Ne? - Ana Sayfa">
@@ -130,6 +131,19 @@ function Footer() {
             <FooterColumn title="Keşfet" night={night}>
               <ul className="space-y-2.5">
                 {exploreLinks.map(({ to, label }) => (
+                  <li key={to}>
+                    <FooterLink to={to} night={night}>{label}</FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </FooterColumn>
+          </div>
+
+          {/* Popüler oyunlar */}
+          <div data-nosnippet>
+            <FooterColumn title="Popüler oyunlar" night={night}>
+              <ul className="space-y-2.5">
+                {POPULAR_GUIDES.map(({ to, label }) => (
                   <li key={to}>
                     <FooterLink to={to} night={night}>{label}</FooterLink>
                   </li>

@@ -998,8 +998,6 @@ export function buildHomeFaqs(games = []) {
     });
   }
 
-  faqs.push(BRAND_FAQS[2]);
-
   return faqs.slice(0, 6);
 }
 

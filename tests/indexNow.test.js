@@ -1,3 +1,4 @@
+import { allGuidePages } from '../src/content/gameGuides.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -100,6 +101,6 @@ test('statik sitemap: liste sayfaları canlı tarihi alır, veri yoksa tarihsiz 
   assert.match(xml, /\/haberler<\/loc>\n {4}<lastmod>2026-12-15T/);
   assert.match(xml, /\/gizlilik<\/loc>\n {4}<lastmod>2026-10-31T/);
   const empty = buildStaticSitemap();
-  assert.equal(empty.match(/<loc>/g).length, 14);
+  assert.equal(empty.match(/<loc>/g).length, 14 + allGuidePages().length);
   assert.doesNotMatch(empty, /kuraline\.xyz\/<\/loc>\n {4}<lastmod>/);
 });

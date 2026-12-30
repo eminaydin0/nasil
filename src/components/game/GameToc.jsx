@@ -7,6 +7,16 @@ const TOC_LABELS = {
   'nasil-oynanir': 'Nasıl oynanır?',
   ipuclari: 'İpuçları',
   sistem: 'Sistem gereksinimleri',
+  'kart-siralamasi': 'Kart sıralaması',
+  'batak-turleri': 'Batak türleri',
+  'puan-ozeti': 'Puan tablosu',
+  'tas-sayilari': 'Taş sayıları',
+  'ceza-ozeti': 'Ceza tablosu',
+  'okey-turleri': 'Okey türleri',
+  'oyunun-yapisi': 'Kaç el oynanır?',
+  'dizilis-ozeti': 'Diziliş',
+  mars: 'Mars',
+  'vur-kac': 'Vur kaç',
   'sik-sorulan-sorular': 'Sık sorulanlar',
 };
 

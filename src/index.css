@@ -9370,6 +9370,169 @@ body.home-night-body .comment-rule-select option {
   border-color: var(--gd-accent-line);
 }
 
+/* ---------- Rehber: mini menü, bölümler, tablolar ---------- */
+.gd-guide-nav {
+  margin-bottom: var(--gd-gap);
+}
+
+.gd-guide-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd-guide-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--gd-line);
+  background: var(--gd-surface);
+  color: var(--gd-ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.gd-guide-chip:is(a):hover {
+  color: var(--gd-ink);
+  border-color: var(--gd-accent-line);
+}
+
+.gd-guide-chip.is-active {
+  color: var(--gd-accent-text);
+  background: var(--gd-accent-tint);
+  border-color: var(--gd-accent-line);
+}
+
+.gd-guide-shell {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.gd-guide-head {
+  margin: 1rem 0 1.25rem;
+}
+
+.gd-guide-head h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.625rem, 5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--gd-ink);
+  text-wrap: balance;
+}
+
+.gd-guide-head p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--gd-ink-2);
+}
+
+.gd-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gd-guide-note {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--gd-radius-sm);
+  background: var(--gd-surface-2);
+  border: 1px solid var(--gd-line);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.gd-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.gd-guide-list--steps {
+  list-style: decimal;
+}
+
+.gd-guide-list li::marker {
+  color: var(--gd-accent-text);
+}
+
+.gd-guide-table {
+  overflow-x: auto;
+  border: 1px solid var(--gd-line);
+  border-radius: var(--gd-radius-sm);
+}
+
+.gd-guide-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.gd-guide-table caption {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--gd-ink-3);
+}
+
+.gd-guide-table th,
+.gd-guide-table td {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--gd-line);
+}
+
+.gd-guide-table thead th {
+  background: var(--gd-surface-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--gd-ink-2);
+}
+
+.gd-guide-table tbody th {
+  font-weight: 600;
+  color: var(--gd-ink);
+}
+
+.gd-guide-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+}
+
+.gd-guide-faq dt {
+  font-weight: 700;
+  color: var(--gd-ink);
+}
+
+.gd-guide-faq dd {
+  margin: 0.25rem 0 0;
+  line-height: 1.7;
+}
+
+.gd-guide-next {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* ---------- İki kolon ---------- */
 .gd-layout {
   display: grid;

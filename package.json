@@ -13,7 +13,7 @@
     "build:sitemap": "node scripts/generate-sitemap.js",
     "dev:sitemap": "node scripts/generate-sitemap.js",
     "indexnow": "node scripts/indexnow-submit.js",
-    "test:seo": "node --test tests/seoMeta.test.js tests/indexNow.test.js tests/ishAnswers.test.js",
+    "test:seo": "node --test tests/seoMeta.test.js tests/gameGuides.test.js tests/indexNow.test.js tests/ishAnswers.test.js",
     "test:tombala": "node --test tests/tombala.test.js",
     "test:party": "node --test tests/scorepad.test.js tests/tombalaGame.test.js tests/ishGame.test.js tests/tombala.test.js tests/isimSehirHayvan.test.js tests/sessizSinema.test.js tests/ishWords.test.js tests/dostKazigi.test.js tests/pisti.test.js tests/siteSearch.test.js tests/visits.test.js",
     "build:words": "node scripts/build-word-seed.js",

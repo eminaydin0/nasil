@@ -12,7 +12,7 @@ export const SITE_SITELINK_SECTIONS = [
     label: 'Oyunlar',
     href: '/oyunlar',
     description:
-      'Okey, Batak, Pişti ve 50+ oyun rehberi. Geleneksel, masa, PC ve konsol oyunlarının kuralları.',
+      'Okey, Batak, Pişti ve 120+ oyun rehberi. Geleneksel, masa, PC ve konsol oyunlarının kuralları.',
   },
   {
     id: 'haberler',
