@@ -24,9 +24,9 @@ const names = ['Ayşe', 'Mehmet', 'Hüseyin', 'Rıza'];
 const people = (n) => names.slice(0, n).map((name) => ({ name, isBot: true }));
 const newGame = (n, seed = 1, dealer = 0, maxRounds = 1) => startMatch({ players: people(n), maxRounds, dealer, deck: shuffle(createDeck(), seeded(seed)) });
 /** Elle kurulmuş masa: sıra 0. oyuncuda. hands ve piles 'S5 H3' biçiminde */
-function scene({ hands, piles, center = '', ...over }) {
+function scene({ hands, piles, open = '', center = '', ...over }) {
   const g = newGame(hands.length);
-  return { ...g, turn: 0, deck: [], center: cs(center), players: g.players.map((p, i) => ({ ...p, hand: cs(hands[i]), pile: cs(piles?.[i] || '') })), ...over };
+  return { ...g, turn: 0, deck: [], open: cs(open), center: cs(center), players: g.players.map((p, i) => ({ ...p, hand: cs(hands[i]), pile: cs(piles?.[i] || '') })), ...over };
 }
 const asView = (game) => viewFor({ game, seats: game.players.map(() => null), away: [], match: 1, seq: 0, last: null, history: [] }, game.turn);
 
@@ -46,10 +46,10 @@ test('deste 52 kart, toplam ceza 524', () => {
   assert.deepEqual(cs('H3 S11 D12 C13 H1 S10 D2').map(cardPoints), [30, 20, 10, 10, 10, 10, 2]);
 });
 
-test('kurulum: ortada 4 açık kart, herkeste 4, yığınlar boş, dağıtanın sağındaki başlar', () => {
+test('kurulum: ortada yan yana 4 açık kart, atılan yığın boş, herkeste 4, yığınlar boş, dağıtanın sağındaki başlar', () => {
   for (const n of [2, 3, 4]) {
     const g = newGame(n, 5, n - 1);
-    assert.equal(g.center.length, 4);
+    assert.deepEqual([g.open.length, g.center.length], [4, 0]);
     assert.ok(g.players.every((p) => p.hand.length === 4 && p.pile.length === 0));
     assert.equal(g.turn, 0);
     assertDeck(g);
@@ -64,6 +64,19 @@ test('ortadan kazık: yalnız üst kart eşleşir; üstte o sayıdan kaç kart v
   assert.equal(ids(next.players[1].pile), 'C9 D5 S5 H5');
   assert.equal(ids(next.center), 'D13');
   assert.deepEqual([last.points, next.turn], [15, 1]);
+});
+
+test('açık 4 kartın her biri eşleşir; o sayıdan açık duranlar ve yığının üstü birlikte alınır', () => {
+  const g = scene({ hands: ['H5 C13', 'S4', 'S6'], open: 'D5 D9 S5 D2', center: 'D13 C5' });
+  assert.deepEqual(getLegalMoves(g).map((m) => [m.type, m.cardId, m.target]), [['center', 'H5', 1], ['center', 'H5', 2]]);
+  const { game: next, last } = playMove(g, { type: 'center', cardId: 'H5', target: 2 });
+  assert.deepEqual([ids(next.players[2].pile), ids(next.open), ids(next.center), last.points], ['D5 S5 C5 H5', 'D9 D2', 'D13', 20]);
+});
+
+test('açık kartlarla eşleşme yoksa kart atılan yığına gider, açık kartlar yerinde kalır', () => {
+  const g = scene({ hands: ['H7 C13', 'S4'], open: 'D5 D9 S5 D2' });
+  const next = applyMove(g, { type: 'discard', cardId: 'H7' });
+  assert.deepEqual([ids(next.open), ids(next.center)], ['D5 D9 S5 D2', 'H7']);
 });
 
 test('kart rakibin üstünde bırakılır: o yığın 1 kart artar', () => {
@@ -146,7 +159,7 @@ test('2, 3 ve 4 kişilik maçlar biter: dağıtım sayısı 6/4/3, hep 52 kart, 
         }
         assert.equal(moves, 48);
         assert.equal(dealt, deals);
-        assert.equal(g.players.reduce((s, p) => s + sumPoints(p.pile), 0) + sumPoints(g.center), 524);
+        assert.equal(g.players.reduce((s, p) => s + sumPoints(p.pile), 0) + sumPoints([...g.open, ...g.center]), 524);
         assert.deepEqual(g.players.map((p, i) => p.total - before[i]), g.players.map((p) => sumPoints(p.pile)));
         assert.equal(g.phase, round === 3 ? 'matchEnd' : 'roundEnd');
         if (round < 3) {

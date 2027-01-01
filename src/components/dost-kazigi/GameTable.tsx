@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
-import { BIG_KAZIK, HAND_SIZE, TIMING, dealMs, landingMs } from '../../lib/dostKazigi/config';
-import { getLegalMoves, livePoints, sumPoints } from '../../lib/dostKazigi/engine';
+import { BIG_KAZIK, CENTER_SIZE, HAND_SIZE, TIMING, dealMs, landingMs } from '../../lib/dostKazigi/config';
+import { centerMatches, getLegalMoves, livePoints, sumPoints } from '../../lib/dostKazigi/engine';
 import { atWhom, cardLabel, moveText, toWhom } from '../../lib/dostKazigi/text';
 import type { Card, LastMove, Move, View } from '../../lib/dostKazigi/types';
 import Flight from './Flight';
@@ -84,14 +84,14 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
 
   const flying = live.seq !== landed.seq;
   const view = flying ? landed : live;
-  const { players, me, center, seq, last, turn, phase } = view;
+  const { players, me, open, center, seq, last, turn, phase } = view;
   const count = players.length;
   const fresh = seq !== first && last !== null;
   const over = phase !== 'playing';
   const dealt = last ? fresh && last.dealt : true;
 
   // Kartlar yerleşince kilit açılır; tur bittiyse son kazık izlensin diye adisyon biraz bekler
-  const wait = over ? TIMING.banner + 300 : last ? landingMs(last, count) : dealMs(4 + HAND_SIZE * count);
+  const wait = over ? TIMING.banner + 300 : last ? landingMs(last, count) : dealMs(CENTER_SIZE + HAND_SIZE * count);
   useEffect(() => {
     if (flying || ready === seq) return undefined;
     const timer = window.setTimeout(() => setReady(seq), wait);
@@ -105,7 +105,7 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
     const deck = table.querySelector('[data-deck]')?.getBoundingClientRect();
     const hands = Array.from({ length: count }, (_, i) => Array.from(table.querySelectorAll<HTMLElement>(`[data-hand="${(turn + i) % count}"] > *`)));
     const order = [
-      ...(last ? [] : Array.from(table.querySelectorAll<HTMLElement>('[data-center]'))),
+      ...(last ? [] : Array.from(table.querySelectorAll<HTMLElement>('[data-open]'))),
       ...Array.from({ length: HAND_SIZE }, (_, k) => hands.map((cards) => cards[k])).flat().filter(Boolean),
     ];
     const runs = order.map((el, i) => {
@@ -167,6 +167,13 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
     }
   }
 
+  // Ortadan alınacak kartlar: açık duranlar ve/veya atılan yığının üstü. Yalnız eşleşen yer yanar.
+  const rank = pick && !discard ? players[me].hand.find((card) => card.id === pick.card)?.rank : undefined;
+  const fromMiddle = rank === undefined || !sources.includes('center') ? [] : centerMatches(view, rank);
+  const middleTarget = targets.get('center');
+  const pileLit = discard || fromMiddle.some((card) => center.includes(card));
+  const firstOpen = open.find((card) => fromMiddle.includes(card));
+
   const hint = over
     ? 'Tur bitti'
     : busy
@@ -207,9 +214,29 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
       })}
 
       <section className={css.middle} aria-label="Orta">
-        <div className={css.openRow}>
-          <div className={css.center} data-center>
-            <Pile cards={center} spot="center" name="Orta" target={targets.get('center')} chosen={source === 'center'} still={still} />
+        <div className={`${css.openRow} ${css.spread}`}>
+          {open.length ? (
+            <div className={css.openCards} role="group" aria-label="Ortadaki açık kartlar">
+              {open.map((card) => {
+                const match = fromMiddle.includes(card);
+                const target = match ? middleTarget : undefined;
+                const Tag = target ? 'button' : 'span';
+                return (
+                  <Tag
+                    key={card.id}
+                    {...(target ? { type: 'button' as const, onClick: target.onPick, 'aria-label': `${cardLabel(card)}: ${target.aria}` } : {})}
+                    className={`${css.pile} ${target ? css.target : ''} ${match && source === 'center' ? css.chosen : ''}`}
+                    data-open
+                  >
+                    <CardFace card={card} hidden={Boolean(target)} />
+                    {target && card === firstOpen ? <span className={css.tag}>{target.label}</span> : null}
+                  </Tag>
+                );
+              })}
+            </div>
+          ) : null}
+          <div className={css.center}>
+            <Pile cards={center} spot="center" name="Orta" target={pileLit ? middleTarget : undefined} chosen={pileLit && source === 'center'} still={still} />
             <span>
               Orta <b>{center.length}</b>
             </span>

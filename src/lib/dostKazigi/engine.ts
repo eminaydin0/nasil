@@ -16,6 +16,10 @@ export function cardPoints({ rank }: Card): number {
 }
 export const sumPoints = (cards: Card[]) => cards.reduce((sum, card) => sum + cardPoints(card), 0);
 export const topOf = (pile: Card[]): Card | undefined => pile[pile.length - 1];
+/** Ortadan bu sayıyla alınacak kartlar: yan yana açık duranlar, sonra ortaya atılan yığının üstündekiler. */
+export function centerMatches({ open, center }: Pick<Game, 'open' | 'center'>, rank: number): Card[] {
+  return [...open.filter((card) => card.rank === rank), ...(topOf(center)?.rank === rank ? topRun(center) : [])];
+}
 /** Yığının üstünde aynı sayıdan art arda duran kartlar (alttan üste). */
 export function topRun(pile: Card[]): Card[] {
   let from = pile.length;
@@ -23,7 +27,7 @@ export function topRun(pile: Card[]): Card[] {
   return pile.slice(from);
 }
 
-export const emptyGame = (): Game => ({ phase: 'menu', players: [], deck: [], center: [], dealer: 0, turn: 0, round: 0, maxRounds: 1 });
+export const emptyGame = (): Game => ({ phase: 'menu', players: [], deck: [], open: [], center: [], dealer: 0, turn: 0, round: 0, maxRounds: 1 });
 
 /** Herkese desteden 4'er kart verir. */
 function deal(players: Player[], deck: Card[]) {
@@ -35,7 +39,7 @@ function deal(players: Player[], deck: Card[]) {
 
 function startRound(game: Game, deck: Card[], dealer: number, round: number): Game {
   const dealt = deal(game.players.map((player) => ({ ...player, pile: [] })), deck.slice(CENTER_SIZE));
-  return { ...game, ...dealt, phase: 'playing', center: deck.slice(0, CENTER_SIZE), dealer, turn: (dealer + 1) % game.players.length, round };
+  return { ...game, ...dealt, phase: 'playing', open: deck.slice(0, CENTER_SIZE), center: [], dealer, turn: (dealer + 1) % game.players.length, round };
 }
 
 export function startMatch({ players, maxRounds, deck, dealer }: { players: { name: string; isBot: boolean }[]; maxRounds: number; deck: Card[]; dealer: number }): Game {
@@ -51,14 +55,14 @@ export function nextRound(game: Game, deck: Card[]): Game {
 }
 
 /** Sıradaki oyuncunun hamleleri: önce kazıklar, hiçbir kart eşleşmiyorsa ortaya atış. */
-export function getLegalMoves(game: Pick<Game, 'phase' | 'turn' | 'center' | 'players'>): Move[] {
-  const { players, turn, center } = game;
+export function getLegalMoves(game: Pick<Game, 'phase' | 'turn' | 'open' | 'center' | 'players'>): Move[] {
+  const { players, turn } = game;
   if (game.phase !== 'playing') return [];
   const hand = players[turn].hand;
   const rivals = players.map((_, i) => i).filter((i) => i !== turn);
   const moves: Move[] = [];
   for (const card of hand) {
-    if (topOf(center)?.rank === card.rank) for (const target of rivals) moves.push({ type: 'center', cardId: card.id, target });
+    if (centerMatches(game, card.rank).length) for (const target of rivals) moves.push({ type: 'center', cardId: card.id, target });
     // Kaynak oyuncunun kendi yığını da olabilir; hedef her zaman bir rakiptir
     players.forEach((player, source) => {
       if (topOf(player.pile)?.rank === card.rank) for (const target of rivals) moves.push({ type: 'pile', cardId: card.id, source, target });
@@ -82,7 +86,7 @@ export function playMove(game: Game, move: Move): { game: Game; last: LastMove }
   const card = game.players[turn].hand.find((c) => c.id === move.cardId)!;
 
   // Kartları taşı
-  let center = game.center;
+  let { open, center } = game;
   let taken: Card[] = [];
   let source = -1;
   let target = -1;
@@ -90,8 +94,9 @@ export function playMove(game: Game, move: Move): { game: Game; last: LastMove }
   if (move.type === 'center') {
     ({ target } = move);
     kind = 'center';
-    taken = topRun(center);
-    center = center.slice(0, -taken.length);
+    taken = centerMatches(game, card.rank);
+    open = open.filter((c) => !taken.includes(c));
+    center = center.filter((c) => !taken.includes(c));
   } else if (move.type === 'pile') {
     ({ target } = move);
     kind = move.source === target ? 'stay' : 'carry';
@@ -122,7 +127,7 @@ export function playMove(game: Game, move: Move): { game: Game; last: LastMove }
     }
   }
   return {
-    game: { ...game, phase, players, center, deck, turn: (turn + 1) % count },
+    game: { ...game, phase, players, open, center, deck, turn: (turn + 1) % count },
     last: { seat: turn, target, kind, cards, points: sumPoints(cards), dealt },
   };
 }
@@ -147,4 +152,4 @@ export function standings(players: Player[]): Standing[] {
     .sort((a, b) => a.total - b.total || a.seat - b.seat);
 }
 
-export const allCards = (game: Game) => [...game.deck, ...game.center, ...game.players.flatMap((p) => [...p.hand, ...p.pile])];
+export const allCards = (game: Game) => [...game.deck, ...game.open, ...game.center, ...game.players.flatMap((p) => [...p.hand, ...p.pile])];

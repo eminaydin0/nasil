@@ -158,6 +158,13 @@
 .middle { align-self: center; min-width: 0; }
 .openRow { display: flex; justify-content: center; align-items: flex-start; gap: 34px; }
 .center, .deck { position: relative; display: grid; justify-items: center; gap: 4px; min-width: var(--w); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Dost Kazığı: tur başında açılan 4 kart; telefonda orta yığının üstünde, geniş ekranda yanında */
+.spread { flex-wrap: wrap; row-gap: 10px; }
+.openCards { display: flex; flex-basis: 100%; justify-content: center; gap: 14px; }
+.openCards > .pile { flex: none; box-shadow: none; }
+.openCards > .pile.chosen { box-shadow: 0 0 0 4px var(--lamba); }
+.openCards > .pile.target { box-shadow: 0 0 0 4px var(--lamba), 0 0 22px 4px rgba(242, 184, 75, 0.55); }
+.choosing .openCards > .pile:not(.target, .chosen) > .card { opacity: 0.45; }
 .deck > .empty { position: static; width: var(--w); height: calc(var(--w) * 1.4); background: var(--cuha-koyu); }
 .news { min-height: 20px; margin: 6px 0 0; font-size: 14px; text-align: center; }
 
@@ -236,6 +243,11 @@
   .hint { flex-wrap: wrap; gap: 6px 12px; }
   .news { margin-top: 2px; }
 }
+/* Orta boy ve kısa telefon: açık kartlar küçülüp orta yığının yanına geçer */
+@media (max-width: 899px) and (max-height: 780px) {
+  .spread { flex-wrap: nowrap; gap: 14px; }
+  .openCards { --w: clamp(36px, 11.5vw, 52px); flex-basis: auto; gap: 7px; }
+}
 /* Geniş dikey ekran (tablet) */
 
 /* — Masaüstü: herkes masadaki yerinde — */
@@ -258,6 +270,8 @@
   .mini { --w: 24px; }
   .middle { grid-area: middle; }
   .openRow { gap: 56px; }
+  .spread { flex-wrap: nowrap; gap: clamp(20px, 3vw, 48px); }
+  .openCards { flex-basis: auto; gap: 12px; }
   .news { font-size: 16px; }
   .mine { grid-area: mine; grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr); align-items: end; padding: 0 18px; }
   .myPile { padding-bottom: 8px; }
@@ -277,4 +291,6 @@
   .scatter > :nth-child(4) { left: 86px; top: 70px; }
   .menu button.primary, .menu button.secondary { flex: none; }
 }
+/* Dar masaüstü: yan oyunculara yer kalsın */
+@media (min-width: 900px) and (max-width: 1199px) { .openCards { --w: clamp(48px, 7.6vh, 54px); gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .handCard { transition: none; } }

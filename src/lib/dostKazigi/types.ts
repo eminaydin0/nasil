@@ -11,7 +11,8 @@ export type Game = {
   phase: Phase;
   players: Player[]; // index + 1 = sağdaki, yani sıradaki
   deck: Card[];
-  center: Card[]; // orta yığın; son kart en üsttedir, yalnız o eşleşir
+  open: Card[]; // tur başında ortaya yan yana açılan kartlar; hepsi eşleşir, alınan eksilir
+  center: Card[]; // ortaya atılan kartların yığını, boş başlar; son kart en üsttedir, yalnız o eşleşir
   dealer: number;
   turn: number;
   round: number;
@@ -19,7 +20,7 @@ export type Game = {
 };
 
 /**
- * center: ortanın üstündeki eşleşen kartlar + eldeki kart hedef rakibe gider.
+ * center: ortadaki eşleşen kartlar (açık duranlar ve yığının üstü) + eldeki kart hedef rakibe gider.
  * pile: source === target ise kart orada kalır; farklıysa kaynağın üstündeki eşleşen kartlar da hedefe taşınır.
  *       Kaynak hamleyi yapanın kendi yığını olabilir, hedef olamaz.
  * discard: eşleşme yok, kart ortaya atılır.
