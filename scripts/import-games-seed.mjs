@@ -5,7 +5,7 @@
  *   node scripts/import-games-seed.mjs supabase/seed/games-2026-12-29.json          → yalnızca ne yapacağını söyler
  *   node scripts/import-games-seed.mjs supabase/seed/games-2026-12-29.json --write  → gerçekten ekler
  *
- * Anahtar: VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY (.env) ya da ortam değişkeni.
+ * Anahtar: VITE_SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY (.env). games tablosu kilitlendikten sonra anon anahtar yazamaz.
  */
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -22,7 +22,7 @@ if (existsSync('.env')) {
   }
 }
 const URL_BASE = (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
+const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
 if (!URL_BASE || !KEY) {
   console.error('VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY gerekli (.env ya da ortam değişkeni).');
   process.exit(1);

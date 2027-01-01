@@ -1,0 +1,25 @@
+import { useSearchParams } from 'react-router-dom';
+import { cleanRoomCode } from '../tools/ui/room.js';
+import { SATRANC_KEY } from '../tools/ui/saved.js';
+import { readStored } from '../tools/ui/storage.js';
+import '../tools/ui/toolkit.css';
+import room from '../dost-kazigi/DostKazigi.module.css';
+import Guest from './Guest';
+import Host from './Host';
+import css from './Satranc.module.css';
+import { unlock } from './sound';
+
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@400;500;600&display=swap';
+
+/** Davet bağlantısıyla (?oda=KOD) gelen ya da kodu yazan misafirdir; diğer herkes kendi masasını kurar. */
+export default function Satranc() {
+  const [params, setParams] = useSearchParams();
+  const code = cleanRoomCode(params.get('oda'));
+  const guest = code && readStored(SATRANC_KEY, null)?.room !== code;
+  return (
+    <div className={`tk-page ${room.room} ${css.hall}`} onPointerDown={unlock} onPointerUp={unlock} onKeyDown={unlock}>
+      <link rel="stylesheet" href={FONTS} />
+      {guest ? <Guest key={code} code={code} onLeave={() => setParams({}, { replace: true })} /> : <Host onJoin={(oda) => setParams({ oda })} />}
+    </div>
+  );
+}

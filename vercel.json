@@ -70,6 +70,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/oyun/satranc/oyna",
+      "destination": "/index.html"
+    },
+    {
       "source": "/oyun/batak/oyna",
       "destination": "/index.html"
     },

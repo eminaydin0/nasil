@@ -7,6 +7,7 @@ export const ISH_KEY = 'kuraline_ish_oda_v1';
 export const DOST_KEY = 'kuraline_dost_kazigi_v1';
 export const PISTI_KEY = 'kuraline_pisti_v1';
 export const BATAK_KEY = 'kuraline_batak_v1';
+export const SATRANC_KEY = 'kuraline_satranc_v1';
 
 const PADS = [
   { variant: '101', id: '101-yazboz' },

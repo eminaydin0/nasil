@@ -7,6 +7,7 @@
  *   /oyun/dost-kazigi/oyna → "Nasıl oynanır?" penceresi (lib/dostKazigi/guide.js)
  *   /oyun/pisti/oyna       → "Nasıl oynanır?" penceresi (lib/pisti/guide.js)
  *   /oyun/batak/oyna       → "Nasıl oynanır?" penceresi (lib/batak/guide.js)
+ *   /oyun/satranc/oyna     → "Nasıl oynanır?" penceresi (lib/satranc/guide.js)
  */
 import { escapeHtml } from './newsServerHtml.js';
 import { SITE_CONFIG } from '../constants/seo.js';
@@ -15,6 +16,7 @@ import { DEALS_FAQS } from '../constants/dealsCopy.js';
 import { GUIDE, GUIDE_PATH, PLAY_PATH } from './dostKazigi/guide.js';
 import * as batak from './batak/guide.js';
 import * as pisti from './pisti/guide.js';
+import * as satranc from './satranc/guide.js';
 
 const e = escapeHtml;
 const faqHtml = (faqs) => faqs.map((f) => `<h3>${e(f.question)}</h3><p>${e(f.answer)}</p>`).join('');
@@ -60,7 +62,7 @@ function dostKazigiPlayHtml() {
   ].join('');
 }
 
-/** Pişti ve Batak masaları: kısa tanıtım ve bu masanın kuralları */
+/** Pişti, Batak ve Satranç masaları: kısa tanıtım ve bu masanın kuralları */
 function playHtml(name, { SHORT, RULES, GUIDE_PATH: guide }) {
   return [
     `<p>${e(SHORT)}</p>`,
@@ -76,6 +78,7 @@ const BUILDERS = {
   [PLAY_PATH]: dostKazigiPlayHtml,
   [pisti.PLAY_PATH]: () => playHtml('Pişti', pisti),
   [batak.PLAY_PATH]: () => playHtml('Batak', batak),
+  [satranc.PLAY_PATH]: () => playHtml('Satranç', satranc),
 };
 
 /** Başlık ve açıklamanın altına eklenecek gövde; sayfanın özel metni yoksa boş. */

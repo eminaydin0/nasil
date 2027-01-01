@@ -36,6 +36,15 @@ export const GAME_TOOL_LINKS = [
     label: 'Batak & King Yazboz',
     icon: 'PencilLine',
   },
+  // Satranç → üç boyutlu tahta
+  {
+    slugs: ['satranc'],
+    names: ['satranç'],
+    link: '/oyun/satranc/oyna',
+    label: 'Hemen Oyna',
+    note: '3D tahtada bilgisayara karşı ya da arkadaşınla online',
+    icon: 'Play',
+  },
   // Dost Kazığı → tarayıcıda oynanan sürüm
   {
     slugs: ['dost-kazigi'],

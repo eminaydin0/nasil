@@ -544,6 +544,7 @@ export function resolvePageLabel(path, games = [], toolLinks = {}) {
   if (pathname === '/oyun/dost-kazigi/oyna') return 'Oyna: Dost Kazığı';
   if (pathname === '/oyun/pisti/oyna') return 'Oyna: Pişti';
   if (pathname === '/oyun/batak/oyna') return 'Oyna: Batak';
+  if (pathname === '/oyun/satranc/oyna') return 'Oyna: Satranç';
 
   if (pathname.startsWith('/oyun/') && !pathname.includes('101-skor-tablosu')) {
     const slug = pathname.replace('/oyun/', '');

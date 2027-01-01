@@ -29,7 +29,7 @@ const TABLES = [
   },
 ];
 
-/** Tarayıcıda oynanan kart oyunları. Bölüm görünene kadar yüklenmez (HomePage'de lazy). */
+/** Tarayıcıda oynanan oyunlar: üstte satranç, altında kart masaları. Bölüm görünene kadar yüklenmez (HomePage'de lazy). */
 export default function HomePlayTables() {
   return (
     <section className="home-block" aria-labelledby="home-play-title">
@@ -39,6 +39,17 @@ export default function HomePlayTables() {
           <h2 id="home-play-title">Kuralı okuma, masaya otur</h2>
         </div>
       </div>
+      <Link to="/oyun/satranc/oyna" className={css.chess} onClick={() => trackEvent('home_play_table', 'satranc')}>
+        <img src="/media/satranc-masa.webp" alt="" width="1600" height="700" loading="lazy" decoding="async" />
+        <span className={css.copy}>
+          <strong>Satranç</strong>
+          <span className={css.text}>Üç boyutlu tahtada bilgisayara karşı ya da arkadaşınla online. Bilmiyorsan oynarken öğretir.</span>
+          <span className={css.go}>
+            Hemen oyna
+            <ArrowRight size={16} aria-hidden />
+          </span>
+        </span>
+      </Link>
       <div className={css.grid}>
         {TABLES.map((table) => (
           <Link key={table.id} to={table.link} className={css.table} onClick={() => trackEvent('home_play_table', table.id)}>

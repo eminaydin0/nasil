@@ -1,5 +1,6 @@
 /**
  * Oyun sesleri: gerçek kart kayıtları (sounds/KAYNAK.txt). İlk dokunuşta yüklenir; ayar cihazda saklanır.
+ * createSounds aynı yöntemi başka kayıtlarla kurar (satranç); açık/kapalı ayarı bütün oyunlarda ortaktır.
  * Aynı sesin birkaç kaydı varsa her seferinde biri çalar, masa tekdüze ses vermez.
  */
 import { readStored, writeStored } from '../tools/ui/storage.js';
@@ -17,13 +18,12 @@ const SOUNDS = {
   win: ['chips-handle', 0.9, 1], // maç bitti
 } as const;
 export type Sound = keyof typeof SOUNDS;
+type Recipe = readonly [name: string, volume: number, max: number];
 /** Kayıt ve sesin başladığı an: dosyaların başındaki boşluk atlanır, ses kartla aynı anda duyulur. */
 type Take = { buffer: AudioBuffer; from: number };
 
 let muted: boolean = readStored(KEY, false) === true;
-let ctx: AudioContext | null = null;
-let loading = false;
-const takes = new Map<string, Take[]>();
+const unlockers = new Set<() => void>();
 
 function onset(buffer: AudioBuffer) {
   const data = buffer.getChannelData(0);
@@ -37,56 +37,67 @@ export const isMuted = () => muted;
 export function setMuted(next: boolean) {
   muted = next;
   writeStored(KEY, next);
-  if (!next) unlock();
+  if (!next) unlockers.forEach((open) => open());
 }
 
-async function load(c: AudioContext) {
-  await Promise.all(
-    Object.entries(FILES).map(async ([path, url]) => {
-      try {
-        const data = await (await fetch(url)).arrayBuffer();
-        const buffer = await new Promise<AudioBuffer>((resolve, reject) => void c.decodeAudioData(data, resolve, reject)?.catch(reject));
-        const name = path.slice(path.lastIndexOf('/') + 1).replace(/(-\d+)?\.m4a$/, '');
-        takes.set(name, [...(takes.get(name) ?? []), { buffer, from: onset(buffer) }]);
-      } catch {
-        /* bu ses çalmaz, oyun sürer */
-      }
-    })
-  );
-}
+export function createSounds<S extends string>(files: Record<string, string>, sounds: Record<S, Recipe>) {
+  let ctx: AudioContext | null = null;
+  let loading = false;
+  const takes = new Map<string, Take[]>();
 
-/** Tarayıcı sesi ancak kullanıcı dokununca açar; her dokunuşta çağrılır. */
-export function unlock() {
-  if (muted || typeof window === 'undefined') return;
-  const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctor) return;
-  ctx ??= new Ctor();
-  if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
-  if (!loading) {
-    loading = true;
-    void load(ctx);
+  async function load(c: AudioContext) {
+    await Promise.all(
+      Object.entries(files).map(async ([path, url]) => {
+        try {
+          const data = await (await fetch(url)).arrayBuffer();
+          const buffer = await new Promise<AudioBuffer>((resolve, reject) => void c.decodeAudioData(data, resolve, reject)?.catch(reject));
+          const name = path.slice(path.lastIndexOf('/') + 1).replace(/(-\d+)?\.m4a$/, '');
+          takes.set(name, [...(takes.get(name) ?? []), { buffer, from: onset(buffer) }]);
+        } catch {
+          /* bu ses çalmaz, oyun sürer */
+        }
+      })
+    );
   }
+
+  /** Tarayıcı sesi ancak kullanıcı dokununca açar; her dokunuşta çağrılır. */
+  function unlock() {
+    if (muted || typeof window === 'undefined') return;
+    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return;
+    ctx ??= new Ctor();
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
+    if (!loading) {
+      loading = true;
+      void load(ctx);
+    }
+  }
+
+  function play(sound: S, retry = false) {
+    const [name, volume, max] = sounds[sound];
+    const list = takes.get(name);
+    if (muted || !ctx) return;
+    // İlk dokunuşta kayıtlar henüz yükleniyor ya da ses yeni açılıyor olabilir: kısa bir süre sonra bir kez daha dener
+    if (ctx.state !== 'running' || !list?.length) {
+      if (!retry) window.setTimeout(() => play(sound, true), 250);
+      return;
+    }
+    const { buffer, from } = list[Math.floor(Math.random() * list.length)];
+    const length = Math.min(max, buffer.duration - from);
+    const now = ctx.currentTime;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    source.playbackRate.value = 0.96 + Math.random() * 0.08;
+    // Sonu kesik bitmesin: son 60 ms'de söner
+    gain.gain.setValueAtTime(volume, now + Math.max(0, length - 0.06));
+    gain.gain.linearRampToValueAtTime(0.0001, now + length);
+    source.connect(gain).connect(ctx.destination);
+    source.start(now, from, length);
+  }
+
+  unlockers.add(unlock);
+  return { unlock, play };
 }
 
-export function play(sound: Sound, retry = false) {
-  const [name, volume, max] = SOUNDS[sound];
-  const list = takes.get(name);
-  if (muted || !ctx) return;
-  // İlk dokunuşta kayıtlar henüz yükleniyor ya da ses yeni açılıyor olabilir: kısa bir süre sonra bir kez daha dener
-  if (ctx.state !== 'running' || !list?.length) {
-    if (!retry) window.setTimeout(() => play(sound, true), 250);
-    return;
-  }
-  const { buffer, from } = list[Math.floor(Math.random() * list.length)];
-  const length = Math.min(max, buffer.duration - from);
-  const now = ctx.currentTime;
-  const source = ctx.createBufferSource();
-  const gain = ctx.createGain();
-  source.buffer = buffer;
-  source.playbackRate.value = 0.96 + Math.random() * 0.08;
-  // Sonu kesik bitmesin: son 60 ms'de söner
-  gain.gain.setValueAtTime(volume, now + Math.max(0, length - 0.06));
-  gain.gain.linearRampToValueAtTime(0.0001, now + length);
-  source.connect(gain).connect(ctx.destination);
-  source.start(now, from, length);
-}
+export const { unlock, play } = createSounds<Sound>(FILES, SOUNDS);

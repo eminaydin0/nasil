@@ -9,6 +9,7 @@ import { toolDescription, toolTitle } from '../lib/seoMeta.js';
 import { PLAY_PATH, PLAY_SEO } from '../lib/dostKazigi/guide.js';
 import { PLAY_PATH as PISTI_PLAY_PATH, PLAY_SEO as PISTI_PLAY_SEO } from '../lib/pisti/guide.js';
 import { PLAY_PATH as BATAK_PLAY_PATH, PLAY_SEO as BATAK_PLAY_SEO } from '../lib/batak/guide.js';
+import { PLAY_PATH as SATRANC_PLAY_PATH, PLAY_SEO as SATRANC_PLAY_SEO } from '../lib/satranc/guide.js';
 import { comparisonFamily } from './comparisonFamilies.js';
 
 export const SITEMAP_BASE_URL = 'https://kuraline.xyz';
@@ -56,6 +57,7 @@ export const STATIC_SITEMAP_PAGES = [
   { path: PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-24', ...PLAY_SEO },
   { path: PISTI_PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-29', ...PISTI_PLAY_SEO },
   { path: BATAK_PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2027-01-01', ...BATAK_PLAY_SEO },
+  { path: SATRANC_PLAY_PATH, changefreq: 'weekly', priority: '0.8', lastmod: '2027-01-02', ...SATRANC_PLAY_SEO },
   { path: '/hakkimizda', changefreq: 'weekly', priority: '0.85', lastmod: '2026-12-25', ...PAGE_SEO.about },
   { path: '/iletisim', changefreq: 'monthly', priority: '0.6', ...PAGE_SEO.contact },
   { path: '/kullanim-kosullari', changefreq: 'monthly', priority: '0.5', ...PAGE_SEO.terms },
