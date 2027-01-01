@@ -1,17 +1,13 @@
-import { useEffect, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { isPaired, leader, teamOf } from '../../lib/pisti/engine';
 import { teamName, teamShort } from '../../lib/pisti/text';
-import type { RoundScore, Suit, View } from '../../lib/pisti/types';
-import { SuitMark } from '../dost-kazigi/PlayingCard';
-import { Crown } from '../dost-kazigi/ScoreSheet';
+import type { RoundScore, View } from '../../lib/pisti/types';
+import { Crown, Rain } from '../dost-kazigi/ScoreSheet';
 import { play } from '../dost-kazigi/sound';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import own from './Pisti.module.css';
 
-const SUITS: Suit[] = ['S', 'H', 'C', 'D'];
-// Kazanan için yağan takım işaretleri: [soldan %, gecikme sn, boy px, dönüş]
-const RAIN = Array.from({ length: 22 }, (_, i) => [(i * 37 + 11) % 100, (i % 8) * 0.28, 16 + ((i * 7) % 18), ((i * 53) % 90) - 45]);
 const LINES: [string, keyof RoundScore][] = [
   ['En çok kart', 'most'],
   ['As', 'aces'],
@@ -39,22 +35,7 @@ export default function ScoreSheet({ view, still, children }: { view: View; stil
   if (!score) return null;
   return (
     <motion.div className={css.billWrap} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
-      {over && !still ? (
-        <div className={css.rain} aria-hidden>
-          {RAIN.map(([x, delay, size, turn], i) => (
-            <motion.span
-              key={i}
-              className={i % 2 ? css.rainRed : ''}
-              style={{ left: `${x}%`, width: size, height: size } as CSSProperties}
-              initial={{ y: '-12vh', rotate: turn, opacity: 0 }}
-              animate={{ y: '105vh', rotate: turn + (i % 2 ? 220 : -220), opacity: [0, 1, 1, 0.9] }}
-              transition={{ duration: 3.2 + (i % 5) * 0.35, delay, ease: 'linear', repeat: 1, repeatDelay: 0.4 }}
-            >
-              <SuitMark suit={SUITS[i % 4]} />
-            </motion.span>
-          ))}
-        </div>
-      ) : null}
+      {over && !still ? <Rain /> : null}
       <motion.section
         className={css.bill}
         role="dialog"

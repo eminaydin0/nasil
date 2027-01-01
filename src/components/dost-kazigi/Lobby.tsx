@@ -4,20 +4,23 @@ import TableScene, { type Seating } from './TableScene';
 import css from './DostKazigi.module.css';
 import own from './Lobby.module.css';
 
-type Option<T> = { value: T; label: string };
+type Option<T> = { value: T; label: string; note?: string }; // note: seçeneğin altındaki açıklama; varsa seçenekler ikişerli dizilir
 type ChoiceProps<T> = { legend: string; name: string; value: T; options: Option<T>[]; onChange: (value: T) => void };
 
 /** Fişin bir satırı; seçilen, kalemle daire içine alınır. */
 export function Choice<T extends string | number>({ legend, name, value, options, onChange }: ChoiceProps<T>) {
   const id = useId();
   return (
-    <div className={own.row} role="radiogroup" aria-labelledby={id}>
+    <div className={`${own.row} ${options[0]?.note ? own.noted : ''}`} role="radiogroup" aria-labelledby={id}>
       <span id={id}>{legend}</span>
       <div>
         {options.map((option) => (
           <label key={option.value}>
             <input type="radio" name={name} checked={value === option.value} onChange={() => onChange(option.value)} />
-            <span>{option.label}</span>
+            <span>
+              {option.label}
+              {option.note ? <small>{option.note}</small> : null}
+            </span>
             <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden>
               <path d="M62 5C34 1 5 11 4 31c-1 18 24 25 49 24 26-1 44-11 43-28C95 11 70 3 40 8" pathLength="1" />
             </svg>
@@ -40,7 +43,7 @@ const Frame = ({ table, children }: { table: Table; children: ReactNode }) => (
   </div>
 );
 
-/** Masayı kuranın giriş ekranı: masa, ayar fişi, düğmeler. Dost Kazığı ve Pişti birlikte kullanır. */
+/** Masayı kuranın giriş ekranı: masa, ayar fişi, düğmeler. Bütün kart masaları kullanır. */
 export default function Lobby({ slip, onStart, onFriends, onRules, ...table }: LobbyProps) {
   return (
     <Frame table={table}>

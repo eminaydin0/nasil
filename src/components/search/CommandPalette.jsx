@@ -17,6 +17,7 @@ import './CommandPalette.css';
 const RECENT_KEY = 'kuraline_son_bakilan_v1';
 const PLAYABLE = [
   { id: 'oyna-pisti', title: 'Pişti oyna', note: 'Bilgisayara karşı ya da arkadaşınla online', to: '/oyun/pisti/oyna', extra: 'online kart oyunu oyna pişti' },
+  { id: 'oyna-batak', title: 'Batak oyna', note: 'İhaleli, eşli, koz maça ya da gömmeli', to: '/oyun/batak/oyna', extra: 'online kart oyunu oyna batak ihaleli eşli koz maça gömmeli' },
   { id: 'oyna-dost', title: 'Dost Kazığı oyna', note: 'Botlarla ya da arkadaşlarınla, 2-4 kişi', to: '/oyun/dost-kazigi/oyna', extra: 'online kart oyunu oyna' },
 ];
 const PAGES = [

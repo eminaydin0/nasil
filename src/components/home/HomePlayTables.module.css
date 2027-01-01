@@ -26,5 +26,13 @@
   .table { --w: 76px; min-height: 200px; padding: 26px 26px 26px 30px; }
   .fan { width: 160px; height: 150px; }
   .fan > span { left: 42px; }
+  .table:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+}
+@media (min-width: 1080px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .table:first-child:nth-last-child(3) { grid-column: auto; }
+  .table { --w: 66px; padding: 22px 16px 22px 24px; }
+  .fan { width: 132px; height: 132px; }
+  .fan > span { left: 33px; }
 }
 @media (prefers-reduced-motion: reduce) { .table, .fan > span { transition: none; } .table:hover { transform: none; } }

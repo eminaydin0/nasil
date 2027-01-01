@@ -18,12 +18,12 @@ import { ConfirmProvider } from './components/ui';
 /** Ana sayfa eager — LCP / ilk boyama */
 import HomePage from './pages/HomePage';
 
-const BARE_PATHS = ['/oyun/dost-kazigi/oyna', '/oyun/pisti/oyna'];
+const BARE_PATHS = ['/oyun/dost-kazigi/oyna', '/oyun/pisti/oyna', '/oyun/batak/oyna'];
 
 function SiteShell({ children }) {
   const { pathname } = useLocation();
   const isAuth = pathname === '/auth';
-  // Kart masaları (Dost Kazığı, Pişti) ekranın tamamını kaplar
+  // Kart masaları (Dost Kazığı, Pişti, Batak) ekranın tamamını kaplar
   const bare = isAuth || BARE_PATHS.includes(pathname.replace(/\/$/, ''));
 
   useEffect(() => {
@@ -70,6 +70,7 @@ const IshAnswersPage = lazy(() => import('./pages/Tools/IshAnswersPage'));
 const SessizSinemaPage = lazy(() => import('./pages/Tools/SessizSinemaPage'));
 const Okey101ScorePage = lazy(() => import('./pages/GameDetail/Okey101ScorePage'));
 const DostKazigiPlayPage = lazy(() => import('./pages/GameDetail/DostKazigiPlayPage'));
+const BatakPlayPage = lazy(() => import('./pages/GameDetail/BatakPlayPage'));
 const PistiPlayPage = lazy(() => import('./pages/GameDetail/PistiPlayPage'));
 const NewsPage = lazy(() => import('./pages/News'));
 const NewsDetailPage = lazy(() => import('./pages/NewsDetail'));
@@ -189,6 +190,7 @@ function App() {
                           <Route path="/kategori/:categoryName" element={<CategoryPage />} />
                           <Route path="/oyun/dost-kazigi/oyna" element={<DostKazigiPlayPage />} />
                           <Route path="/oyun/pisti/oyna" element={<PistiPlayPage />} />
+                          <Route path="/oyun/batak/oyna" element={<BatakPlayPage />} />
                           <Route path="/oyun/:slug" element={<GameDetail />} />
                           <Route
                             path="/oyun/:slug/101-skor-tablosu"

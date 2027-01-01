@@ -6,12 +6,14 @@
  *   /ucretsiz-oyunlar      → src/pages/FreeGames/index.jsx
  *   /oyun/dost-kazigi/oyna → "Nasıl oynanır?" penceresi (lib/dostKazigi/guide.js)
  *   /oyun/pisti/oyna       → "Nasıl oynanır?" penceresi (lib/pisti/guide.js)
+ *   /oyun/batak/oyna       → "Nasıl oynanır?" penceresi (lib/batak/guide.js)
  */
 import { escapeHtml } from './newsServerHtml.js';
 import { SITE_CONFIG } from '../constants/seo.js';
 import { BRAND_DOMAIN, BRAND_FAQS } from '../constants/brandAliases.js';
 import { DEALS_FAQS } from '../constants/dealsCopy.js';
 import { GUIDE, GUIDE_PATH, PLAY_PATH } from './dostKazigi/guide.js';
+import * as batak from './batak/guide.js';
 import * as pisti from './pisti/guide.js';
 
 const e = escapeHtml;
@@ -58,11 +60,12 @@ function dostKazigiPlayHtml() {
   ].join('');
 }
 
-function pistiPlayHtml() {
+/** Pişti ve Batak masaları: kısa tanıtım ve bu masanın kuralları */
+function playHtml(name, { SHORT, RULES, GUIDE_PATH: guide }) {
   return [
-    `<p>${e(pisti.SHORT)}</p>`,
-    `<h2>Pişti nasıl oynanır?</h2><ol>${pisti.RULES.map((rule) => `<li>${e(rule)}</li>`).join('')}</ol>`,
-    `<p><a href="${pisti.GUIDE_PATH}">Pişti kuralları: ayrıntılı rehber</a></p>`,
+    `<p>${e(SHORT)}</p>`,
+    `<h2>${name} nasıl oynanır?</h2><ol>${RULES.map((rule) => `<li>${e(rule)}</li>`).join('')}</ol>`,
+    `<p><a href="${guide}">${name} kuralları: ayrıntılı rehber</a></p>`,
   ].join('');
 }
 
@@ -71,7 +74,8 @@ const BUILDERS = {
   '/indirimler': dealsHtml,
   '/ucretsiz-oyunlar': freeGamesHtml,
   [PLAY_PATH]: dostKazigiPlayHtml,
-  [pisti.PLAY_PATH]: pistiPlayHtml,
+  [pisti.PLAY_PATH]: () => playHtml('Pişti', pisti),
+  [batak.PLAY_PATH]: () => playHtml('Batak', batak),
 };
 
 /** Başlık ve açıklamanın altına eklenecek gövde; sayfanın özel metni yoksa boş. */

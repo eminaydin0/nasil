@@ -88,6 +88,11 @@ button.seat:hover .body { transform: translateY(-3px); }
 .row input:checked + span { font-weight: 600; }
 .row label:hover input:not(:checked) + span { text-decoration: underline; text-underline-offset: 4px; }
 .row input:focus-visible + span { outline: 2px solid var(--murekkep); outline-offset: 5px; border-radius: 4px; }
+/* Açıklamalı seçenekler (Batak türleri): ikişerli dizilir */
+.noted { flex-direction: column; align-items: stretch; gap: 0; padding-top: 8px; }
+.noted > div { display: grid; grid-template-columns: 1fr 1fr; }
+.noted label { min-height: 52px; padding: 4px 6px; text-align: center; line-height: 1.2; }
+.noted small { display: block; font-size: 13px; font-weight: 400; }
 @keyframes circle { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 
 .actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }

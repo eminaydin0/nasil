@@ -19,6 +19,15 @@ export const GAME_TOOL_LINKS = [
     label: 'Okey Puan Sayacı',
     icon: 'Trophy',
   },
+  // Batak ve türleri → tarayıcıda oynanan sürüm
+  {
+    slugs: ['batak', 'esli-batak', 'ihaleli-batak', 'ihalesiz-batak', 'gommeli-batak'],
+    names: ['batak'],
+    link: '/oyun/batak/oyna',
+    label: 'Hemen Oyna',
+    note: 'İhaleli, eşli, koz maça, gömmeli; botlarla ya da online',
+    icon: 'Play',
+  },
   // Batak varyasyonları → Batak Yazboz
   {
     slugs: ['batak', 'esli-batak', 'ihaleli-batak', 'ihalesiz-batak', 'gommeli-batak', 'king'],

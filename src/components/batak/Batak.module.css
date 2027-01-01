@@ -1,0 +1,158 @@
+/* Batak: Dost Kazığı'nın kıraathanesinde (DostKazigi.module.css) oynanır; burada yalnız bu oyuna özgü parçalar var. */
+.felt { --trick: clamp(50px, min(19vw, 9vh), 92px); --tuck: -16px; }
+.status.status { display: inline-flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+/* Takım işareti, kâğıt rengi jeton üstünde */
+.chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--kart); color: var(--murekkep); font-size: 13px; font-style: normal; font-weight: 600; line-height: 1; }
+.chip svg { width: 14px; height: 14px; }
+[data-suit='H'], [data-suit='D'] { color: var(--kirmizi); }
+
+/* — Koltuklar: 13-20 kapalı kart dar yelpazeye sığar — */
+.rival [data-hand] { min-height: 32px; }
+.rival [data-hand] > span + span { margin-left: var(--tuck); }
+.rival [data-hand] > span > span { transform: translateY(calc(var(--fan) * var(--fan) * 0.16px)) rotate(calc(var(--fan) * 2.6deg)); }
+.talking strong { border-radius: 2px; background: var(--kart); box-shadow: 4px 0 0 var(--kart), -4px 0 0 var(--kart); color: var(--murekkep); }
+
+/* Söz: kâğıt baloncuk */
+.say { display: grid; place-items: center; min-width: 54px; height: 44px; }
+.say b { position: relative; display: grid; place-items: center; min-width: 46px; height: 36px; padding: 0 10px; border-radius: 10px; background: var(--kart); color: var(--murekkep); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); font-size: 22px; font-weight: 600; line-height: 1; animation: pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.say b::before { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; background: inherit; rotate: 45deg; z-index: -1; }
+.say b[data-pass] { background: #35231a; color: var(--yazi); font-size: 16px; }
+@keyframes pop { from { opacity: 0; transform: scale(0.3) translateY(-16px); } }
+
+/* Alınan eller */
+.won { --mw: calc(var(--w) * 0.5); display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.3; white-space: nowrap; }
+.won > div { display: flex; flex-direction: column; align-items: flex-start; }
+.took { display: flex; align-items: center; gap: 4px; }
+.took b { font-size: 19px; font-weight: 600; }
+.took .chip { margin-left: 2px; padding: 0 4px; }
+.took[data-made] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.stack { position: relative; display: block; flex: none; width: var(--mw); height: calc(var(--mw) * 1.4); border-radius: 5px; }
+.stack > span { --w: var(--mw); position: absolute; inset: 0; border-radius: 5px; background-size: 14px 14px, auto; }
+.stack > span:nth-child(2) { transform: rotate(14deg); }
+.stack > span:nth-child(3) { transform: rotate(-12deg); }
+.stack[data-empty] { background: rgba(0, 0, 0, 0.12); box-shadow: inset 0 0 0 1.5px rgba(243, 233, 214, 0.2); }
+
+/* — Orta: herkesin kartı kendi önüne — */
+.middle { position: relative; align-self: stretch; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; }
+.emboss { position: absolute; left: 50%; top: 50%; width: calc(var(--trick) * 1.5); color: rgba(9, 30, 27, 0.42); filter: drop-shadow(0 1px 0 rgba(243, 233, 214, 0.22)); translate: -50% -58%; }
+.emboss svg { display: block; width: 100%; }
+.big { --w: var(--trick); }
+.trick { --w: var(--trick); position: relative; grid-area: 1 / 1; width: calc(var(--w) * 2.6); height: calc(var(--w) * 3.1); }
+.slot { position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * 1.4); margin: calc(var(--w) * -0.7) 0 0 calc(var(--w) * -0.5); }
+.slot[data-side='me'] { translate: calc(var(--w) * -0.14) calc(var(--w) * 0.86); }
+.slot[data-side='top'] { translate: calc(var(--w) * 0.14) calc(var(--w) * -0.86); }
+.slot[data-side='left'] { translate: calc(var(--w) * -0.8) calc(var(--w) * -0.42); }
+.slot[data-side='right'] { translate: calc(var(--w) * 0.8) calc(var(--w) * 0.42); }
+.source { --w: 46px; position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * 1.4); margin: calc(var(--w) * -0.7) 0 0 calc(var(--w) * -0.5); }
+.source > span { position: absolute; inset: 0; }
+.source > span:nth-child(1) { transform: translateX(-60%) rotate(-9deg); }
+.source > span:nth-child(2) { transform: translateX(-20%) rotate(-3deg); }
+.source > span:nth-child(3) { transform: translateX(20%) rotate(3deg); }
+.source > span:nth-child(4) { transform: translateX(60%) rotate(9deg); }
+.news { min-height: 20px; }
+
+/* — Söz söyleme ve koz seçme: masaya bırakılan kâğıt — */
+.ask { position: absolute; left: 50%; top: 50%; z-index: 4; display: grid; justify-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); translate: -50% -50%; animation: pop 0.25s ease-out; }
+.ask > b { padding: 3px 12px; border-radius: 8px; background: #16302b; font-size: 17px; font-weight: 600; text-align: center; }
+.numbers { --n: clamp(36px, calc((100vw - 190px) / 4), 46px); --cols: 4; --gap: clamp(5px, 1.8vw, 8px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: calc((var(--n) + var(--gap)) * var(--cols)); }
+.numbers button { width: var(--n); height: var(--n); padding: 0; border: 0; border-radius: 50%; background: var(--kart); color: var(--murekkep); box-shadow: inset 0 0 0 3px var(--kart), inset 0 0 0 4.5px rgba(179, 38, 30, 0.75), 0 4px 0 #b9a884, 0 7px 12px rgba(0, 0, 0, 0.45); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; transition: transform 0.12s; }
+.numbers button:hover, .suits button:hover { transform: translateY(-3px); }
+.numbers button:active, .suits button:active { transform: translateY(3px); }
+.middle:has(.ask) .source { visibility: hidden; }
+/* Gömmeli: ihaleye girerken ödül, yerdeki dört kapalı kart */
+.kitty { --w: 30px; display: flex; gap: 4px; }
+.kitty > span { border-radius: 4px; background-size: 14px 14px, auto; }
+.felt[data-count='3'] .numbers { --cols: 5; }
+.ask > button { width: auto; min-width: 150px; }
+.ask > button:disabled { background: #35231a; box-shadow: none; color: #d3c3aa; }
+.suits { display: grid; grid-template-columns: repeat(2, 104px); gap: 10px; }
+.suits button { display: grid; justify-items: center; gap: 1px; padding: 9px 4px 7px; border: 0; border-radius: 12px; background: linear-gradient(150deg, #fbf5e6, var(--kart) 55%, #ece1c8); color: var(--murekkep); box-shadow: 0 4px 0 #b9a884, 0 8px 14px rgba(0, 0, 0, 0.45); font-size: 16px; font-weight: 600; line-height: 1.2; transition: transform 0.12s; }
+.suits button[data-suit='H'], .suits button[data-suit='D'] { color: var(--kirmizi); }
+.suits svg { width: 34px; height: 34px; }
+.suits small { color: var(--murekkep); font-size: 13px; font-weight: 400; }
+
+/* — El: kartlar üst üste, telefonda iki sıra — */
+.hand { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; padding-top: 14px; }
+.mine > :last-child { min-width: 0; }
+.hand > div { display: flex; justify-content: center; min-width: 0; padding-inline: 4px; }
+.hand > div + div { margin-top: calc(var(--hand) * -0.78); }
+.hand > div > span { flex: 0 1 calc(var(--hand) * 0.72); min-width: 0; }
+.hand > div > span:last-child { flex: none; width: var(--hand); }
+.hand > div > span > span { display: block; width: var(--hand); transform-style: preserve-3d; }
+.held { --w: var(--hand); --lift: 0px; position: relative; display: block; padding: 0; border: 0; border-radius: 8px; background: none; transform-style: preserve-3d; transform: translateY(calc(var(--lift) * -1)); transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.held > * { backface-visibility: hidden; }
+.held > :first-child { box-shadow: inset 0 0 0 1px rgba(30, 27, 24, 0.55), -3px 0 7px rgba(0, 0, 0, 0.3); transition: filter 0.15s; }
+.held[data-dark] > :first-child { filter: brightness(0.56); }
+.held:not(:disabled) { --lift: 4px; }
+.held[data-up] { --lift: 18px; }
+.held[aria-pressed='true'] > :first-child { box-shadow: 0 0 0 3px var(--lamba); }
+
+/* — Koz duyurusu: masaya vurulan kâğıt — */
+.stamp { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; gap: 14px; width: fit-content; height: fit-content; margin: auto; padding: 14px 28px 14px 20px; border-radius: 12px; outline: 2px solid currentColor; outline-offset: -8px; background: var(--kart); color: var(--murekkep); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55); font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; font-size: clamp(34px, 10vw, 60px); font-weight: 800; line-height: 1; pointer-events: none; }
+.stamp svg { width: 1.5em; height: 1.5em; }
+.stamp small { display: block; color: var(--murekkep); font-family: 'Figtree', system-ui, sans-serif; font-size: 16px; font-weight: 600; }
+
+/* — Adisyon — */
+.verdict { position: absolute; right: 14px; top: 20px; padding: 3px 11px 5px; border: 3px solid #2d5c43; border-radius: 8px; color: #2d5c43; font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; font-size: 24px; font-weight: 800; line-height: 1; }
+.verdict[data-sunk] { border-color: var(--kirmizi); color: var(--kirmizi); }
+.bill h2.long { font-size: clamp(28px, 8vw, 38px); line-height: 1.08; }
+.sheet th:first-child { width: 82px; }
+.sheet thead th { padding-left: 3px; font-size: 13px; }
+.sheet td[data-minus] { color: var(--kirmizi); }
+
+@media (max-width: 899px) {
+  .rival:is([data-side='left'], [data-side='right']) .won { flex-direction: column; gap: 5px; }
+  .rival:is([data-side='left'], [data-side='right']) .won > div { align-items: center; }
+  .rival:is([data-side='left'], [data-side='right']) .took .chip { position: absolute; right: 2px; top: 2px; }
+}
+@media (max-width: 430px) {
+  .status.status { display: inline-grid; grid-template-columns: auto auto; gap: 0 8px; align-items: center; }
+  .status .chip { grid-area: 1 / 2 / 3; }
+  .status .chip span { display: none; }
+}
+/* Kısa telefon */
+@media (max-width: 899px) and (max-height: 700px) {
+  .suits { grid-template-columns: repeat(2, clamp(78px, calc((100vw - 176px) / 2), 96px)); gap: 8px; }
+  .suits button { padding-block: 5px; }
+  .suits svg { width: 26px; height: 26px; }
+  .ask { gap: 7px; }
+}
+@media (max-width: 899px) and (max-height: 620px) {
+  .felt { --tuck: -11px; }
+  .hand { grid-column: 1 / -1; }
+}
+/* Yan çevrilmiş telefon: el tek sıra */
+@media (max-width: 899px) and (max-height: 480px) and (orientation: landscape) {
+  .felt { --trick: 46px; }
+  .felt .mine { grid-template-columns: 172px minmax(0, 1fr) 112px; }
+  .hand { grid-column: 2; grid-row: 1; display: flex; justify-content: center; min-width: 0; padding-top: 10px; }
+  .hand > div { display: contents; }
+  .hand > div:not(:last-child) > span:last-child { flex: 0 1 calc(var(--hand) * 0.72); width: auto; }
+  .felt .numbers.numbers { --n: 40px; --cols: 13; --gap: 5px; }
+  .suits { grid-template-columns: repeat(4, 88px); }
+  .kitty { --w: 20px; }
+}
+@media (min-width: 900px) {
+  .felt { --tuck: -17px; }
+  .say b { min-width: 58px; height: 46px; font-size: 28px; }
+  .say b[data-pass] { font-size: 18px; }
+  .won { font-size: 14px; }
+  .took b { font-size: 24px; }
+  .felt.felt { grid-template-columns: 210px minmax(0, 1fr) 210px; }
+  .felt .mine { grid-template-columns: 220px minmax(0, 1fr) 70px; }
+  .felt .mine > :first-child { align-self: center; padding-left: 6px; }
+  .mine > :last-child { width: 100%; }
+  .hand { display: flex; justify-content: center; padding: 22px 10px 12px; }
+  .hand > div { display: contents; }
+  .hand > div:not(:last-child) > span:last-child { flex: 0 1 calc(var(--hand) * 0.72); width: auto; }
+  .held:not(:disabled):hover { --lift: 18px; }
+  .ask { gap: 14px; }
+  .ask > b { font-size: 20px; }
+  .numbers { --n: 54px; --cols: 5; --gap: 12px; }
+  .numbers button { font-size: 24px; }
+  .suits { grid-template-columns: repeat(4, 112px); }
+  .suits svg { width: 44px; height: 44px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .felt .mine { grid-template-columns: 190px minmax(0, 1fr) 0; padding-inline: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ask, .say b { animation: none; } .held { transition: none; } }
+@media (max-width: 380px) { .sheet th:first-child { width: 70px; } .sheet thead th { font-size: 12px; letter-spacing: -0.02em; } }

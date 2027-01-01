@@ -14,6 +14,13 @@ const TABLES = [
     cards: ['S7', 'H7', 'D11'],
   },
   {
+    id: 'batak',
+    title: 'Batak',
+    text: 'Kaç el alacağını söyle, sözünü tut. İhaleli, eşli, koz maça ya da gömmeli.',
+    link: '/oyun/batak/oyna',
+    cards: ['H1', 'S2', 'D13'],
+  },
+  {
     id: 'dost-kazigi',
     title: 'Dost Kazığı',
     text: 'Eşleşen kartları al, dostunun önüne yık. 2-4 kişi, botlarla ya da online.',

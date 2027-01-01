@@ -21,6 +21,24 @@ export function Crown() {
   );
 }
 
+/** Maç sonu: kazananın üstüne yağan takım işaretleri. Bütün kart masaları kullanır. */
+export const Rain = () => (
+<div className={css.rain} aria-hidden>
+  {RAIN.map(([x, delay, size, turn], i) => (
+    <motion.span
+      key={i}
+      className={i % 2 ? css.rainRed : ''}
+      style={{ left: `${x}%`, width: size, height: size } as CSSProperties}
+      initial={{ y: '-12vh', rotate: turn, opacity: 0 }}
+      animate={{ y: '105vh', rotate: turn + (i % 2 ? 220 : -220), opacity: [0, 1, 1, 0.9] }}
+      transition={{ duration: 3.2 + (i % 5) * 0.35, delay, ease: 'linear', repeat: 1, repeatDelay: 0.4 }}
+    >
+      <SuitMark suit={SUITS[i % 4]} />
+    </motion.span>
+  ))}
+</div>
+);
+
 /** Kâğıt adisyon: her tur sonunda çetele, maç sonunda kazananın sunumu. */
 export default function ScoreSheet({ view, still, children }: { view: View; still: boolean; children: ReactNode }) {
   const { players, history, me } = view;
@@ -39,22 +57,7 @@ export default function ScoreSheet({ view, still, children }: { view: View; stil
 
   return (
     <motion.div className={css.billWrap} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
-      {over && !still ? (
-        <div className={css.rain} aria-hidden>
-          {RAIN.map(([x, delay, size, turn], i) => (
-            <motion.span
-              key={i}
-              className={i % 2 ? css.rainRed : ''}
-              style={{ left: `${x}%`, width: size, height: size } as CSSProperties}
-              initial={{ y: '-12vh', rotate: turn, opacity: 0 }}
-              animate={{ y: '105vh', rotate: turn + (i % 2 ? 220 : -220), opacity: [0, 1, 1, 0.9] }}
-              transition={{ duration: 3.2 + (i % 5) * 0.35, delay, ease: 'linear', repeat: 1, repeatDelay: 0.4 }}
-            >
-              <SuitMark suit={SUITS[i % 4]} />
-            </motion.span>
-          ))}
-        </div>
-      ) : null}
+      {over && !still ? <Rain /> : null}
       <motion.section
         className={css.bill}
         role="dialog"
