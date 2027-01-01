@@ -160,7 +160,7 @@ export function tableReducer(table: Table, action: TableAction): Table {
 
 /** Bir koltuğun görebildiği her şey. Botlar ve telefonlar yalnız bunu alır. */
 export function viewFor({ game, seats, away, match, seq, last, history }: Table, me: number): View {
-  const { phase, players, teams, deck, center, hidden, seen, dealer, turn, round, target } = game;
+  const { phase, players, teams, deck, center, hidden, seen, found, dealer, turn, round, target } = game;
   return {
     phase,
     players: players.map((p, i) => ({ ...p, hand: i === me ? p.hand : [], handCount: p.hand.length, away: seats[i] !== null && away.includes(seats[i]) })),
@@ -168,6 +168,7 @@ export function viewFor({ game, seats, away, match, seq, last, history }: Table,
     center: center.slice(hidden),
     hidden,
     seen,
+    found: found?.seat === me ? found.cards : [],
     deckCount: deck.length,
     dealer,
     turn,

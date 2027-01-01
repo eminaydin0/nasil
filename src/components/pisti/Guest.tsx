@@ -3,13 +3,13 @@ import { GUIDE_PATH } from '../../lib/pisti/guide';
 import type { GuestTable } from '../../lib/pisti/table';
 import { trackEvent } from '../../utils/analytics.js';
 import ChatDock from '../tools/ui/ChatDock.jsx';
-import JoinRoom from '../tools/ui/JoinRoom.jsx';
 import { useWakeLock } from '../tools/ui/hooks.js';
 import { deviceId, useRoom } from '../tools/ui/room.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import { useVoice } from '../tools/ui/useVoice.js';
-import Seats from '../dost-kazigi/Seats';
+import { Join, Waiting } from '../dost-kazigi/Lobby';
+import SceneCards from './SceneCards';
 import Shell from '../dost-kazigi/Shell';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import GameTable from './Table';
@@ -93,18 +93,17 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
   if (!name) {
     return (
       <Shell title="Pişti" guide={GUIDE_PATH}>
-        <div className={css.menu}>
-          <JoinRoom
-            code={code}
-            game="Pişti"
-            onCancel={onLeave}
-            onJoin={(value: string) => {
-              trackEvent('pisti_katil', 'pisti');
-              writeStored(SEAT_KEY, { code, name: value });
-              setName(value);
-            }}
-          />
-        </div>
+        <Join
+          title="Pişti"
+          cards={<SceneCards />}
+          code={code}
+          onCancel={onLeave}
+          onJoin={(value: string) => {
+            trackEvent('pisti_katil', 'pisti');
+            writeStored(SEAT_KEY, { code, name: value });
+            setName(value);
+          }}
+        />
       </Shell>
     );
   }
@@ -147,27 +146,24 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
       : status === 'open' && !hostOnline
         ? 'Bu kodda açık masa bulunamadı'
         : 'Masaya oturuyorsun…';
-  const detail = seated
-    ? `Masadakiler: ${table?.sitters.map((s) => s.name).join(', ')}`
-    : full
-      ? 'Bu masada 4 kişi var. Biri kalkarsa kendiliğinden oturursun.'
-      : `Oda ${code}. Kodu kontrol et; masayı kuran telefonda oyun sayfası açık olmalı.`;
+  const detail = full
+    ? 'Bu masada 4 kişi var. Biri kalkarsa kendiliğinden oturursun.'
+    : `Oda ${code}. Kodu kontrol et; masayı kuran telefonda oyun sayfası açık olmalı.`;
   return (
     <Shell title="Pişti" guide={GUIDE_PATH}>
-      <div className={css.menu} role="status">
-        <h1 className={css.wait}>{title}</h1>
-        {seated && !lost && table && !table.playing && table.sitters.length > 2 ? (
-          <Seats sitters={table.sitters} me={id} paired={table.pairs} onSit={(seat) => send({ type: 'sit', id, seat })} />
-        ) : (
-          <p className={css.menuNote}>{seated && lost ? lost : detail}</p>
-        )}
-        <button type="button" className={css.secondary} onClick={() => setRules(true)}>
-          Nasıl oynanır?
-        </button>
-        <button type="button" className={css.link} onClick={leave}>
-          {seated ? 'Masadan kalk' : 'Geri dön'}
-        </button>
-      </div>
+      <Waiting
+        title="Pişti"
+        cards={<SceneCards />}
+        sitters={seated && table ? table.sitters : null}
+        me={id}
+        paired={table?.pairs}
+        onSit={seated && !lost && !table?.playing ? (seat) => send({ type: 'sit', id, seat }) : undefined}
+        heading={title}
+        detail={seated ? lost : detail}
+        seated={Boolean(seated)}
+        onRules={() => setRules(true)}
+        onLeave={leave}
+      />
       {extras}
     </Shell>
   );

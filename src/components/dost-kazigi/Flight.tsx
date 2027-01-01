@@ -3,6 +3,7 @@ import { animate, type Easing } from 'framer-motion';
 import { BIG_KAZIK, TIMING, flightMs, revealMs } from '../../lib/dostKazigi/config';
 import type { LastMove } from '../../lib/dostKazigi/types';
 import { CardBack, CardFace } from './PlayingCard';
+import { impact } from './effects';
 import { play } from './sound';
 import css from './DostKazigi.module.css';
 
@@ -68,13 +69,18 @@ export default function Flight({ last, me, root, still, onDone }: Props) {
       const turn = own ? 12 : -14;
       return animate(
         el,
-        { x: held([a.x, b.x]), y: held([a.y, b.y]), rotate: held([turn, 0]), scale: held(slam ? [small, 1.22, 1] : [small, 1]) },
-        slam ? { ...timing(fly, [0, 1], ['easeOut']), scale: timing(fly, [0, 0.6, 1], ['easeOut', 'easeOut']) } : timing(fly, [0, 1], ['easeOut'])
+        // Kavis: kart masadan kalkar, tepede büyür, yerine çarparak iner
+        { x: held([a.x, a.x + (b.x - a.x) * 0.55, b.x]), y: held([a.y, Math.min(a.y, b.y) + Math.abs(b.y - a.y) * 0.35 - el.offsetHeight * 0.28, b.y]), rotate: held([turn, -turn * 0.6, 0]), scale: held([small, slam ? 1.36 : 1.2, 1]) },
+        timing(fly, [0, 0.55, 1], ['easeOut', 'easeIn'])
       );
     });
     const timer = window.setTimeout(() => {
       // Ses: kart yığına inerken tek bir "tak"; büyük kazıkta masaya çarpar
-      if (last && runs.length) play(last.kind !== 'discard' && last.points >= BIG_KAZIK ? 'slam' : 'land');
+      if (last && runs.length) {
+        const big = last.kind !== 'discard' && last.points >= BIG_KAZIK;
+        play(big ? 'slam' : 'land');
+        if (!still && table && target) impact(table, target, big ? 1 : 0, last.kind === 'discard' ? undefined : '#e4572e');
+      }
       done.current();
     }, runs.length ? flightMs(runs.length, revealed) : 0);
     return () => {

@@ -16,6 +16,7 @@ export type Game = {
   center: Card[]; // son kart en üsttedir
   hidden: number; // ortanın altında hâlâ kapalı duran kart sayısı (el başında 3)
   seen: Card[]; // herkesin gördüğü kartlar: açık başlayan kart ve oynananlar
+  found?: { seat: number; cards: Card[] } | null; // bu elde kapalı kartları alan koltuk ve o kartlar; yalnız o görür
   dealer: number;
   turn: number;
   round: number;
@@ -28,6 +29,7 @@ export type LastMove = {
   seat: number;
   card: Card;
   kind: 'drop' | 'take' | 'pisti';
+  found?: number; // alınanların kaçı kapalıydı
   count: number; // alınan kart sayısı (oynanan dahil); drop'ta 0
   points: number; // pişti puanı: 0, 10 ya da 20
   dealt: boolean; // bu hamleden sonra yeni kart dağıtıldı mı
@@ -46,6 +48,7 @@ export type View = {
   center: Card[]; // yalnız açık kartlar
   hidden: number;
   seen: Card[];
+  found: Card[]; // ortadan aldığın kapalı kartlar; başkası aldıysa boş
   deckCount: number;
   dealer: number;
   turn: number;

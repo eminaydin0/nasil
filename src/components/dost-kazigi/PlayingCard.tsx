@@ -15,7 +15,7 @@ export const SuitMark = ({ suit }: { suit: Suit }) => (
   </svg>
 );
 
-/* Kart resmi 100 x 140 birimlik bir SVG'dir; köşe yazıları HTML'dir ki küçük kartta da okunsun. */
+/* Kart resmi 100 x 140 birimlik bir SVG'dir; köşe yazısı HTML'dir ki küçük kartta da okunsun. */
 const INK = '#1e1b18';
 const RED = '#b3261e';
 const NAVY = '#1f3a6e';
@@ -30,36 +30,14 @@ function Pip({ suit, x, y, size, flip = false }: { suit: Suit; x: number; y: num
   return <path d={SUIT_PATHS[suit]} fill="currentColor" transform={`${flip ? `rotate(180 ${x} ${y}) ` : ''}translate(${x - size / 2} ${y - size / 2}) scale(${k})`} />;
 }
 
-// Gerçek iskambildeki diziliş: [sütun, satır]. Sütun: 0 sol, 1 orta, 2 sağ
-const X = [33, 50, 67];
-const SIDES = (rows: number[]): [number, number][] => rows.flatMap((y) => [[0, y], [2, y]] as [number, number][]);
-const LAYOUT: Record<number, [number, number][]> = {
-  2: [[1, 24], [1, 116]],
-  3: [[1, 24], [1, 70], [1, 116]],
-  4: SIDES([24, 116]),
-  5: [...SIDES([24, 116]), [1, 70]],
-  6: SIDES([24, 70, 116]),
-  7: [...SIDES([24, 70, 116]), [1, 47]],
-  8: [...SIDES([24, 70, 116]), [1, 47], [1, 93]],
-  9: [...SIDES([24, 55, 85, 116]), [1, 70]],
-  10: [...SIDES([24, 55, 85, 116]), [1, 39.5], [1, 100.5]],
-};
-
-function Pips({ card }: { card: Card }) {
-  if (card.rank === 1) {
-    return (
-      <>
-        <circle cx="50" cy="70" r="31" fill="none" stroke="currentColor" strokeWidth="0.9" />
-        <circle cx="50" cy="70" r="28" fill="none" stroke="currentColor" strokeWidth="2.2" strokeDasharray="0.8 3.6" strokeLinecap="round" />
-        <Pip suit={card.suit} x={50} y={70} size={38} />
-      </>
-    );
-  }
+/** Sayı kartı: köşede okunaklı sayı, gövdede tek büyük işaret. Sayılacak küçük işaret yok; As'ın çevresi süslü. */
+function Emblem({ card }: { card: Card }) {
+  if (card.rank !== 1) return <Pip suit={card.suit} x={60} y={91} size={62} />;
   return (
     <>
-      {LAYOUT[card.rank].map(([col, y]) => (
-        <Pip key={`${col}-${y}`} suit={card.suit} x={X[col]} y={y} size={card.rank > 8 ? 15 : 17} flip={y > 70} />
-      ))}
+      <circle cx="58" cy="90" r="36" fill="none" stroke="currentColor" strokeWidth="1" />
+      <circle cx="58" cy="90" r="32.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeDasharray="0.9 4.2" strokeLinecap="round" />
+      <Pip suit={card.suit} x={58} y={90} size={46} />
     </>
   );
 }
@@ -155,14 +133,12 @@ function Court({ card }: { card: Card }) {
   const red = card.suit === 'H' || card.suit === 'D';
   const figure = <Figure rank={card.rank} robe={red ? RED : NAVY} trim={red ? NAVY : RED} />;
   return (
-    <g transform="translate(50 0) scale(0.86 1) translate(-50 0)">
+    <g transform="translate(68 70) scale(0.97 1.12) translate(-50 -70)">
       <rect x="22" y="13" width="56" height="114" rx="3" fill="#fbf6e9" />
       {figure}
       <g transform="rotate(180 50 70)">{figure}</g>
       <path d="M23 67.5h54v5H23z" fill={GOLD} stroke={INK} strokeWidth="0.6" />
       <path d="M27 70h46" stroke={red ? NAVY : RED} strokeWidth="1.6" strokeDasharray="1.6 3" />
-      <Pip suit={card.suit} x={72} y={21} size={10} />
-      <Pip suit={card.suit} x={28} y={119} size={10} flip />
       <rect x="22" y="13" width="56" height="114" rx="3" fill="none" stroke={INK} strokeWidth="1" />
     </g>
   );
@@ -173,19 +149,15 @@ type FaceProps = { card: Card; className?: string; style?: CSSProperties; hidden
 /** Açık kart: yazı ve SVG, görsel dosyası yok. hidden: yanındaki düğme adı zaten okuyorsa. plain: ceza puanı yazılmaz (Pişti). */
 export function CardFace({ card, className = '', style, hidden = false, plain = false }: FaceProps) {
   const red = card.suit === 'H' || card.suit === 'D';
-  const corner = (
-    <>
-      <b data-wide={card.rank === 10 || undefined}>{rankLabel(card)}</b>
-      <SuitMark suit={card.suit} />
-    </>
-  );
   return (
     <span className={`${css.card} ${red ? css.red : ''} ${className}`} style={style} data-card={card.id} {...(hidden ? { 'aria-hidden': true } : { role: 'img', 'aria-label': plain ? cardName(card) : cardLabel(card) })}>
       <svg className={css.art} viewBox="0 0 100 140" aria-hidden>
-        {card.rank > 10 ? <Court card={card} /> : <Pips card={card} />}
+        {card.rank > 10 ? <Court card={card} /> : <Emblem card={card} />}
       </svg>
-      <span className={css.corner} aria-hidden>{corner}</span>
-      <span className={`${css.corner} ${css.cornerEnd}`} aria-hidden>{corner}</span>
+      <span className={css.corner} aria-hidden>
+        <b data-wide={card.rank === 10 || undefined}>{rankLabel(card)}</b>
+        <SuitMark suit={card.suit} />
+      </span>
       {!plain && (card.rank === 3 || card.rank === 11) ? <i className={css.penalty} aria-hidden>{card.rank === 3 ? 30 : 20}</i> : null}
     </span>
   );

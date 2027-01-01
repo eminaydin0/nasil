@@ -17,7 +17,7 @@ export const SHORT = 'Ortadaki kartın aynısını atıp yığını topladığı
 export const RULES = [
   'Dağıtım: 52 kartlık deste karılır. Ortaya üçü kapalı, biri açık dört kart konur; herkese dört kart dağıtılır. Açılan kart Vale olmaz.',
   'Sıra: Sırası gelen elinden bir kartı ortaya atar. Pas geçilmez.',
-  'Almak: Attığın kart ortanın en üstündeki kartla aynı sayıdaysa ortadaki bütün kartları alırsın. Renk önemsizdir.',
+  'Almak: Attığın kart ortanın en üstündeki kartla aynı sayıdaysa ortadaki bütün kartları alırsın. Renk önemsizdir. Ortayı ilk alan, altta kalan 3 kapalı kartı da alır ve onları yalnız kendisi görür.',
   'Vale: Vale (J) üstteki kart ne olursa olsun ortayı toplar. Boş ortaya atılan Vale ise orada kalır.',
   'Pişti: Ortada tek kart varken aynısını atarsan pişti yaparsın, 10 puan. Tek Valenin üstüne Vale atmak 20 puandır. Valeyle başka bir tek kartı almak pişti sayılmaz.',
   'Yeniden dağıtım: Eller bitince desteden dörder kart daha dağıtılır. Deste bitince ortada kalan kartlar ortayı en son alana gider.',

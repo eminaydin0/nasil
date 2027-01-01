@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { allCards, createDeck, leader, outcome, playCard, scoreRound, startMatch, teamOf } from '../src/lib/pisti/engine.ts';
+import { allCards, createDeck, leader, nextRound, outcome, playCard, scoreRound, startMatch, teamOf } from '../src/lib/pisti/engine.ts';
 import { chooseCard } from '../src/lib/pisti/bot.ts';
 import { restoreTable, tableFor, tableReducer, validGame, viewFor } from '../src/lib/pisti/table.ts';
 import { moveText, teamName, teamShort } from '../src/lib/pisti/text.ts';
@@ -70,6 +70,25 @@ test('alınan kartlar takıma yazılır, kapalı kartlar da gider', () => {
   assert.equal(game.lastTaker, 0);
   assert.equal(game.turn, 1);
   assert.equal(playCard(g, 'C4'), null, 'elinde olmayan kart oynanmaz');
+});
+
+test('kapalı kartları yalnız ortayı ilk alan görür; yeni elde sıfırlanır', () => {
+  let t = tableReducer(tableReducer(restoreTable(null, 'ev-1'), { type: 'seat', id: 'tel-1', name: 'Ece' }), { type: 'start', match: 1, deck: shuffle(createDeck(), seeded(4)), dealer: 0 });
+  const buried = t.game.center.slice(0, 3);
+  while (t.game.hidden) {
+    const { turn, players, center } = t.game;
+    assert.deepEqual([viewFor(t, 0).found, viewFor(t, 1).found], [[], []], 'alınmadan kimse görmez');
+    const card = players[turn].hand.find((x) => outcome(center, x).kind !== 'drop') ?? players[turn].hand[0];
+    t = tableReducer(t, { type: 'play', match: 1, seq: t.seq, seat: turn, cardId: card.id });
+  }
+  const taker = t.last.seat;
+  assert.equal(t.last.found, 3);
+  assert.deepEqual(viewFor(t, taker).found, buried);
+  assert.deepEqual(viewFor(t, 1 - taker).found, []);
+  const other = JSON.stringify(viewFor(t, 1 - taker));
+  for (const card of buried) assert.equal(other.includes(`"${card.id}"`), false, 'rakibe gönderilmez');
+  assert.deepEqual(viewFor(restoreTable(JSON.parse(JSON.stringify(t)), 'ev-1'), taker).found, buried, 'sayfa yenilense de durur');
+  assert.equal(nextRound({ ...t.game, phase: 'roundEnd' }, shuffle(createDeck(), seeded(5))).found, null);
 });
 
 test('el sonu: ortada kalan kartlar son alana gider ve el puanlanır', () => {

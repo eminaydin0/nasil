@@ -47,6 +47,7 @@ function startRound(game: Game, shuffled: Card[], dealer: number, round: number)
     center,
     hidden: open,
     seen: [center[open]],
+    found: null,
     dealer,
     turn: (dealer + 1) % game.players.length,
     round,
@@ -111,7 +112,8 @@ export function playCard(game: Game, cardId: string): { game: Game; last: LastMo
   const team = teamOf(turn, game.teams.length);
   const { kind, points } = outcome(game.center, card);
 
-  let { center, hidden, lastTaker, deck } = game;
+  let { center, hidden, lastTaker, deck, found = null } = game;
+  const buried = kind === 'drop' ? 0 : hidden;
   let phase: Game['phase'] = game.phase;
   let teams = game.teams;
   let count = 0;
@@ -120,6 +122,7 @@ export function playCard(game: Game, cardId: string): { game: Game; last: LastMo
   } else {
     count = center.length + 1;
     teams = teams.map((t, i) => (i === team ? { ...t, won: [...t.won, ...center, card], pistis: points ? [...t.pistis, points] : t.pistis } : t));
+    if (buried) found = { seat: turn, cards: center.slice(0, buried) };
     center = [];
     hidden = 0;
     lastTaker = team;
@@ -148,8 +151,8 @@ export function playCard(game: Game, cardId: string): { game: Game; last: LastMo
     }
   }
   return {
-    game: { ...game, phase, players, teams, deck, center, hidden, lastTaker, seen: [...game.seen, card], turn: (turn + 1) % players.length },
-    last: { seat: turn, card, kind, count, points, dealt, sweep },
+    game: { ...game, phase, players, teams, deck, center, hidden, found, lastTaker, seen: [...game.seen, card], turn: (turn + 1) % players.length },
+    last: { seat: turn, card, kind, found: buried, count, points, dealt, sweep },
     scores,
   };
 }

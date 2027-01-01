@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { animate, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BIG_KAZIK, CENTER_SIZE, HAND_SIZE, TIMING, dealMs, landingMs } from '../../lib/dostKazigi/config';
 import { centerMatches, getLegalMoves, livePoints, sumPoints } from '../../lib/dostKazigi/engine';
 import { atWhom, cardLabel, moveText, toWhom } from '../../lib/dostKazigi/text';
@@ -7,6 +7,8 @@ import type { Card, LastMove, Move, View } from '../../lib/dostKazigi/types';
 import Flight from './Flight';
 import { CardBack, CardFace } from './PlayingCard';
 import ScoreSheet from './ScoreSheet';
+import { BackFan, Deck, Lamp, SeatHead, Tick } from './TableParts';
+import { dealCards } from './effects';
 import { play as playSound } from './sound';
 import css from './DostKazigi.module.css';
 
@@ -33,7 +35,7 @@ function Pile({ cards, spot, name, target, chosen = false, hit = null, seq, stil
       transition={{ duration: TIMING.shake / 1000 }}
     >
       <Tag {...(target ? { type: 'button' as const, onClick: target.onPick, 'aria-label': target.aria } : {})} className={`${css.pile} ${target ? css.target : ''} ${chosen ? css.chosen : ''}`} data-pile={spot}>
-        {cards.length ? null : <span className={css.empty}>boş</span>}
+        {cards.length ? null : <span className={css.empty} />}
         {shown.map((card, i) => {
           const top = i === shown.length - 1;
           return <CardFace key={card.id} card={card} hidden={!top || Boolean(target)} style={top ? undefined : { transform: `rotate(${tilt(card) || 5}deg)` }} />;
@@ -53,17 +55,13 @@ function Pile({ cards, spot, name, target, chosen = false, hit = null, seq, stil
 function SeatInfo({ view, seat }: { view: View; seat: number }) {
   const player = view.players[seat];
   return (
-    <div className={css.info}>
-      <strong className={css.name}>{player.name}</strong>
-      <div>
-        <span>
-          <b>{sumPoints(player.pile)}</b> puan
-        </span>
-        <span>{player.pile.length} kart</span>
-        {view.maxRounds > 1 ? <span>Toplam {livePoints(view.phase, player)}</span> : null}
-        {player.away ? <span>yerine bot</span> : null}
-      </div>
-    </div>
+    <SeatHead name={player.name} bot={player.isBot}>
+      <span>
+        <Tick value={sumPoints(player.pile)} /> puan
+      </span>
+      {view.maxRounds > 1 ? <span>Toplam {livePoints(view.phase, player)}</span> : null}
+      {player.away ? <span>yerine bot</span> : null}
+    </SeatHead>
   );
 }
 
@@ -98,7 +96,7 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
     return () => window.clearTimeout(timer);
   }, [flying, ready, seq, wait]);
 
-  // Dağıtım: kartlar desteden 60 ms arayla gelir
+  // Dağıtım: kartlar desteden sırayla gelir
   useLayoutEffect(() => {
     const table = root.current;
     if (!dealt || over || !table) return undefined;
@@ -108,20 +106,11 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
       ...(last ? [] : Array.from(table.querySelectorAll<HTMLElement>('[data-open]'))),
       ...Array.from({ length: HAND_SIZE }, (_, k) => hands.map((cards) => cards[k])).flat().filter(Boolean),
     ];
-    const runs = order.map((el, i) => {
-      const r = el.getBoundingClientRect();
-      const move = still || !deck ? {} : { x: [deck.left + deck.width / 2 - r.left - r.width / 2, 0], y: [deck.top + deck.height / 2 - r.top - r.height / 2, 0] };
-      el.style.opacity = '0';
-      return animate(el, { opacity: [0, 1], ...move }, { duration: TIMING.flight / 1000, delay: (i * TIMING.dealGap) / 1000, ease: 'easeOut' });
-    });
+    const stop = dealCards(order, deck, { gap: TIMING.dealGap, flight: TIMING.flight, still });
     const sound = window.setTimeout(() => playSound(last ? 'deal' : 'shuffle'), 0);
     return () => {
       window.clearTimeout(sound);
-      runs.forEach((run) => run.stop());
-      order.forEach((el) => {
-        el.style.opacity = '';
-        el.style.transform = '';
-      });
+      stop();
     };
     // Yalnız dağıtım yapılan hamlede çalışır
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -192,23 +181,21 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
                 ? 'Hangisini alacaksın?'
                 : 'Kime koyacaksın?';
   const hitFor = (seat: number) => (fresh && last.target === seat && last.kind !== 'discard' ? last : null);
-  const kazik = fresh && !flying && last.kind !== 'discard' ? last : null;
+  // Büyük duyuru yalnız büyük kazıkta ya da işin içinde sen varsan; gerisini puan ve alttaki yazı anlatır. Kart seçince hedefleri kapatmasın diye kalkar
+  const kazik = fresh && !flying && !pick && last.kind !== 'discard' && (last.points >= BIG_KAZIK || last.target === me || last.seat === me) ? last : null;
   // Mobilde rakipler soldan sağa masadaki yerleriyle dizilir: sol, karşı, sağ
   const rivals = Array.from({ length: count - 1 }, (_, i) => count - 1 - i);
 
   return (
     <div className={`${css.felt} ${pick ? css.choosing : ''}`} ref={root} data-count={count}>
+      <Lamp turn={over ? null : turn} />
       {rivals.map((step) => {
         const seat = (me + step) % count;
         return (
-          <section key={seat} className={`${css.seat} ${turn === seat && !over ? css.turn : ''}`} data-side={SIDES[count][step]} aria-label={players[seat].name}>
+          <section key={seat} className={`${css.seat} ${turn === seat && !over ? css.turn : ''}`} data-seat={seat} data-side={SIDES[count][step]} aria-label={players[seat].name}>
             <SeatInfo view={view} seat={seat} />
             <Pile cards={players[seat].pile} spot={seat} name={players[seat].name} target={targets.get(seat)} chosen={source === seat} hit={hitFor(seat)} seq={seq} still={still} />
-            <span className={css.backs} data-hand={seat} role="img" aria-label={`Elinde ${players[seat].handCount} kart`}>
-              {Array.from({ length: players[seat].handCount }, (_, i) => (
-                <CardBack key={i} className={css.mini} />
-              ))}
-            </span>
+            <BackFan seat={seat} count={players[seat].handCount} />
           </section>
         );
       })}
@@ -241,19 +228,14 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
               Orta <b>{center.length}</b>
             </span>
           </div>
-          <div className={css.deck} data-deck role="img" aria-label={`Destede ${view.deckCount} kart`}>
-            {view.deckCount ? <CardBack /> : <span className={css.empty}>bitti</span>}
-            <span>
-              Deste <b>{view.deckCount}</b>
-            </span>
-          </div>
+          <Deck count={view.deckCount} />
         </div>
         <p className={css.news} role="status" aria-live="polite">
           {last && !flying ? moveText(view, last) : ''}
         </p>
       </section>
 
-      <section className={`${css.mine} ${turn === me && !over ? css.turn : ''}`} aria-label="Sen">
+      <section className={`${css.mine} ${turn === me && !over ? css.turn : ''}`} aria-label="Sen" data-seat={me}>
         <div className={css.myPile}>
           <Pile cards={players[me].pile} spot={me} name="Sen" target={targets.get(me)} chosen={source === me} hit={hitFor(me)} seq={seq} still={still} />
           <SeatInfo view={view} seat={me} />
@@ -273,6 +255,7 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
               const on = pick?.card === card.id;
               return (
                 <span key={card.id}>
+                  <motion.div layout={still ? false : 'position'} transition={{ duration: 0.3, ease: 'easeOut' }}>
                   <button
                     type="button"
                     className={`${css.handCard} ${on ? css.selected : ''} ${myTurn && !playable.has(card.id) ? css.off : ''}`}
@@ -283,7 +266,11 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
                     onClick={() => setPicked(on ? null : { seq, card: card.id })}
                   >
                     <CardFace card={card} hidden />
+                    <span className={css.under} data-back>
+                      <CardBack />
+                    </span>
                   </button>
+                  </motion.div>
                 </span>
               );
             })}
@@ -298,7 +285,7 @@ export default function GameTable({ view: live, busy = false, onPlay, note, resu
           key={seq}
           className={css.banner}
           initial={{ opacity: 0 }}
-          animate={still ? { opacity: [0, 1, 1, 0] } : { opacity: [0, 1, 1, 0], scale: [1.35, 1, 1, 1], rotate: [-4, -2, -2, -2] }}
+          animate={still ? { opacity: [0, 1, 1, 0] } : { opacity: [0, 1, 1, 0], scale: [1.35, 0.95, 1, 0.97], rotate: [-9, -2, -3, -3], y: [0, 0, 0, -18] }}
           transition={{ duration: TIMING.banner / 1000, times: [0, 0.12, 0.88, 1] }}
           aria-hidden
         >

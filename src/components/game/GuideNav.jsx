@@ -13,7 +13,7 @@ export default function GuideNav({ nav }) {
   const all = nav ? [...nav.items, ...nav.related] : [];
   const current = all.find((item) => item.current)?.to;
   // Basılan sekme, sayfa hazırlanırken beklemeden seçili görünür
-  const active = pressed?.from === current ? pressed.to : current;
+  const active = pressed && pressed.from === current ? pressed.to : current;
 
   useEffect(() => {
     const box = scroller.current;

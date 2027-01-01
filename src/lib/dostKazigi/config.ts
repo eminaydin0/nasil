@@ -16,9 +16,9 @@ export const TIMING = {
   botMax: 1200,
   reveal: 320, // rakibin kartı elinden kalkıp açılır
   hold: 260, // açık kart bu kadar görünür, sonra uçar
-  flight: 350,
+  flight: 440,
   flightGap: 140, // aynı hamlede ikinci kartın gecikmesi
-  dealGap: 60,
+  dealGap: 75,
   shake: 400,
   banner: 1200,
   offline: 8000, // bağlantısı kopanın yerine bot bu kadar bekleyip oynar

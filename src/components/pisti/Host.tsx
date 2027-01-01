@@ -18,7 +18,6 @@ import { PISTI_KEY } from '../tools/ui/saved.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import { useVoice } from '../tools/ui/useVoice.js';
-import Seats from '../dost-kazigi/Seats';
 import Shell from '../dost-kazigi/Shell';
 import css from '../dost-kazigi/DostKazigi.module.css';
 import GameTable from './Table';
@@ -170,6 +169,8 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
         />
       ) : (
         <Menu
+          sitters={lineup(table)}
+          me={hostId} onOrder={remotes.length && table.size > 2 ? (order) => dispatch({ type: 'order', order }) : undefined}
           size={table.size}
           pairs={table.pairs}
           target={table.target}
@@ -183,15 +184,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
           onStart={start}
           onFriends={friends}
           onRules={() => setSheet('rules')}
-        >
-          {remotes.length && table.size > 2 ? (
-            <Seats sitters={lineup(table)} me={hostId} paired={table.pairs} onOrder={(order) => dispatch({ type: 'order', order })} />
-          ) : remotes.length ? (
-            <p className={css.menuNote}>
-              Masada: {humans.map((h, i) => h.name || `Oyuncu ${i + 1}`).join(', ')}.
-            </p>
-          ) : null}
-        </Menu>
+        />
       )}
       <ChatDock chat={chat} voice={voice} plain />
       {sheet === 'rules' ? <Rules onClose={close} /> : null}

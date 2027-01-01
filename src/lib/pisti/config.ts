@@ -16,12 +16,12 @@ export const JACK_PISTI_POINTS = 20;
 export const TIMING = {
   botMin: 650,
   botMax: 1150,
-  flight: 380,
+  flight: 460,
   hold: 520, // alınan kartlar toplanmadan önce eşleşme bu kadar görünür
   pisti: 1350, // pişti duyurusu
-  sweep: 440, // kartlar alanın önüne süpürülür
+  sweep: 620, // kartlar alanın önüne süpürülür
   lastWait: 650, // el sonunda ortada kalanlar gitmeden önce
-  dealGap: 60,
+  dealGap: 75,
   over: 500, // adisyon gelmeden önce
   offline: 8000, // bağlantısı kopanın yerine bot bu kadar bekleyip oynar
   idle: 25000, // masayı kurana "bot geçsin" düğmesi bu kadar sonra çıkar

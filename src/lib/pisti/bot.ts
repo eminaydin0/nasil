@@ -1,4 +1,4 @@
-/** Bot. Yalnız kendi görünümünü (View) alır: rakip elleri, deste ve kapalı kartlar orada yoktur. */
+/** Bot. Yalnız kendi görünümünü (View) alır: rakip elleri, deste ve başkasının aldığı kapalı kartlar orada yoktur. */
 import { cardValue, topOf } from './engine.ts';
 import type { Card, Level, View } from './types.ts';
 
@@ -31,7 +31,7 @@ export function chooseCard(view: View, level: Level = 'usta', random: () => numb
   if (!rest.length) return jacks[0].id;
 
   // Atılacak kart: rakipte eşi kalma ihtimali en düşük olan, puanlı kartlar en sona
-  const known = [...seen, ...hand];
+  const known = [...seen, ...view.found, ...hand];
   const rated = rest.map((card) => {
     const unseen = 4 - known.filter((c) => c.rank === card.rank).length;
     // Boş ortaya atılan kart piştiye açıktır: görülmemiş eşi olan kart iki kat tehlikelidir

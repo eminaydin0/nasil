@@ -20,7 +20,6 @@ import { useChat } from '../tools/ui/useChat.js';
 import GameTable from './GameTable';
 import Menu from './Menu';
 import Rules from './Rules';
-import Seats from './Seats';
 import Shell from './Shell';
 import css from './DostKazigi.module.css';
 
@@ -162,13 +161,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
           }
         />
       ) : (
-        <Menu size={table.size} rounds={table.rounds} people={humans.length} onSize={(size) => dispatch({ type: 'size', size })} onRounds={(rounds) => dispatch({ type: 'rounds', rounds })} onStart={start} onFriends={friends} onRules={() => setSheet('rules')}>
-          {remotes.length && table.size > 2 ? (
-            <Seats sitters={lineup(table)} me={hostId} onOrder={(order) => dispatch({ type: 'order', order })} />
-          ) : remotes.length ? (
-            <p className={css.menuNote}>Masada: {humans.map((h, i) => h.name || `Oyuncu ${i + 1}`).join(', ')}.</p>
-          ) : null}
-        </Menu>
+        <Menu sitters={lineup(table)} me={hostId} onOrder={remotes.length && table.size > 2 ? (order) => dispatch({ type: 'order', order }) : undefined} size={table.size} rounds={table.rounds} people={humans.length} onSize={(size) => dispatch({ type: 'size', size })} onRounds={(rounds) => dispatch({ type: 'rounds', rounds })} onStart={start} onFriends={friends} onRules={() => setSheet('rules')} />
       )}
       <ChatDock chat={chat} plain />
       {sheet === 'rules' ? <Rules onClose={close} /> : null}
