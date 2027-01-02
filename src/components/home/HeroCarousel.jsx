@@ -8,7 +8,8 @@ const AUTO_MS = 6500;
 /** Eski #oyunlar formatını ve göreli yolları SPA rotasına çevirir */
 export function normalizeSlideHref(link) {
   if (!link || !String(link).trim()) return '/oyunlar';
-  const raw = String(link).trim();
+  // Kendi sitemizin tam adresi de yeni sekme açmadan site içinde gezsin
+  const raw = String(link).trim().replace(/^https?:\/\/(www\.)?kuraline\.xyz(?=\/|$)/i, '') || '/';
   if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
   if (raw.startsWith('#')) {
     const path = raw.slice(1);

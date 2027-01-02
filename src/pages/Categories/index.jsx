@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Filter, ArrowLeft, Eye } from 'lucide-react';
 import GameCard from '../../components/home/GameCard';
@@ -18,7 +18,7 @@ import { categoryToSlug, resolveCategoryName } from '../../utils/categorySlug';
 function CategoryPage() {
   const { categoryName } = useParams();
   const navigate = useNavigate();
-  const { categories: dbCategories } = useCategories();
+  const { categories: dbCategories, loading: categoriesLoading } = useCategories();
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -32,55 +32,68 @@ function CategoryPage() {
   const gameIds = useMemo(() => games.map((g) => g.id), [games]);
   const { statsMap } = useGameStats(gameIds);
 
-  const loadGames = useCallback(async () => {
-    setLoading(true);
-    try {
-      // Sadece aktif kategorileri kontrol et
-      const name = resolveCategoryName(categoryName, categoryNames);
-      if (!name) {
+  const waitingForName = !resolvedCategoryName && categoriesLoading;
+
+  // Kategori adına bağlı: kategori listesi sonradan gelince aynı oyunlar ikinci kez yüklenmesin
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadGames = async () => {
+      setLoading(true);
+      if (!resolvedCategoryName) {
+        // Ad henüz bilinmiyorsa kategori listesini bekle
         setGames([]);
-        setLoading(false);
+        if (!waitingForName) setLoading(false);
         return;
       }
-
-      if (decodeURIComponent(categoryName || '') !== categoryToSlug(name)) {
-        navigate(`/kategori/${categoryToSlug(name)}`, { replace: true });
+      try {
+        const { data, error } = await supabase
+          .from('games')
+          .select('id,slug,name,category,players,difficulty,image,short_description,created_at')
+          .eq('category', resolvedCategoryName)
+          .order('id', { ascending: true });
+        if (error) throw error;
+        if (cancelled) return;
+        setGames(
+          data.map((game) => ({
+            id: game.id,
+            slug: game.slug,
+            name: game.name,
+            category: game.category,
+            players: game.players,
+            difficulty: game.difficulty,
+            image: game.image,
+            shortDescription: game.short_description,
+            createdAt: game.created_at,
+          }))
+        );
+      } catch (error) {
+        if (cancelled) return;
+        console.error('Error loading games:', error);
+        setGames([]);
       }
-
-      const { data, error } = await supabase
-        .from('games')
-        .select('id,slug,name,category,players,difficulty,image,short_description,created_at')
-        .eq('category', name)
-        .order('id', { ascending: true });
-      
-      if (error) throw error;
-      
-      const formattedGames = data.map(game => ({
-        id: game.id,
-        slug: game.slug,
-        name: game.name,
-        category: game.category,
-        players: game.players,
-        difficulty: game.difficulty,
-        image: game.image,
-        shortDescription: game.short_description,
-        createdAt: game.created_at,
-      }));
-      
-      setGames(formattedGames);
-    } catch (error) {
-      console.error('Error loading games:', error);
-      setGames([]);
-    } finally {
       setLoading(false);
+    };
+
+    loadGames();
+    return () => {
+      cancelled = true;
+    };
+  }, [resolvedCategoryName, waitingForName]);
+
+  // Eski adresleri (/kategori/Kağıt Oyunları) yeni adrese taşı
+  useEffect(() => {
+    if (resolvedCategoryName && decodedCategoryName !== categoryToSlug(resolvedCategoryName)) {
+      navigate(`/kategori/${categoryToSlug(resolvedCategoryName)}`, { replace: true });
     }
-  }, [categoryName, categoryNames, navigate]);
+  }, [resolvedCategoryName, decodedCategoryName, navigate]);
 
   useEffect(() => {
-    loadGames();
     window.scrollTo(0, 0);
-  }, [loadGames, categoryName]);
+  }, [categoryName]);
 
+  // "PC Oyunları" zaten tamam; "İç Mekan" → "İç Mekan Oyunları"
+  const heading = /oyunlar[ıi]?$/i.test(displayCategoryName) ? displayCategoryName : `${displayCategoryName} Oyunları`;
   const config = getCategoryConfig(displayCategoryName, dbCategories);
   const description = getCategoryDescription(displayCategoryName, dbCategories);
   const IconComponent = config.icon;
@@ -114,33 +127,19 @@ function CategoryPage() {
   // Breadcrumb
   const breadcrumbs = BREADCRUMB_TEMPLATES.category(displayCategoryName);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-cream-50">
-        <div className="container mx-auto px-4 py-12">
-          <div className="h-48 bg-warm-200 rounded-2xl animate-shimmer mb-8"></div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <SkeletonLoader type="game-card" />
-            <SkeletonLoader type="game-card" />
-            <SkeletonLoader type="game-card" />
-            <SkeletonLoader type="game-card" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-cream-50">
-      <SEO 
-        title={seoMeta.title}
-        description={seoMeta.description}
-        keywords={seoMeta.keywords}
-        url={seoMeta.url || `/kategori/${categoryName}`}
-        structuredData={structuredData}
-        breadcrumbs={breadcrumbs}
-      />
-      
+      {!loading && (
+        <SEO
+          title={seoMeta.title}
+          description={seoMeta.description}
+          keywords={seoMeta.keywords}
+          url={seoMeta.url || `/kategori/${categoryName}`}
+          structuredData={structuredData}
+          breadcrumbs={breadcrumbs}
+        />
+      )}
+
       {/* Header Section - GameDetail Style */}
       <div className="bg-white border-b border-warm-200">
         <div className="container mx-auto px-4 py-8 sm:py-12">
@@ -151,15 +150,17 @@ function CategoryPage() {
             {/* Category Icon/Image */}
             <div className="md:col-span-1">
               <div className="aspect-video w-full bg-warm-100 rounded-xl overflow-hidden relative">
-                <img 
-                  src={config.image} 
-                  alt={`${displayCategoryName} Oyunları`}
-                  className="w-full h-full object-cover"
-                  width="640"
-                  height="360"
-                  loading="eager"
-                  decoding="async"
-                />
+                {!categoriesLoading && (
+                  <img
+                    src={config.image}
+                    alt={heading}
+                    className="w-full h-full object-cover"
+                    width="640"
+                    height="360"
+                    loading="eager"
+                    decoding="async"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4">
                   <div className={`p-3 ${config.bgColor} rounded-lg backdrop-blur-sm border border-white/20`}>
@@ -175,12 +176,14 @@ function CategoryPage() {
                 <span className={`px-3 py-1 ${colorClass.bg} ${colorClass.text} text-xs font-medium rounded-lg`}>
                   {displayCategoryName}
                 </span>
-                <span className="flex items-center text-warm-500 text-xs">
-                  <Eye size={14} className="mr-1" aria-hidden="true" />
-                  {games.length} oyun
-                </span>
+                {!loading && (
+                  <span className="flex items-center text-warm-500 text-xs">
+                    <Eye size={14} className="mr-1" aria-hidden="true" />
+                    {games.length} oyun
+                  </span>
+                )}
               </div>
-              <h1 className="mb-2 text-2xl font-bold text-warm-900 sm:text-3xl">{displayCategoryName} Oyunları</h1>
+              <h1 className="mb-2 text-2xl font-bold text-warm-900 sm:text-3xl">{heading}</h1>
               <p className="text-warm-600 text-sm leading-relaxed">{description}</p>
             </div>
           </div>
@@ -192,11 +195,17 @@ function CategoryPage() {
         <div className="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="flex items-center gap-2 text-xl font-bold text-warm-900 sm:text-2xl">
             <Filter className="text-orange-600" aria-hidden="true" />
-            {games.length} Oyun Listeleniyor
+            {loading ? 'Oyunlar geliyor' : `${games.length} Oyun Listeleniyor`}
           </h2>
         </div>
 
-        {games.length > 0 ? (
+        {loading ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true">
+            {[0, 1, 2, 3].map((i) => (
+              <SkeletonLoader key={i} type="game-card" />
+            ))}
+          </div>
+        ) : games.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {games.map(game => {
               const stats = statsMap[game.id];

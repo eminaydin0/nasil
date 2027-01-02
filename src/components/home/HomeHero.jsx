@@ -22,7 +22,9 @@ function titleParts(title) {
   const words = String(title || '').trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return { line: FALLBACK_SLIDE.title, accent: '' };
   if (words.length === 1) return { line: '', accent: words[0] };
-  return { line: words.slice(0, -1).join(' '), accent: words[words.length - 1] };
+  // "Red Dead Redemption 2", "Grand Theft Auto V": tek rakam/harf alt satırda yalnız kalmasın
+  const take = words.length > 2 && words[words.length - 1].length <= 2 ? 2 : 1;
+  return { line: words.slice(0, -take).join(' '), accent: words.slice(-take).join(' ') };
 }
 
 function SlideLink({ href, className, children }) {

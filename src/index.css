@@ -7871,6 +7871,11 @@ body.home-night-body .bg-warm-200 {
   background-color: #24211c;
 }
 
+/* Yükleniyor parıltısı: açık renkli hâli koyu sayfada beyaz patlıyordu */
+body.home-night-body .animate-shimmer {
+  background-image: linear-gradient(to right, #1a1814 0%, #24211c 50%, #1a1814 100%);
+}
+
 body.home-night-body .bg-white,
 body.home-night-body .bg-white\/95,
 body.home-night-body .bg-white\/90,
