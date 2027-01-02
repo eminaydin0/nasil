@@ -1,0 +1,98 @@
+/* Ortak masa. Renkler kart masalarından gelir (DostKazigi.module.css .room); sarı "buraya bak" demektir. */
+.hall { flex: 1; min-height: 0; display: grid; align-content: start; gap: 10px; overflow: hidden auto; padding: 0 14px calc(16px + env(safe-area-inset-bottom)); }
+
+/* — Masa ve oturanlar — */
+.scene { position: relative; margin-top: 6px; width: min(100%, 520px); height: clamp(270px, 44dvh, 400px); margin-inline: auto; }
+.felt { position: absolute; inset: 9% 7%; border-radius: 48% / 46%; background: radial-gradient(70% 70% at 50% 38%, rgba(255, 214, 150, 0.3), transparent 78%), var(--cuha); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.4), inset 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px #6b4630, 0 0 0 9px #4a2d1d, 0 0 0 10px #1c110b, 0 18px 34px 6px rgba(0, 0, 0, 0.55); }
+.seats { margin: 0; padding: 0; list-style: none; }
+.seat { left: calc(50% + var(--x) * var(--rx, 39%)); top: calc(50% + var(--y) * 42%); position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; max-width: 30%; padding: 7px 12px; border: 1.5px solid rgba(243, 233, 214, 0.35); border-radius: 10px; background: #35231a; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); line-height: 1.15; transition: left 0.35s ease-out, top 0.35s ease-out; animation: sit 0.3s ease-out; }
+.seat b { max-width: 100%; overflow: hidden; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.seat small { font-size: 12px; white-space: nowrap; }
+.mine { border-color: var(--kart); background: var(--kart); color: var(--murekkep); }
+.away { border-style: dashed; color: #cbbba3; }
+.talking { border-color: var(--lamba); box-shadow: 0 0 0 2px var(--lamba); }
+.seat:has(button) { padding: 0; border-style: dashed; background: rgba(30, 20, 14, 0.9); box-shadow: none; }
+.seat button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--yazi); font-size: 14px; }
+.seat:has(button:hover) { border-color: var(--yazi); }
+@keyframes sit { from { opacity: 0; scale: 0.8; } }
+
+/* — Defter: çizgili kâğıt, kırmızı kalemle çetele — */
+.defter { box-sizing: border-box; padding: 8px 14px 10px; background: repeating-linear-gradient(transparent 0 25px, rgba(31, 58, 110, 0.2) 25px 26px), var(--kart); background-position: 0 32px, 0 0; color: var(--murekkep); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
+.scene .defter { position: absolute; top: 50%; left: 50%; width: min(56%, 260px); max-height: 64%; overflow: hidden; transform: translate(-50%, -50%) rotate(-1.6deg); }
+.defter h2 { margin: 0 0 3px; color: inherit; font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; font-size: 20px; font-weight: 800; line-height: 26px; letter-spacing: -0.02em; }
+.defter p { margin: 0; font-size: 15px; line-height: 26px; }
+.defter ol { margin: 0; padding: 0; list-style: none; }
+.defter li { display: flex; align-items: center; gap: 8px; height: 26px; font-size: 15px; }
+.defter li > span:first-child { flex: 0 1 auto; min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.defter li b { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; }
+.tally { display: flex; flex: 1 1 0; gap: 3px; min-width: 0; overflow: hidden; }
+.tally svg { flex: none; width: 27px; height: 20px; }
+.tally path { fill: none; stroke: var(--kirmizi); stroke-width: 2.6; stroke-linecap: round; }
+
+/* — Oyunlar — */
+.side { display: grid; gap: 8px; width: min(100%, 520px); margin: 0 auto; }
+.side h1, .entry h1 { margin: 0; color: var(--yazi); font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+.side > p { margin: 0 0 4px; }
+.games { --kart: #f6eedc; --w: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.game { display: grid; justify-items: start; align-content: start; width: 100%; height: 100%; padding: 0 0 8px; overflow: hidden; border: 1.5px solid rgba(243, 233, 214, 0.18); border-radius: 12px; background: #241610; color: var(--yazi); text-align: left; transition: border-color 0.16s ease-out; }
+.game strong, .game small { padding: 0 9px; }
+.game strong { margin-top: 7px; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.game small { color: #d3c3aa; font-size: 12.5px; line-height: 1.25; }
+.game .wanted { color: var(--lamba); font-weight: 600; }
+.game:hover { border-color: rgba(243, 233, 214, 0.6); }
+.game[aria-pressed='true'] { border-color: var(--lamba); }
+.art { position: relative; display: grid; place-items: center; width: 100%; height: 74px; overflow: hidden; background: radial-gradient(60% 90% at 50% 40%, #2f6b5f, var(--cuha-koyu)); }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.art .photo_satranc { object-position: 72% 42%; }
+.fan { position: relative; width: 40px; height: 56px; margin-top: 8px; }
+.fan > span { position: absolute; inset: 0; transform-origin: 50% 130%; transition: transform 0.2s ease-out; }
+.fan > :nth-child(1) { transform: rotate(-24deg); }
+.fan > :nth-child(3) { transform: rotate(24deg); }
+.game:hover .fan > :nth-child(1) { transform: rotate(-32deg); }
+.game:hover .fan > :nth-child(3) { transform: rotate(32deg); }
+.letters { display: flex; gap: 4px; }
+.letters i { display: grid; place-items: center; width: 28px; height: 36px; border-radius: 5px; background: var(--kart); color: var(--kirmizi); box-shadow: 0 3px 0 #cdb98f; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-style: normal; font-weight: 800; }
+.letters i:nth-child(2) { transform: rotate(-5deg); color: #1d5fa9; }
+
+/* — Giriş — */
+.entry { flex: 1; min-height: 0; display: grid; align-content: safe center; gap: 14px; width: min(100%, 440px); margin: 0 auto; padding: 8px 16px 24px; overflow-y: auto; }
+.entry h1 { font-size: clamp(36px, 10vw, 52px); }
+.entry > p { margin: 0; font-size: 17px; }
+.form { display: grid; gap: 8px; }
+.form label { font-weight: 600; }
+.points { display: grid; gap: 8px; margin: 4px 0 0; padding: 0 0 0 18px; }
+
+/* — Oyun içindeyken — */
+.hold { z-index: 39; }
+.loading { margin: 40vh auto 0; text-align: center; color: #d3c3aa; }
+.flow.flow { --app-header-offset: 52px; position: relative; min-height: 100dvh; padding-top: 0; background: var(--tk-wood); }
+.flowBar { --yazi: #f3e9d6; --lamba: #f2b84b; position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 12px; background: #2a1a12; }
+.flowBar h1 { margin: 0; color: var(--yazi); font-size: 18px; font-weight: 700; }
+/* Pencereler ve notlar her oyunun üstünde durur; boşken dokunuşu geçirir */
+.over.over { z-index: 120; padding: 0; background: none; pointer-events: none; }
+.over > * { pointer-events: auto; }
+.noted { position: absolute; top: calc(56px + env(safe-area-inset-top)); left: 50%; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px; transform: translateX(-50%) rotate(-1deg); background: var(--kart); color: var(--murekkep); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); font-weight: 600; pointer-events: none; animation: drop 0.35s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -24px) rotate(-5deg); } }
+.sheet { display: grid; gap: 12px; }
+.sheet h3 { margin: 0; color: inherit; font-size: 18px; font-weight: 600; }
+.sheet > p { margin: -8px 0 0; }
+.people { margin: 0; padding: 0; list-style: none; }
+.people li { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.people small { color: #d3c3aa; font-size: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+@media (min-width: 900px) {
+  .hall { grid-template-columns: minmax(0, 1fr) 400px; align-content: center; align-items: center; gap: 40px; width: min(100%, 1240px); margin: 0 auto; padding: 0 32px 32px; }
+  .scene { --rx: 43%; width: 100%; height: min(66dvh, 560px); }
+  .scene .defter { width: min(44%, 320px); }
+  .seat { padding: 9px 18px; }
+  .seat b { font-size: 18px; }
+  .side h1 { font-size: 42px; }
+  .games { --w: 46px; gap: 10px; }
+  .art { height: 88px; }
+  .fan { width: 46px; height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .seat, .noted { animation: none; transition: none; } .fan > span { transition: none; } }
+/* Tombalada sohbet düğmeleri kartın üstüne gelmesin: üst şeritte durur */
+.flow[data-tool='tombala'] :global(.tk-dock) { top: calc(5px + env(safe-area-inset-top)); right: 10px; bottom: auto; flex-direction: column-reverse; }
+.flow[data-tool='tombala'] :global(.tk-dock-btn) { width: 42px; height: 42px; box-shadow: none; }

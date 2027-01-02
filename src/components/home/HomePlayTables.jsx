@@ -39,6 +39,28 @@ export default function HomePlayTables() {
           <h2 id="home-play-title">Kuralı okuma, masaya otur</h2>
         </div>
       </div>
+      <Link to="/masa" className={css.masa} onClick={() => trackEvent('home_play_table', 'masa')}>
+        <span className={css.copy}>
+          <strong>Masa kur, grubu çağır</strong>
+          <span className={css.text}>Bir kez toplanın; Batak biter, İsim Şehir başlar, kimse kalkmaz. Ses açık kalır, defter kim kaç kazandı yazar.</span>
+          <span className={css.go}>
+            Masayı kur
+            <ArrowRight size={16} aria-hidden />
+          </span>
+        </span>
+        <span className={css.felt} aria-hidden>
+          <span className={css.defter}>
+            <b>Defter</b>
+            {[['Ali', 5, 2], ['Sen', 5, 1], ['Ece', 3, 0]].map(([name, a, b]) => (
+              <span key={name}>
+                {name}
+                <i>{'|'.repeat(Math.min(a, 4))}</i>
+                {b ? <i>{'|'.repeat(b)}</i> : null}
+              </span>
+            ))}
+          </span>
+        </span>
+      </Link>
       <Link to="/oyun/satranc/oyna" className={css.chess} onClick={() => trackEvent('home_play_table', 'satranc')}>
         <img src="/media/satranc-masa.webp" alt="" width="1600" height="700" loading="lazy" decoding="async" />
         <span className={css.copy}>

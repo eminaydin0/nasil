@@ -18,7 +18,7 @@ import { ConfirmProvider } from './components/ui';
 /** Ana sayfa eager — LCP / ilk boyama */
 import HomePage from './pages/HomePage';
 
-const BARE_PATHS = ['/oyun/dost-kazigi/oyna', '/oyun/pisti/oyna', '/oyun/batak/oyna', '/oyun/satranc/oyna'];
+const BARE_PATHS = ['/oyun/dost-kazigi/oyna', '/oyun/pisti/oyna', '/oyun/batak/oyna', '/oyun/satranc/oyna', '/masa'];
 
 function SiteShell({ children }) {
   const { pathname } = useLocation();
@@ -71,6 +71,7 @@ const SessizSinemaPage = lazy(() => import('./pages/Tools/SessizSinemaPage'));
 const Okey101ScorePage = lazy(() => import('./pages/GameDetail/Okey101ScorePage'));
 const DostKazigiPlayPage = lazy(() => import('./pages/GameDetail/DostKazigiPlayPage'));
 const BatakPlayPage = lazy(() => import('./pages/GameDetail/BatakPlayPage'));
+const MasaPage = lazy(() => import('./pages/Masa'));
 const SatrancPlayPage = lazy(() => import('./pages/GameDetail/SatrancPlayPage'));
 const PistiPlayPage = lazy(() => import('./pages/GameDetail/PistiPlayPage'));
 const NewsPage = lazy(() => import('./pages/News'));
@@ -193,6 +194,7 @@ function App() {
                           <Route path="/oyun/pisti/oyna" element={<PistiPlayPage />} />
                           <Route path="/oyun/batak/oyna" element={<BatakPlayPage />} />
                           <Route path="/oyun/satranc/oyna" element={<SatrancPlayPage />} />
+                          <Route path="/masa" element={<MasaPage />} />
                           <Route path="/oyun/:slug" element={<GameDetail />} />
                           <Route
                             path="/oyun/:slug/101-skor-tablosu"

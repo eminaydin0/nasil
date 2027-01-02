@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Maximize2, Minimize2 } from 'lucide-react';
 import SEO from '../common/SEO';
 import ToolCard from '../tools/ui/ToolCard';
+import TableFonts from '../tools/ui/TableFonts';
 import '../tools/ui/toolkit.css';
 import { buildToolSeoMeta, buildToolStructuredData } from '../../lib/seoEngine';
 import { generateFAQSchema } from '../../constants/seo';
@@ -86,6 +87,7 @@ export default function ToolLayout({ slug, title, description, flush = false, ex
 
   return (
     <div className="tk-page min-h-screen overflow-x-clip" data-tool={slug}>
+      <TableFonts />
       <SEO
         title={toolSeo.title}
         description={toolSeo.description}

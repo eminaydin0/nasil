@@ -1,4 +1,17 @@
 /* Ana sayfadaki "Hemen oyna" masaları: kartlar oyunlardaki gerçek kart bileşenidir (dost-kazigi/PlayingCard). */
+/* Ortak masa: sitenin asıl daveti, en üstte durur */
+.masa { position: relative; display: grid; align-items: center; min-height: 230px; margin-bottom: 14px; padding: 22px; overflow: hidden; border: 1px solid rgba(255, 238, 214, 0.1); border-radius: 20px; background: #2a1a12; color: #f5efe6; text-decoration: none; transition: border-color 0.2s ease-out; }
+.masa:hover { border-color: rgba(249, 115, 22, 0.55); }
+.masa:focus-visible { outline: 2px solid #f97316; outline-offset: 3px; }
+.masa .copy { position: relative; z-index: 1; max-width: 430px; }
+.masa .text { color: #e2d6c4; font-size: 15px; }
+.felt { display: none; }
+.defter { position: absolute; top: 50%; left: 42%; width: 210px; padding: 10px 18px 14px; transform: translate(-50%, -50%) rotate(-4deg); background: repeating-linear-gradient(transparent 0 29px, rgba(31, 58, 110, 0.2) 29px 30px) 0 8px, #f6eedc; color: #1e1b18; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45); transition: transform 0.25s ease-out; }
+.masa:hover .defter { transform: translate(-50%, -50%) rotate(-1deg); }
+.defter b { display: block; font-size: 20px; font-weight: 800; line-height: 30px; }
+.defter > span { display: flex; gap: 8px; height: 30px; font-size: 17px; line-height: 30px; }
+.defter > span i { position: relative; color: #b3261e; font-style: normal; font-weight: 700; letter-spacing: 3px; }
+.defter > span:not(:last-child) i:first-of-type::after { content: ''; position: absolute; top: 14px; left: -3px; right: 0; height: 2px; transform: rotate(-16deg); background: currentColor; }
 .chess { position: relative; display: flex; align-items: flex-end; min-height: 300px; margin-bottom: 14px; padding: 22px; overflow: hidden; border: 1px solid rgba(255, 238, 214, 0.1); border-radius: 20px; background: #0d0806; color: #f5efe6; text-decoration: none; transition: border-color 0.2s ease-out; }
 .chess img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 40%; transition: transform 0.6s ease-out; }
 .chess::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgba(13, 8, 6, 0.95) 12%, rgba(13, 8, 6, 0.55) 48%, transparent 75%); }
@@ -30,6 +43,8 @@
 .table:hover .fan > :nth-child(1) { transform: rotate(-32deg); }
 .table:hover .fan > :nth-child(3) { transform: rotate(25deg); }
 @media (min-width: 760px) {
+  .masa { min-height: 280px; margin-bottom: 18px; padding: 30px; }
+  .felt { position: absolute; top: -16%; right: -9%; display: block; width: 56%; height: 132%; border-radius: 50%; background: radial-gradient(60% 60% at 45% 40%, rgba(255, 214, 150, 0.28), transparent 78%), #1f4d45; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.4), 0 0 0 12px #4a2d1d, 0 0 0 13px #1c110b; }
   .chess { align-items: center; min-height: 320px; margin-bottom: 18px; padding: 30px; }
   .chess::before { background: linear-gradient(90deg, rgba(13, 8, 6, 0.94) 18%, rgba(13, 8, 6, 0.5) 42%, transparent 62%); }
   .grid { grid-template-columns: 1fr 1fr; gap: 18px; }

@@ -12,10 +12,11 @@ import JoinByCode from '../tools/ui/JoinByCode.jsx';
 import RoomInvite from '../tools/ui/RoomInvite.jsx';
 import { useWakeLock } from '../tools/ui/hooks.js';
 import { ConfirmSheet, Sheet } from '../tools/ui/kit.jsx';
+import { atMasa, savedGame, storeKey, useMasa, useMasaSeats } from '../tools/ui/masa.js';
 import { deviceId, newRoomCode, useRoom } from '../tools/ui/room.js';
 import { loadRoster, rememberNames } from '../tools/ui/roster.js';
 import { SATRANC_KEY } from '../tools/ui/saved.js';
-import { readStored, writeStored } from '../tools/ui/storage.js';
+import { writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import { useVoice } from '../tools/ui/useVoice.js';
 import Menu from './Menu';
@@ -26,12 +27,12 @@ import { useBrain } from './useBrain';
 
 const THINK = 650; // bilgisayar en az bu kadar bekler: hamleni görmeden cevap gelmesin
 const SLOW = 60_000; // misafir bu kadar oynamazsa yerine bilgisayar önerilir
-const initTable = (hostId: string): Table => restoreTable(readStored(SATRANC_KEY, null), hostId);
 
 /** Masayı kuran cihaz: oyunun tek sahibi. Bilgisayar burada düşünür, misafir hamlesini buraya yollar. */
 export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
+  const masa = useMasa();
   const [hostId] = useState<string>(() => `ev-${deviceId()}`);
-  const [table, dispatch] = useReducer(tableReducer, hostId, initTable);
+  const [table, dispatch] = useReducer(tableReducer, hostId, (id: string): Table => atMasa(restoreTable(savedGame(SATRANC_KEY, masa), id), masa));
   const [sheet, setSheet] = useState<'rules' | 'friends' | 'quit' | 'resign' | null>(null);
   const [prefs, setPrefs] = usePrefs();
   const ask = useBrain();
@@ -41,7 +42,8 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   const online = Boolean(guest) && !table.away;
   const close = () => setSheet(null);
   useWakeLock(phase === 'playing');
-  useEffect(() => writeStored(SATRANC_KEY, table), [table]);
+  useMasaSeats(masa, guest ? [guest.id] : [], (id: string) => dispatch({ type: 'leave', id }));
+  useEffect(() => writeStored(storeKey(SATRANC_KEY, masa), table), [table, masa]);
 
   const people = Object.fromEntries([[hostId, { name: host.name || 'Masayı kuran', color: 0 }], ...(guest ? [[guest.id, { name: guest.name, color: 1 }]] : [])]);
   const sendRef = useRef<((message: unknown) => void) | null>(null);
@@ -111,8 +113,10 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   useEffect(() => {
     if (phase !== 'over' || counted.current === match) return;
     counted.current = match;
+    const winner = table.result?.winner;
+    if (table.guest && !table.away) masa?.report({ game: 'satranc', key: `satranc-${match}`, players: [hostId, table.guest.id], winners: winner ? [winner === table.hostColor ? hostId : table.guest.id] : [] });
     trackEvent('satranc_bitti', 'satranc', `${table.guest ? 'online' : table.level}-${table.result?.reason}`, ply);
-  }, [phase, match, table.guest, table.level, table.result, ply]);
+  }, [phase, match, table.guest, table.away, table.hostColor, table.level, table.result, ply, masa, hostId]);
 
   const start = (swap = false) => {
     if (host.name.trim()) rememberNames([host.name]);
@@ -121,6 +125,10 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
     dispatch({ type: 'start', match: Date.now(), swap, color: table.side === 'sans' ? (Math.random() < 0.5 ? 'w' : 'b') : table.side });
   };
   const friends = () => {
+    if (masa) {
+      masa.open();
+      return;
+    }
     if (!table.room) {
       trackEvent('satranc_oda', 'satranc');
       dispatch({ type: 'room', room: newRoomCode() });
@@ -129,6 +137,8 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
     setSheet('friends');
   };
 
+  // Ortak masada sırasını bekleyen ilk kişi
+  const next = masa ? Object.keys(masa.people).find((id) => id !== hostId && id !== guest?.id) : undefined;
   const foe = online && guest ? guest.name : 'Bilgisayar';
   const level = LEVELS.find((l) => l.id === table.level)?.label;
   const foeDraw = table.draw === other(me);
@@ -197,6 +207,19 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
             <button type="button" className={room.primary} onClick={() => start(Boolean(guest) || table.side !== 'sans')}>
               {guest ? `${guest.name} ile rövanş` : 'Rövanş, taraflar değişsin'}
             </button>
+            {guest && next ? (
+              <button
+                type="button"
+                className={room.secondary}
+                onClick={() => {
+                  dispatch({ type: 'lobby' });
+                  dispatch({ type: 'leave', id: guest.id });
+                  dispatch({ type: 'seat', id: next, name: masa.people[next].name });
+                }}
+              >
+                Sıra {masa.people[next].name} oyuncusunda, o otursun
+              </button>
+            ) : null}
             <button type="button" className={room.secondary} onClick={() => dispatch({ type: 'lobby' })}>
               Ayarları değiştir
             </button>

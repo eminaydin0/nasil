@@ -182,7 +182,7 @@ export function NameFields({ names, onChange, min = 2, max = 8, noun = 'Oyuncu',
   );
 }
 
-const CONFETTI = ['#c5301f', '#1d5fa9', '#f7eedc', '#e8a21c', '#ff6b1a'];
+const CONFETTI = ['#b3261e', '#1d5fa9', '#f6eedc', '#f2b84b', '#1f4d45'];
 
 export function Confetti() {
   const [pieces] = useState(() =>

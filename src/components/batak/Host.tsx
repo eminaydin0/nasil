@@ -5,6 +5,7 @@ import { chooseMove } from '../../lib/batak/bot';
 import { createDeck } from '../../lib/batak/engine';
 import { GUIDE_PATH, PLAY_PATH } from '../../lib/batak/guide';
 import { lineup, restoreTable, tableFor, tableReducer, viewFor, type Table } from '../../lib/batak/table';
+import { winnersOf } from '../../lib/masa.js';
 import { shuffle } from '../../lib/shuffle.js';
 import { trackEvent } from '../../utils/analytics.js';
 import ChatDock from '../tools/ui/ChatDock.jsx';
@@ -12,10 +13,11 @@ import JoinByCode from '../tools/ui/JoinByCode.jsx';
 import RoomInvite from '../tools/ui/RoomInvite.jsx';
 import { ConfirmSheet, Sheet } from '../tools/ui/kit.jsx';
 import { useWakeLock } from '../tools/ui/hooks.js';
+import { atMasa, savedGame, storeKey, useMasa, useMasaSeats } from '../tools/ui/masa.js';
 import { deviceId, newRoomCode, useRoom } from '../tools/ui/room.js';
 import { loadRoster, rememberNames } from '../tools/ui/roster.js';
 import { BATAK_KEY } from '../tools/ui/saved.js';
-import { readStored, writeStored } from '../tools/ui/storage.js';
+import { writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import { useVoice } from '../tools/ui/useVoice.js';
 import { talkingSeats } from '../pisti/status';
@@ -27,12 +29,12 @@ import Rules from './Rules';
 import Status from './Status';
 
 const MAX_PEOPLE = 4;
-const initTable = (hostId: string): Table => restoreTable(readStored(BATAK_KEY, null), hostId);
 
 /** Masayı kuran cihaz: oyunun tek sahibi. Botlar burada oynar, telefondakiler hamlesini buraya yollar. */
 export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
+  const masa = useMasa();
   const [hostId] = useState<string>(() => `ev-${deviceId()}`);
-  const [table, dispatch] = useReducer(tableReducer, hostId, initTable);
+  const [table, dispatch] = useReducer(tableReducer, hostId, (id: string): Table => atMasa(restoreTable(savedGame(BATAK_KEY, masa), id), masa));
   const [sheet, setSheet] = useState<'rules' | 'friends' | 'quit' | null>(null);
   const { humans, game, room, seats, away, match, seq } = table;
   const remotes = humans.filter((h) => h.kind === 'remote');
@@ -41,8 +43,9 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   const playing = ['bid', 'trump', 'bury', 'playing'].includes(game.phase);
   const close = () => setSheet(null);
   useWakeLock(playing);
+  useMasaSeats(masa, remotes.map((h) => h.id), (id: string) => dispatch({ type: 'leave', id }));
 
-  useEffect(() => writeStored(BATAK_KEY, table), [table]);
+  useEffect(() => writeStored(storeKey(BATAK_KEY, masa), table), [table, masa]);
 
   const people = Object.fromEntries(humans.map((h, i) => [h.id, { name: h.name || `Oyuncu ${i + 1}`, color: i }]));
   const sendRef = useRef<((message: unknown) => void) | null>(null);
@@ -117,8 +120,9 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   useEffect(() => {
     if (!over || counted.current === match) return;
     counted.current = match;
+    masa?.report({ game: 'batak', key: `batak-${match}`, players: seats, winners: winnersOf(game.totals, seats) });
     trackEvent('batak_bitti', 'batak', remotes.length ? `online-${game.mode}` : `bot-${game.mode}`, game.players.length);
-  }, [over, match, remotes.length, game.players.length, game.mode]);
+  }, [over, match, remotes.length, game, seats, masa]);
 
   const start = () => {
     if (humans[0].name.trim()) rememberNames([humans[0].name]);
@@ -126,6 +130,10 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
     dispatch({ type: 'start', match: Date.now(), deck: shuffle(createDeck()), dealer: Math.floor(Math.random() * 4) });
   };
   const friends = () => {
+    if (masa) {
+      masa.open();
+      return;
+    }
     if (!room) {
       trackEvent('batak_oda', 'batak');
       dispatch({ type: 'room', room: newRoomCode() });

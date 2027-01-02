@@ -5,6 +5,7 @@ import { chooseMove } from '../../lib/dostKazigi/bot';
 import { createDeck } from '../../lib/dostKazigi/engine';
 import { PLAY_PATH } from '../../lib/dostKazigi/guide';
 import { lineup, restoreTable, tableFor, tableReducer, viewFor, type Table } from '../../lib/dostKazigi/table';
+import { winnersOf } from '../../lib/masa.js';
 import { shuffle } from '../../lib/shuffle.js';
 import { trackEvent } from '../../utils/analytics.js';
 import ChatDock from '../tools/ui/ChatDock.jsx';
@@ -12,10 +13,11 @@ import JoinByCode from '../tools/ui/JoinByCode.jsx';
 import RoomInvite from '../tools/ui/RoomInvite.jsx';
 import { ConfirmSheet, Sheet } from '../tools/ui/kit.jsx';
 import { useWakeLock } from '../tools/ui/hooks.js';
+import { atMasa, savedGame, storeKey, useMasa, useMasaSeats } from '../tools/ui/masa.js';
 import { deviceId, newRoomCode, useRoom } from '../tools/ui/room.js';
 import { loadRoster, rememberNames } from '../tools/ui/roster.js';
 import { DOST_KEY } from '../tools/ui/saved.js';
-import { readStored, writeStored } from '../tools/ui/storage.js';
+import { writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
 import GameTable from './GameTable';
 import Menu from './Menu';
@@ -23,7 +25,6 @@ import Rules from './Rules';
 import Shell from './Shell';
 import css from './DostKazigi.module.css';
 
-const initTable = (hostId: string): Table => restoreTable(readStored(DOST_KEY, null), hostId);
 
 /** Bot düşünmeye, masadaki kartlar yerine oturunca başlar. */
 function settleMs({ last, game }: Table) {
@@ -33,8 +34,9 @@ function settleMs({ last, game }: Table) {
 
 /** Masayı kuran cihaz: oyunun tek sahibi. Botlar burada oynar, telefondakiler hamlesini buraya yollar. */
 export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
+  const masa = useMasa();
   const [hostId] = useState<string>(() => `ev-${deviceId()}`);
-  const [table, dispatch] = useReducer(tableReducer, hostId, initTable);
+  const [table, dispatch] = useReducer(tableReducer, hostId, (id: string): Table => atMasa(restoreTable(savedGame(DOST_KEY, masa), id), masa));
   const [sheet, setSheet] = useState<'rules' | 'friends' | 'quit' | null>(null);
   const { humans, game, room, seats, away, match, seq } = table;
   const remotes = humans.filter((h) => h.kind === 'remote');
@@ -43,8 +45,9 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   const playing = game.phase === 'playing';
   const close = () => setSheet(null);
   useWakeLock(playing);
+  useMasaSeats(masa, remotes.map((h) => h.id), (id: string) => dispatch({ type: 'leave', id }));
 
-  useEffect(() => writeStored(DOST_KEY, table), [table]);
+  useEffect(() => writeStored(storeKey(DOST_KEY, masa), table), [table, masa]);
 
   const people = Object.fromEntries(humans.map((h, i) => [h.id, { name: h.name || `Oyuncu ${i + 1}`, color: i }]));
   const sendRef = useRef<((message: unknown) => void) | null>(null);
@@ -110,14 +113,19 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   useEffect(() => {
     if (!over || counted.current === match) return;
     counted.current = match;
+    masa?.report({ game: 'dost-kazigi', key: `dost-kazigi-${match}`, players: seats, winners: winnersOf(game.players.map((p) => p.total), seats, { lowest: true }) });
     trackEvent('dost_kazigi_bitti', 'dost-kazigi', remotes.length ? 'online' : 'bot', game.players.length);
-  }, [over, match, remotes.length, game.players.length]);
+  }, [over, match, remotes.length, game, seats, masa]);
 
   const start = () => {
     if (humans[0].name.trim()) rememberNames([humans[0].name]);
     dispatch({ type: 'start', match: Date.now(), deck: shuffle(createDeck()), dealer: Math.floor(Math.random() * 12) });
   };
   const friends = () => {
+    if (masa) {
+      masa.open();
+      return;
+    }
     if (!room) {
       trackEvent('dost_kazigi_oda', 'dost-kazigi');
       dispatch({ type: 'room', room: newRoomCode() });

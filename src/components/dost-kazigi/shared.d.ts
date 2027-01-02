@@ -9,5 +9,6 @@ declare module '*/saved.js';
 declare module '*/storage.js';
 declare module '*/analytics.js';
 declare module '*/shuffle.js';
+declare module '*/masa.js';
 declare module '*/seoKeywords.js';
 declare module '*/guide';

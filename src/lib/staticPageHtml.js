@@ -17,6 +17,7 @@ import { GUIDE, GUIDE_PATH, PLAY_PATH } from './dostKazigi/guide.js';
 import * as batak from './batak/guide.js';
 import * as pisti from './pisti/guide.js';
 import * as satranc from './satranc/guide.js';
+import { GAMES, MASA_PATH, MASA_TEXT } from './masa.js';
 
 const e = escapeHtml;
 const faqHtml = (faqs) => faqs.map((f) => `<h3>${e(f.question)}</h3><p>${e(f.answer)}</p>`).join('');
@@ -71,7 +72,17 @@ function playHtml(name, { SHORT, RULES, GUIDE_PATH: guide }) {
   ].join('');
 }
 
+/** Ortak masa: ne işe yaradığı ve masada açılan oyunlar */
+function masaHtml() {
+  return [
+    `<p>${e(MASA_TEXT.intro)}</p>`,
+    `<ul>${MASA_TEXT.points.map((point) => `<li>${e(point)}</li>`).join('')}</ul>`,
+    `<h2>Masada hangi oyunlar var?</h2><p>${e(GAMES.map((g) => g.name).join(', '))}.</p>`,
+  ].join('');
+}
+
 const BUILDERS = {
+  [MASA_PATH]: masaHtml,
   '/hakkimizda': aboutHtml,
   '/indirimler': dealsHtml,
   '/ucretsiz-oyunlar': freeGamesHtml,

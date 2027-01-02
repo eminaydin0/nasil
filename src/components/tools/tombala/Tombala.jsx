@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useMasa } from '../ui/masa';
 import { cleanRoomCode } from '../ui/room';
 import { readStored } from '../ui/storage';
 import { TOMBALA_KEY } from '../ui/saved';
@@ -11,10 +12,11 @@ import TombalaKartYazdir from './TombalaKartYazdir';
 export default function Tombala() {
   const [params, setParams] = useSearchParams();
   const [printing, setPrinting] = useState(false);
-  const code = cleanRoomCode(params.get('oda'));
-  const guest = code && readStored(TOMBALA_KEY, null)?.room !== code;
+  const masa = useMasa();
+  const code = masa?.code ?? cleanRoomCode(params.get('oda'));
+  const guest = masa ? !masa.host : code && readStored(TOMBALA_KEY, null)?.room !== code;
 
-  if (guest) return <TombalaGuest key={code} code={code} onLeave={() => setParams({}, { replace: true })} />;
+  if (guest) return <TombalaGuest key={code} code={code} onLeave={masa?.leave ?? (() => setParams({}, { replace: true }))} />;
   if (printing) return <TombalaKartYazdir onBack={() => setPrinting(false)} />;
   return <TombalaHost onPrint={() => setPrinting(true)} />;
 }

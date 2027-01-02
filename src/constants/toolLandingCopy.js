@@ -49,14 +49,14 @@ export const TOOL_LANDING = {
     h2: 'Nasıl kullanılır?',
     paragraphs: [
       'Düşmeli okeyde herkes aynı sayıdan başlar, el bitince kaybedenlerden puan düşer, sıfırlanan çıkar. Kâğıtta “kaç kaldı” hesabı üçüncü elden sonra karışır. Sayaç başlangıç puanını tutar, sen yalnızca bu elin bitiş türünü seçersin.',
-      'Önce isimleri yaz, başlangıcı ayarla. El bitince bitirenin taşına dokun. Masada 20 ile oynanıyorsa 20 kalsın; 30 veya 40’tan inen masalar kutudan değiştirir. Kazananın puanına dokunulmaz. Normal bitişte kaybedenlerden 2 düşer. Okey ya da çift ile bitişte kaybedenlerden 4 düşer. Kalan anında görünür.',
+      'Önce isimleri yaz, başlangıcı ayarla. El bitince “kim bitirdi”ye bas, bitireni seç. Masada 20 ile oynanıyorsa 20 kalsın; 30 veya 40’tan inen masalar kutudan değiştirir. Kazananın puanına dokunulmaz. Normal bitişte kaybedenlerden 2 düşer. Okey ya da çift ile bitişte kaybedenlerden 4 düşer. Kalan anında görünür.',
       'Sıfıra inen o partiden düşer. Eksiye zorlama yok; sayaç kalanı gösterir, masanın “sıfır olan biter” kuralı durur. Bir eli yanlış seçtiysen geri al ya da listedeki satıra dokunup düzelt. 101 cezası burada yok: −101, +202, açamama bu sayfanın işi değil.',
       'Telefonu masanın ortasına koymak yeterli. Dört kişi de aynı ekrana bakar, kimse kendi notunu tutmaz. Skor bu telefonda saklanır, sayfa kapansa da oyun kaldığı yerden açılır. Sonucu tek dokunuşla WhatsApp grubuna atarsın.',
       'Sayaç eli kimin dağıtacağını bilmez, taşı da dizmez. Perişan okeyde ceza hesabı düz okeyden farklıdır; bu sayfa ikisinde de yalnızca kalan puanı düşer. Taş dizme, okey gösterme ve bitişin ne sayıldığı düz okey ile perişan okey rehberlerinde.',
     ],
     steps: [
       'İsimleri yaz, başlangıç puanını seç.',
-      'El bitince bitirenin taşına dokun, normal mi okeyle mi seç.',
+      'El bitince kimin bitirdiğini seç, normal mi okeyle mi söyle.',
       'Sıfıra inen çıkar, son kalan kazanır.',
     ],
     related: [

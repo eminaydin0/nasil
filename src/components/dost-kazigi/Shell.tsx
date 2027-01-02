@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CircleHelp, LogOut, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Armchair, CircleHelp, LogOut, Volume2, VolumeX } from 'lucide-react';
 import { GUIDE_PATH } from '../../lib/dostKazigi/guide';
 import type { View } from '../../lib/dostKazigi/types';
+import { useMasa } from '../tools/ui/masa.js';
 import { isMuted, setMuted } from './sound';
 import css from './DostKazigi.module.css';
 
@@ -12,12 +13,21 @@ type Props = { view?: View | null; title?: string; guide?: string; status?: Reac
 export default function Shell({ view, title = 'Dost Kazığı', guide = GUIDE_PATH, status, onRules, onQuit, children }: Props) {
   const info = status ?? (view ? `Tur ${view.round}/${view.maxRounds}` : null);
   const [quiet, setQuiet] = useState(isMuted);
+  const masa = useMasa(); // ortak masada geri dönüş rehbere değil masayadır
   return (
     <>
       <div className={css.bar}>
-        <Link to={guide} className={css.icon} aria-label={`${title} rehberine dön`}>
-          <ArrowLeft size={20} aria-hidden />
-        </Link>
+        {masa ? (
+          <button type="button" className={css.masa} onClick={masa.open}>
+            <Armchair size={18} aria-hidden />
+            <span>Masa</span>
+            {masa.news ? <i /> : null}
+          </button>
+        ) : (
+          <Link to={guide} className={css.icon} aria-label={`${title} rehberine dön`}>
+            <ArrowLeft size={20} aria-hidden />
+          </Link>
+        )}
         {info ? (
           <>
             <h1>{title}</h1>
@@ -42,7 +52,7 @@ export default function Shell({ view, title = 'Dost Kazığı', guide = GUIDE_PA
             <CircleHelp size={20} aria-hidden />
           </button>
         ) : null}
-        {onQuit ? (
+        {onQuit && (!masa || masa.host) ? (
           <button type="button" className={css.icon} onClick={onQuit} aria-label="Masadan kalk">
             <LogOut size={20} aria-hidden />
           </button>

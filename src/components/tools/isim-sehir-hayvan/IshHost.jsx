@@ -6,6 +6,7 @@ import { ConfirmSheet, Confetti, RosterChips, Segment, Sheet, Switch } from '../
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
 import { loadRoster, rememberNames } from '../ui/roster';
+import { atMasa, savedGame, storeKey, useMasa, useMasaSeats } from '../ui/masa';
 import { deviceId, newRoomCode, useRoom } from '../ui/room';
 import { ISH_KEY } from '../ui/saved';
 import RoomInvite from '../ui/RoomInvite';
@@ -23,17 +24,20 @@ import { ReadyPanel } from './IshReady';
 import { useDraft } from './useDraft';
 import { useWordChecks } from './useWordChecks';
 import { ISH_PATH as PATH, ishShareData } from './shareData';
+import { leaders } from '../../../lib/isimSehirHayvan';
 import { trackEvent } from '../../../utils/analytics';
 
 const track = (action, label, value) => trackEvent(action, 'isim-sehir-hayvan', label, value);
 
 /** Masayı kuran telefon: harf, süre, cevap toplama ve puan burada. */
 export default function IshHost({ onPrint, onJoin }) {
+  const masa = useMasa();
   const [hostId] = useState(() => `ev-${deviceId()}`);
-  const [table, setTable] = useStored(ISH_KEY, (raw) => {
+  const [table, setTable] = useStored(storeKey(ISH_KEY, masa), () => {
+    const raw = savedGame(ISH_KEY, masa);
     const t = sanitizeTable(raw, hostId);
     if (!raw) t.players[0].name = loadRoster()[0] || '';
-    return t;
+    return atMasa(t, masa);
   });
   const [sheet, setSheet] = useState(null);
   const [judging, setJudging] = useState(null); // hakem penceresi: { id, c }
@@ -50,6 +54,7 @@ export default function IshHost({ onPrint, onJoin }) {
   const words = useWordChecks(table, setTable);
 
   // Sohbet: odada telefondan katılan biri varsa açılır, cevap yazılırken yazı kilitli
+  useMasaSeats(masa, players.filter((p) => p.kind === 'remote').map((p) => p.id), (id) => setTable((t) => unseat(t, id)));
   const remotes = players.some((p) => p.kind === 'remote');
   const people = Object.fromEntries(players.filter((p) => p.kind !== 'local').map((p) => [p.id, { name: seatName(p, players.indexOf(p)), color: players.indexOf(p) }]));
   const sendRef = useRef(null);
@@ -163,6 +168,10 @@ export default function IshHost({ onPrint, onJoin }) {
     setTable(nextLetter(table, Date.now()));
   };
   const openRoom = () => {
+    if (masa) {
+      masa.open();
+      return;
+    }
     if (!table.room) {
       track('ish_room_open');
       setTable({ ...table, room: newRoomCode() });
@@ -190,9 +199,12 @@ export default function IshHost({ onPrint, onJoin }) {
   // Oyun bitişi bir kez sayılır; sayfa "bitti" ekranında yenilenince yeniden sayılmaz
   const lastPhase = useRef(phase);
   useEffect(() => {
-    if (phase === 'over' && lastPhase.current !== 'over') track('ish_game_over', paper ? 'kagit' : 'telefon', table.rounds.length);
+    if (phase === 'over' && lastPhase.current !== 'over') {
+      track('ish_game_over', paper ? 'kagit' : 'telefon', table.rounds.length);
+      if (table.rounds.length) masa?.report({ game: 'ish', key: `ish-${Date.now()}`, players: players.map((p) => p.id), winners: leaders(table.rounds, players) });
+    }
     lastPhase.current = phase;
-  }, [phase, paper, table.rounds.length]);
+  }, [phase, paper, table.rounds, players, masa]);
 
   const dock = <ChatDock chat={chat} voice={voice} />;
   const sheets = (
@@ -231,7 +243,7 @@ export default function IshHost({ onPrint, onJoin }) {
     return (
       <div className="ish-wide ish-split">
         <div className="tk-stack tk-stack--lg">
-          {remotes ? null : <JoinByCode ownCode={table.room} onJoin={onJoin} />}
+          {remotes || masa ? null : <JoinByCode ownCode={table.room} onJoin={onJoin} />}
           <Segment
             label="Nasıl oynanacak"
             value={paper}

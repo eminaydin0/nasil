@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_VOICES, createVoice } from '../../../lib/voice';
+import { useMasa } from './masa';
 import { trackEvent } from '../../../utils/analytics';
 
 const IDLE = { joined: false, muted: false, speaking: [], members: [] };
@@ -20,7 +21,14 @@ function micError(error) {
  * @param enabled  kapanınca konuşmadan da çıkılır
  * @param send     odanın send fonksiyonu
  */
-export function useVoice({ game, me, people, enabled, send }) {
+export function useVoice(options) {
+  const masa = useMasa();
+  const own = useVoiceRoom({ ...options, enabled: options.enabled && !masa });
+  // Ortak masada ses masaya aittir: oyun değişince kopmaz
+  return masa ? masa.voice : own;
+}
+
+function useVoiceRoom({ game, me, people, enabled, send }) {
   const [state, setState] = useState(IDLE);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);

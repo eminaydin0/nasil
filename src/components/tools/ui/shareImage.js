@@ -1,5 +1,5 @@
-const COLORS = ['#c5301f', '#1d5fa9', '#26201a', '#b97800', '#1b7a4b', '#7a3aa0'];
-const FONT = "Manrope, system-ui, 'Segoe UI', sans-serif";
+const COLORS = ['#b3261e', '#1d5fa9', '#26201a', '#b97800', '#1b7a4b', '#7a3aa0'];
+const FONT = "Figtree, system-ui, 'Segoe UI', sans-serif";
 
 function fit(ctx, text, maxWidth) {
   let value = String(text);
@@ -13,7 +13,7 @@ function tile(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.roundRect(x, y + 12, w, h, r);
   ctx.fill();
-  ctx.fillStyle = '#f7eedc';
+  ctx.fillStyle = '#f6eedc';
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
   ctx.fill();
@@ -31,21 +31,21 @@ export async function drawShareImage({ tool, heading, sub, rows, path }) {
   const ctx = canvas.getContext('2d');
 
   const glow = ctx.createRadialGradient(540, 0, 80, 540, 0, height);
-  glow.addColorStop(0, '#3a2a1c');
-  glow.addColorStop(1, '#120f0c');
+  glow.addColorStop(0, '#4a3020');
+  glow.addColorStop(1, '#2a1a12');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 1080, height);
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#ff8a45';
+  ctx.fillStyle = '#f2b84b';
   ctx.font = `800 40px ${FONT}`;
   ctx.fillText(tool, 72, 112);
-  ctx.fillStyle = '#fbf6ee';
+  ctx.fillStyle = '#f3e9d6';
   ctx.font = `800 78px ${FONT}`;
   ctx.fillText(fit(ctx, heading, 936), 72, 212);
   if (sub) {
-    ctx.fillStyle = '#b9ad9e';
+    ctx.fillStyle = '#d3c3aa';
     ctx.font = `600 38px ${FONT}`;
     ctx.fillText(fit(ctx, sub, 936), 72, 274);
   }
@@ -68,7 +68,7 @@ export async function drawShareImage({ tool, heading, sub, rows, path }) {
     }
   });
 
-  ctx.fillStyle = '#fbf6ee';
+  ctx.fillStyle = '#f3e9d6';
   ctx.font = `700 36px ${FONT}`;
   ctx.fillText(`kuraline.xyz${path}`, 72, height - 62);
 

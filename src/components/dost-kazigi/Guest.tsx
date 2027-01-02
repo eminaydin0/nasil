@@ -4,6 +4,7 @@ import type { Move } from '../../lib/dostKazigi/types';
 import { trackEvent } from '../../utils/analytics.js';
 import ChatDock from '../tools/ui/ChatDock.jsx';
 import { useWakeLock } from '../tools/ui/hooks.js';
+import { useMasa } from '../tools/ui/masa.js';
 import { deviceId, useRoom } from '../tools/ui/room.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
@@ -18,8 +19,10 @@ const SEAT_KEY = 'kuraline_dost_koltuk_v1';
 
 /** Odaya telefondan katılan oyuncu: kendi elini görür, hamlesini masayı kurana yollar. */
 export default function Guest({ code, onLeave }: { code: string; onLeave: () => void }) {
+  const masa = useMasa();
   const [id] = useState<string>(deviceId);
   const [name, setName] = useState<string>(() => {
+    if (masa) return masa.name;
     const seat = readStored(SEAT_KEY, null);
     return seat?.code === code ? seat.name : '';
   });
@@ -105,7 +108,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
     );
   }
 
-  const hostOnline = online.some((key: string) => key.startsWith('ev-'));
+  const hostOnline = masa ? masa.hostOnline : online.some((key: string) => key.startsWith('ev-'));
   const lost = status !== 'open' ? 'Bağlantı koptu, yeniden bağlanıyor…' : !hostOnline ? 'Masayı kuranın ekranı kapandı. Açınca oyun sürer.' : '';
 
   if (view && seated) {
@@ -139,7 +142,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
       : 'Masadasın. Masayı kuran başlatınca kartlar dağıtılır.'
     : full
       ? 'Masa dolu'
-      : status === 'open' && !hostOnline
+      : status === 'open' && !hostOnline && !masa
         ? 'Bu kodda açık masa bulunamadı'
         : 'Masaya oturuyorsun…';
   const detail = full

@@ -16,7 +16,7 @@ export default function JoinRoom({ code, game, onJoin, onCancel }) {
       }}
     >
       <div className="tk-room">
-        <p className="tk-title">{game} odası</p>
+        <p className="tk-title">{game ? `${game} odası` : 'Masa kodu'}</p>
         <div className="tk-room-code">
           {code.split('').map((char, i) => (
             <span key={i} className="tk-tile">
@@ -32,10 +32,10 @@ export default function JoinRoom({ code, game, onJoin, onCancel }) {
         <input id="tk-join-name" className="tk-input" value={name} maxLength={20} onChange={(event) => setName(event.target.value)} placeholder="Adını yaz" autoComplete="off" />
       </div>
       <button type="submit" className="tk-btn tk-btn--main tk-btn--big" disabled={!name.trim()}>
-        Oyuna katıl
+        {game ? 'Oyuna katıl' : 'Masaya otur'}
       </button>
       <button type="button" className="tk-btn tk-btn--quiet" onClick={onCancel}>
-        Kendi oyunumu kurayım
+        {game ? 'Kendi oyunumu kurayım' : 'Kendi masamı kurayım'}
       </button>
     </form>
   );

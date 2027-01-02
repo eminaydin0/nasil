@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Plus } from 'lucide-react';
 import { sanitizeTable, seatName } from '../../../lib/ishGame';
 import { useWakeLock } from '../ui/hooks';
+import { useMasa } from '../ui/masa';
 import { deviceId, useRoom } from '../ui/room';
 import { readStored, writeStored } from '../ui/storage';
 import JoinRoom from '../ui/JoinRoom';
@@ -21,8 +22,10 @@ const SEAT_KEY = 'kuraline_ish_koltuk_v1';
 
 /** Odaya telefondan katılan oyuncu: cevaplarını yazar, puanı masayı kuran telefondan görür. */
 export default function IshGuest({ code, onLeave }) {
+  const masa = useMasa();
   const [id] = useState(deviceId);
   const [name, setName] = useState(() => {
+    if (masa) return masa.name;
     const seat = readStored(SEAT_KEY, null);
     return seat?.code === code ? seat.name : '';
   });
@@ -62,7 +65,7 @@ export default function IshGuest({ code, onLeave }) {
   }, [send]);
 
   const me = table?.players.find((p) => p.id === id);
-  const hostOnline = online.some((key) => key.startsWith('ev-'));
+  const hostOnline = masa ? masa.hostOnline : online.some((key) => key.startsWith('ev-'));
 
   useEffect(() => {
     if (!name || status !== 'open') return undefined;
@@ -127,8 +130,8 @@ export default function IshGuest({ code, onLeave }) {
   if (!me) {
     return (
       <div className="tk-narrow tk-stack tk-note--center" role="status">
-        <p className="tk-title">{status === 'open' && !hostOnline ? 'Bu kodda açık masa bulunamadı' : 'Masaya oturuyorsun…'}</p>
-        <p className="tk-note">Oda {code}. Kodu kontrol et; masayı kuran telefonda isim şehir sayfası açık olmalı. Açılınca kendiliğinden oturursun.</p>
+        <p className="tk-title">{status === 'open' && !hostOnline && !masa ? 'Bu kodda açık masa bulunamadı' : 'Masaya oturuyorsun…'}</p>
+        {masa ? null : <p className="tk-note">Oda {code}. Kodu kontrol et; masayı kuran telefonda isim şehir sayfası açık olmalı. Açılınca kendiliğinden oturursun.</p>}
         <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
           Geri dön, kodu değiştir
         </button>
@@ -206,6 +209,7 @@ export default function IshGuest({ code, onLeave }) {
                   <MessageCircle size={18} aria-hidden />
                   Gruba at
                 </button>
+                {masa ? null : (
                 <section className="ish-cta">
                   <strong>Sıradaki masayı sen kur</strong>
                   <p>Harfi sen çek, başka bir grubu sen çağır. Uygulama da üyelik de yok, bağlantı yeter.</p>
@@ -214,13 +218,14 @@ export default function IshGuest({ code, onLeave }) {
                     Kendi masanı kur
                   </button>
                 </section>
+                )}
               </>
             ) : null}
           </div>
         </div>
       )}
       {sharing ? <ShareSheet onClose={() => setSharing(false)} data={ishShareData(table)} /> : null}
-      {table.phase !== 'write' ? (
+      {table.phase !== 'write' && !masa ? (
         <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
           Masadan kalk
         </button>

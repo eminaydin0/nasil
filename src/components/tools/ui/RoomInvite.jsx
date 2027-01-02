@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { Copy, MessageCircle } from 'lucide-react';
+import { MASA_PATH } from '../../../lib/masa';
+import { useMasa } from './masa';
 import { trackEvent } from '../../../utils/analytics';
 
 /** Oda daveti: kod, karekod ve WhatsApp bağlantısı. Bağlantılar kanala göre utm etiketli. */
 export default function RoomInvite({ code, path, game }) {
+  const masa = useMasa();
   const [copied, setCopied] = useState(false);
-  const invite = (source) => `${window.location.origin}${path}?oda=${code}&utm_source=${source}&utm_medium=davet`;
+  const invite = (source) => `${window.location.origin}${masa ? MASA_PATH : path}?oda=${code}&utm_source=${source}&utm_medium=davet`;
   const link = invite('link');
   const qrLink = invite('qr');
   const svg = useMemo(() => {
@@ -29,10 +32,10 @@ export default function RoomInvite({ code, path, game }) {
       </div>
       <a
         className="tk-btn tk-btn--wa tk-btn--block"
-        href={`https://wa.me/?text=${encodeURIComponent(`${game} oynuyoruz, gel! Kurulum yok: bağlantıya dokun, adını yaz, 10 saniyede masadasın.\n${invite('whatsapp')}`)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(`${masa ? 'Masayı kurdum, gel!' : `${game} oynuyoruz, gel!`} Kurulum yok: bağlantıya dokun, adını yaz, 10 saniyede masadasın.\n${invite('whatsapp')}`)}`}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => trackEvent('room_invite', game, 'whatsapp')}
+        onClick={() => trackEvent('room_invite', masa ? 'masa' : game, 'whatsapp')}
       >
         <MessageCircle size={18} aria-hidden />
         WhatsApp’tan çağır
@@ -41,7 +44,7 @@ export default function RoomInvite({ code, path, game }) {
         type="button"
         className="tk-btn tk-btn--quiet tk-btn--block"
         onClick={() => {
-          trackEvent('room_invite', game, 'link');
+          trackEvent('room_invite', masa ? 'masa' : game, 'link');
           navigator.clipboard.writeText(link).then(() => setCopied(true), () => {});
         }}
       >

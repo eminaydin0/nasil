@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Lock, MessageCircle, SendHorizontal, SmilePlus } from 'lucide-react';
 import { Sheet } from './kit';
+import { useMasa } from './masa';
 import { VoiceButton, VoiceSheet, VoiceTalkers } from './VoiceDock';
 import { MAX_TEXT, QUICK_LINES, REACTIONS } from './useChat';
 
@@ -22,7 +23,9 @@ export default function ChatDock({ chat, voice = null, plain = false, lockedNote
     return () => window.clearTimeout(timer);
   }, [tray, touched]);
 
-  const talk = voice?.enabled ? voice : null;
+  const masa = useMasa();
+  const line = voice ?? masa?.voice; // kendi sesi olmayan oyunda da masanın sesi sürer
+  const talk = line?.enabled ? line : null;
   if (!enabled && !talk) return null;
 
   const react = (emoji) => {

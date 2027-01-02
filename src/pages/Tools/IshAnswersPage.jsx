@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Timer, Users } from 'lucide-react';
 import SEO from '../../components/common/SEO';
+import TableFonts from '../../components/tools/ui/TableFonts';
 import '../../components/tools/ui/toolkit.css';
 import { generateFAQSchema } from '../../constants/seo';
 import { ISH_ANSWERS } from '../../data/ishAnswers';
@@ -285,6 +286,7 @@ export default function IshAnswersPage() {
   if (harf && !letter) return <ErrorPage status={404} />;
   return (
     <div className="tk-page min-h-screen overflow-x-clip">
+      <TableFonts />
       <div className="tk-wrap ishc">{letter ? <LetterPage letter={letter} /> : <HubPage />}</div>
     </div>
   );

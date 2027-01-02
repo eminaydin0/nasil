@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useMasa } from '../ui/masa';
 import { cleanRoomCode } from '../ui/room';
 import { readStored } from '../ui/storage';
 import { ISH_KEY } from '../ui/saved';
@@ -11,14 +12,15 @@ import IshYazdir from './IshYazdir';
 export default function IsimSehirHayvan() {
   const [params, setParams] = useSearchParams();
   const [printing, setPrinting] = useState(null);
-  const code = cleanRoomCode(params.get('oda'));
-  const guest = code && readStored(ISH_KEY, null)?.room !== code;
+  const masa = useMasa();
+  const code = masa?.code ?? cleanRoomCode(params.get('oda'));
+  const guest = masa ? !masa.host : code && readStored(ISH_KEY, null)?.room !== code;
 
   // ish-play: telefonda oyun ekranı doldurur, sayfanın geri kalanı gizlenir (toolkit.css)
   if (guest) {
     return (
       <div className="ish-play ish-play--guest">
-        <IshGuest key={code} code={code} onLeave={() => setParams({}, { replace: true })} />
+        <IshGuest key={code} code={code} onLeave={masa?.leave ?? (() => setParams({}, { replace: true }))} />
       </div>
     );
   }

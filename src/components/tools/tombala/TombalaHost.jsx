@@ -9,6 +9,7 @@ import { ConfirmSheet, RosterChips, Segment, Sheet, Switch } from '../ui/kit';
 import { tint } from '../ui/tint';
 import { useStored, useWakeLock } from '../ui/hooks';
 import { loadRoster, rememberNames } from '../ui/roster';
+import { atMasa, savedGame, storeKey, useMasa, useMasaSeats } from '../ui/masa';
 import { deviceId, newRoomCode, useRoom } from '../ui/room';
 import { TOMBALA_KEY } from '../ui/saved';
 import RoomInvite from '../ui/RoomInvite';
@@ -22,11 +23,13 @@ const isTyping = (node) => ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A', 'SUMMA
 
 /** Masayı kuran telefon: kadro, çekiliş ve oda yayını burada. */
 export default function TombalaHost({ onPrint }) {
+  const masa = useMasa();
   const [hostId] = useState(() => `ev-${deviceId()}`);
-  const [table, setTable] = useStored(TOMBALA_KEY, (raw) => {
+  const [table, setTable] = useStored(storeKey(TOMBALA_KEY, masa), () => {
+    const raw = savedGame(TOMBALA_KEY, masa);
     const t = sanitizeTable(raw, hostId);
     if (!raw) t.players[0].name = loadRoster()[0] || '';
-    return t;
+    return atMasa(t, masa);
   });
   const [sheet, setSheet] = useState(null);
   const [draft, setDraft] = useState('');
@@ -58,6 +61,12 @@ export default function TombalaHost({ onPrint }) {
   useEffect(() => {
     if (status === 'open') send({ type: 'state', table });
   }, [table, status, crowd, send]);
+
+  useMasaSeats(masa, table.players.filter((p) => p.kind === 'remote').map((p) => p.id), (id) => setTable((t) => removePlayer(t, id)));
+  const { phase, game, drawn, prizes, players } = table;
+  useEffect(() => {
+    if (phase === 'over' && prizes[3]) masa?.report({ game: 'tombala', key: `tombala-${game}-${drawn.slice(0, 12).join('')}`, players: players.map((p) => p.id), winners: prizes[3].who });
+  }, [phase, game, drawn, prizes, players, masa]);
 
   const paper = table.players.length === 0;
   const playing = table.phase === 'play';
@@ -105,6 +114,10 @@ export default function TombalaHost({ onPrint }) {
   }, [playing, draw]);
 
   const openRoom = () => {
+    if (masa) {
+      masa.open();
+      return;
+    }
     if (!table.room) setTable({ ...table, room: newRoomCode() });
     setSheet('invite');
   };
@@ -192,9 +205,11 @@ export default function TombalaHost({ onPrint }) {
           Kartları dağıt
         </button>
         <div className="tk-row tk-row--center">
+          {masa ? null : (
           <button type="button" className="tk-link" onClick={() => setTable(startGame({ ...table, players: [], room: null }))}>
             Kâğıt kartla oynuyoruz, yalnız torba
           </button>
+          )}
           <button type="button" className="tk-link" onClick={onPrint}>
             <Printer size={15} aria-hidden style={{ display: 'inline', marginRight: 4 }} />
             Kart yazdır

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useMasa } from './masa';
 
 /**
  * Oda içi yazılı sohbet ve emoji tepkileri. Odanın mevcut yayın kanalından gider:
@@ -34,7 +35,20 @@ const newMid = () => Math.random().toString(36).slice(2, 10);
  * @param locked   yazı kilitli mi (ör. cevap yazılırken); tepkiler yine gider
  * @param send     odanın send fonksiyonu
  */
-export function useChat({ me, people, enabled, locked, send }) {
+export function useChat(options) {
+  const masa = useMasa();
+  const own = useChatRoom({ ...options, enabled: options.enabled && !masa });
+  const lock = masa?.lockChat;
+  const { locked } = options;
+  useEffect(() => {
+    if (!lock || !locked) return undefined;
+    lock(true);
+    return () => lock(false);
+  }, [lock, locked]);
+  return masa ? masa.chat : own;
+}
+
+function useChatRoom({ me, people, enabled, locked, send }) {
   const [messages, setMessages] = useState([]);
   const [floaters, setFloaters] = useState([]);
   const [open, setOpenState] = useState(false);

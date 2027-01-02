@@ -541,6 +541,7 @@ export function resolvePageLabel(path, games = [], toolLinks = {}) {
     return term ? `Oyun Arama: "${term}"` : 'Tüm Oyunlar';
   }
 
+  if (pathname === '/masa') return 'Ortak masa';
   if (pathname === '/oyun/dost-kazigi/oyna') return 'Oyna: Dost Kazığı';
   if (pathname === '/oyun/pisti/oyna') return 'Oyna: Pişti';
   if (pathname === '/oyun/batak/oyna') return 'Oyna: Batak';

@@ -12,6 +12,7 @@ import ChatDock from '../tools/ui/ChatDock.jsx';
 import JoinRoom from '../tools/ui/JoinRoom.jsx';
 import { useWakeLock } from '../tools/ui/hooks.js';
 import { ConfirmSheet } from '../tools/ui/kit.jsx';
+import { useMasa } from '../tools/ui/masa.js';
 import { deviceId, useRoom } from '../tools/ui/room.js';
 import { readStored, writeStored } from '../tools/ui/storage.js';
 import { useChat } from '../tools/ui/useChat.js';
@@ -27,8 +28,10 @@ const nothing = () => {};
 
 /** Odaya telefondan katılan oyuncu: hamlesini masayı kurana yollar, masanın durumu oradan gelir. */
 export default function Guest({ code, onLeave }: { code: string; onLeave: () => void }) {
+  const masa = useMasa();
   const [id] = useState<string>(deviceId);
   const [name, setName] = useState<string>(() => {
+    if (masa) return masa.name;
     const seat = readStored(SEAT_KEY, null);
     return seat?.code === code ? seat.name : '';
   });
@@ -94,7 +97,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
     writeStored(SEAT_KEY, null);
     window.setTimeout(onLeave, 150);
   };
-  const hostOnline = online.some((key: string) => key.startsWith('ev-'));
+  const hostOnline = masa ? masa.hostOnline : online.some((key: string) => key.startsWith('ev-'));
   const lost = status !== 'open' ? 'Bağlantı koptu, yeniden bağlanıyor…' : !hostOnline ? 'Masayı kuranın ekranı kapandı. Açınca oyun sürer.' : '';
   const foe = table.host.name || 'Rakibin';
   const foeDraw = table.draw === table.hostColor;
@@ -104,7 +107,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
       : 'Masadasın. Masayı kuran başlatınca taşlar iner.'
     : full
       ? 'Masa dolu'
-      : name && status === 'open' && !hostOnline
+      : name && status === 'open' && !hostOnline && !masa
         ? 'Bu kodda açık masa bulunamadı'
         : 'Masaya oturuyorsun…';
   const spot = { match: table.match, ply: table.moves.length };

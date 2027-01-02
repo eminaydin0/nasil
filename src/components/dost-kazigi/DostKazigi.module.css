@@ -42,8 +42,10 @@
 .bar h1 { margin: 0; color: var(--yazi); font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; font-size: 18px; font-weight: 800; white-space: nowrap; }
 .bar > span { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar > i { flex: 1; }
-@media (max-width: 430px) { .bar { gap: 4px; } .bar h1 { display: none; } .bar > span { margin-left: -6px; font-size: 13px; line-height: 1.2; white-space: pre-line; } .room :global(.tk-dock-btns) { gap: 2px; } .room.room :global(.tk-dock-btn) { width: 40px; height: 40px; } }
+@media (max-width: 430px) { .bar { gap: 4px; } .bar .masa { padding: 0 10px; margin-right: 8px; } .bar:has(h1) .masa > span { position: absolute; clip-path: inset(50%); } .bar h1 { display: none; } .bar > span { margin-left: -6px; font-size: 13px; line-height: 1.2; white-space: pre-line; } .room :global(.tk-dock-btns) { gap: 2px; } .room.room :global(.tk-dock-btn) { width: 40px; height: 40px; } }
 .icon { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--yazi); }
+.masa { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 12px; border: 1px solid rgba(243, 233, 214, 0.35); border-radius: 10px; background: #35231a; color: var(--yazi); font-size: 15px; font-weight: 600; }
+.masa > i { position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--lamba); }
 .icon:hover { background: rgba(243, 233, 214, 0.1); }
 /* Sohbet düğmesi eli kapatmasın diye üst şeritte durur */
 .room :global(.tk-dock) { top: calc(4px + env(safe-area-inset-top)); right: 152px; bottom: auto; flex-direction: column-reverse; align-items: flex-end; }

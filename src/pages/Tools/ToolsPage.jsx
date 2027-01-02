@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 import ToolCard from '../../components/tools/ui/ToolCard';
 import { activeGames } from '../../components/tools/ui/saved';
+import TableFonts from '../../components/tools/ui/TableFonts';
 import '../../components/tools/ui/toolkit.css';
 import { PAGE_SEO, generateFAQSchema, SITE_CONFIG } from '../../constants/seo';
 import { SITE_TOOLS, groupToolsByCategory } from '../../constants/tools';
@@ -49,6 +50,7 @@ export default function ToolsPage() {
 
   return (
     <div className="tk-page min-h-screen overflow-x-clip">
+      <TableFonts />
       <SEO
         title={PAGE_SEO.tools.title}
         description={PAGE_SEO.tools.description}

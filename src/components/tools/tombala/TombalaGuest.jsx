@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { playerName, sanitizeTable } from '../../../lib/tombalaGame';
 import { useWakeLock } from '../ui/hooks';
+import { useMasa } from '../ui/masa';
 import { deviceId, useRoom } from '../ui/room';
 import { tint } from '../ui/tint';
 import { readStored, writeStored } from '../ui/storage';
@@ -12,8 +13,10 @@ const SEAT_KEY = 'kuraline_tombala_koltuk_v1';
 
 /** Odaya telefondan katılan oyuncu. Oyunun sahibi masayı kuran telefondur. */
 export default function TombalaGuest({ code, onLeave }) {
+  const masa = useMasa();
   const [id] = useState(deviceId);
   const [name, setName] = useState(() => {
+    if (masa) return masa.name;
     const seat = readStored(SEAT_KEY, null);
     return seat?.code === code ? seat.name : '';
   });
@@ -29,7 +32,7 @@ export default function TombalaGuest({ code, onLeave }) {
   useWakeLock(Boolean(name));
 
   const me = table?.players.find((p) => p.id === id);
-  const hostOnline = online.some((key) => key.startsWith('ev-'));
+  const hostOnline = masa ? masa.hostOnline : online.some((key) => key.startsWith('ev-'));
 
   // Masaya oturana kadar kendini tanıtır; telefon uyanınca durumu yeniden ister
   useEffect(() => {
@@ -63,8 +66,8 @@ export default function TombalaGuest({ code, onLeave }) {
   if (!me) {
     return (
       <div className="tk-narrow tk-stack tk-note--center" role="status">
-        <p className="tk-title">{status === 'open' && !hostOnline ? 'Masayı kuran henüz bağlı değil' : 'Masaya oturuyorsun…'}</p>
-        <p className="tk-note">Oda {code}. Masayı kuran telefonda tombala sayfası açık olmalı.</p>
+        <p className="tk-title">{status === 'open' && !hostOnline && !masa ? 'Masayı kuran henüz bağlı değil' : 'Masaya oturuyorsun…'}</p>
+        {masa ? null : <p className="tk-note">Oda {code}. Masayı kuran telefonda tombala sayfası açık olmalı.</p>}
         <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
           Vazgeç
         </button>
@@ -89,9 +92,9 @@ export default function TombalaGuest({ code, onLeave }) {
             </li>
           ))}
         </ul>
-        <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
+        {masa ? null : (<button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
           Masadan kalk
-        </button>
+        </button>)}
       </div>
     );
   }
@@ -111,9 +114,9 @@ export default function TombalaGuest({ code, onLeave }) {
         {table.phase === 'over' ? <p className="tk-note tk-note--center">Yeni oyunu masayı kuran başlatır.</p> : null}
       </TombalaTable>
       <div className="tk-row tk-row--center" style={{ marginTop: '1rem' }}>
-        <button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
+        {masa ? null : (<button type="button" className="tk-btn tk-btn--quiet" onClick={leave}>
           Masadan kalk
-        </button>
+        </button>)}
       </div>
     </>
   );

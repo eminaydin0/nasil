@@ -1453,11 +1453,10 @@ body.home-night-body .halisaha-team-tab--active {
 }
 
 .halisaha-pill--active {
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-  border-color: rgba(251, 191, 36, 0.45);
-  box-shadow:
-    0 0 0 1px rgba(251, 191, 36, 0.15),
-    0 4px 16px rgba(249, 115, 22, 0.35);
+  background: #f2b84b;
+  border-color: transparent;
+  box-shadow: 0 2px 0 #a8762a;
+  color: #1e1b18 !important;
 }
 
 .halisaha-pitch-frame {
@@ -7962,8 +7961,8 @@ body.home-night-body .divide-warm-100 > :not([hidden]) ~ :not([hidden]) {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-body.home-night-body input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
-body.home-night-body textarea,
+body.home-night-body input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not(:where(.tk-input)),
+body.home-night-body textarea:not(:where(.tk-input)),
 body.home-night-body select {
   background-color: #141210;
   color: #fafaf9;

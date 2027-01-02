@@ -1,27 +1,31 @@
-import { useRef, useState } from 'react';
-import { Crown, Flag, MessageCircle, Pencil, Plus, RotateCcw, Settings2, Undo2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Settings2, Undo2 } from 'lucide-react';
 import {
-  VARIANTS, addRound, cleanScore, displayName, handCount, isOut, leaderIndexes, newPad, okeyRound,
+  VARIANTS, addRound, displayName, handCount, isFinished, leaderIndexes, newPad, okeyRound,
   quickAdd, ranking, rematch, removeRound, sanitizePad, totals, updateRound,
 } from '../../../lib/scorepad';
-import { ConfirmSheet, Confetti, NameFields, Segment, Sheet } from '../ui/kit';
-import { tint } from '../ui/tint';
+import room from '../../dost-kazigi/DostKazigi.module.css';
+import { ConfirmSheet, Sheet } from '../ui/kit';
 import { useStored, useWakeLock } from '../ui/hooks';
 import { clearHandOff, peekHandOff, rememberNames } from '../ui/roster';
 import { padKey } from '../ui/saved';
 import InstallButton from '../ui/InstallButton';
 import ShareSheet from '../ui/ShareSheet';
-import ScoreSheet from './ScoreSheet';
+import { minus } from './format';
+import Keypad from './Keypad';
+import Paper from './Paper';
+import Result from './Result';
+import Setup from './Setup';
+import { NameLines, Rules } from './Slip';
+import css from './Yazboz.module.css';
 
 const COPY = {
-  101: { tool: '101 Yazboz', path: '/araclar/101-yazboz', add: 'Eli yaz', rule: 'En düşük puan kazanır' },
-  okey: { tool: 'Okey Sayacı', path: '/araclar/okey-sayaci', add: 'Eli bitiren kim?', rule: 'Sıfıra inen oyundan çıkar' },
+  101: { tool: '101 Yazboz', path: '/araclar/101-yazboz', add: 'Eli yaz' },
+  okey: { tool: 'Okey Sayacı', path: '/araclar/okey-sayaci', add: 'El bitti, kim bitirdi?' },
   batak: { tool: 'Batak & King Yazboz', path: '/araclar/batak-yazboz', add: 'Eli yaz' },
   skor: { tool: 'Skor Tablosu', path: '/araclar/skor-tablosu', add: 'Tur puanı yaz' },
 };
-
-const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
-const minus = (n) => (n < 0 ? `−${-n}` : String(n));
 
 function initPad(variant, raw) {
   const pad = sanitizePad(variant, raw);
@@ -31,29 +35,51 @@ function initPad(variant, raw) {
   return { ...newPad('skor'), phase: 'play', names: list, wins: list.map(() => 0) };
 }
 
+/** Oyun sürerken yazboz ekranı kaplar; arkadaki sayfa kaymasın. */
+function useCover(active) {
+  useEffect(() => {
+    if (!active) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [active]);
+}
+
 export default function Scorepad({ variant }) {
   const spec = VARIANTS[variant];
   const copy = COPY[variant];
+  const unit = variant === 'skor' ? 'Tur' : 'El';
   const [pad, setPad] = useStored(padKey(variant), (raw) => initPad(variant, raw));
   const [sheet, setSheet] = useState(null);
+  const [draft, setDraft] = useState(null); // yazılan satır: { index, values, at, fresh }
+  const [asking, setAsking] = useState(null); // 'finish' (okey: kim bitirdi) | 'penalty'
   const history = useRef([]);
   const [canUndo, setCanUndo] = useState(false);
   const close = () => setSheet(null);
   useWakeLock(pad.phase === 'play');
+  useCover(pad.phase !== 'setup');
 
   const commit = (next) => {
     history.current = [...history.current.slice(-40), pad];
     setCanUndo(true);
     setPad(next);
+    setDraft(null);
+    setAsking(null);
   };
   const undo = () => {
     const previous = history.current.pop();
     if (previous) setPad(previous);
     setCanUndo(history.current.length > 0);
+    setDraft(null);
+    setAsking(null);
   };
   const reset = (next) => {
     history.current = [];
     setCanUndo(false);
+    setDraft(null);
+    setAsking(null);
     setPad(next);
   };
 
@@ -77,20 +103,14 @@ export default function Scorepad({ variant }) {
   const hands = handCount(pad);
   const over = pad.phase === 'over';
   const rank = ranking(pad);
-  const winners = rank.filter((row) => leads.has(row.index));
-  const headline =
-    winners.length === 1 ? `${winners[0].name} kazandı` : winners.length ? `${winners.map((w) => w.name).join(' ve ')} berabere` : 'Berabere';
-  const progress = pad.start
-    ? `${hands} el oynandı`
-    : pad.limit
-      ? `${Math.min(hands + (over ? 0 : 1), pad.limit)}. el / ${pad.limit}`
-      : `${hands} ${variant === 'skor' ? 'tur' : 'el'} yazıldı`;
+  const winners = rank.filter((row) => leads.has(row.index)).map((row) => row.name);
+  const progress = pad.limit && !over ? `${Math.min(hands + 1, pad.limit)}. el / ${pad.limit}` : `${hands} ${unit.toLocaleLowerCase('tr')}`;
 
   const shareData = {
     tool: copy.tool,
     path: copy.path,
-    heading: over ? headline : winners.length ? `${winners.map((w) => w.name).join(' ve ')} önde` : 'Oyun başladı',
-    sub: [`${hands} ${variant === 'skor' ? 'tur' : 'el'} oynandı`, pad.low ? 'düşük puan kazanır' : null].filter(Boolean).join(' · '),
+    heading: !winners.length ? (over ? 'Berabere' : 'Oyun başladı') : `${winners.join(' ve ')} ${!over ? 'önde' : winners.length > 1 ? 'berabere' : 'kazandı'}`,
+    sub: [`${hands} ${unit.toLocaleLowerCase('tr')} oynandı`, pad.low ? 'düşük puan kazanır' : null].filter(Boolean).join(' · '),
     rows: rank.map((row) => ({ name: row.name, value: minus(row.total), lead: leads.has(row.index), color: row.index })),
   };
 
@@ -98,51 +118,145 @@ export default function Scorepad({ variant }) {
     variant === '101'
       ? [
           { label: 'Bitti', value: -101 },
-          { label: 'Okeyle', value: -202 },
+          { label: 'Okeyle bitti', value: -202 },
           { label: 'Açmadı', value: pad.teams ? 404 : 202 },
         ]
       : null;
 
-  const onTile = (index) => {
-    if (over) return;
-    if (variant === 'okey') {
-      if (!isOut(pad, sums[index])) setSheet({ type: 'finish', index });
-    } else setSheet({ type: 'entry' });
+  const write = () => setDraft({ index: null, values: pad.names.map(() => ''), at: 0, fresh: true });
+  const edit = (index) => {
+    setAsking(null);
+    setDraft({ index, values: pad.rounds[index].s.map(String), at: 0, fresh: true });
+  };
+  const stopWriting = () => {
+    setDraft(null);
+    // Biten oyunun satırı düzeltilirken vazgeçildiyse sonuca dönülür
+    if (isFinished(pad)) setPad({ ...pad, phase: 'over' });
+  };
+  const moveTo = (at) => setDraft((d) => ({ ...d, at, fresh: true }));
+  const last = pad.names.length - 1;
+  const fill = (value, advance) => setDraft((d) => ({ ...d, values: d.values.map((v, i) => (i === d.at ? value : v)), fresh: advance, at: advance ? Math.min(d.at + 1, last) : d.at }));
+  const press = (key) => {
+    const old = draft.values[draft.at];
+    if (key === 'sign') fill(old.startsWith('-') ? old.slice(1) : `-${old}`, false);
+    else if (key === 'back') fill(draft.fresh ? '' : old.slice(0, -1), false);
+    else {
+      const base = draft.fresh && old !== '-' ? '' : old;
+      if (base.replace('-', '').length < 6) fill(`${base}${key}`.replace(/^(-?)0+(?=\d)/, '$1'), false);
+    }
+  };
+  const written = draft?.values.some((v) => v !== '' && v !== '-');
+  const save = () => {
+    const values = draft.values.map((v) => Number(v) || 0);
+    commit(draft.index === null ? addRound(pad, values) : updateRound(pad, draft.index, values));
   };
 
-  const sheets = (
-    <>
-      {sheet?.type === 'entry' ? (
-        <ScoreSheet
-          pad={pad}
-          title={variant === 'skor' ? 'Tur puanı' : `${hands + 1}. el`}
-          presets={presets}
-          onClose={close}
-          onSave={(values) => {
-            commit(addRound(pad, values));
-            close();
-          }}
-        />
+  const pick =
+    asking === 'penalty'
+      ? { label: '101 ceza yaz', text: '+101', onPick: (i) => commit(addRound(pad, pad.names.map((_, p) => (p === i ? 101 : 0)), { pen: true })) }
+      : asking === 'finish'
+        ? { label: 'eli bitirdi', text: 'Bitti', onPick: (index) => setSheet({ type: 'finish', index }) }
+        : null;
+
+  const controls = draft ? (
+    <Keypad
+      who={displayName(pad, draft.at)}
+      next={draft.at < last ? displayName(pad, draft.at + 1) : null}
+      presets={presets}
+      value={draft.values[draft.at]}
+      canSave={Boolean(written)}
+      onKey={press}
+      onPreset={(value) => fill(String(value), true)}
+      onNext={() => moveTo(draft.at + 1)}
+      onSave={save}
+      onDelete={draft.index === null ? null : () => commit(removeRound(pad, draft.index))}
+      onClose={stopWriting}
+    />
+  ) : asking ? (
+    <div className={css.controls}>
+      <p className={css.ask}>{asking === 'penalty' ? 'Ceza kime? Kâğıtta sütununa dokun.' : 'Eli kim bitirdi? Kâğıtta sütununa dokun.'}</p>
+      <button type="button" className={room.secondary} onClick={() => setAsking(null)}>
+        Vazgeç
+      </button>
+    </div>
+  ) : (
+    <div className={css.controls}>
+      <button type="button" className={room.primary} onClick={variant === 'okey' ? () => setAsking('finish') : write}>
+        {copy.add}
+      </button>
+      {variant === '101' ? (
+        <button type="button" className={room.secondary} onClick={() => setAsking('penalty')}>
+          Ceza yaz
+        </button>
       ) : null}
-      {sheet?.type === 'edit' ? (
-        <ScoreSheet
-          pad={pad}
-          title="Satırı düzelt"
-          initial={pad.rounds[sheet.index].s}
-          presets={presets}
-          onClose={close}
-          onSave={(values) => {
-            commit(updateRound(pad, sheet.index, values));
-            close();
-          }}
-          onDelete={() => {
-            commit(removeRound(pad, sheet.index));
-            close();
-          }}
-        />
+      <button type="button" className={room.secondary} onClick={() => setSheet({ type: 'share' })}>
+        Gruba at
+      </button>
+      {pad.rounds.length ? (
+        <button type="button" className={room.secondary} onClick={() => commit({ ...pad, phase: 'over' })}>
+          Bitir
+        </button>
       ) : null}
+    </div>
+  );
+
+  return (
+    <div className={`${room.room} ${css.room}`}>
+      <div className={room.bar}>
+        <Link to="/araclar" className={room.icon} aria-label="Bütün araçlar. Yazboz kayıtlı kalır">
+          <ArrowLeft size={20} aria-hidden />
+        </Link>
+        <p className={css.title}>
+          <b>{copy.tool}</b>
+          <span>{progress}</span>
+        </p>
+        <button type="button" className={room.icon} onClick={undo} disabled={!canUndo} aria-label="Son işlemi geri al">
+          <Undo2 size={20} aria-hidden />
+        </button>
+        <button type="button" className={room.icon} onClick={() => setSheet({ type: 'settings' })} aria-label="Ayarlar">
+          <Settings2 size={20} aria-hidden />
+        </button>
+      </div>
+
+      <div className={css.hall} data-over={over || undefined}>
+        <div className={css.felt}>
+          {over ? (
+            <Result
+              pad={pad}
+              rank={rank}
+              leads={leads}
+              sums={sums}
+              unit={unit}
+              hands={hands}
+              install={variant === '101'}
+              onShare={() => setSheet({ type: 'share' })}
+              onRematch={() => reset(rematch(pad))}
+              onFix={() => {
+                setPad({ ...pad, phase: 'play' });
+                edit(pad.rounds.length - 1);
+              }}
+              onContinue={() => setPad({ ...pad, phase: 'play', limit: 0 })}
+              onNew={() => setSheet({ type: 'new' })}
+            />
+          ) : (
+            <Paper
+              pad={pad}
+              sums={sums}
+              leads={leads}
+              unit={unit}
+              draft={draft}
+              pick={pick}
+              onCell={moveTo}
+              onRow={draft || asking ? null : edit}
+              onQuick={spec.quick && !draft ? (i, delta) => commit(quickAdd(pad, i, delta)) : null}
+            />
+          )}
+        </div>
+        {over ? null : controls}
+      </div>
+
       {sheet?.type === 'finish' ? (
-        <Sheet title={`${displayName(pad, sheet.index)} bitti`} onClose={close}>
+        <Sheet title={`${displayName(pad, sheet.index)} nasıl bitirdi?`} onClose={close}>
           <div className="tk-stack">
             {[
               { drop: 2, label: 'Normal bitti' },
@@ -157,32 +271,9 @@ export default function Scorepad({ variant }) {
                   close();
                 }}
               >
-                {label} · diğerleri −{drop}
+                {label}, diğerleri −{drop}
               </button>
             ))}
-          </div>
-        </Sheet>
-      ) : null}
-      {sheet?.type === 'penalty' ? (
-        <Sheet title="Ceza kime?" onClose={close}>
-          <div className="tk-stack">
-            {pad.names.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                className="tk-btn tk-btn--block"
-                style={{ justifyContent: 'flex-start' }}
-                onClick={() => {
-                  commit(addRound(pad, pad.names.map((__, p) => (p === i ? 101 : 0)), { pen: true }));
-                  close();
-                }}
-              >
-                <span className="tk-dot" style={tint(i)} aria-hidden />
-                {displayName(pad, i)}
-                <span style={{ marginLeft: 'auto' }}>+101</span>
-              </button>
-            ))}
-            <p className="tk-note">Ceza ayrı satıra yazılır, el sayısını artırmaz.</p>
           </div>
         </Sheet>
       ) : null}
@@ -209,260 +300,7 @@ export default function Scorepad({ variant }) {
         />
       ) : null}
       {sheet?.type === 'share' ? <ShareSheet data={shareData} onClose={close} /> : null}
-    </>
-  );
-
-  const table = pad.rounds.length ? (
-    <div className="tk-table-wrap">
-      <table className="tk-table">
-        <thead>
-          <tr>
-            <th scope="col">{variant === 'skor' ? 'Tur' : 'El'}</th>
-            {pad.names.map((_, i) => (
-              <th scope="col" key={i}>
-                {displayName(pad, i)}
-              </th>
-            ))}
-            <th aria-label="Düzelt" />
-          </tr>
-        </thead>
-        <tbody>
-          {pad.rounds
-            .map((round, index) => ({ round, index, no: pad.rounds.slice(0, index + 1).filter((r) => !r.pen).length }))
-            .reverse()
-            .map(({ round, index, no }) => (
-              <tr key={index} onClick={() => setSheet({ type: 'edit', index })}>
-                <th scope="row">{round.pen ? 'Ceza' : no}</th>
-                {round.s.map((value, i) => (
-                  <td key={i} className={pad.low && value < 0 ? 'tk-neg' : pad.low && value >= 101 ? 'tk-pos' : undefined}>
-                    {value === 0 && (round.pen || pad.start) ? '·' : pad.start || round.q ? signed(value) : minus(value)}
-                  </td>
-                ))}
-                <td>
-                  <button type="button" className="tk-link" aria-label={`${round.pen ? 'Ceza' : no} satırını düzelt`}>
-                    <Pencil size={15} aria-hidden />
-                  </button>
-                </td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
     </div>
-  ) : null;
-
-  if (over) {
-    return (
-      <div className="tk-narrow tk-stack tk-stack--lg">
-        <div className="tk-result">
-          <Confetti />
-          <div className="tk-tile tk-result-tile" style={winners.length === 1 ? tint(winners[0].index) : undefined} role="status">
-            <small>{progress}</small>
-            <strong>{headline}</strong>
-          </div>
-          <ol className="tk-rank">
-            {rank.map((row, i) => (
-              <li key={row.index}>
-                <span>{i + 1}.</span>
-                <span>
-                  {row.name}
-                  {pad.wins[row.index] + (leads.has(row.index) ? 1 : 0) > 1 ? (
-                    <small className="tk-note"> · {pad.wins[row.index] + (leads.has(row.index) ? 1 : 0)} oyun aldı</small>
-                  ) : null}
-                </span>
-                <strong>{minus(row.total)}</strong>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="tk-stack">
-          <button type="button" className="tk-btn tk-btn--wa tk-btn--big" onClick={() => setSheet({ type: 'share' })}>
-            <MessageCircle size={20} aria-hidden />
-            Sonucu gruba at
-          </button>
-          <button type="button" className="tk-btn tk-btn--main" onClick={() => reset(rematch(pad))}>
-            <RotateCcw size={18} aria-hidden />
-            Rövanş
-          </button>
-          <div className="tk-row">
-            <button type="button" className="tk-btn tk-btn--quiet tk-grow" onClick={() => setPad({ ...pad, phase: 'play', limit: 0 })}>
-              Oyuna devam et
-            </button>
-            <button type="button" className="tk-btn tk-btn--quiet tk-grow" onClick={() => setSheet({ type: 'new' })}>
-              Yeni kadro
-            </button>
-          </div>
-          {variant === '101' ? <InstallButton className="tk-btn tk-btn--quiet" /> : null}
-        </div>
-        {table}
-        {sheets}
-      </div>
-    );
-  }
-
-  return (
-    <div className="tk-stack">
-      <div className="tk-row tk-row--between">
-        <p className="tk-title">{progress}</p>
-        <div className="tk-row">
-          <button type="button" className="tk-iconbtn" onClick={undo} disabled={!canUndo} aria-label="Son işlemi geri al">
-            <Undo2 size={19} aria-hidden />
-          </button>
-          <button type="button" className="tk-iconbtn" onClick={() => setSheet({ type: 'settings' })} aria-label="Ayarlar">
-            <Settings2 size={19} aria-hidden />
-          </button>
-        </div>
-      </div>
-
-      <div className="tk-scores">
-        {pad.names.map((_, i) => {
-          const out = isOut(pad, sums[i]);
-          const body = (
-            <>
-              <span className="tk-score-name">{displayName(pad, i)}</span>
-              <span className="tk-score-total">{minus(sums[i])}</span>
-              <span className="tk-score-sub">
-                {out ? 'Çıktı' : leads.has(i) ? <Crown size={16} aria-label="Önde" /> : pad.wins[i] ? `${pad.wins[i]} oyun aldı` : ''}
-              </span>
-            </>
-          );
-          const className = `tk-tile tk-score${leads.has(i) ? ' tk-score--lead' : ''}${out ? ' tk-score--out' : ''}`;
-          return spec.quick ? (
-            <div key={i} className={className} style={tint(i)}>
-              {body}
-              <div className="tk-score-quick">
-                <button type="button" onClick={() => commit(quickAdd(pad, i, -1))} aria-label={`${displayName(pad, i)} bir azalt`}>
-                  −
-                </button>
-                <button type="button" onClick={() => commit(quickAdd(pad, i, 1))} aria-label={`${displayName(pad, i)} bir artır`}>
-                  +
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button key={i} type="button" className={className} style={{ ...tint(i), cursor: 'pointer' }} onClick={() => onTile(i)}>
-              {body}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="tk-stack" style={{ marginTop: '0.35rem' }}>
-        {variant === 'okey' ? (
-          <p className="tk-title tk-note--center">Eli kim bitirdi? Taşına dokun.</p>
-        ) : (
-          <div className="tk-row">
-            <button type="button" className="tk-btn tk-btn--main tk-btn--big" style={{ flex: '2 1 10rem' }} onClick={() => setSheet({ type: 'entry' })}>
-              <Plus size={20} aria-hidden />
-              {copy.add}
-            </button>
-            {variant === '101' ? (
-              <button type="button" className="tk-btn tk-btn--big" style={{ flex: '1 1 7rem' }} onClick={() => setSheet({ type: 'penalty' })}>
-                Ceza +101
-              </button>
-            ) : null}
-          </div>
-        )}
-        <div className="tk-row">
-          <button type="button" className="tk-btn tk-btn--wa tk-grow" onClick={() => setSheet({ type: 'share' })}>
-            <MessageCircle size={18} aria-hidden />
-            Skoru gruba at
-          </button>
-          {variant === '101' ? <InstallButton className="tk-btn tk-grow" /> : null}
-          {pad.rounds.length ? (
-            <button type="button" className="tk-btn tk-btn--quiet tk-grow" onClick={() => commit({ ...pad, phase: 'over' })}>
-              <Flag size={17} aria-hidden />
-              Oyunu bitir
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      {table || <p className="tk-note tk-note--center">{copy.rule || (pad.low ? 'En düşük puan kazanır' : 'En yüksek puan kazanır')}.</p>}
-      {sheets}
-    </div>
-  );
-}
-
-function LimitField({ pad, limits, onChange }) {
-  return (
-    <div>
-      <span className="tk-label">Kaç el oynanacak?</span>
-      <Segment label="El sayısı" value={pad.limit} onChange={onChange} options={limits.map((n) => ({ value: n, label: n || '∞' }))} />
-    </div>
-  );
-}
-
-function OrderField({ low, onChange }) {
-  return (
-    <div>
-      <span className="tk-label">Kim kazanır?</span>
-      <Segment
-        label="Kazanma kuralı"
-        value={low}
-        onChange={onChange}
-        options={[
-          { value: false, label: 'En yüksek puan' },
-          { value: true, label: 'En düşük puan' },
-        ]}
-      />
-    </div>
-  );
-}
-
-function Setup({ variant, pad, onChange, onStart }) {
-  const spec = VARIANTS[variant];
-  const set = (patch) => onChange({ ...pad, ...patch });
-  return (
-    <form
-      className="tk-narrow tk-stack tk-stack--lg"
-      onSubmit={(event) => {
-        event.preventDefault();
-        onStart();
-      }}
-    >
-      {spec.teams ? (
-        <Segment
-          label="Oyun türü"
-          value={pad.teams}
-          onChange={(teams) => set({ teams, names: teams ? ['', ''] : ['', '', '', ''] })}
-          options={[
-            { value: false, label: 'Tekli' },
-            { value: true, label: 'Eşli (2 takım)' },
-          ]}
-        />
-      ) : null}
-      <NameFields
-        names={pad.names}
-        min={spec.counts[0]}
-        max={pad.teams ? 2 : spec.counts[1]}
-        noun={pad.teams ? 'Takım' : 'Oyuncu'}
-        onChange={(names) => set({ names })}
-      />
-      {spec.limits ? <LimitField pad={pad} limits={spec.limits} onChange={(limit) => set({ limit })} /> : null}
-      {spec.start ? (
-        <div>
-          <span className="tk-label">Kaçtan başlıyorsunuz?</span>
-          <div className="tk-row">
-            <div className="tk-grow">
-              <Segment label="Başlangıç puanı" value={pad.start} onChange={(start) => set({ start })} options={[20, 30, 40].map((n) => ({ value: n, label: n }))} />
-            </div>
-            <input
-              className="tk-input tk-input--num"
-              style={{ width: '5.5rem' }}
-              inputMode="numeric"
-              aria-label="Başka bir başlangıç puanı"
-              value={pad.start || ''}
-              onChange={(event) => set({ start: Math.max(0, cleanScore(event.target.value.replace(/\D/g, '').slice(0, 4))) })}
-              onBlur={() => pad.start || set({ start: spec.start })}
-            />
-          </div>
-        </div>
-      ) : null}
-      {spec.order ? <OrderField low={pad.low} onChange={(low) => set({ low })} /> : null}
-      <button type="submit" className="tk-btn tk-btn--main tk-btn--big" disabled={Boolean(spec.start) && !pad.start}>
-        Başla
-      </button>
-    </form>
   );
 }
 
@@ -487,15 +325,11 @@ function SettingsSheet({ variant, pad, onSave, onNew, onClose }) {
       }
     >
       <div className="tk-stack">
-        <NameFields
-          names={draft.names}
-          min={pad.names.length}
-          max={max}
-          noun={pad.teams ? 'Takım' : 'Oyuncu'}
-          onChange={(names) => setDraft({ ...draft, names })}
-        />
-        {spec.limits ? <LimitField pad={draft} limits={spec.limits} onChange={(limit) => setDraft({ ...draft, limit })} /> : null}
-        {spec.order ? <OrderField low={draft.low} onChange={(low) => setDraft({ ...draft, low })} /> : null}
+        <div className={`${css.paper} ${css.slip}`}>
+          <NameLines names={draft.names} min={pad.names.length} max={max} noun={pad.teams ? 'Takım' : 'Oyuncu'} onChange={(names) => setDraft({ ...draft, names })} />
+          <Rules running variant={variant} pad={draft} onChange={(patch) => setDraft({ ...draft, ...patch })} />
+        </div>
+        {variant === '101' ? <InstallButton className="tk-btn tk-btn--quiet" /> : null}
       </div>
     </Sheet>
   );
