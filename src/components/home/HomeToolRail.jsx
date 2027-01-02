@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SITE_TOOLS, toolPhoto } from '../../constants/tools';
 
 function HomeToolRail() {
@@ -15,7 +15,7 @@ function HomeToolRail() {
         </div>
         <Link to="/araclar" className="home-text-link">
           Tüm araçlar
-          <ArrowUpRight size={15} aria-hidden />
+          <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
 

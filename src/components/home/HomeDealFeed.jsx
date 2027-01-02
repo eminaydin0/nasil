@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useFreeGames } from '../../hooks/useFreeGames';
 import { CARD_FALLBACK_IMAGE, handleImageFallback } from '../../constants/media';
 
@@ -22,7 +22,7 @@ function HomeDealFeed() {
         </div>
         <Link to="/ucretsiz-oyunlar" className="home-text-link">
           Tüm kampanyalar
-          <ArrowUpRight size={15} aria-hidden />
+          <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { SITE_CONFIG } from '../../constants/seo';
 import { useSiteStats, floorStat } from '../../hooks/useSiteStats';
@@ -68,7 +68,7 @@ function HomeAbout() {
         </div>
         <Link to="/hakkimizda" className="home-text-link">
           Hakkımızda
-          <ArrowUpRight size={15} aria-hidden />
+          <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
 
@@ -82,7 +82,7 @@ function HomeAbout() {
           </p>
           <Link to="/iletisim" className="home-text-link">
             Bize ulaşın
-            <ArrowUpRight size={15} aria-hidden />
+            <ArrowRight size={15} aria-hidden />
           </Link>
         </div>
 

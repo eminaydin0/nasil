@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useNews } from '../../hooks/useNews';
 import { CARD_FALLBACK_IMAGE } from '../../constants/media';
 import { formatNewsDate } from '../../utils/newsContent';
@@ -19,7 +19,7 @@ function HomeNewsDesk() {
         </div>
         <Link to="/haberler" className="home-text-link">
           Tüm haberler
-          <ArrowUpRight size={15} aria-hidden />
+          <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
 

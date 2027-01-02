@@ -1,7 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react';
 import SEO from '../../components/common/SEO';
 import HomeHero from '../../components/home/HomeHero';
-import HomeNewYear from '../../components/home/HomeNewYear';
 import HomeCategoryRail from '../../components/home/HomeCategoryRail';
 import HomeSpotlight from '../../components/home/HomeSpotlight';
 import HomeToolRail from '../../components/home/HomeToolRail';
@@ -79,7 +78,6 @@ function HomePage() {
         />
       )}
 
-      <HomeNewYear />
       <HomeHero games={games} />
       <div className="container mx-auto px-3 pb-6 sm:px-4 sm:pb-10">
         <HomeCategoryRail categories={categories} loading={loading} />
