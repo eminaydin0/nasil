@@ -49,7 +49,7 @@ export function describe(chess: Chess, square: Square): string {
     const takes = new Set(moves.filter((m) => m.captured).map((m) => m.to)).size; // terfi aynı kareye dört hamle sayılır
     const castle = moves.some((m) => m.isKingsideCastle() || m.isQueensideCastle());
     const count = new Set(moves.map((m) => m.to)).size;
-    return `${name}: ${HOW[piece.type]} ${castle ? 'Şimdi rok da yapabilir: iki kare yana gider, kale yanına atlar.' : takes ? `${count} yere gidebilir, ${takes === count ? 'hepsinde' : `${takes} yerde`} taş alır.` : `${count} yere gidebilir.`}`;
+    return `${name}: ${HOW[piece.type]} ${castle ? 'Şimdi rok da yapabilir: iki kare yana gider, kale yanına atlar.' : takes ? `${count} yere gidebilir, ${count === 1 ? 'orada' : takes === count ? 'hepsinde' : `${takes} yerde`} taş alır.` : `${count} yere gidebilir.`}`;
   }
   if (piece.color === chess.turn()) {
     if (chess.inCheck()) return `${name} şu an oynayamaz: şahın tehdit altında ve bu taş onu kurtaramıyor.`;

@@ -13,7 +13,7 @@ export const PLAY_SEO = {
 };
 
 export const SHORT =
-  'Gerçekçi üç boyutlu tahtada satranç. Bilgisayara karşı üç seviyede ya da bağlantı göndererek arkadaşınla online oynanır; yeni başlayana taşların nereye gidebildiğini gösterir.';
+  'Gerçekçi üç boyutlu tahtada satranç. Bilgisayara karşı üç seviyede ya da bağlantı göndererek arkadaşınla online oynanır; Çifte Vezir, Piyon Savaşı gibi altı modu vardır ve yeni başlayana taşların nereye gidebildiğini gösterir.';
 
 export const RULES = [
   'Amaç: Rakip şahı, kaçamayacağı biçimde tehdit etmek. Buna mat denir ve oyunu bitirir.',
@@ -27,5 +27,7 @@ export const RULES = [
   'Şah çekmek: Şahı tehdit edilen oyuncu hemen kurtulmak zorundadır: kaçar, araya taş koyar ya da tehdit eden taşı alır.',
   'Rok: Şah ve kale hiç oynamadıysa, araları boşsa ve şahın durduğu, geçtiği, vardığı kareler tehdit altında değilse şah kaleye doğru iki kare gider, kale yanına atlar.',
   'Geçerken alma: Rakip piyon iki kare ilerleyip senin piyonunun tam yanına gelirse, hemen sonraki hamlede onu bir kare ilerlemiş gibi çaprazdan alabilirsin.',
+  'Modlar: Klasik oyunun yanında beş diziliş daha var. Piyon Savaşı şah ve sekiz piyonla, Çifte Vezir iki vezir ve sekiz piyonla, At Sürüsü dört at ve sekiz piyonla oynanır. Vezire Karşı Ordu’da vezir ve üç piyon, iki at ve sekiz piyona karşı savaşır. Karışık’ta arka sıra her oyunda yeniden dizilir. Kurallar hep aynıdır, yalnız klasik dışındaki modlarda rok yoktur.',
+  'Avans: Klasik ve Karışık’ta bilgisayar kalesi ya da veziri eksik başlayabilir. Yeni öğrenen için oyunu dengeler.',
   'Beraberlik: Sırası gelenin şahı tehdit altında değil ama oynayacak hamlesi de yoksa (pat), aynı konum üç kez tekrarlanırsa, 50 hamle boyunca taş alınmaz ve piyon oynanmazsa ya da mat edecek taş kalmazsa oyun berabere biter.',
 ];

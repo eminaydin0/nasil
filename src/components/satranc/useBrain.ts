@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import type { Level } from '../../lib/satranc/types';
 
-type Ask = { moves: string[]; level?: Level; hint?: boolean };
+type Ask = { moves: string[]; fen?: string; level?: Level; hint?: boolean };
 
 /** Düşünme motoruna soru sorar. Yeni soru gelince eskisinin cevabı yok sayılır. */
 export function useBrain() {

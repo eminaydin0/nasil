@@ -3,8 +3,8 @@ import { readStored, writeStored } from '../tools/ui/storage.js';
 import { THEMES } from './three/themes';
 
 const PREFS_KEY = 'kuraline_satranc_gorunum_v1';
-export type Prefs = { theme: string; flat: boolean; top: boolean; teach: boolean };
-const DEFAULTS: Prefs = { theme: 'ahsap', flat: false, top: false, teach: true };
+export type Prefs = { theme: string; flat: boolean; teach: boolean };
+const DEFAULTS: Prefs = { theme: 'ahsap', flat: false, teach: true };
 
 /** Görünüm ayarları cihazda kalır: takım, düz tahta, kamera, öğretmen */
 export function usePrefs() {

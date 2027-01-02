@@ -14,11 +14,11 @@ function capturedFrom(history) {
  * chess: güncel konum. moves/match: hangi hamlenin yeni olduğunu anlamak için.
  * live: oyun başladı (taşlar iner); değilse menünün arkasında yavaşça döner.
  */
-export default function Board3D({ chess, moves, match, live, side, view, inset, themeId, still, marks, selected, loser, handlers, onFail, onReady }) {
+export default function Board3D({ chess, fen, moves, match, live, side, inset, themeId, still, marks, selected, loser, handlers, onFail, onReady }) {
   const box = useRef(null);
   const scene = useRef(null);
   const latest = useRef(handlers);
-  const shown = useRef({ match: null, moves: [], ended: false });
+  const shown = useRef({ match: null, moves: [], fen: '', ended: false });
   const queue = useRef(Promise.resolve());
   const fail = useRef(onFail);
   const ready = useRef(onReady);
@@ -51,7 +51,7 @@ export default function Board3D({ chess, moves, match, live, side, view, inset, 
     const canvas = box.current.querySelector('canvas');
     canvas.addEventListener('webglcontextlost', lost);
     scene.current = s;
-    shown.current = { match: null, moves: [], ended: false };
+    shown.current = { match: null, moves: [], fen: '', ended: false };
     queue.current = Promise.resolve();
     ready.current();
     return () => {
@@ -68,8 +68,8 @@ export default function Board3D({ chess, moves, match, live, side, view, inset, 
   const { top, right, bottom, left } = inset;
   useEffect(() => {
     scene.current?.setAttract(!live);
-    void scene.current?.setView({ side, view: live ? view : 'masa', inset: { top, right, bottom, left } });
-  }, [side, view, top, right, bottom, left, live]);
+    void scene.current?.setView({ side, inset: { top, right, bottom, left } });
+  }, [side, top, right, bottom, left, live]);
 
   useEffect(() => {
     const s = scene.current;
@@ -80,12 +80,14 @@ export default function Board3D({ chess, moves, match, live, side, view, inset, 
     const fresh = before.match !== key;
     const added = moves.length - before.moves.length;
     const grows = !fresh && added > 0 && added <= 2 && before.moves.every((m, i) => m === moves[i]);
-    shown.current = { match: key, moves, ended: grows ? before.ended : false };
+    shown.current = { match: key, moves, fen, ended: grows ? before.ended : false };
     const board = chess.board().flat().filter(Boolean);
     const run = (job) => {
       queue.current = queue.current.then(() => (scene.current === s ? job() : undefined));
     };
-    if (grows) for (const move of history.slice(-added)) run(() => s.playMove(move));
+    // Menüde mod değişti: taşlar yeni dizilişe yürür. Hızlı dokunuşlarda yalnız son seçilen gösterilir
+    if (!live && !fresh && before.fen !== fen) run(() => (shown.current.fen === fen && shown.current.match === key ? s.setPosition(board, { w: [], b: [] }, true, true) : undefined));
+    else if (grows) for (const move of history.slice(-added)) run(() => s.playMove(move));
     else if (fresh || added !== 0 || before.ended) {
       run(() => {
         s.resetLight();
@@ -94,7 +96,7 @@ export default function Board3D({ chess, moves, match, live, side, view, inset, 
         return fresh && live && !moves.length ? s.enter() : placed;
       });
     }
-  }, [chess, moves, match, live]);
+  }, [chess, fen, moves, match, live]);
 
   useEffect(() => {
     if (!loser || !live || shown.current.ended) return;
@@ -102,5 +104,5 @@ export default function Board3D({ chess, moves, match, live, side, view, inset, 
     queue.current = queue.current.then(() => scene.current?.finale(loser));
   }, [loser, live, moves]);
 
-  return <div ref={box} style={{ position: 'absolute', inset: 0 }} role="img" aria-label="Üç boyutlu satranç tahtası. Klavye ya da ekran okuyucu için ayarlardan düz tahtaya geçebilirsin." />;
+  return <div ref={box} style={{ position: 'absolute', inset: 0 }} role="img" aria-label="Üç boyutlu satranç tahtası. Klavye ya da ekran okuyucu için 2D tahtaya geçebilirsin." />;
 }

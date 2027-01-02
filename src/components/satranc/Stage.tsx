@@ -1,13 +1,14 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Box, Eye, Lightbulb, Settings2, Undo2 } from 'lucide-react';
+import { Box, Grid2X2, Lightbulb, Settings2, Undo2 } from 'lucide-react';
 import type { Move } from 'chess.js';
+import { START_FEN, boardFen, modeOf } from '../../lib/satranc/modes';
 import { openingName } from '../../lib/satranc/openings';
 import { other, replay } from '../../lib/satranc/table';
 import { ACCUSATIVE, NAMES, describe, isRisky, resultText, threat } from '../../lib/satranc/teach';
 import type { Color, PieceSymbol, Square, Table } from '../../lib/satranc/types';
 import { Segment, Sheet, Switch } from '../tools/ui/kit.jsx';
 import Board2D, { type Mark } from './Board2D';
-import PieceImg from './PieceImg';
+import PieceIcon from './PieceIcon';
 import { THEMES } from './three/themes';
 import css from './Satranc.module.css';
 import type { Prefs } from './usePrefs';
@@ -45,7 +46,8 @@ type Props = {
 /** Tahta ve çevresi. Sahne menüden oyuna geçerken kapanmaz: kamera aynı masaya iner. */
 export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs, live, thinking, online, menu, note, result, actions, hint, onHint, onUndo, onMove }: Props) {
   const { moves, match } = table;
-  const chess = useMemo(() => replay(moves), [moves]);
+  const fen = boardFen(table); // menüde seçilen modun önizlemesi
+  const chess = useMemo(() => replay(moves, fen), [moves, fen]);
   const history = useMemo(() => chess.history({ verbose: true }), [chess]);
   const [picked, setPicked] = useState<{ square: Square; at: string } | null>(null);
   const [promo, setPromo] = useState<{ from: Square; to: Square; at: string } | null>(null);
@@ -168,12 +170,12 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
     const active = table.phase === 'playing' && chess.turn() === color;
     return (
       <div className={`${css.plate} ${active ? css.active : ''}`}>
-        <PieceImg type="k" color={color} theme={prefs.theme} className={css.badge} />
+        <PieceIcon type="k" color={color} className={css.badge} />
         <strong>{name}</strong>
         {sub ? <small>{sub}</small> : null}
         <span className={css.taken} aria-label={taken.length ? `Aldıkları: ${taken.map((t) => NAMES[t]).join(', ')}` : undefined}>
           {taken.map((t, i) => (
-            <PieceImg key={i} type={t} color={other(color)} theme={prefs.theme} />
+            <PieceIcon key={i} type={t} color={other(color)} />
           ))}
           {lead > 0 ? <em>+{lead}</em> : null}
         </span>
@@ -181,14 +183,14 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
     );
   };
 
-  const opening = moves.length > 1 && moves.length < 22 ? openingName(moves) : null;
+  const opening = fen === START_FEN && moves.length > 1 && moves.length < 22 ? openingName(moves) : null;
   const say = over
     ? chess.isCheckmate() ? 'Şah mat.' : 'Oyun bitti.'
     : selected
     ? describe(chess, selected)
     : hint && myTurn
       ? `Öneri: ${ACCUSATIVE[chess.get(hint.slice(0, 2) as Square)?.type ?? 'p']} ${hint.slice(2, 4)} karesine oyna.`
-      : danger?.text ?? (thinking ? `${foe} düşünüyor…` : myTurn ? (chess.inCheck() ? 'Şah! Şahını kurtar.' : moves.length < 2 ? 'Sıra sende. Bir taşa dokun, gidebileceği yerleri gör.' : opening ? `Sıra sende. Oynanan açılış: ${opening}.` : 'Sıra sende.') : `Sıra ${foe} oyuncusunda.`);
+      : danger?.text ?? (thinking ? `${foe} düşünüyor…` : myTurn ? (chess.inCheck() ? 'Şah! Şahını kurtar.' : moves.length < 2 ? table.mode !== 'klasik' ? `${modeOf(table.mode).note} Sıra sende.` : 'Sıra sende. Bir taşa dokun, gidebileceği yerleri gör.' : opening ? `Sıra sende. Oynanan açılış: ${opening}.` : 'Sıra sende.') : `Sıra ${foe} oyuncusunda.`);
 
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -199,12 +201,12 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
     <div className={`${css.stage} ${live ? css.live : ''}`} ref={root}>
       {flat ? (
         <div className={css.flatWrap} style={{ inset: `${inset.top}px ${inset.right}px ${inset.bottom}px 0` }}>
-          <Board2D chess={chess} history={history} side={me} marks={marks} themeId={prefs.theme} still={still} loser={over ? loser : null} handlers={handlers} />
+          <Board2D fen={fen} chess={chess} history={history} side={me} marks={marks} themeId={prefs.theme} still={still} loser={over ? loser : null} handlers={handlers} />
         </div>
       ) : (
         <Suspense fallback={null}>
           <div className={`${css.scene} ${ready ? css.shown : ''}`}>
-            <Board3D chess={chess} moves={moves} match={match} live={live} side={me} view={prefs.top ? 'ust' : 'masa'} inset={inset} themeId={prefs.theme} still={still} marks={marks} selected={selected && isMine(selected) && myTurn ? selected : null} loser={over ? loser : null} handlers={handlers} onFail={() => setBroken(true)} onReady={() => setReady(true)} />
+            <Board3D fen={fen} chess={chess} moves={moves} match={match} live={live} side={me} inset={inset} themeId={prefs.theme} still={still} marks={marks} selected={selected && isMine(selected) && myTurn ? selected : null} loser={over ? loser : null} handlers={handlers} onFail={() => setBroken(true)} onReady={() => setReady(true)} />
           </div>
           {ready ? null : <p className={css.loading}>Taşlar diziliyor…</p>}
         </Suspense>
@@ -229,6 +231,7 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
                 <h2>{ending.title}</h2>
                 <p>{ending.detail}</p>
                 <small>
+                  {table.mode === 'klasik' ? '' : `${modeOf(table.mode).label}, `}
                   {Math.ceil(moves.length / 2)} hamle{table.takeback ? `, ${table.takeback} geri alma` : ''}
                 </small>
                 {result}
@@ -255,17 +258,10 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
                       </button>
                     </>
                   )}
-                  {flat ? (
-                    <button type="button" onClick={() => setPrefs({ flat: false })} disabled={broken}>
-                      <Box size={20} aria-hidden />
-                      3D’ye geç
-                    </button>
-                  ) : (
-                    <button type="button" onClick={() => setPrefs({ top: !prefs.top })} aria-pressed={prefs.top}>
-                      <Eye size={20} aria-hidden />
-                      {prefs.top ? 'Masadan' : 'Üstten'}
-                    </button>
-                  )}
+                  <button type="button" onClick={() => setPrefs({ flat: !flat })} disabled={broken}>
+                    {flat ? <Box size={20} aria-hidden /> : <Grid2X2 size={20} aria-hidden />}
+                    {flat ? '3D tahta' : '2D tahta'}
+                  </button>
                   <button type="button" onClick={() => setSettings(true)}>
                     <Settings2 size={20} aria-hidden />
                     Ayarlar
@@ -295,7 +291,7 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
                   onMove(choosing.from + choosing.to + type);
                 }}
               >
-                <PieceImg type={type} color={me} theme={prefs.theme} />
+                <PieceIcon type={type} color={me} />
                 {NAMES[type]}
               </button>
             ))}
@@ -310,12 +306,15 @@ export default function Stage({ table, me, foe, foeNote, myName, prefs, setPrefs
         <Sheet title="Ayarlar" onClose={() => setSettings(false)}>
           <div className={css.settings}>
             <div>
+              <span>Görünüm</span>
+              <Segment label="Görünüm" value={flat} disabled={broken} onChange={(next: boolean) => setPrefs({ flat: next })} options={[{ value: false, label: '3D' }, { value: true, label: '2D' }]} />
+            </div>
+            <div>
               <span>Takım</span>
               <Segment label="Takım" value={prefs.theme} onChange={(theme: string) => setPrefs({ theme })} options={Object.entries(THEMES).map(([value, t]) => ({ value, label: t.label }))} />
             </div>
             <Switch label={online ? 'Öğretmen: taşları anlatsın' : 'Öğretmen: tehlikeyi kırmızı göstersin'} checked={prefs.teach} onChange={(teach: boolean) => setPrefs({ teach })} />
-            <Switch label="Düz tahta (2D)" checked={flat} onChange={(next: boolean) => setPrefs({ flat: next })} />
-            {broken ? <p>Bu cihazda üç boyutlu tahta açılamadı, düz tahtayla oynuyorsun.</p> : null}
+            {broken ? <p>Bu cihazda 3D tahta açılamadı, 2D ile oynuyorsun.</p> : null}
           </div>
         </Sheet>
       ) : null}

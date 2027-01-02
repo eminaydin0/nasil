@@ -38,7 +38,7 @@ Kategori sayfaları hâlâ geliştirme aşamasında olduğundan değişebilir. K
 - [Kura çekme](https://kuraline.xyz/araclar/kura-cek): İsim listesinden rastgele kazanan seçer.
 - [Pişti oyna](https://kuraline.xyz/oyun/pisti/oyna): Tarayıcıda pişti: bilgisayara karşı tekli ya da eşli, arkadaşla telefondan online oda. Puanı ve piştileri oyun sayar.
 - [Batak oyna](https://kuraline.xyz/oyun/batak/oyna): Tarayıcıda batak: ihaleli, eşli, koz maça ve 3 kişilik gömmeli. Bilgisayara karşı ya da arkadaşlarla telefondan online oda; puanı oyun yazar.
-- [Satranç oyna](https://kuraline.xyz/oyun/satranc/oyna): Tarayıcıda üç boyutlu satranç: bilgisayara karşı üç seviye ya da bağlantıyla arkadaşla online. Taşların nereye gidebildiğini oynarken gösterir.
+- [Satranç oyna](https://kuraline.xyz/oyun/satranc/oyna): Tarayıcıda üç boyutlu satranç: bilgisayara karşı üç seviye ya da bağlantıyla arkadaşla online. Altı mod: Klasik, Piyon Savaşı, Çifte Vezir, At Sürüsü, Vezire Karşı Ordu, Karışık. Taşların nereye gidebildiğini oynarken gösterir.
 - [Dost Kazığı oyna](https://kuraline.xyz/oyun/dost-kazigi/oyna): Tarayıcıda Dost Kazığı: botlara karşı ya da arkadaşlarla online, 2-4 kişi.
 - [Tombala](https://kuraline.xyz/araclar/tombala): Yazıcısız tombala: kart dağıtımı, sayı çekme, çinko takibi, telefondan telefona oda. Kart yazdırma da var.
 - [İsim Şehir Hayvan Online](https://kuraline.xyz/araclar/isim-sehir-hayvan): Tarayıcıda, indirmeden ve üyeliksiz online isim şehir hayvan. Bağlantı ya da karekodla 12 kişiye kadar herkes kendi telefonundan katılır. Rastgele harf, süre, Stop, sözlük ve yapay zekâyla kelime kontrolü, otomatik puan (tek cevap 10, aynı 5), 😂 ile gecenin cevabı, yazdırılabilir A4 kâğıt.

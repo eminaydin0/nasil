@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { Flag, Handshake, X } from 'lucide-react';
 import { GUIDE_PATH, PLAY_PATH } from '../../lib/satranc/guide';
+import { hasOdds } from '../../lib/satranc/modes';
 import { LEVELS, isBotTurn, other, replay, restoreTable, tableReducer } from '../../lib/satranc/table';
 import type { Table } from '../../lib/satranc/types';
 import { trackEvent } from '../../utils/analytics.js';
@@ -34,7 +35,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   const [sheet, setSheet] = useState<'rules' | 'friends' | 'quit' | 'resign' | null>(null);
   const [prefs, setPrefs] = usePrefs();
   const ask = useBrain();
-  const { guest, host, match, moves, phase, hostColor: me } = table;
+  const { guest, host, match, moves, fen, phase, hostColor: me } = table;
   const ply = moves.length;
   const live = phase !== 'menu';
   const online = Boolean(guest) && !table.away;
@@ -81,23 +82,23 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
     if (!botTurn) return undefined;
     let timer = 0;
     const since = Date.now();
-    ask({ moves, level: table.level }, (uci) => {
+    ask({ moves, fen, level: table.level }, (uci) => {
       timer = window.setTimeout(() => uci && dispatch({ type: 'move', match, ply, color: other(me), uci }), Math.max(0, THINK - (Date.now() - since)));
     });
     return () => {
       window.clearTimeout(timer);
       ask({ moves: [], level: 'acemi' }, () => {}); // bekleyen cevabı düşürür
     };
-  }, [botTurn, ask, moves, match, ply, me, table.level]);
+  }, [botTurn, ask, moves, fen, match, ply, me, table.level]);
 
   const spot = `${match}-${ply}`;
   const [tip, setTip] = useState<{ spot: string; uci: string } | null>(null);
   const askHint = () => {
     trackEvent('satranc_ipucu', 'satranc');
-    ask({ moves, hint: true }, (uci) => uci && setTip({ spot, uci }));
+    ask({ moves, fen, hint: true }, (uci) => uci && setTip({ spot, uci }));
   };
 
-  const waiting = online && phase === 'playing' && replay(moves).turn() !== me;
+  const waiting = online && phase === 'playing' && replay(moves, fen).turn() !== me;
   const gone = waiting && status === 'open' && !present.includes(guest?.id);
   const [slow, setSlow] = useState('');
   useEffect(() => {
@@ -116,6 +117,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
   const start = (swap = false) => {
     if (host.name.trim()) rememberNames([host.name]);
     trackEvent('satranc_basla', 'satranc', guest ? 'online' : table.level);
+    trackEvent('satranc_mod', 'satranc', !guest && hasOdds(table.mode) && table.odds !== 'yok' ? `${table.mode}-avans-${table.odds}` : table.mode);
     dispatch({ type: 'start', match: Date.now(), swap, color: table.side === 'sans' ? (Math.random() < 0.5 ? 'w' : 'b') : table.side });
   };
   const friends = () => {
@@ -149,13 +151,19 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
         onMove={(uci) => dispatch({ type: 'move', match, ply, color: me, uci })}
         menu={
           <Menu
+            mode={table.mode}
+            odds={table.odds}
+            onMode={(mode) => dispatch({ type: 'mode', mode })}
+            onOdds={(odds) => dispatch({ type: 'odds', odds })}
             side={table.side}
             level={table.level}
             theme={prefs.theme}
             guest={guest?.name ?? null}
             onSide={(side) => dispatch({ type: 'side', side })}
             onLevel={(next) => dispatch({ type: 'level', level: next })}
+            flat={prefs.flat}
             onTheme={(theme) => setPrefs({ theme })}
+            onFlat={(flat) => setPrefs({ flat })}
             onStart={() => start()}
             onFriends={friends}
             onRules={() => setSheet('rules')}
@@ -187,7 +195,7 @@ export default function Host({ onJoin }: { onJoin: (code: string) => void }) {
         result={
           <>
             <button type="button" className={room.primary} onClick={() => start(Boolean(guest) || table.side !== 'sans')}>
-              {guest ? `${guest.name} ile rövanş` : 'Rövanş, renkler değişsin'}
+              {guest ? `${guest.name} ile rövanş` : 'Rövanş, taraflar değişsin'}
             </button>
             <button type="button" className={room.secondary} onClick={() => dispatch({ type: 'lobby' })}>
               Ayarları değiştir

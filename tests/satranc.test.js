@@ -16,8 +16,10 @@ const { bookMove, openingName } = await import('../src/lib/satranc/openings.ts')
 const { isBotTurn, replay, restoreTable, tableReducer } = await import('../src/lib/satranc/table.ts');
 const { describe, isRisky, resultText, threat } = await import('../src/lib/satranc/teach.ts');
 
+const { MODES, START_FEN, boardFen, shuffledRank, startFen } = await import('../src/lib/satranc/modes.ts');
+
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-const play = (table, list) => list.split(' ').reduce((t, uci) => tableReducer(t, { type: 'move', match: t.match, ply: t.moves.length, color: replay(t.moves).turn(), uci }), table);
+const play = (table, list) => list.split(' ').reduce((t, uci) => tableReducer(t, { type: 'move', match: t.match, ply: t.moves.length, color: replay(t.moves, t.fen).turn(), uci }), table);
 const begin = (patch = {}) => tableReducer({ ...restoreTable(null, 'ev-1'), ...patch }, { type: 'start', match: 7 });
 
 test('motor, bilinen konumlarda doğru sayıda hamle üretir', () => {
@@ -131,4 +133,56 @@ test('öğretmen: açmaz, tehdit, tehlikeli kare, sonuç', () => {
   assert.equal(risky('e5'), true);
   assert.equal(risky('e4'), false);
   assert.equal(resultText({ winner: 'w', reason: 'mat' }, 'w', 'Bilgisayar').title, 'Kazandın');
+});
+
+test('modlar: her diziliş geçerlidir, motor ve kural kitaplığı aynı hamleleri görür', () => {
+  const fens = MODES.flatMap((m) => ['yok', 'kale', 'vezir'].flatMap((odds) => ['w', 'b'].map((weak) => startFen(m.id, { seed: 12345, odds, weak }))));
+  for (const fen of new Set(fens)) {
+    const chess = new Chess(fen);
+    assert.equal(chess.isGameOver(), false);
+    assert.equal(perft(new Position(fen), 3), chess.perft(3), fen);
+  }
+  assert.equal(startFen('klasik'), START_FEN);
+});
+
+test('karışık: taşlar tam, filler ayrı renkte, diziliş oyundan oyuna değişir', () => {
+  const ranks = Array.from({ length: 200 }, (_, i) => shuffledRank(1767300000000 + i * 977));
+  for (const rank of ranks) {
+    assert.equal([...rank].sort().join(''), 'BBKNNQRR');
+    assert.equal((rank.indexOf('B') + rank.lastIndexOf('B')) % 2, 1);
+  }
+  assert.ok(new Set(ranks).size > 100);
+});
+
+test('avans: eksik taş hep bilgisayarındır, misafir varken kapalıdır', () => {
+  const at = (patch) => begin(patch).fen;
+  assert.match(at({ odds: 'vezir', side: 'w' }), /^rnb1kbnr.*RNBQKBNR w KQkq/);
+  assert.match(at({ odds: 'vezir', side: 'b' }), /^rnbqkbnr.*RNB1KBNR w KQkq/);
+  assert.match(at({ odds: 'kale', side: 'w' }), /^1nbqkbnr.*RNBQKBNR w KQk /);
+  assert.equal(at({ odds: 'vezir', guest: { id: 'm', name: 'Ayşe' } }), START_FEN);
+  assert.equal(at({ odds: 'vezir', mode: 'vezir' }), startFen('vezir'));
+  const again = tableReducer(begin({ odds: 'vezir', side: 'w' }), { type: 'start', match: 8, swap: true });
+  assert.match(again.fen, /^rnbqkbnr.*RNB1KBNR/, 'rövanşta da bilgisayar eksik');
+});
+
+test('modlar: bilgisayar her dizilişte geçerli oynar, kayıt geri yüklenir', () => {
+  for (const { id } of MODES)
+    for (const level of ['acemi', 'usta']) {
+      let t = begin({ mode: id });
+      while (t.phase === 'playing' && t.moves.length < 24) {
+        const uci = chooseMove(t.moves, level, { ms: 20, fen: t.fen });
+        const next = tableReducer(t, { type: 'move', match: 7, ply: t.moves.length, color: replay(t.moves, t.fen).turn(), uci });
+        assert.notEqual(next, t, `${id}: ${uci}`);
+        t = next;
+      }
+      assert.deepEqual(restoreTable(JSON.parse(JSON.stringify(t)), 'ev-1'), t);
+    }
+});
+
+test('modlardan önceki kayıt klasik oyun olarak açılır, bozuk diziliş yeni masaya döner', () => {
+  const t = play(begin(), 'e2e4');
+  const { fen, mode, odds, ...old } = JSON.parse(JSON.stringify(t));
+  assert.deepEqual(restoreTable(old, 'ev-1'), { ...old, fen, mode, odds });
+  assert.equal(restoreTable({ ...t, fen: 'bozuk' }, 'ev-1').phase, 'menu');
+  assert.equal(boardFen({ ...t, phase: 'menu', mode: 'at' }), startFen('at'));
 });

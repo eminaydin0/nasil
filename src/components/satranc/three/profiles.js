@@ -1,6 +1,6 @@
 /**
  * Taşların torna profilleri: [yarıçap, yükseklik], aşağıdan yukarı. Bir kare 1 birimdir.
- * Staunton takımı. Düz tahtanın görüntüleri de bu taşlardan çekilir (scripts/satranc-gorseller).
+ * Staunton takımı.
  */
 const arc = (cx, cy, r, from, to, n = 8) =>
   Array.from({ length: n + 1 }, (_, i) => {

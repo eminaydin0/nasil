@@ -2,28 +2,39 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import type { Chess, Move } from 'chess.js';
 import { NAMES } from '../../lib/satranc/teach';
 import type { Color, PieceSymbol, Square } from '../../lib/satranc/types';
-import PieceImg from './PieceImg';
+import PieceIcon from './PieceIcon';
 import css from './Satranc.module.css';
 import { play } from './sound';
 
 export type Mark = { square: Square; kind: string };
 type Hit = { piece: Square | null; ground: Square | null };
 type Handlers = { tap: (hit: Hit) => void; drag: (square: Square, probe: boolean) => boolean; drop: (from: Square, to: Square) => boolean };
-type Props = { chess: Chess; history: Move[]; side: Color; marks: Mark[]; themeId: string; still: boolean; loser: Color | null; handlers: Handlers };
+type Props = { fen: string; chess: Chess; history: Move[]; side: Color; marks: Mark[]; themeId: string; still: boolean; loser: Color | null; handlers: Handlers };
 type Piece = { id: string; type: PieceSymbol; color: Color; square: Square };
 
 const FILES = 'abcdefgh';
-const SETUP = FILES.split('').flatMap((f, i): Piece[] => [
-  { id: `w${f}1`, type: 'rnbqkbnr'[i] as PieceSymbol, color: 'w', square: `${f}1` as Square },
-  { id: `w${f}2`, type: 'p', color: 'w', square: `${f}2` as Square },
-  { id: `b${f}7`, type: 'p', color: 'b', square: `${f}7` as Square },
-  { id: `b${f}8`, type: 'rnbqkbnr'[i] as PieceSymbol, color: 'b', square: `${f}8` as Square },
-]);
+/** Dizilişteki taşlar. Kimlik renk + tür + sıra: menüde mod değişince ortak taşlar yeni yerine kayar. */
+function setup(fen: string): Piece[] {
+  const count: Record<string, number> = {};
+  const out: Piece[] = [];
+  fen.split(' ')[0].split('/').forEach((row, r) => {
+    let f = 0;
+    for (const c of row) {
+      if (c >= '1' && c <= '8') f += Number(c);
+      else {
+        count[c] = (count[c] ?? 0) + 1;
+        out.push({ id: `${c}${count[c]}`, type: c.toLowerCase() as PieceSymbol, color: c === c.toLowerCase() ? 'b' : 'w', square: `${FILES[f]}${8 - r}` as Square });
+        f += 1;
+      }
+    }
+  });
+  return out;
+}
 const ROOKS: Record<string, [string, string]> = { g1: ['h1', 'f1'], c1: ['a1', 'd1'], g8: ['h8', 'f8'], c8: ['a8', 'd8'] };
 
 /** Her taşın kimliği oyun boyunca aynıdır: yer değişince kayar, geri alınca geri kayar. */
-function follow(history: Move[]) {
-  const on = new Map<string, Piece>(SETUP.map((p) => [p.square, p]));
+function follow(history: Move[], fen: string) {
+  const on = new Map<string, Piece>(setup(fen).map((p) => [p.square, p]));
   let taken: Piece | null = null;
   for (const m of history) {
     const victim = m.captured ? (m.isEnPassant() ? m.to[0] + m.from[1] : m.to) : null;
@@ -41,13 +52,13 @@ function follow(history: Move[]) {
   return { pieces: [...on.values()].sort((a, b) => (a.id < b.id ? -1 : 1)), taken };
 }
 
-/** Düz tahta. Kareler gerçek düğmedir (klavye, ekran okuyucu); taşlar üstlerinde kayan görüntülerdir. */
-export default function Board2D({ chess, history, side, marks, themeId, still, loser, handlers }: Props) {
+/** Düz tahta. Kareler gerçek düğmedir (klavye, ekran okuyucu); taşlar üstlerinde kayan simgelerdir. */
+export default function Board2D({ fen, chess, history, side, marks, themeId, still, loser, handlers }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const press = useRef<{ x: number; y: number; from: Square; id: number; moved: boolean } | null>(null);
   const skipClick = useRef(false);
   const [held, setHeld] = useState<{ square: Square; x: number; y: number } | null>(null);
-  const { pieces, taken } = useMemo(() => follow(history), [history]);
+  const { pieces, taken } = useMemo(() => follow(history, fen), [history, fen]);
   const last = history[history.length - 1];
 
   const count = useRef(history.length);
@@ -108,11 +119,10 @@ export default function Board2D({ chess, history, side, marks, themeId, still, l
   const picked = marks.find((m) => m.kind === 'from')?.square;
   const place = ([x, y]: number[]) => ({ transform: `translate(${x * 100}%, ${y * 100}%)` });
   return (
-    <div className={css.flat} role="group" aria-label="Satranç tahtası">
-      <img src={`/media/satranc/${themeId}-tahta.webp`} alt="" draggable={false} className={`${css.wood} ${side === 'b' ? css.turned : ''}`} />
+    <div className={`${css.flat} ${css[`flat_${themeId}`] ?? ''}`} role="group" aria-label="Satranç tahtası">
       <div className={css.cells} ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-        {rows.flatMap((row) =>
-          files.map((file) => {
+        {rows.flatMap((row, r) =>
+          files.map((file, f) => {
             const square = `${file}${row}` as Square;
             const piece = chess.get(square);
             const kinds = marks.filter((m) => m.square === square).map((m) => m.kind);
@@ -120,10 +130,13 @@ export default function Board2D({ chess, history, side, marks, themeId, still, l
               <button
                 key={square}
                 type="button"
-                className={`${css.cell} ${kinds.map((kind) => css[`m_${kind}`]).join(' ')}`}
+                className={`${css.cell} ${(r + f) % 2 ? css.darkCell : ''} ${kinds.map((kind) => css[`m_${kind}`]).join(' ')}`}
                 onClick={() => (skipClick.current ? undefined : handlers.tap({ piece: square, ground: square }))}
                 aria-label={`${square}${piece ? `, ${piece.color === 'w' ? 'beyaz' : 'siyah'} ${NAMES[piece.type]}` : ''}${kinds.some((k) => ['dot', 'take', 'risk'].includes(k)) && picked ? ', buraya oynanabilir' : ''}`}
-              />
+              >
+                {f === 0 ? <i>{row}</i> : null}
+                {r === 7 ? <b>{file}</b> : null}
+              </button>
             );
           })
         )}
@@ -131,7 +144,7 @@ export default function Board2D({ chess, history, side, marks, themeId, still, l
       <div className={css.pieces} aria-hidden>
         {taken && last && !still ? (
           <span key={`${taken.id}-${history.length}`} className={`${css.piece} ${css.gone}`} style={place(spot(taken.square))}>
-            <PieceImg type={taken.type} color={taken.color} theme={themeId} />
+            <PieceIcon type={taken.type} color={taken.color} />
           </span>
         ) : null}
         {pieces.map((p) => {
@@ -143,7 +156,7 @@ export default function Board2D({ chess, history, side, marks, themeId, still, l
               data-raised={p.square === picked || undefined}
               style={place(mine ? [held.x, held.y] : spot(p.square))}
             >
-              <PieceImg type={p.type} color={p.color} theme={themeId} />
+              <PieceIcon type={p.type} color={p.color} />
             </span>
           );
         })}

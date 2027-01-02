@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js';
-import type { Color, Level, Result, Side, Table } from './types';
+import { MODES, START_FEN, fenForStart } from './modes';
+import type { Color, Level, Mode, Odds, Result, Side, Table } from './types';
 
 export const LEVELS: { id: Level; label: string; note: string }[] = [
   { id: 'acemi', label: 'Acemi', note: 'Yeni öğrenene' },
@@ -10,11 +11,11 @@ export const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 
 const cache = { key: '', chess: new Chess() };
-/** Hamle listesinden konum. Aynı liste art arda istenirse yeniden oynatılmaz; dönen nesne değiştirilmemelidir. */
-export function replay(moves: string[]): Chess {
-  const key = moves.join();
+/** Başlangıç dizilişi ve hamle listesinden konum. Aynı liste art arda istenirse yeniden oynatılmaz; dönen nesne değiştirilmemelidir. */
+export function replay(moves: string[], fen = START_FEN): Chess {
+  const key = `${fen}|${moves.join()}`;
   if (key === cache.key) return cache.chess;
-  const chess = new Chess();
+  const chess = new Chess(fen);
   for (const m of moves) chess.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
   cache.key = key;
   cache.chess = chess;
@@ -30,7 +31,7 @@ export function resultOf(chess: Chess): Result | null {
   return null;
 }
 
-const START = { phase: 'menu', match: 0, moves: [], hostColor: 'w', result: null, draw: null, takeback: 0, side: 'w', level: 'acemi', guest: null, away: false, room: null } as const;
+const START = { phase: 'menu', match: 0, fen: START_FEN, mode: 'klasik', odds: 'yok', moves: [], hostColor: 'w', result: null, draw: null, takeback: 0, side: 'w', level: 'acemi', guest: null, away: false, room: null } as const;
 
 /** Cihazdaki kaydı geri yükler; bozuk ya da eski kayıt yeni masaya döner. */
 export function restoreTable(saved: unknown, hostId: string): Table {
@@ -38,17 +39,23 @@ export function restoreTable(saved: unknown, hostId: string): Table {
   const s = saved as Table | null;
   if (!s || typeof s !== 'object' || s.host?.id !== hostId || !Array.isArray(s.moves) || !s.moves.every((m) => typeof m === 'string' && UCI.test(m))) return fresh;
   try {
-    replay(s.moves);
+    replay(s.moves, s.fen);
   } catch {
     return fresh;
   }
-  return { ...fresh, ...s, level: LEVELS.some((l) => l.id === s.level) ? s.level : 'acemi' };
+  return {
+    ...fresh,
+    ...s,
+    level: LEVELS.some((l) => l.id === s.level) ? s.level : 'acemi',
+    mode: MODES.some((m) => m.id === s.mode) ? s.mode : 'klasik',
+    odds: s.odds === 'kale' || s.odds === 'vezir' ? s.odds : 'yok',
+  };
 }
 
 const cleanName = (name: unknown) => String(name ?? '').replace(/\s+/g, ' ').trim().slice(0, 20);
 export const colorOf = (t: Table, id: string): Color | null => (id === t.host.id ? t.hostColor : id === t.guest?.id ? other(t.hostColor) : null);
 /** Sırası gelen bilgisayar mı? */
-export const isBotTurn = (t: Table) => t.phase === 'playing' && (!t.guest || t.away) && replay(t.moves).turn() !== t.hostColor;
+export const isBotTurn = (t: Table) => t.phase === 'playing' && (!t.guest || t.away) && replay(t.moves, t.fen).turn() !== t.hostColor;
 
 export type Action =
   | { type: 'move'; match: number; ply: number; color: Color | null; uci: string }
@@ -59,6 +66,8 @@ export type Action =
   | { type: 'lobby' }
   | { type: 'side'; side: Side }
   | { type: 'level'; level: Level }
+  | { type: 'mode'; mode: Mode }
+  | { type: 'odds'; odds: Odds }
   | { type: 'name'; name: string }
   | { type: 'room'; room: string }
   | { type: 'seat'; id: string; name: string }
@@ -68,7 +77,7 @@ export type Action =
 export function tableReducer(t: Table, a: Action): Table {
   switch (a.type) {
     case 'move': {
-      const chess = replay(t.moves);
+      const chess = replay(t.moves, t.fen);
       // Geç kalan ya da sırası olmayan istek yok sayılır
       if (t.phase !== 'playing' || a.match !== t.match || a.ply !== t.moves.length || a.color !== chess.turn() || typeof a.uci !== 'string' || !UCI.test(a.uci)) return t;
       const next = new Chess(chess.fen());
@@ -78,17 +87,17 @@ export function tableReducer(t: Table, a: Action): Table {
         return t;
       }
       const moves = [...t.moves, a.uci];
-      const result = resultOf(replay(moves));
+      const result = resultOf(replay(moves, t.fen));
       return { ...t, moves, result, phase: result ? 'over' : 'playing', draw: null };
     }
     case 'start': {
       const color = a.swap ? other(t.hostColor) : a.color ?? (t.side === 'sans' ? 'w' : t.side);
-      return { ...t, phase: 'playing', match: a.match, moves: [], hostColor: color, result: null, draw: null, takeback: 0, away: false };
+      return { ...t, phase: 'playing', match: a.match, fen: fenForStart(t, color, a.match), moves: [], hostColor: color, result: null, draw: null, takeback: 0, away: false };
     }
     case 'undo': {
       // Yalnız bilgisayara karşı: kendi son hamlenden öncesine döner
       if (t.guest || t.phase === 'menu' || !t.moves.length) return t;
-      const mine = replay(t.moves).turn() === t.hostColor;
+      const mine = replay(t.moves, t.fen).turn() === t.hostColor;
       const moves = t.moves.slice(0, mine ? -2 : -1);
       if (mine && t.moves.length < 2) return t;
       return { ...t, moves, phase: 'playing', result: null, takeback: t.takeback + 1 };
@@ -106,6 +115,10 @@ export function tableReducer(t: Table, a: Action): Table {
       return { ...t, side: a.side };
     case 'level':
       return { ...t, level: a.level };
+    case 'mode':
+      return { ...t, mode: a.mode };
+    case 'odds':
+      return { ...t, odds: a.odds };
     case 'name':
       return { ...t, host: { ...t.host, name: String(a.name).slice(0, 20) } };
     case 'room':

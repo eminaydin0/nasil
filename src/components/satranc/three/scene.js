@@ -218,7 +218,6 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
 
   // — Kamera —
   let side = 'w';
-  let view = 'masa'; // masa: oturduğun yerden, ust: tam tepeden
   let inset = { top: 0, right: 0, bottom: 0, left: 0 };
   /** Tahta, üstteki ve alttaki şeritlerin arasına sığacak kadar yaklaşılır. */
   function pose(polar, azimuth, margin = 1) {
@@ -264,7 +263,7 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
     const rw = el.clientWidth - inset.left - inset.right;
     const rh = el.clientHeight - inset.top - inset.bottom;
     const tall = rw / Math.max(1, rh);
-    const polar = view === 'ust' ? 0.02 : tall < 0.8 ? 0.55 : tall < 1.2 ? 0.78 : 0.92;
+    const polar = tall < 0.8 ? 0.55 : tall < 1.2 ? 0.78 : 0.92;
     return [polar, side === 'w' ? 0 : Math.PI];
   };
   let flight = 0;
@@ -402,8 +401,39 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
     );
   }
 
-  /** Verilen dizilişi kurar. Aynı karede aynı taş duruyorsa dokunmaz, yer değiştireni kaydırır. */
-  function setPosition(board, captured, animate) {
+  /** Taş yukarıdan düşer, hafifçe seker, oturur. */
+  function fall(piece, height, delay) {
+    piece.group.position.y = still ? 0 : height;
+    piece.blob.visible = false;
+    return tween(
+      620,
+      (k) => {
+        const air = k < 0.72 ? 1 - (k / 0.72) ** 2 : 0;
+        const bounce = k >= 0.72 ? Math.sin(((k - 0.72) / 0.28) * Math.PI) * 0.09 : 0;
+        piece.group.position.y = k === 1 ? 0 : air * height + bounce;
+        if (k > 0.72) piece.blob.visible = true;
+      },
+      { delay }
+    );
+  }
+  /** Taş masadan yukarı çekilip kaldırılır. */
+  function rise(piece, delay) {
+    piece.blob.visible = false;
+    return tween(
+      420,
+      (k) => {
+        piece.group.position.y = k * k * 9;
+        if (k === 1) drop(piece);
+      },
+      { delay }
+    );
+  }
+
+  /**
+   * Verilen dizilişi kurar. Aynı karede aynı taş duruyorsa dokunmaz, yer değiştireni kaydırır.
+   * morph: menüde mod değişti; fazla taşlar yukarı çekilir, eksikler yukarıdan iner.
+   */
+  function setPosition(board, captured, animate, morph = false) {
     const want = new Map(board.map((p) => [p.square, p]));
     const free = [];
     for (const [square, piece] of [...pieces]) {
@@ -422,15 +452,18 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
     const jobs = [];
     for (const [square, w] of want) {
       let i = free.findIndex((p) => p.color === w.color && p.type === w.type);
-      if (i < 0) i = free.findIndex((p) => p.color === w.color && p.type === 'p' && w.type !== 'p');
+      if (i < 0 && !morph) i = free.findIndex((p) => p.color === w.color && p.type === 'p' && w.type !== 'p');
       const old = i >= 0 ? free.splice(i, 1)[0] : null;
       const piece = old ?? spawn(w.type, w.color);
       if (piece.type !== w.type) retype(piece, w.type);
       piece.square = square;
       pieces.set(square, piece);
       piece.group.quaternion.identity();
-      if (old && animate) jobs.push(travel(piece, square, { ms: 520, hop: 0.9 }));
-      else settle(piece);
+      if (old && animate) jobs.push(travel(piece, square, { ms: 520, hop: 0.9, sound: morph ? 'soft' : 'land' }));
+      else {
+        settle(piece);
+        if (morph) jobs.push(fall(piece, 9, 120 + Math.random() * 260));
+      }
     }
     for (const color of ['w', 'b'])
       for (const type of captured[color]) {
@@ -440,7 +473,8 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
         lift(piece, 0);
         toTray(piece, false);
       }
-    free.forEach(drop);
+    if (morph) for (const piece of free) jobs.push(rise(piece, Math.random() * 120));
+    else free.forEach(drop);
     invalidate();
     return Promise.all(jobs);
   }
@@ -514,20 +548,7 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
       list.map((piece) => {
         const [x, z] = squareXZ(piece.square);
         const delay = 250 + (Math.abs(x) + Math.abs(z)) * 85 + (piece.type === 'p' ? 0 : 260);
-        piece.group.position.y = still ? 0 : 9;
-        piece.blob.visible = false;
-        return tween(
-          620,
-          (k) => {
-            // Düşer, hafifçe seker, oturur
-            const fall = k < 0.72 ? 1 - (k / 0.72) ** 2 : 0;
-            const bounce = k >= 0.72 ? Math.sin(((k - 0.72) / 0.28) * Math.PI) * 0.09 : 0;
-            piece.group.position.y = fall * 9 + bounce;
-            if (k > 0.72) piece.blob.visible = true;
-            if (k === 1) piece.group.position.y = 0;
-          },
-          { delay }
-        ).then(() => piece.type !== 'p' && onSound('soft'));
+        return fall(piece, 9, delay).then(() => piece.type !== 'p' && onSound('soft'));
       })
     );
   }
@@ -618,7 +639,7 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
       return x;
     };
     boardMat.map = own(boardTexture(theme, FRAME, small ? 1536 : 2048));
-    if (view !== 'ust') boardMat.roughness = theme.gloss + 0.16;
+    boardMat.roughness = theme.gloss + 0.16;
     boardMat.clearcoatRoughness = theme.gloss * 0.8;
     sideMat.map = own(plainTexture(theme.frame, 5, 0.12));
     tableMat.map = own(plainTexture(theme.table, 9, 5));
@@ -792,10 +813,6 @@ export function createScene(el, { themeId, still, onTap, onDrag, onDrop, onHover
     resetLight,
     setView(next) {
       side = next.side;
-      view = next.view;
-      // Tepeden bakınca cila lambayı ayna gibi yansıtıp kareleri örtüyordu
-      boardMat.clearcoat = view === 'ust' ? 0 : 0.45;
-      boardMat.roughness = view === 'ust' ? 0.9 : THEMES[current].gloss + 0.16;
       const old = inset;
       inset = next.inset;
       return fly(Object.keys(old).some((k) => old[k] !== inset[k]) ? 700 : 900);

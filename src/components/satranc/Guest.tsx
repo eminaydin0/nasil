@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Flag, Handshake } from 'lucide-react';
 import { GUIDE_PATH } from '../../lib/satranc/guide';
+import { START_FEN, modeOf } from '../../lib/satranc/modes';
 import { other, tableReducer } from '../../lib/satranc/table';
 import type { Table } from '../../lib/satranc/types';
 import { trackEvent } from '../../utils/analytics.js';
@@ -21,7 +22,7 @@ import { usePrefs } from './usePrefs';
 import css from './Satranc.module.css';
 
 const SEAT_KEY = 'kuraline_satranc_koltuk_v1';
-const EMPTY: Table = { phase: 'menu', match: 0, moves: [], hostColor: 'w', result: null, draw: null, takeback: 0, side: 'w', level: 'acemi', host: { id: '', name: '' }, guest: null, away: false, room: null };
+const EMPTY: Table = { phase: 'menu', match: 0, fen: START_FEN, mode: 'klasik', odds: 'yok', moves: [], hostColor: 'w', result: null, draw: null, takeback: 0, side: 'w', level: 'acemi', host: { id: '', name: '' }, guest: null, away: false, room: null };
 const nothing = () => {};
 
 /** Odaya telefondan katılan oyuncu: hamlesini masayı kurana yollar, masanın durumu oradan gelir. */
@@ -55,7 +56,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
       if (msg.type === 'full') setFull(true);
       if (msg.type === 'state' && Array.isArray(msg.table?.moves)) {
         setFull(false);
-        setRemote(msg.table);
+        setRemote({ ...EMPTY, ...msg.table });
       }
     },
   });
@@ -130,7 +131,7 @@ export default function Guest({ code, onLeave }: { code: string; onLeave: () => 
               <h1 className={css.title}>Satranç</h1>
               <div className={`${paper.slip} ${paper.notice}`} role="status">
                 <h2>{heading}</h2>
-                {seated ? (lost ? <p>{lost}</p> : null) : <p>{full ? 'Satranç iki kişiliktir. Rakip kalkarsa kendiliğinden oturursun.' : `Oda ${code}. Masayı kuran telefonda oyun sayfası açık olmalı.`}</p>}
+                {seated ? <p>{lost || `${modeOf(table.mode).label}: ${modeOf(table.mode).note}`}</p> : <p>{full ? 'Satranç iki kişiliktir. Rakip kalkarsa kendiliğinden oturursun.' : `Oda ${code}. Masayı kuran telefonda oyun sayfası açık olmalı.`}</p>}
               </div>
               <div className={`${paper.actions} ${paper.pair}`}>
                 <button type="button" className={room.secondary} onClick={leave}>

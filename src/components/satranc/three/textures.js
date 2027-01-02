@@ -117,7 +117,7 @@ export function pieceTexture({ kind, tones }, seed) {
 }
 
 /** Oyun alanı: her kare ayrı parçadan kesilmiş gibi kendi damarını taşır. size: çerçeve dahil kenar (kare sayısı) */
-export function boardTexture(theme, size, pixels, letter = 0.22) {
+export function boardTexture(theme, size, pixels) {
   const [el, ctx] = canvas(pixels, pixels);
   const u = pixels / size;
   const rand = random(77);
@@ -146,7 +146,7 @@ export function boardTexture(theme, size, pixels, letter = 0.22) {
   // Harf ve rakamlar iki oyuncuya da düz bakar
   ctx.globalAlpha = 0.9;
   ctx.fillStyle = theme.inlay;
-  ctx.font = `600 ${u * letter}px Figtree, system-ui, sans-serif`;
+  ctx.font = `600 ${u * 0.22}px Figtree, system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const write = (text, x, y, turned) => {
